@@ -6,48 +6,11 @@ import pandas as pd
 import requests
 from scipy.stats import poisson
 
-API_KEY = os.environ.get("API_SPORTS_KEY", "")
-
 FOOTBALL_LEAGUES = {
-    135: {"name": "Serie A", "code": "I1"},
-    39:  {"name": "Premier League", "code": "E0"},
-    78:  {"name": "Bundesliga", "code": "D1"}
+    "I1": "Serie A",
+    "E0": "Premier League",
+    "D1": "Bundesliga"
 }
-
-BASKETBALL_LEAGUES = {
-    12: {"name": "NBA", "seasons": ["2026-2027", "2025-2026", "2024-2025"]},
-    13: {"name": "WNBA", "seasons": ["2026", "2025", "2024"]}
-}
-
-TEAM_MAPPING = {
-    "AC Milan": "Milan", "Inter": "Inter", "AS Roma": "Roma", "SS Lazio": "Lazio",
-    "Juventus": "Juventus", "SSC Napoli": "Napoli", "Atalanta": "Atalanta",
-    "Fiorentina": "Fiorentina", "Bologna": "Bologna", "Torino": "Torino",
-    "Udinese": "Udinese", "Genoa": "Genoa", "Cagliari": "Cagliari",
-    "Hellas Verona": "Verona", "Empoli": "Empoli", "Lecce": "Lecce",
-    "Parma": "Parma", "Como": "Como", "Venezia": "Venezia", "Monza": "Monza",
-    "Cremonese": "Cremonese", "Pisa": "Pisa", "Sassuolo": "Sassuolo",
-    "Manchester United": "Man United", "Manchester City": "Man City",
-    "Newcastle": "Newcastle", "Tottenham": "Tottenham", "Arsenal": "Arsenal",
-    "Liverpool": "Liverpool", "Chelsea": "Chelsea", "Aston Villa": "Aston Villa",
-    "West Ham": "West Ham", "Brighton": "Brighton", "Wolves": "Wolves",
-    "Crystal Palace": "Crystal Palace", "Fulham": "Fulham", "Brentford": "Brentford",
-    "Everton": "Everton", "Nottingham Forest": "Nott'm Forest", "Bournemouth": "Bournemouth",
-    "Leicester": "Leicester", "Southampton": "Southampton", "Ipswich": "Ipswich",
-    "Leeds": "Leeds", "Burnley": "Burnley", "Sunderland": "Sunderland",
-    "Bayern Munich": "Bayern Munich", "FC Bayern München": "Bayern Munich",
-    "Borussia Dortmund": "Dortmund", "RB Leipzig": "RB Leipzig",
-    "Bayer Leverkusen": "Leverkusen", "Eintracht Frankfurt": "Ein Frankfurt",
-    "VfB Stuttgart": "Stuttgart", "Borussia Monchengladbach": "M'gladbach",
-    "VfL Wolfsburg": "Wolfsburg", "SC Freiburg": "Freiburg", "1899 Hoffenheim": "Hoffenheim",
-    "FSV Mainz 05": "Mainz", "FC Augsburg": "Augsburg", "Werder Bremen": "Werder Bremen",
-    "Union Berlin": "Union Berlin", "VfL Bochum": "Bochum", "FC St. Pauli": "St Pauli",
-    "Holstein Kiel": "Holstein Kiel", "1. FC Heidenheim": "Heidenheim",
-    "FC Koln": "FC Koln", "Hamburger SV": "Hamburg"
-}
-
-def normalize_team(name):
-    return TEAM_MAPPING.get(name, name)
 
 def load_historical_football(code):
     seasons = ["2627", "2526", "2425"]
@@ -64,45 +27,49 @@ def load_historical_football(code):
                 df['Weight'] = weights[idx]
                 dfs.append(df)
         except Exception as e:
-            print(f"CSV non disponibile {code} {s}: {e}")
+            print(f"CSV storico non disponibile {code} {s}: {e}")
     return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
 
-def get_football_predictions(start_date, end_date):
+def get_football_predictions(now_dt):
     results = []
-    if not API_KEY:
-        print("ERRORE: API_SPORTS_KEY mancante!")
+    fixtures_url = "https://" + "www.football-data.co.uk" + "/fixtures.csv"
+    try:
+        fix_df = pd.read_csv(fixtures_url, encoding='latin1')
+    except Exception as e:
+        print(f"Errore lettura fixtures.csv: {e}")
         return results
 
-    headers = {"x-apisports-key": API_KEY}
-    host = "https://" + "v3.football.api-sports.io"
+    limit_dt = now_dt + timedelta(days=7)
 
-    for league_id, info in FOOTBALL_LEAGUES.items():
-        df = load_historical_football(info["code"])
+    for code, league_name in FOOTBALL_LEAGUES.items():
+        df = load_historical_football(code)
         if df.empty:
             continue
 
         avg_hg = np.average(df['FTHG'], weights=df['Weight'])
         avg_ag = np.average(df['FTAG'], weights=df['Weight'])
 
-        url = f"{host}/fixtures?league={league_id}&season=2026&from={start_date}&to={end_date}"
-        try:
-            resp = requests.get(url, headers=headers).json()
-            fixtures = resp.get("response", [])
-            print(f"Calcio {info['name']}: trovate {len(fixtures)} partite API")
-        except Exception as e:
-            print(f"Errore API Calcio {info['name']}: {e}")
-            continue
+        league_fix = fix_df[fix_df['Div'] == code]
+        print(f"Calcio {league_name}: trovate {len(league_fix)} partite in calendario")
 
-        for fix in fixtures:
-            raw_home = fix["teams"]["home"]["name"]
-            raw_away = fix["teams"]["away"]["name"]
-            home = normalize_team(raw_home)
-            away = normalize_team(raw_away)
-            raw_dt = fix["fixture"]["date"]
-            match_date = f"{raw_dt[8:10]}/{raw_dt[5:7]} {raw_dt[11:16]}"
+        for _, row in league_fix.iterrows():
+            try:
+                date_str = str(row['Date']).strip()
+                time_str = str(row.get('Time', '15:00')).strip()
+                if len(date_str) == 8:
+                    match_dt = datetime.strptime(f"{date_str} {time_str}", "%d/%m/%y %H:%M")
+                else:
+                    match_dt = datetime.strptime(f"{date_str} {time_str}", "%d/%m/%Y %H:%M")
+            except:
+                continue
+
+            if not (now_dt - timedelta(hours=3) <= match_dt <= limit_dt):
+                continue
+
+            home = str(row['HomeTeam']).strip()
+            away = str(row['AwayTeam']).strip()
 
             if home not in df['HomeTeam'].values or away not in df['AwayTeam'].values:
-                print(f"Squadra mancante nel CSV: {home} vs {away}")
                 continue
 
             h_games = df[df['HomeTeam'] == home]
@@ -126,7 +93,7 @@ def get_football_predictions(start_date, end_date):
 
             exp_corners = (np.average(h_games['HC'] + h_games['AC'], weights=h_games['Weight']) +
                            np.average(a_games['HC'] + a_games['AC'], weights=a_games['Weight'])) / 2
-            
+
             h_cards = h_games['HY'] + h_games['AY'] + (h_games['HR'] + h_games['AR']) * 2
             a_cards = a_games['HY'] + a_games['AY'] + (a_games['HR'] + a_games['AR']) * 2
             exp_cards = (np.average(h_cards, weights=h_games['Weight']) +
@@ -134,11 +101,11 @@ def get_football_predictions(start_date, end_date):
 
             results.append({
                 "sport": "Calcio",
-                "league": info["name"],
-                "sort_key": raw_dt,
-                "time": match_date,
-                "home": raw_home,
-                "away": raw_away,
+                "league": league_name,
+                "sort_key": match_dt.strftime("%Y-%m-%d %H:%M"),
+                "time": match_dt.strftime("%d/%m %H:%M"),
+                "home": home,
+                "away": away,
                 "predicted_score": f"{round(exp_hg)} - {round(exp_ag)}",
                 "expected_goals": f"xG Attesi: {exp_hg:.2f} - {exp_ag:.2f}",
                 "probs": {"1": round(p1 * 100), "X": round(px * 100), "2": round(p2 * 100)},
@@ -146,97 +113,84 @@ def get_football_predictions(start_date, end_date):
                 "cards": f"{exp_cards:.1f} ({'Over 4.5' if exp_cards > 4.5 else 'Under 4.5'})"
             })
     return results
-def get_basketball_predictions(dates_list):
+def get_basketball_predictions(now_dt):
     results = []
-    if not API_KEY:
-        return results
+    leagues = [
+        ("NBA", "nba"),
+        ("WNBA", "wnba")
+    ]
+    base_url = "https://" + "https://espn.com"
 
-    headers = {"x-apisports-key": API_KEY}
-    host = "https://" + "v1.basketball.api-sports.io"
-    team_cache = {}
+    for league_name, slug in leagues:
+        # 1. Scarica le medie punti reali delle squadre
+        team_stats = {}
+        try:
+            standings_url = f"{base_url}/{slug}/standings"
+            st_data = requests.get(standings_url, timeout=10).json()
+            for child in st_data.get("children", []):
+                for entry in child.get("standings", {}).get("entries", []):
+                    t_name = entry["team"]["displayName"]
+                    stats_map = {s["name"]: float(s["value"]) for s in entry.get("stats", []) if "value" in s}
+                    ppg = stats_map.get("avgPointsFor", 112.0 if slug == "nba" else 82.0)
+                    oppg = stats_map.get("avgPointsAgainst", 112.0 if slug == "nba" else 82.0)
+                    team_stats[t_name] = {"ppg": ppg, "oppg": oppg}
+        except Exception as e:
+            print(f"Info standings {league_name}: {e}")
 
-    for league_id, info in BASKETBALL_LEAGUES.items():
-        current_season = info["seasons"][0]
-        for d_str in dates_list:
-            url = f"{host}/games?league={league_id}&season={current_season}&date={d_str}"
+        # 2. Scarica le partite dei prossimi 7 giorni
+        for i in range(8):
+            day_dt = now_dt + timedelta(days=i)
+            date_param = day_dt.strftime("%Y%m%d")
+            sb_url = f"{base_url}/{slug}/scoreboard?dates={date_param}"
             try:
-                resp = requests.get(url, headers=headers).json()
-                games = resp.get("response", [])
-            except Exception as e:
-                print(f"Errore API Basket {info['name']}: {e}")
+                sb_data = requests.get(sb_url, timeout=10).json()
+                events = sb_data.get("events", [])
+            except:
                 continue
 
-            for g in games:
-                home_id = g["teams"]["home"]["id"]
-                away_id = g["teams"]["away"]["id"]
-                home_name = g["teams"]["home"]["name"]
-                away_name = g["teams"]["away"]["name"]
-                raw_dt = g["date"]
-                match_date = f"{d_str[8:10]}/{d_str[5:7]} {g['time']}"
+            for ev in events:
+                comp = ev["competitions"][0]
+                competitors = comp["competitors"]
+                home_c = next(c for c in competitors if c["homeAway"] == "home")
+                away_c = next(c for c in competitors if c["homeAway"] == "away")
 
-                for t_id in [home_id, away_id]:
-                    if (league_id, t_id) not in team_cache:
-                        stats_seasons = {}
-                        for season in info["seasons"]:
-                            try:
-                                st = requests.get(f"{host}/statistics?league={league_id}&season={season}&team={t_id}", headers=headers).json().get("response", {})
-                                stats_seasons[season] = {
-                                    "hf": float(st["points"]["for"]["average"]["home"]),
-                                    "ha": float(st["points"]["against"]["average"]["home"]),
-                                    "af": float(st["points"]["for"]["average"]["away"]),
-                                    "aa": float(st["points"]["against"]["average"]["away"])
-                                }
-                            except:
-                                continue
-                        team_cache[(league_id, t_id)] = stats_seasons
+                home_name = home_c["team"]["displayName"]
+                away_name = away_c["team"]["displayName"]
+                raw_date = ev["date"]
+                match_dt = datetime.strptime(raw_date[:16], "%Y-%m-%dT%H:%M")
 
-                h_for, h_ag, a_for, a_ag = [], [], [], []
-                weights = [0.50, 0.30, 0.20]
-                valid_weights = []
+                default_pts = 113.0 if slug == "nba" else 82.0
+                h_st = team_stats.get(home_name, {"ppg": default_pts, "oppg": default_pts})
+                a_st = team_stats.get(away_name, {"ppg": default_pts, "oppg": default_pts})
 
-                for idx, season in enumerate(info["seasons"]):
-                    h_st = team_cache[(league_id, home_id)].get(season)
-                    a_st = team_cache[(league_id, away_id)].get(season)
-                    if h_st and a_st:
-                        h_for.append(h_st["hf"])
-                        h_ag.append(h_st["ha"])
-                        a_for.append(a_st["af"])
-                        a_ag.append(a_st["aa"])
-                        valid_weights.append(weights[idx])
+                # Fattore campo +2.5 punti in casa
+                exp_home = (h_st["ppg"] + a_st["oppg"]) / 2 + 1.5
+                exp_away = (a_st["ppg"] + h_st["oppg"]) / 2 - 1.5
+                diff = exp_home - exp_away
 
-                if not valid_weights:
-                    continue
-
-                exp_home_pts = (np.average(h_for, weights=valid_weights) + np.average(a_ag, weights=valid_weights)) / 2
-                exp_away_pts = (np.average(a_for, weights=valid_weights) + np.average(h_ag, weights=valid_weights)) / 2
-                diff = exp_home_pts - exp_away_pts
                 prob_1 = round(100 / (1 + np.exp(-0.15 * diff)))
                 prob_2 = 100 - prob_1
 
                 results.append({
                     "sport": "Basket",
-                    "league": info["name"],
-                    "sort_key": raw_dt,
-                    "time": match_date,
+                    "league": league_name,
+                    "sort_key": match_dt.strftime("%Y-%m-%d %H:%M"),
+                    "time": match_dt.strftime("%d/%m %H:%M"),
                     "home": home_name,
                     "away": away_name,
-                    "predicted_score": f"{round(exp_home_pts)} - {round(exp_away_pts)}",
-                    "expected_goals": f"Totale Punti: {exp_home_pts + exp_away_pts:.1f}",
+                    "predicted_score": f"{round(exp_home)} - {round(exp_away)}",
+                    "expected_goals": f"Totale Punti: {exp_home + exp_away:.1f}",
                     "probs": {"1": prob_1, "X": 0, "2": prob_2},
-                    "corners": f"Media Casa/Trasf: {exp_home_pts:.0f}/{exp_away_pts:.0f}",
-                    "cards": f"Handicap: {home_name[:3].upper()} {-diff:+.1f}"
+                    "corners": f"Media Offensiva: {h_st['ppg']:.1f}/{a_st['ppg']:.1f}",
+                    "cards": f"Handicap: {home_c['team']['abbreviation']} {-diff:+.1f}"
                 })
     return results
 
 def main():
     now = datetime.now()
-    start_date = now.strftime("%Y-%m-%d")
-    end_date = (now + timedelta(days=7)).strftime("%Y-%m-%d")
-    dates_list = [(now + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(8)]
+    print(f"Avvio calcolo pronostici 7 giorni dal {now.strftime('%d/%m/%Y')}...")
 
-    print(f"Elaborazione partite dal {start_date} al {end_date} (7 giorni)...")
-
-    all_predictions = get_football_predictions(start_date, end_date) + get_basketball_predictions(dates_list)
+    all_predictions = get_football_predictions(now) + get_basketball_predictions(now)
     all_predictions.sort(key=lambda x: x["sort_key"])
 
     output = {
@@ -248,8 +202,9 @@ def main():
     os.makedirs("data", exist_ok=True)
     with open("data/pronostici.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=4, ensure_ascii=False)
-    print(f"Completato! Trovate e ordinate {len(all_predictions)} partite nei prossimi 7 giorni.")
+    print(f"Completato! Salvate {len(all_predictions)} partite nei prossimi 7 giorni.")
 
 if __name__ == "__main__":
     main()
+
 
