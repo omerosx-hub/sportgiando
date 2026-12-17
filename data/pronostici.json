@@ -1,5 +1,5 @@
 {
-    "last_update": "17/12/2026 14:45",
+    "last_update": "17/12/2026 14:57",
     "date_range": "17/12 - 24/12",
     "matches": [
         {
@@ -72,6 +72,23 @@
         },
         {
             "sport": "Calcio",
+            "league": "Serie B",
+            "sort_key": "2026-12-18 19:30",
+            "time": "18/12 19:30",
+            "home": "Hellas Verona",
+            "away": "Cremonese",
+            "predicted_score": "2 - 2",
+            "expected_goals": "xG Attesi: 1.52 - 1.54",
+            "probs": {
+                "1": 38,
+                "X": 24,
+                "2": 38
+            },
+            "corners": "9.6 (Over 9.5)",
+            "cards": "5.3 (Over 4.5)"
+        },
+        {
+            "sport": "Calcio",
             "league": "Bundesliga",
             "sort_key": "2026-12-18 19:30",
             "time": "18/12 19:30",
@@ -103,6 +120,23 @@
             },
             "corners": "9.2 (Under 9.5)",
             "cards": "3.9 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2026-12-18 20:00",
+            "time": "18/12 20:00",
+            "home": "West Bromwich Albion",
+            "away": "Sheffield United",
+            "predicted_score": "1 - 1",
+            "expected_goals": "xG Attesi: 1.19 - 1.07",
+            "probs": {
+                "1": 39,
+                "X": 29,
+                "2": 33
+            },
+            "corners": "10.6 (Over 9.5)",
+            "cards": "4.3 (Under 4.5)"
         },
         {
             "sport": "Basket",
@@ -327,6 +361,40 @@
         },
         {
             "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2026-12-19 12:30",
+            "time": "19/12 12:30",
+            "home": "Bristol City",
+            "away": "Cardiff City",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 1.70 - 1.07",
+            "probs": {
+                "1": 52,
+                "X": 24,
+                "2": 24
+            },
+            "corners": "10.5 (Over 9.5)",
+            "cards": "3.8 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2026-12-19 12:30",
+            "time": "19/12 12:30",
+            "home": "Swansea City",
+            "away": "Preston North End",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 1.67 - 0.93",
+            "probs": {
+                "1": 55,
+                "X": 24,
+                "2": 21
+            },
+            "corners": "9.9 (Over 9.5)",
+            "cards": "3.9 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
             "league": "Serie A",
             "sort_key": "2026-12-19 14:00",
             "time": "19/12 14:00",
@@ -340,6 +408,74 @@
                 "2": 29
             },
             "corners": "9.5 (Over 9.5)",
+            "cards": "3.9 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Serie B",
+            "sort_key": "2026-12-19 14:00",
+            "time": "19/12 14:00",
+            "home": "Benevento",
+            "away": "Pisa",
+            "predicted_score": "1 - 1",
+            "expected_goals": "xG Attesi: 1.46 - 1.14",
+            "probs": {
+                "1": 44,
+                "X": 26,
+                "2": 30
+            },
+            "corners": "10.5 (Over 9.5)",
+            "cards": "4.5 (Over 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Serie B",
+            "sort_key": "2026-12-19 14:00",
+            "time": "19/12 14:00",
+            "home": "Juve Stabia",
+            "away": "Mantova",
+            "predicted_score": "1 - 1",
+            "expected_goals": "xG Attesi: 1.35 - 1.10",
+            "probs": {
+                "1": 42,
+                "X": 27,
+                "2": 31
+            },
+            "corners": "9.5 (Over 9.5)",
+            "cards": "4.9 (Over 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Serie B",
+            "sort_key": "2026-12-19 14:00",
+            "time": "19/12 14:00",
+            "home": "Padova",
+            "away": "Cesena",
+            "predicted_score": "1 - 1",
+            "expected_goals": "xG Attesi: 1.07 - 1.02",
+            "probs": {
+                "1": 36,
+                "X": 30,
+                "2": 34
+            },
+            "corners": "9.1 (Under 9.5)",
+            "cards": "4.6 (Over 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Serie B",
+            "sort_key": "2026-12-19 14:00",
+            "time": "19/12 14:00",
+            "home": "Vicenza",
+            "away": "Sudtirol",
+            "predicted_score": "1 - 2",
+            "expected_goals": "xG Attesi: 1.08 - 2.41",
+            "probs": {
+                "1": 15,
+                "X": 18,
+                "2": 66
+            },
+            "corners": "10.0 (Over 9.5)",
             "cards": "3.9 (Under 4.5)"
         },
         {
@@ -361,6 +497,74 @@
         },
         {
             "sport": "Calcio",
+            "league": "Bundesliga",
+            "sort_key": "2026-12-19 14:30",
+            "time": "19/12 14:30",
+            "home": "FC Augsburg",
+            "away": "SC Paderborn 07",
+            "predicted_score": "1 - 0",
+            "expected_goals": "xG Attesi: 1.38 - 0.31",
+            "probs": {
+                "1": 65,
+                "X": 27,
+                "2": 8
+            },
+            "corners": "10.4 (Over 9.5)",
+            "cards": "3.7 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Bundesliga",
+            "sort_key": "2026-12-19 14:30",
+            "time": "19/12 14:30",
+            "home": "Mainz",
+            "away": "FC Cologne",
+            "predicted_score": "1 - 1",
+            "expected_goals": "xG Attesi: 1.40 - 1.06",
+            "probs": {
+                "1": 45,
+                "X": 27,
+                "2": 29
+            },
+            "corners": "10.2 (Over 9.5)",
+            "cards": "4.3 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Bundesliga",
+            "sort_key": "2026-12-19 14:30",
+            "time": "19/12 14:30",
+            "home": "SV Elversberg",
+            "away": "Hamburg SV",
+            "predicted_score": "3 - 1",
+            "expected_goals": "xG Attesi: 3.37 - 1.10",
+            "probs": {
+                "1": 78,
+                "X": 11,
+                "2": 8
+            },
+            "corners": "10.7 (Over 9.5)",
+            "cards": "4.9 (Over 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Premier League",
+            "sort_key": "2026-12-19 15:00",
+            "time": "19/12 15:00",
+            "home": "AFC Bournemouth",
+            "away": "Coventry City",
+            "predicted_score": "2 - 0",
+            "expected_goals": "xG Attesi: 1.97 - 0.40",
+            "probs": {
+                "1": 75,
+                "X": 18,
+                "2": 7
+            },
+            "corners": "9.4 (Under 9.5)",
+            "cards": "3.6 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
             "league": "Premier League",
             "sort_key": "2026-12-19 15:00",
             "time": "19/12 15:00",
@@ -375,6 +579,125 @@
             },
             "corners": "9.8 (Over 9.5)",
             "cards": "3.6 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Premier League",
+            "sort_key": "2026-12-19 15:00",
+            "time": "19/12 15:00",
+            "home": "Manchester City",
+            "away": "Hull City",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 1.69 - 1.06",
+            "probs": {
+                "1": 52,
+                "X": 24,
+                "2": 24
+            },
+            "corners": "11.0 (Over 9.5)",
+            "cards": "4.4 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2026-12-19 15:00",
+            "time": "19/12 15:00",
+            "home": "Burnley",
+            "away": "Stoke City",
+            "predicted_score": "1 - 1",
+            "expected_goals": "xG Attesi: 1.25 - 0.71",
+            "probs": {
+                "1": 49,
+                "X": 30,
+                "2": 21
+            },
+            "corners": "10.2 (Over 9.5)",
+            "cards": "4.2 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2026-12-19 15:00",
+            "time": "19/12 15:00",
+            "home": "Middlesbrough",
+            "away": "Portsmouth",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 1.77 - 0.79",
+            "probs": {
+                "1": 60,
+                "X": 23,
+                "2": 16
+            },
+            "corners": "10.7 (Over 9.5)",
+            "cards": "3.7 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2026-12-19 15:00",
+            "time": "19/12 15:00",
+            "home": "Norwich City",
+            "away": "Wolverhampton Wanderers",
+            "predicted_score": "1 - 2",
+            "expected_goals": "xG Attesi: 1.22 - 1.66",
+            "probs": {
+                "1": 28,
+                "X": 24,
+                "2": 48
+            },
+            "corners": "9.8 (Over 9.5)",
+            "cards": "3.8 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2026-12-19 15:00",
+            "time": "19/12 15:00",
+            "home": "Southampton",
+            "away": "Blackburn Rovers",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 1.88 - 0.64",
+            "probs": {
+                "1": 67,
+                "X": 21,
+                "2": 12
+            },
+            "corners": "10.4 (Over 9.5)",
+            "cards": "4.4 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2026-12-19 15:00",
+            "time": "19/12 15:00",
+            "home": "Wrexham",
+            "away": "Queens Park Rangers",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 1.62 - 1.07",
+            "probs": {
+                "1": 50,
+                "X": 25,
+                "2": 25
+            },
+            "corners": "9.9 (Over 9.5)",
+            "cards": "3.6 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Serie B",
+            "sort_key": "2026-12-19 16:15",
+            "time": "19/12 16:15",
+            "home": "Empoli",
+            "away": "Sampdoria",
+            "predicted_score": "1 - 1",
+            "expected_goals": "xG Attesi: 1.40 - 1.08",
+            "probs": {
+                "1": 44,
+                "X": 27,
+                "2": 29
+            },
+            "corners": "9.5 (Under 9.5)",
+            "cards": "4.6 (Over 4.5)"
         },
         {
             "sport": "Calcio",
@@ -426,6 +749,40 @@
             },
             "corners": "9.8 (Over 9.5)",
             "cards": "4.0 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Serie B",
+            "sort_key": "2026-12-19 18:30",
+            "time": "19/12 18:30",
+            "home": "Ascoli",
+            "away": "Modena",
+            "predicted_score": "1 - 1",
+            "expected_goals": "xG Attesi: 1.31 - 1.09",
+            "probs": {
+                "1": 42,
+                "X": 27,
+                "2": 31
+            },
+            "corners": "10.6 (Over 9.5)",
+            "cards": "4.8 (Over 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "2. Bundesliga",
+            "sort_key": "2026-12-19 19:30",
+            "time": "19/12 19:30",
+            "home": "VfL Bochum",
+            "away": "1. FC Magdeburg",
+            "predicted_score": "1 - 2",
+            "expected_goals": "xG Attesi: 1.36 - 1.63",
+            "probs": {
+                "1": 32,
+                "X": 24,
+                "2": 44
+            },
+            "corners": "10.2 (Over 9.5)",
+            "cards": "4.9 (Over 4.5)"
         },
         {
             "sport": "Calcio",
@@ -531,6 +888,40 @@
         },
         {
             "sport": "Calcio",
+            "league": "2. Bundesliga",
+            "sort_key": "2026-12-20 12:30",
+            "time": "20/12 12:30",
+            "home": "Hannover 96",
+            "away": "Kaiserslautern",
+            "predicted_score": "1 - 1",
+            "expected_goals": "xG Attesi: 1.46 - 0.96",
+            "probs": {
+                "1": 49,
+                "X": 27,
+                "2": 25
+            },
+            "corners": "10.3 (Over 9.5)",
+            "cards": "4.8 (Over 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "2. Bundesliga",
+            "sort_key": "2026-12-20 12:30",
+            "time": "20/12 12:30",
+            "home": "SV Darmstadt 98",
+            "away": "SpVgg Greuther Fürth",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 2.13 - 0.98",
+            "probs": {
+                "1": 64,
+                "X": 20,
+                "2": 16
+            },
+            "corners": "11.0 (Over 9.5)",
+            "cards": "4.8 (Over 4.5)"
+        },
+        {
+            "sport": "Calcio",
             "league": "Serie A",
             "sort_key": "2026-12-20 14:00",
             "time": "20/12 14:00",
@@ -562,6 +953,23 @@
             },
             "corners": "9.0 (Under 9.5)",
             "cards": "4.2 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Serie B",
+            "sort_key": "2026-12-20 14:00",
+            "time": "20/12 14:00",
+            "home": "Catanzaro",
+            "away": "Arezzo",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 2.11 - 0.94",
+            "probs": {
+                "1": 64,
+                "X": 20,
+                "2": 16
+            },
+            "corners": "9.0 (Under 9.5)",
+            "cards": "5.1 (Over 4.5)"
         },
         {
             "sport": "Calcio",
@@ -630,6 +1038,23 @@
             },
             "corners": "9.6 (Over 9.5)",
             "cards": "4.1 (Under 4.5)"
+        },
+        {
+            "sport": "Calcio",
+            "league": "Serie B",
+            "sort_key": "2026-12-20 16:15",
+            "time": "20/12 16:15",
+            "home": "Palermo",
+            "away": "Virtus Entella",
+            "predicted_score": "2 - 0",
+            "expected_goals": "xG Attesi: 2.16 - 0.46",
+            "probs": {
+                "1": 77,
+                "X": 17,
+                "2": 7
+            },
+            "corners": "9.3 (Under 9.5)",
+            "cards": "4.3 (Under 4.5)"
         },
         {
             "sport": "Calcio",
