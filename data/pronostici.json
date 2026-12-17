@@ -1,0 +1,37 @@
+{
+    "last_update": "17/12/2026 14:01",
+    "matches": [
+        {
+            "sport": "Basket",
+            "league": "NBA",
+            "time": "01:30",
+            "home": "Boston Celtics",
+            "away": "Denver Nuggets",
+            "predicted_score": "116 - 111",
+            "expected_goals": "Totale Punti: 227.0",
+            "probs": {
+                "1": 62,
+                "X": 0,
+                "2": 38
+            },
+            "corners": "Pace: 99.4 possessi",
+            "cards": "Handicap: Celtics -5.0"
+        },
+        {
+            "sport": "Basket",
+            "league": "WNBA",
+            "time": "02:00",
+            "home": "Las Vegas Aces",
+            "away": "New York Liberty",
+            "predicted_score": "88 - 84",
+            "expected_goals": "Totale Punti: 172.0",
+            "probs": {
+                "1": 57,
+                "X": 0,
+                "2": 43
+            },
+            "corners": "Pace: 96.1 possessi",
+            "cards": "Handicap: Aces -4.0"
+        }
+    ]
+}
