@@ -1,3 +1,11 @@
+import json
+import os
+from datetime import datetime, timedelta
+import numpy as np
+import pandas as pd
+import requests
+from scipy.stats import poisson
+
 def apply_recent_form_boost(games_df):
     w = games_df['Weight'].copy().values
     # Diamo peso extra (0.75) alle ultime 5 partite della stagione corrente
