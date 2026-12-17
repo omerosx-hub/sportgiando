@@ -146,7 +146,6 @@ def get_football_predictions(start_date, end_date):
                 "cards": f"{exp_cards:.1f} ({'Over 4.5' if exp_cards > 4.5 else 'Under 4.5'})"
             })
     return results
-
 def get_basketball_predictions(dates_list):
     results = []
     if not API_KEY:
@@ -158,7 +157,6 @@ def get_basketball_predictions(dates_list):
 
     for league_id, info in BASKETBALL_LEAGUES.items():
         current_season = info["seasons"][0]
-        
         for d_str in dates_list:
             url = f"{host}/games?league={league_id}&season={current_season}&date={d_str}"
             try:
@@ -200,8 +198,10 @@ def get_basketball_predictions(dates_list):
                     h_st = team_cache[(league_id, home_id)].get(season)
                     a_st = team_cache[(league_id, away_id)].get(season)
                     if h_st and a_st:
-                        h_for.append(h_st["hf"]); h_ag.append(h_st["ha"])
-                        a_for.append(a_st["af"]); a_ag.append(a_st["aa"])
+                        h_for.append(h_st["hf"])
+                        h_ag.append(h_st["ha"])
+                        a_for.append(a_st["af"])
+                        a_ag.append(a_st["aa"])
                         valid_weights.append(weights[idx])
 
                 if not valid_weights:
@@ -210,40 +210,46 @@ def get_basketball_predictions(dates_list):
                 exp_home_pts = (np.average(h_for, weights=valid_weights) + np.average(a_ag, weights=valid_weights)) / 2
                 exp_away_pts = (np.average(a_for, weights=valid_weights) + np.average(h_ag, weights=valid_weights)) / 2
                 diff = exp_home_pts - exp_away_pts
-                
                 prob_1 = round(100 / (1 + np.exp(-0.15 * diff)))
                 prob_2 = 100 - prob_1
 
                 results.append({
                     "sport": "Basket",
-"league": info["name"],
-"sort_key": raw_dt,
-"time": match_date,
-"home": home_name,
-"away": away_name,
-"predicted_score": f"{round(exp_home_pts)} - {round(exp_away_pts)}",
-"expected_goals": f"Totale Punti: {exp_home_pts + exp_away_pts:.1f}",
-"probs": {"1": prob_1, "X": 0, "2": prob_2},
-"corners": f"Media Casa/Trasf: {exp_home_pts:.0f}/{exp_away_pts:.0f}",
-"cards": f"Handicap: {home_name[:3].upper()} {-diff:+.1f}"
-})
-return results
+                    "league": info["name"],
+                    "sort_key": raw_dt,
+                    "time": match_date,
+                    "home": home_name,
+                    "away": away_name,
+                    "predicted_score": f"{round(exp_home_pts)} - {round(exp_away_pts)}",
+                    "expected_goals": f"Totale Punti: {exp_home_pts + exp_away_pts:.1f}",
+                    "probs": {"1": prob_1, "X": 0, "2": prob_2},
+                    "corners": f"Media Casa/Trasf: {exp_home_pts:.0f}/{exp_away_pts:.0f}",
+                    "cards": f"Handicap: {home_name[:3].upper()} {-diff:+.1f}"
+                })
+    return results
+
 def main():
-now = datetime.now()
-start_date = now.strftime("%Y-%m-%d")
-end_date = (now + timedelta(days=7)).strftime("%Y-%m-%d")
-dates_list = [(now + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(8)]
-print(f"Elaborazione partite dal {start_date} al {end_date} (7 giorni)...")
-all_predictions = get_football_predictions(start_date, end_date) + get_basketball_predictions(dates_list)
-all_predictions.sort(key=lambda x: x["sort_key"])
-output = {
-"last_update": now.strftime("%d/%m/%Y %H:%M"),
-"date_range": f"{now.strftime('%d/%m')} - {(now + timedelta(days=7)).strftime('%d/%m')}",
-"matches": all_predictions
-}
-os.makedirs("data", exist_ok=True)
-with open("data/pronostici.json", "w", encoding="utf-8") as f:
-json.dump(output, f, indent=4, ensure_ascii=False)
-print(f"Completato! Trovate e ordinate {len(all_predictions)} partite nei prossimi 7 giorni.")
-if name == "main":
-main()
+    now = datetime.now()
+    start_date = now.strftime("%Y-%m-%d")
+    end_date = (now + timedelta(days=7)).strftime("%Y-%m-%d")
+    dates_list = [(now + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(8)]
+
+    print(f"Elaborazione partite dal {start_date} al {end_date} (7 giorni)...")
+
+    all_predictions = get_football_predictions(start_date, end_date) + get_basketball_predictions(dates_list)
+    all_predictions.sort(key=lambda x: x["sort_key"])
+
+    output = {
+        "last_update": now.strftime("%d/%m/%Y %H:%M"),
+        "date_range": f"{now.strftime('%d/%m')} - {(now + timedelta(days=7)).strftime('%d/%m')}",
+        "matches": all_predictions
+    }
+
+    os.makedirs("data", exist_ok=True)
+    with open("data/pronostici.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=4, ensure_ascii=False)
+    print(f"Completato! Trovate e ordinate {len(all_predictions)} partite nei prossimi 7 giorni.")
+
+if __name__ == "__main__":
+    main()
+
