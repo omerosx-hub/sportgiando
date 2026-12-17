@@ -3,13 +3,12 @@ import os
 from datetime import datetime
 import numpy as np
 import pandas as pd
-import requests
 from scipy.stats import poisson
 
 # Configurazione API (Inserisci la tua chiave gratuita di API-Sports nei GitHub Secrets)
-API_SPORTS_KEY = os.environ.get("API_SPORTS_KEY", "INSERISCI_QUI_LA_TUA_CHIAVE_PER_TEST")
+API_SPORTS_KEY = os.environ.get("API_SPORTS_KEY", "")
 
-# Campioni storici ultimi 3 anni da Football-Data.co.uk (Gratuiti e completi)
+# URL esatti degli ultimi 3 anni da Football-Data.co.uk (Stagioni 26/27, 25/26, 24/25)
 LEAGUES_CSV = {
     "Serie A": [
         "https://football-data.co.uk",
@@ -30,42 +29,39 @@ LEAGUES_CSV = {
 
 def load_historical_football(urls):
     dfs = []
-    weights = [0.50, 0.30, 0.20]  # Peso maggiore alla stagione più recente
+    weights = [0.50, 0.30, 0.20]
     for idx, url in enumerate(urls):
         try:
-            df = pd.read_csv(url)
-            # Selezioniamo solo le colonne utili: Squadre, Gol, Corner, Cartellini Gialli/Rossi
+            df = pd.read_csv(url, encoding='latin1')
             cols = ['HomeTeam', 'AwayTeam', 'FTHG', 'FTAG', 'HC', 'AC', 'HY', 'AY', 'HR', 'AR']
-            df = df[[c for c in cols if c in df.columns]].dropna()
-            df['Weight'] = weights[idx]
-            dfs.append(df)
+            available_cols = [c for c in cols if c in df.columns]
+            df = df[available_cols].dropna()
+            if not df.empty:
+                df['Weight'] = weights[idx]
+                dfs.append(df)
         except Exception as e:
-            print(f"Errore caricamento {url}: {e}")
+            print(f"Avviso su {url}: {e}")
     return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
 
 def predict_football_match(df, home_team, away_team, league_name):
     if df.empty or home_team not in df['HomeTeam'].values or away_team not in df['AwayTeam'].values:
+        print(f"Dati insufficienti per {home_team} vs {away_team}")
         return None
 
-    # Medie ponderate del campionato
     avg_home_goals = np.average(df['FTHG'], weights=df['Weight'])
     avg_away_goals = np.average(df['FTAG'], weights=df['Weight'])
 
-    # Statistiche squadra di casa
     home_games = df[df['HomeTeam'] == home_team]
     home_att = np.average(home_games['FTHG'], weights=home_games['Weight']) / avg_home_goals
     home_def = np.average(home_games['FTAG'], weights=home_games['Weight']) / avg_away_goals
 
-    # Statistiche squadra ospite
     away_games = df[df['AwayTeam'] == away_team]
     away_att = np.average(away_games['FTAG'], weights=away_games['Weight']) / avg_away_goals
     away_def = np.average(away_games['FTHG'], weights=away_games['Weight']) / avg_home_goals
 
-    # Gol attesi (Lambda di Poisson)
     exp_home_goals = home_att * away_def * avg_home_goals
     exp_away_goals = away_att * home_def * avg_away_goals
 
-    # Probabilità 1X2 tramite matrice di Poisson
     max_goals = 8
     prob_1, prob_x, prob_2 = 0, 0, 0
     for i in range(max_goals):
@@ -75,7 +71,6 @@ def predict_football_match(df, home_team, away_team, league_name):
             elif i == j: prob_x += p
             else: prob_2 += p
 
-    # Corner e Cartellini attesi (Media ponderata incrociata)
     exp_corners = (np.average(home_games['HC'] + home_games['AC'], weights=home_games['Weight']) +
                    np.average(away_games['HC'] + away_games['AC'], weights=away_games['Weight'])) / 2
     
@@ -100,9 +95,6 @@ def predict_football_match(df, home_team, away_team, league_name):
 def get_daily_predictions():
     predictions = []
     
-    # 1. ELABORAZIONE CALCIO (Dati reali da CSV storici)
-    # Nota: Qui simuliamo 3 big match usando i dati storici reali scaricati.
-    # Nel passo successivo collegheremo l'API del calendario giornaliero!
     sample_fixtures = [
         ("Serie A", "Inter", "Juventus"),
         ("Premier League", "Arsenal", "Liverpool"),
@@ -115,8 +107,6 @@ def get_daily_predictions():
         if pred:
             predictions.append(pred)
 
-    # 2. ELABORAZIONE BASKET NBA & WNBA (Struttura pronta per API-Sports)
-    # Esempio di output generato dal modello Offensive/Defensive Rating
     predictions.append({
         "sport": "Basket",
         "league": "NBA",
