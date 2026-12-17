@@ -6,6 +6,100 @@ import pandas as pd
 import requests
 from scipy.stats import poisson
 
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+
+FOOTBALL_LEAGUES = {
+    "ita.1": {"name": "Serie A", "code": "I1"},
+    "ita.2": {"name": "Serie B", "code": "I2"},
+    "eng.1": {"name": "Premier League", "code": "E0"},
+    "eng.2": {"name": "Championship", "code": "E1"},
+    "ger.1": {"name": "Bundesliga", "code": "D1"},
+    "ger.2": {"name": "2. Bundesliga", "code": "D2"}
+}
+
+TEAM_MAPPING = {
+    "AC Milan": "Milan", "Internazionale": "Inter", "Inter Milan": "Inter",
+    "AS Roma": "Roma", "Lazio": "Lazio", "Juventus": "Juventus",
+    "Napoli": "Napoli", "Atalanta": "Atalanta", "Fiorentina": "Fiorentina",
+    "Bologna": "Bologna", "Torino": "Torino", "Udinese": "Udinese",
+    "Genoa": "Genoa", "Cagliari": "Cagliari", "Hellas Verona": "Verona",
+    "Empoli": "Empoli", "Lecce": "Lecce", "Parma": "Parma",
+    "Como": "Como", "Venezia": "Venezia", "Monza": "Monza",
+    "Cremonese": "Cremonese", "Pisa": "Pisa", "Sassuolo": "Sassuolo",
+    "Palermo": "Palermo", "Sampdoria": "Sampdoria", "Bari": "Bari",
+    "Spezia": "Spezia", "Catanzaro": "Catanzaro", "Modena": "Modena",
+    "Reggiana": "Reggiana", "Brescia": "Brescia", "Cosenza": "Cosenza",
+    "Sudtirol": "Sudtirol", "FC Südtirol": "Sudtirol", "Salernitana": "Salernitana",
+    "Frosinone": "Frosinone", "Cesena": "Cesena", "Mantova": "Mantova",
+    "Juve Stabia": "Juve Stabia", "Carrarese": "Carrarese", "Cittadella": "Cittadella",
+    "US Avellino": "Avellino",
+    "Manchester United": "Man United", "Manchester City": "Man City",
+    "Newcastle United": "Newcastle", "Tottenham Hotspur": "Tottenham",
+    "Arsenal": "Arsenal", "Liverpool": "Liverpool", "Chelsea": "Chelsea",
+    "Aston Villa": "Aston Villa", "West Ham United": "West Ham",
+    "Brighton & Hove Albion": "Brighton", "Wolverhampton Wanderers": "Wolves",
+    "Crystal Palace": "Crystal Palace", "Fulham": "Fulham",
+    "Brentford": "Brentford", "Everton": "Everton",
+    "Nottingham Forest": "Nott'm Forest", "AFC Bournemouth": "Bournemouth",
+    "Leicester City": "Leicester", "Southampton": "Southampton",
+    "Ipswich Town": "Ipswich", "Leeds United": "Leeds",
+    "Burnley": "Burnley", "Sunderland": "Sunderland",
+    "Sheffield United": "Sheffield United", "Sheffield Wednesday": "Sheffield Weds",
+    "West Bromwich Albion": "West Brom", "Middlesbrough": "Middlesbrough",
+    "Norwich City": "Norwich", "Coventry City": "Coventry",
+    "Hull City": "Hull", "Stoke City": "Stoke", "Watford": "Watford",
+    "Bristol City": "Bristol City", "Preston North End": "Preston",
+    "Cardiff City": "Cardiff", "Swansea City": "Swansea",
+    "Blackburn Rovers": "Blackburn", "Millwall": "Millwall",
+    "Queens Park Rangers": "QPR", "Plymouth Argyle": "Plymouth",
+    "Luton Town": "Luton", "Derby County": "Derby",
+    "Portsmouth": "Portsmouth", "Oxford United": "Oxford",
+    "Birmingham City": "Birmingham", "Charlton Athletic": "Charlton",
+    "Bayern Munich": "Bayern Munich", "Borussia Dortmund": "Dortmund",
+    "RB Leipzig": "RB Leipzig", "Bayer Leverkusen": "Leverkusen",
+    "Eintracht Frankfurt": "Ein Frankfurt", "VfB Stuttgart": "Stuttgart",
+    "Borussia Mönchengladbach": "M'gladbach", "VfL Wolfsburg": "Wolfsburg",
+    "SC Freiburg": "Freiburg", "TSG Hoffenheim": "Hoffenheim",
+    "Mainz": "Mainz", "FC Augsburg": "Augsburg",
+    "Werder Bremen": "Werder Bremen", "1. FC Union Berlin": "Union Berlin",
+    "VfL Bochum": "Bochum", "FC St. Pauli": "St Pauli", "St. Pauli": "St Pauli",
+    "Holstein Kiel": "Holstein Kiel", "1. FC Heidenheim": "Heidenheim",
+    "1. FC Heidenheim 1846": "Heidenheim", "1. FC Cologne": "FC Koln",
+    "FC Cologne": "FC Koln", "Hamburg SV": "Hamburg", "Hamburger SV": "Hamburg",
+    "Hertha Berlin": "Hertha", "FC Schalke 04": "Schalke 04",
+    "Fortuna Düsseldorf": "Fortuna Dusseldorf", "Hannover 96": "Hannover",
+    "Karlsruher SC": "Karlsruhe", "SC Paderborn 07": "Paderborn",
+    "1. FC Nürnberg": "Nurnberg", "1. FC Kaiserslautern": "Kaiserslautern",
+    "1. FC Magdeburg": "Magdeburg", "SpVgg Greuther Fürth": "Greuther Furth",
+    "SV Elversberg": "Elversberg", "SV Darmstadt 98": "Darmstadt",
+    "Eintracht Braunschweig": "Braunschweig", "TSV Eintracht Braunschweig": "Braunschweig",
+    "SSV Ulm 1846": "Ulm", "Preussen Münster": "Preussen Munster",
+    "Jahn Regensburg": "Regensburg", "Dynamo Dresden": "Dresden",
+    "Arminia Bielefeld": "Bielefeld"
+}
+
+def normalize_team(name):
+    return TEAM_MAPPING.get(name, name)
+
+def load_historical_football(code):
+    seasons = ["2627", "2526", "2425"]
+    weights = [0.50, 0.30, 0.20]
+    dfs = []
+    host = ".".join(["www", "football-data", "co", "uk"])
+    for idx, s in enumerate(seasons):
+        url = f"https://{host}/mmz4281/{s}/{code}.csv"
+        try:
+            df = pd.read_csv(url, encoding='latin1')
+            cols = ['HomeTeam', 'AwayTeam', 'FTHG', 'FTAG', 'HC', 'AC', 'HY', 'AY', 'HR', 'AR']
+            df = df[[c for c in cols if c in df.columns]].dropna()
+            if not df.empty:
+                df['Weight'] = weights[idx]
+                df['SeasonIdx'] = idx
+                dfs.append(df)
+        except Exception as e:
+            print(f"CSV storico non disponibile {code} {s}: {e}")
+    return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
+
 def apply_recent_form_boost(games_df):
     w = games_df['Weight'].copy().values
     # Diamo peso extra (0.75) alle ultime 5 partite della stagione corrente
