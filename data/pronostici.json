@@ -1,5 +1,5 @@
 {
-    "last_update": "17/12/2026 15:03",
+    "last_update": "17/12/2026 15:40",
     "date_range": "17/12 - 24/12",
     "matches": [
         {
@@ -9,15 +9,17 @@
             "time": "18/12 00:00",
             "home": "Indiana Pacers",
             "away": "Portland Trail Blazers",
-            "predicted_score": "114 - 112",
-            "expected_goals": "Totale Punti: 226.2",
+            "predicted_score": "115 - 113",
+            "expected_goals": "Totale Punti: 228.5",
             "probs": {
                 "1": 56,
                 "X": 0,
                 "2": 44
             },
-            "corners": "Media Offensiva: 113.9/113.8",
-            "cards": "Handicap: IND -1.6"
+            "over25": "Linea O/U: 228.5",
+            "btts": "Scarto: 1.7 pt",
+            "corners": "Offesa: 114.2 / 113.7",
+            "cards": "Handicap: IND -1.7"
         },
         {
             "sport": "Basket",
@@ -26,15 +28,17 @@
             "time": "18/12 00:00",
             "home": "Philadelphia 76ers",
             "away": "Dallas Mavericks",
-            "predicted_score": "113 - 111",
-            "expected_goals": "Totale Punti: 224.4",
+            "predicted_score": "115 - 112",
+            "expected_goals": "Totale Punti: 227.6",
             "probs": {
-                "1": 56,
+                "1": 60,
                 "X": 0,
-                "2": 44
+                "2": 40
             },
-            "corners": "Media Offensiva: 111.3/113.4",
-            "cards": "Handicap: PHI -1.7"
+            "over25": "Linea O/U: 227.6",
+            "btts": "Scarto: 2.7 pt",
+            "corners": "Offesa: 112.3 / 113.8",
+            "cards": "Handicap: PHI -2.7"
         },
         {
             "sport": "Basket",
@@ -43,15 +47,17 @@
             "time": "18/12 02:00",
             "home": "Denver Nuggets",
             "away": "Atlanta Hawks",
-            "predicted_score": "115 - 114",
-            "expected_goals": "Totale Punti: 228.8",
+            "predicted_score": "118 - 115",
+            "expected_goals": "Totale Punti: 233.0",
             "probs": {
-                "1": 57,
+                "1": 62,
                 "X": 0,
-                "2": 43
+                "2": 38
             },
-            "corners": "Media Offensiva: 115.5/114.1",
-            "cards": "Handicap: DEN -1.8"
+            "over25": "Linea O/U: 233.0",
+            "btts": "Scarto: 3.3 pt",
+            "corners": "Offesa: 118.5 / 116.2",
+            "cards": "Handicap: DEN -3.3"
         },
         {
             "sport": "Calcio",
@@ -60,15 +66,17 @@
             "time": "18/12 17:30",
             "home": "Frosinone",
             "away": "Lazio",
-            "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.82 - 1.42",
+            "predicted_score": "2 - 2",
+            "expected_goals": "xG Attesi: 1.91 - 1.59",
             "probs": {
-                "1": 47,
-                "X": 23,
-                "2": 30
+                "1": 45,
+                "X": 22,
+                "2": 32
             },
+            "over25": "68% (Over 2.5)",
+            "btts": "68% (Gol)",
             "corners": "10.9 (Over 9.5)",
-            "cards": "4.5 (Over 4.5)"
+            "cards": "4.3 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -77,14 +85,16 @@
             "time": "18/12 19:30",
             "home": "Hellas Verona",
             "away": "Cremonese",
-            "predicted_score": "2 - 2",
-            "expected_goals": "xG Attesi: 1.52 - 1.54",
+            "predicted_score": "1 - 2",
+            "expected_goals": "xG Attesi: 1.41 - 1.56",
             "probs": {
-                "1": 38,
+                "1": 34,
                 "X": 24,
-                "2": 38
+                "2": 41
             },
-            "corners": "9.6 (Over 9.5)",
+            "over25": "57% (Over 2.5)",
+            "btts": "60% (Gol)",
+            "corners": "9.8 (Over 9.5)",
             "cards": "5.3 (Over 4.5)"
         },
         {
@@ -95,14 +105,16 @@
             "home": "Bayern Munich",
             "away": "Werder Bremen",
             "predicted_score": "4 - 1",
-            "expected_goals": "xG Attesi: 3.65 - 0.94",
+            "expected_goals": "xG Attesi: 3.58 - 0.93",
             "probs": {
                 "1": 82,
                 "X": 9,
                 "2": 6
             },
-            "corners": "10.4 (Over 9.5)",
-            "cards": "3.6 (Under 4.5)"
+            "over25": "80% (Over 2.5)",
+            "btts": "57% (Gol)",
+            "corners": "10.5 (Over 9.5)",
+            "cards": "3.5 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -112,13 +124,15 @@
             "home": "Lecce",
             "away": "Internazionale",
             "predicted_score": "1 - 3",
-            "expected_goals": "xG Attesi: 0.62 - 2.80",
+            "expected_goals": "xG Attesi: 0.66 - 2.91",
             "probs": {
                 "1": 6,
-                "X": 12,
+                "X": 11,
                 "2": 82
             },
-            "corners": "9.2 (Under 9.5)",
+            "over25": "68% (Over 2.5)",
+            "btts": "45% (NoGol)",
+            "corners": "9.3 (Under 9.5)",
             "cards": "3.9 (Under 4.5)"
         },
         {
@@ -129,12 +143,14 @@
             "home": "West Bromwich Albion",
             "away": "Sheffield United",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.19 - 1.07",
+            "expected_goals": "xG Attesi: 1.23 - 1.08",
             "probs": {
-                "1": 39,
-                "X": 29,
-                "2": 33
+                "1": 40,
+                "X": 28,
+                "2": 32
             },
+            "over25": "40% (Under 2.5)",
+            "btts": "47% (NoGol)",
             "corners": "10.6 (Over 9.5)",
             "cards": "4.3 (Under 4.5)"
         },
@@ -145,15 +161,17 @@
             "time": "19/12 00:00",
             "home": "Charlotte Hornets",
             "away": "Oklahoma City Thunder",
-            "predicted_score": "108 - 109",
-            "expected_goals": "Totale Punti: 217.5",
+            "predicted_score": "110 - 112",
+            "expected_goals": "Totale Punti: 221.6",
             "probs": {
-                "1": 46,
+                "1": 42,
                 "X": 0,
-                "2": 54
+                "2": 58
             },
-            "corners": "Media Offensiva: 103.0/113.2",
-            "cards": "Handicap: CHA +1.2"
+            "over25": "Linea O/U: 221.6",
+            "btts": "Scarto: 2.2 pt",
+            "corners": "Offesa: 107.3 / 116.4",
+            "cards": "Handicap: CHA +2.2"
         },
         {
             "sport": "Basket",
@@ -162,15 +180,17 @@
             "time": "19/12 00:00",
             "home": "Washington Wizards",
             "away": "New York Knicks",
-            "predicted_score": "109 - 111",
-            "expected_goals": "Totale Punti: 220.5",
+            "predicted_score": "111 - 115",
+            "expected_goals": "Totale Punti: 225.5",
             "probs": {
-                "1": 43,
+                "1": 36,
                 "X": 0,
-                "2": 57
+                "2": 64
             },
-            "corners": "Media Offensiva: 109.1/109.5",
-            "cards": "Handicap: WSH +1.9"
+            "over25": "Linea O/U: 225.5",
+            "btts": "Scarto: 3.9 pt",
+            "corners": "Offesa: 110.0 / 112.9",
+            "cards": "Handicap: WSH +3.9"
         },
         {
             "sport": "Basket",
@@ -179,15 +199,17 @@
             "time": "19/12 00:00",
             "home": "Toronto Raptors",
             "away": "Golden State Warriors",
-            "predicted_score": "114 - 111",
-            "expected_goals": "Totale Punti: 225.2",
+            "predicted_score": "114 - 112",
+            "expected_goals": "Totale Punti: 226.1",
             "probs": {
-                "1": 62,
+                "1": 61,
                 "X": 0,
-                "2": 38
+                "2": 39
             },
-            "corners": "Media Offensiva: 111.9/113.2",
-            "cards": "Handicap: TOR -3.3"
+            "over25": "Linea O/U: 226.1",
+            "btts": "Scarto: 2.9 pt",
+            "corners": "Offesa: 112.5 / 113.7",
+            "cards": "Handicap: TOR -2.9"
         },
         {
             "sport": "Basket",
@@ -196,15 +218,17 @@
             "time": "19/12 00:30",
             "home": "Boston Celtics",
             "away": "Utah Jazz",
-            "predicted_score": "116 - 105",
-            "expected_goals": "Totale Punti: 221.1",
+            "predicted_score": "119 - 107",
+            "expected_goals": "Totale Punti: 226.1",
             "probs": {
                 "1": 84,
                 "X": 0,
                 "2": 16
             },
-            "corners": "Media Offensiva: 112.6/110.0",
-            "cards": "Handicap: BOS -10.9"
+            "over25": "Linea O/U: 226.1",
+            "btts": "Scarto: 11.2 pt",
+            "corners": "Offesa: 114.0 / 112.7",
+            "cards": "Handicap: BOS -11.2"
         },
         {
             "sport": "Basket",
@@ -213,15 +237,17 @@
             "time": "19/12 00:30",
             "home": "Brooklyn Nets",
             "away": "Orlando Magic",
-            "predicted_score": "112 - 112",
-            "expected_goals": "Totale Punti: 223.4",
+            "predicted_score": "111 - 112",
+            "expected_goals": "Totale Punti: 222.5",
             "probs": {
-                "1": 51,
+                "1": 48,
                 "X": 0,
-                "2": 49
+                "2": 52
             },
-            "corners": "Media Offensiva: 111.2/109.4",
-            "cards": "Handicap: BKN -0.3"
+            "over25": "Linea O/U: 222.5",
+            "btts": "Scarto: 0.6 pt",
+            "corners": "Offesa: 108.4 / 110.5",
+            "cards": "Handicap: BKN +0.6"
         },
         {
             "sport": "Basket",
@@ -230,15 +256,17 @@
             "time": "19/12 00:30",
             "home": "Detroit Pistons",
             "away": "Cleveland Cavaliers",
-            "predicted_score": "116 - 110",
-            "expected_goals": "Totale Punti: 225.2",
+            "predicted_score": "116 - 112",
+            "expected_goals": "Totale Punti: 228.3",
             "probs": {
-                "1": 71,
+                "1": 66,
                 "X": 0,
-                "2": 29
+                "2": 34
             },
-            "corners": "Media Offensiva: 110.6/115.4",
-            "cards": "Handicap: DET -6.1"
+            "over25": "Linea O/U: 228.3",
+            "btts": "Scarto: 4.4 pt",
+            "corners": "Offesa: 113.7 / 117.9",
+            "cards": "Handicap: DET -4.4"
         },
         {
             "sport": "Basket",
@@ -247,15 +275,17 @@
             "time": "19/12 01:00",
             "home": "Miami Heat",
             "away": "LA Clippers",
-            "predicted_score": "118 - 111",
-            "expected_goals": "Totale Punti: 229.1",
+            "predicted_score": "117 - 112",
+            "expected_goals": "Totale Punti: 228.6",
             "probs": {
-                "1": 75,
+                "1": 68,
                 "X": 0,
-                "2": 25
+                "2": 32
             },
-            "corners": "Media Offensiva: 118.5/108.4",
-            "cards": "Handicap: MIA -7.4"
+            "over25": "Linea O/U: 228.6",
+            "btts": "Scarto: 5.0 pt",
+            "corners": "Offesa: 117.6 / 110.9",
+            "cards": "Handicap: MIA -5.0"
         },
         {
             "sport": "Basket",
@@ -264,15 +294,17 @@
             "time": "19/12 01:00",
             "home": "Memphis Grizzlies",
             "away": "Houston Rockets",
-            "predicted_score": "114 - 112",
-            "expected_goals": "Totale Punti: 226.4",
+            "predicted_score": "115 - 114",
+            "expected_goals": "Totale Punti: 228.6",
             "probs": {
-                "1": 59,
+                "1": 54,
                 "X": 0,
-                "2": 41
+                "2": 46
             },
-            "corners": "Media Offensiva: 116.2/118.0",
-            "cards": "Handicap: MEM -2.5"
+            "over25": "Linea O/U: 228.6",
+            "btts": "Scarto: 1.1 pt",
+            "corners": "Offesa: 116.8 / 116.4",
+            "cards": "Handicap: MEM -1.1"
         },
         {
             "sport": "Basket",
@@ -281,15 +313,17 @@
             "time": "19/12 01:00",
             "home": "Milwaukee Bucks",
             "away": "Phoenix Suns",
-            "predicted_score": "114 - 115",
-            "expected_goals": "Totale Punti: 229.0",
+            "predicted_score": "114 - 114",
+            "expected_goals": "Totale Punti: 228.1",
             "probs": {
-                "1": 44,
+                "1": 50,
                 "X": 0,
-                "2": 56
+                "2": 50
             },
-            "corners": "Media Offensiva: 110.0/112.9",
-            "cards": "Handicap: MIL +1.6"
+            "over25": "Linea O/U: 228.1",
+            "btts": "Scarto: 0.1 pt",
+            "corners": "Offesa: 111.3 / 113.0",
+            "cards": "Handicap: MIL -0.1"
         },
         {
             "sport": "Basket",
@@ -298,15 +332,17 @@
             "time": "19/12 01:00",
             "home": "Minnesota Timberwolves",
             "away": "Los Angeles Lakers",
-            "predicted_score": "115 - 111",
-            "expected_goals": "Totale Punti: 226.5",
+            "predicted_score": "116 - 112",
+            "expected_goals": "Totale Punti: 227.7",
             "probs": {
                 "1": 66,
                 "X": 0,
                 "2": 34
             },
-            "corners": "Media Offensiva: 116.0/117.3",
-            "cards": "Handicap: MIN -4.5"
+            "over25": "Linea O/U: 227.7",
+            "btts": "Scarto: 4.4 pt",
+            "corners": "Offesa: 116.3 / 116.2",
+            "cards": "Handicap: MIN -4.4"
         },
         {
             "sport": "Basket",
@@ -315,15 +351,17 @@
             "time": "19/12 01:00",
             "home": "New Orleans Pelicans",
             "away": "Sacramento Kings",
-            "predicted_score": "118 - 111",
-            "expected_goals": "Totale Punti: 229.3",
+            "predicted_score": "118 - 113",
+            "expected_goals": "Totale Punti: 230.8",
             "probs": {
-                "1": 72,
+                "1": 66,
                 "X": 0,
-                "2": 28
+                "2": 34
             },
-            "corners": "Media Offensiva: 114.2/106.1",
-            "cards": "Handicap: NO -6.4"
+            "over25": "Linea O/U: 230.8",
+            "btts": "Scarto: 4.5 pt",
+            "corners": "Offesa: 113.7 / 109.5",
+            "cards": "Handicap: NO -4.5"
         },
         {
             "sport": "Basket",
@@ -332,15 +370,17 @@
             "time": "19/12 01:00",
             "home": "San Antonio Spurs",
             "away": "Chicago Bulls",
-            "predicted_score": "119 - 109",
-            "expected_goals": "Totale Punti: 228.7",
+            "predicted_score": "120 - 112",
+            "expected_goals": "Totale Punti: 231.5",
             "probs": {
-                "1": 82,
+                "1": 78,
                 "X": 0,
-                "2": 18
+                "2": 22
             },
-            "corners": "Media Offensiva: 116.8/115.1",
-            "cards": "Handicap: SA -10.1"
+            "over25": "Linea O/U: 231.5",
+            "btts": "Scarto: 8.4 pt",
+            "corners": "Offesa: 117.1 / 116.0",
+            "cards": "Handicap: SA -8.4"
         },
         {
             "sport": "Calcio",
@@ -349,14 +389,16 @@
             "time": "19/12 12:00",
             "home": "Karlsruher SC",
             "away": "Dynamo Dresden",
-            "predicted_score": "2 - 2",
-            "expected_goals": "xG Attesi: 2.06 - 1.55",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 1.96 - 1.39",
             "probs": {
-                "1": 50,
-                "X": 21,
-                "2": 29
+                "1": 51,
+                "X": 22,
+                "2": 27
             },
-            "corners": "10.8 (Over 9.5)",
+            "over25": "65% (Over 2.5)",
+            "btts": "65% (Gol)",
+            "corners": "10.7 (Over 9.5)",
             "cards": "4.2 (Under 4.5)"
         },
         {
@@ -367,14 +409,16 @@
             "home": "St. Pauli",
             "away": "Hertha Berlin",
             "predicted_score": "1 - 2",
-            "expected_goals": "xG Attesi: 1.18 - 1.58",
+            "expected_goals": "xG Attesi: 1.17 - 1.52",
             "probs": {
-                "1": 28,
+                "1": 29,
                 "X": 25,
-                "2": 47
+                "2": 45
             },
-            "corners": "11.3 (Over 9.5)",
-            "cards": "4.9 (Over 4.5)"
+            "over25": "50% (Over 2.5)",
+            "btts": "54% (Gol)",
+            "corners": "11.4 (Over 9.5)",
+            "cards": "5.0 (Over 4.5)"
         },
         {
             "sport": "Calcio",
@@ -384,12 +428,14 @@
             "home": "VfL Wolfsburg",
             "away": "Arminia Bielefeld",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 2.37 - 1.00",
+            "expected_goals": "xG Attesi: 2.26 - 0.92",
             "probs": {
                 "1": 67,
-                "X": 18,
+                "X": 19,
                 "2": 14
             },
+            "over25": "61% (Over 2.5)",
+            "btts": "54% (Gol)",
             "corners": "11.9 (Over 9.5)",
             "cards": "4.5 (Under 4.5)"
         },
@@ -401,14 +447,16 @@
             "home": "Brentford",
             "away": "Newcastle United",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.68 - 1.14",
+            "expected_goals": "xG Attesi: 1.63 - 1.13",
             "probs": {
-                "1": 50,
-                "X": 24,
+                "1": 49,
+                "X": 25,
                 "2": 26
             },
-            "corners": "9.9 (Over 9.5)",
-            "cards": "3.8 (Under 4.5)"
+            "over25": "52% (Over 2.5)",
+            "btts": "54% (Gol)",
+            "corners": "9.8 (Over 9.5)",
+            "cards": "3.9 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -418,13 +466,15 @@
             "home": "Birmingham City",
             "away": "West Ham United",
             "predicted_score": "2 - 2",
-            "expected_goals": "xG Attesi: 1.90 - 2.04",
+            "expected_goals": "xG Attesi: 1.95 - 1.94",
             "probs": {
-                "1": 37,
+                "1": 40,
                 "X": 21,
-                "2": 42
+                "2": 39
             },
-            "corners": "10.2 (Over 9.5)",
+            "over25": "74% (Over 2.5)",
+            "btts": "73% (Gol)",
+            "corners": "9.9 (Over 9.5)",
             "cards": "4.4 (Under 4.5)"
         },
         {
@@ -435,13 +485,15 @@
             "home": "Bristol City",
             "away": "Cardiff City",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.70 - 1.07",
+            "expected_goals": "xG Attesi: 1.67 - 1.12",
             "probs": {
-                "1": 52,
+                "1": 50,
                 "X": 24,
-                "2": 24
+                "2": 25
             },
-            "corners": "10.5 (Over 9.5)",
+            "over25": "53% (Over 2.5)",
+            "btts": "55% (Gol)",
+            "corners": "10.7 (Over 9.5)",
             "cards": "3.8 (Under 4.5)"
         },
         {
@@ -452,14 +504,16 @@
             "home": "Millwall",
             "away": "Charlton Athletic",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.66 - 0.77",
+            "expected_goals": "xG Attesi: 1.70 - 0.73",
             "probs": {
-                "1": 59,
+                "1": 61,
                 "X": 24,
-                "2": 17
+                "2": 16
             },
-            "corners": "10.8 (Over 9.5)",
-            "cards": "4.0 (Under 4.5)"
+            "over25": "44% (Under 2.5)",
+            "btts": "42% (NoGol)",
+            "corners": "10.9 (Over 9.5)",
+            "cards": "4.1 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -469,13 +523,15 @@
             "home": "Swansea City",
             "away": "Preston North End",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.67 - 0.93",
+            "expected_goals": "xG Attesi: 1.71 - 0.95",
             "probs": {
                 "1": 55,
                 "X": 24,
                 "2": 21
             },
-            "corners": "9.9 (Over 9.5)",
+            "over25": "50% (Under 2.5)",
+            "btts": "50% (Gol)",
+            "corners": "10.0 (Over 9.5)",
             "cards": "3.9 (Under 4.5)"
         },
         {
@@ -486,14 +542,16 @@
             "home": "Sassuolo",
             "away": "Parma",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.39 - 1.06",
+            "expected_goals": "xG Attesi: 1.38 - 1.13",
             "probs": {
-                "1": 45,
+                "1": 43,
                 "X": 27,
-                "2": 29
+                "2": 31
             },
-            "corners": "9.5 (Over 9.5)",
-            "cards": "3.9 (Under 4.5)"
+            "over25": "46% (Under 2.5)",
+            "btts": "51% (Gol)",
+            "corners": "9.5 (Under 9.5)",
+            "cards": "3.8 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -502,15 +560,17 @@
             "time": "19/12 14:00",
             "home": "Benevento",
             "away": "Pisa",
-            "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.46 - 1.14",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 1.54 - 1.03",
             "probs": {
-                "1": 44,
+                "1": 49,
                 "X": 26,
-                "2": 30
+                "2": 25
             },
-            "corners": "10.5 (Over 9.5)",
-            "cards": "4.5 (Over 4.5)"
+            "over25": "48% (Under 2.5)",
+            "btts": "51% (Gol)",
+            "corners": "10.6 (Over 9.5)",
+            "cards": "4.5 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -520,13 +580,15 @@
             "home": "Carrarese",
             "away": "US Avellino",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.24 - 0.72",
+            "expected_goals": "xG Attesi: 1.23 - 0.69",
             "probs": {
                 "1": 49,
                 "X": 30,
                 "2": 21
             },
-            "corners": "9.4 (Under 9.5)",
+            "over25": "30% (Under 2.5)",
+            "btts": "35% (NoGol)",
+            "corners": "9.3 (Under 9.5)",
             "cards": "5.1 (Over 4.5)"
         },
         {
@@ -537,13 +599,15 @@
             "home": "Juve Stabia",
             "away": "Mantova",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.35 - 1.10",
+            "expected_goals": "xG Attesi: 1.31 - 1.16",
             "probs": {
-                "1": 42,
+                "1": 40,
                 "X": 27,
-                "2": 31
+                "2": 33
             },
-            "corners": "9.5 (Over 9.5)",
+            "over25": "45% (Under 2.5)",
+            "btts": "50% (Gol)",
+            "corners": "9.6 (Over 9.5)",
             "cards": "4.9 (Over 4.5)"
         },
         {
@@ -554,14 +618,16 @@
             "home": "Padova",
             "away": "Cesena",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.07 - 1.02",
+            "expected_goals": "xG Attesi: 1.10 - 1.04",
             "probs": {
-                "1": 36,
+                "1": 37,
                 "X": 30,
                 "2": 34
             },
+            "over25": "36% (Under 2.5)",
+            "btts": "43% (NoGol)",
             "corners": "9.1 (Under 9.5)",
-            "cards": "4.6 (Over 4.5)"
+            "cards": "4.5 (Over 4.5)"
         },
         {
             "sport": "Calcio",
@@ -571,13 +637,15 @@
             "home": "Vicenza",
             "away": "Sudtirol",
             "predicted_score": "1 - 2",
-            "expected_goals": "xG Attesi: 1.08 - 2.41",
+            "expected_goals": "xG Attesi: 1.04 - 2.44",
             "probs": {
-                "1": 15,
-                "X": 18,
-                "2": 66
+                "1": 14,
+                "X": 17,
+                "2": 68
             },
-            "corners": "10.0 (Over 9.5)",
+            "over25": "67% (Over 2.5)",
+            "btts": "59% (Gol)",
+            "corners": "9.7 (Over 9.5)",
             "cards": "3.9 (Under 4.5)"
         },
         {
@@ -588,13 +656,15 @@
             "home": "Bayer Leverkusen",
             "away": "Eintracht Frankfurt",
             "predicted_score": "3 - 1",
-            "expected_goals": "xG Attesi: 2.67 - 1.37",
+            "expected_goals": "xG Attesi: 2.76 - 1.33",
             "probs": {
-                "1": 65,
-                "X": 17,
-                "2": 18
+                "1": 67,
+                "X": 16,
+                "2": 16
             },
-            "corners": "10.4 (Over 9.5)",
+            "over25": "77% (Over 2.5)",
+            "btts": "68% (Gol)",
+            "corners": "10.6 (Over 9.5)",
             "cards": "4.2 (Under 4.5)"
         },
         {
@@ -605,14 +675,16 @@
             "home": "FC Augsburg",
             "away": "SC Paderborn 07",
             "predicted_score": "1 - 0",
-            "expected_goals": "xG Attesi: 1.38 - 0.31",
+            "expected_goals": "xG Attesi: 1.49 - 0.33",
             "probs": {
-                "1": 65,
-                "X": 27,
+                "1": 67,
+                "X": 25,
                 "2": 8
             },
-            "corners": "10.4 (Over 9.5)",
-            "cards": "3.7 (Under 4.5)"
+            "over25": "27% (Under 2.5)",
+            "btts": "22% (NoGol)",
+            "corners": "10.2 (Over 9.5)",
+            "cards": "3.6 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -622,14 +694,16 @@
             "home": "Mainz",
             "away": "FC Cologne",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.40 - 1.06",
+            "expected_goals": "xG Attesi: 1.40 - 1.08",
             "probs": {
-                "1": 45,
+                "1": 44,
                 "X": 27,
                 "2": 29
             },
-            "corners": "10.2 (Over 9.5)",
-            "cards": "4.3 (Under 4.5)"
+            "over25": "45% (Under 2.5)",
+            "btts": "50% (NoGol)",
+            "corners": "10.1 (Over 9.5)",
+            "cards": "4.2 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -639,13 +713,15 @@
             "home": "SV Elversberg",
             "away": "Hamburg SV",
             "predicted_score": "3 - 1",
-            "expected_goals": "xG Attesi: 3.37 - 1.10",
+            "expected_goals": "xG Attesi: 3.36 - 1.14",
             "probs": {
-                "1": 78,
-                "X": 11,
-                "2": 8
+                "1": 77,
+                "X": 12,
+                "2": 9
             },
-            "corners": "10.7 (Over 9.5)",
+            "over25": "81% (Over 2.5)",
+            "btts": "64% (Gol)",
+            "corners": "10.9 (Over 9.5)",
             "cards": "4.9 (Over 4.5)"
         },
         {
@@ -656,14 +732,16 @@
             "home": "AFC Bournemouth",
             "away": "Coventry City",
             "predicted_score": "2 - 0",
-            "expected_goals": "xG Attesi: 1.97 - 0.40",
+            "expected_goals": "xG Attesi: 1.98 - 0.42",
             "probs": {
                 "1": 75,
                 "X": 18,
                 "2": 7
             },
-            "corners": "9.4 (Under 9.5)",
-            "cards": "3.6 (Under 4.5)"
+            "over25": "43% (Under 2.5)",
+            "btts": "30% (NoGol)",
+            "corners": "9.3 (Under 9.5)",
+            "cards": "3.5 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -673,13 +751,15 @@
             "home": "Leeds United",
             "away": "Fulham",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.40 - 0.73",
+            "expected_goals": "xG Attesi: 1.35 - 0.69",
             "probs": {
                 "1": 53,
                 "X": 28,
                 "2": 19
             },
-            "corners": "9.8 (Over 9.5)",
+            "over25": "33% (Under 2.5)",
+            "btts": "37% (NoGol)",
+            "corners": "9.7 (Over 9.5)",
             "cards": "3.6 (Under 4.5)"
         },
         {
@@ -690,14 +770,16 @@
             "home": "Manchester City",
             "away": "Hull City",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.69 - 1.06",
+            "expected_goals": "xG Attesi: 1.69 - 1.07",
             "probs": {
                 "1": 52,
                 "X": 24,
                 "2": 24
             },
-            "corners": "11.0 (Over 9.5)",
-            "cards": "4.4 (Under 4.5)"
+            "over25": "52% (Over 2.5)",
+            "btts": "53% (Gol)",
+            "corners": "11.1 (Over 9.5)",
+            "cards": "4.3 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -707,12 +789,14 @@
             "home": "Burnley",
             "away": "Stoke City",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.25 - 0.71",
+            "expected_goals": "xG Attesi: 1.17 - 0.75",
             "probs": {
-                "1": 49,
-                "X": 30,
-                "2": 21
+                "1": 46,
+                "X": 31,
+                "2": 24
             },
+            "over25": "30% (Under 2.5)",
+            "btts": "37% (NoGol)",
             "corners": "10.2 (Over 9.5)",
             "cards": "4.2 (Under 4.5)"
         },
@@ -724,14 +808,16 @@
             "home": "Middlesbrough",
             "away": "Portsmouth",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.77 - 0.79",
+            "expected_goals": "xG Attesi: 1.71 - 0.76",
             "probs": {
                 "1": 60,
-                "X": 23,
+                "X": 24,
                 "2": 16
             },
-            "corners": "10.7 (Over 9.5)",
-            "cards": "3.7 (Under 4.5)"
+            "over25": "45% (Under 2.5)",
+            "btts": "44% (NoGol)",
+            "corners": "10.6 (Over 9.5)",
+            "cards": "3.8 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -741,14 +827,16 @@
             "home": "Norwich City",
             "away": "Wolverhampton Wanderers",
             "predicted_score": "1 - 2",
-            "expected_goals": "xG Attesi: 1.22 - 1.66",
+            "expected_goals": "xG Attesi: 1.10 - 1.60",
             "probs": {
-                "1": 28,
-                "X": 24,
-                "2": 48
+                "1": 26,
+                "X": 25,
+                "2": 49
             },
-            "corners": "9.8 (Over 9.5)",
-            "cards": "3.8 (Under 4.5)"
+            "over25": "51% (Over 2.5)",
+            "btts": "53% (Gol)",
+            "corners": "9.7 (Over 9.5)",
+            "cards": "3.7 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -758,12 +846,14 @@
             "home": "Southampton",
             "away": "Blackburn Rovers",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.88 - 0.64",
+            "expected_goals": "xG Attesi: 1.96 - 0.62",
             "probs": {
-                "1": 67,
-                "X": 21,
-                "2": 12
+                "1": 69,
+                "X": 20,
+                "2": 11
             },
+            "over25": "47% (Under 2.5)",
+            "btts": "40% (NoGol)",
             "corners": "10.4 (Over 9.5)",
             "cards": "4.4 (Under 4.5)"
         },
@@ -775,13 +865,15 @@
             "home": "Wrexham",
             "away": "Queens Park Rangers",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.62 - 1.07",
+            "expected_goals": "xG Attesi: 1.68 - 0.98",
             "probs": {
-                "1": 50,
-                "X": 25,
-                "2": 25
+                "1": 54,
+                "X": 24,
+                "2": 22
             },
-            "corners": "9.9 (Over 9.5)",
+            "over25": "50% (Under 2.5)",
+            "btts": "51% (Gol)",
+            "corners": "9.8 (Over 9.5)",
             "cards": "3.6 (Under 4.5)"
         },
         {
@@ -792,14 +884,16 @@
             "home": "Empoli",
             "away": "Sampdoria",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.40 - 1.08",
+            "expected_goals": "xG Attesi: 1.32 - 1.11",
             "probs": {
-                "1": 44,
+                "1": 41,
                 "X": 27,
-                "2": 29
+                "2": 31
             },
-            "corners": "9.5 (Under 9.5)",
-            "cards": "4.6 (Over 4.5)"
+            "over25": "44% (Under 2.5)",
+            "btts": "49% (NoGol)",
+            "corners": "9.6 (Over 9.5)",
+            "cards": "4.5 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -808,15 +902,17 @@
             "time": "19/12 17:00",
             "home": "AC Milan",
             "away": "Como",
-            "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.38 - 1.23",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 1.51 - 1.27",
             "probs": {
-                "1": 41,
-                "X": 26,
-                "2": 33
+                "1": 43,
+                "X": 25,
+                "2": 32
             },
-            "corners": "8.9 (Under 9.5)",
-            "cards": "4.1 (Under 4.5)"
+            "over25": "52% (Over 2.5)",
+            "btts": "56% (Gol)",
+            "corners": "9.0 (Under 9.5)",
+            "cards": "4.0 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -825,15 +921,17 @@
             "time": "19/12 17:30",
             "home": "Liverpool",
             "away": "Tottenham Hotspur",
-            "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.52 - 0.91",
+            "predicted_score": "1 - 1",
+            "expected_goals": "xG Attesi: 1.46 - 0.85",
             "probs": {
-                "1": 52,
-                "X": 26,
+                "1": 51,
+                "X": 27,
                 "2": 22
             },
+            "over25": "41% (Under 2.5)",
+            "btts": "44% (NoGol)",
             "corners": "10.6 (Over 9.5)",
-            "cards": "4.3 (Under 4.5)"
+            "cards": "4.4 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -843,12 +941,14 @@
             "home": "RB Leipzig",
             "away": "Borussia Dortmund",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.75 - 1.25",
+            "expected_goals": "xG Attesi: 1.73 - 1.19",
             "probs": {
-                "1": 49,
-                "X": 23,
-                "2": 27
+                "1": 50,
+                "X": 24,
+                "2": 26
             },
+            "over25": "56% (Over 2.5)",
+            "btts": "57% (Gol)",
             "corners": "9.8 (Over 9.5)",
             "cards": "4.0 (Under 4.5)"
         },
@@ -860,13 +960,15 @@
             "home": "Ascoli",
             "away": "Modena",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.31 - 1.09",
+            "expected_goals": "xG Attesi: 1.34 - 1.13",
             "probs": {
-                "1": 42,
+                "1": 41,
                 "X": 27,
-                "2": 31
+                "2": 32
             },
-            "corners": "10.6 (Over 9.5)",
+            "over25": "45% (Under 2.5)",
+            "btts": "50% (Gol)",
+            "corners": "10.4 (Over 9.5)",
             "cards": "4.8 (Over 4.5)"
         },
         {
@@ -877,14 +979,16 @@
             "home": "VfL Bochum",
             "away": "1. FC Magdeburg",
             "predicted_score": "1 - 2",
-            "expected_goals": "xG Attesi: 1.36 - 1.63",
+            "expected_goals": "xG Attesi: 1.36 - 1.60",
             "probs": {
-                "1": 32,
+                "1": 33,
                 "X": 24,
-                "2": 44
+                "2": 43
             },
+            "over25": "57% (Over 2.5)",
+            "btts": "59% (Gol)",
             "corners": "10.2 (Over 9.5)",
-            "cards": "4.9 (Over 4.5)"
+            "cards": "4.7 (Over 4.5)"
         },
         {
             "sport": "Calcio",
@@ -894,13 +998,15 @@
             "home": "AS Roma",
             "away": "Juventus",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 1.74 - 0.70",
+            "expected_goals": "xG Attesi: 1.86 - 0.70",
             "probs": {
-                "1": 62,
-                "X": 23,
-                "2": 15
+                "1": 65,
+                "X": 22,
+                "2": 13
             },
-            "corners": "9.4 (Under 9.5)",
+            "over25": "47% (Under 2.5)",
+            "btts": "42% (NoGol)",
+            "corners": "9.6 (Over 9.5)",
             "cards": "3.9 (Under 4.5)"
         },
         {
@@ -910,15 +1016,17 @@
             "time": "19/12 23:00",
             "home": "Charlotte Hornets",
             "away": "Portland Trail Blazers",
-            "predicted_score": "108 - 110",
-            "expected_goals": "Totale Punti: 218.1",
+            "predicted_score": "112 - 111",
+            "expected_goals": "Totale Punti: 222.2",
             "probs": {
-                "1": 45,
+                "1": 54,
                 "X": 0,
-                "2": 55
+                "2": 46
             },
-            "corners": "Media Offensiva: 103.0/113.8",
-            "cards": "Handicap: CHA +1.2"
+            "over25": "Linea O/U: 222.2",
+            "btts": "Scarto: 1.0 pt",
+            "corners": "Offesa: 107.3 / 113.7",
+            "cards": "Handicap: CHA -1.0"
         },
         {
             "sport": "Basket",
@@ -927,15 +1035,17 @@
             "time": "20/12 00:00",
             "home": "Atlanta Hawks",
             "away": "Orlando Magic",
-            "predicted_score": "113 - 109",
-            "expected_goals": "Totale Punti: 222.7",
+            "predicted_score": "115 - 111",
+            "expected_goals": "Totale Punti: 226.0",
             "probs": {
-                "1": 65,
+                "1": 64,
                 "X": 0,
-                "2": 35
+                "2": 36
             },
-            "corners": "Media Offensiva: 114.1/109.4",
-            "cards": "Handicap: ATL -4.1"
+            "over25": "Linea O/U: 226.0",
+            "btts": "Scarto: 3.7 pt",
+            "corners": "Offesa: 116.2 / 110.5",
+            "cards": "Handicap: ATL -3.7"
         },
         {
             "sport": "Basket",
@@ -944,15 +1054,17 @@
             "time": "20/12 01:00",
             "home": "Dallas Mavericks",
             "away": "Chicago Bulls",
-            "predicted_score": "118 - 112",
-            "expected_goals": "Totale Punti: 229.7",
+            "predicted_score": "118 - 114",
+            "expected_goals": "Totale Punti: 232.3",
             "probs": {
-                "1": 70,
+                "1": 66,
                 "X": 0,
-                "2": 30
+                "2": 34
             },
-            "corners": "Media Offensiva: 113.4/115.1",
-            "cards": "Handicap: DAL -5.7"
+            "over25": "Linea O/U: 232.3",
+            "btts": "Scarto: 4.3 pt",
+            "corners": "Offesa: 113.8 / 116.0",
+            "cards": "Handicap: DAL -4.3"
         },
         {
             "sport": "Basket",
@@ -961,15 +1073,17 @@
             "time": "20/12 02:00",
             "home": "Denver Nuggets",
             "away": "Los Angeles Lakers",
-            "predicted_score": "115 - 115",
-            "expected_goals": "Totale Punti: 230.3",
+            "predicted_score": "117 - 115",
+            "expected_goals": "Totale Punti: 232.0",
             "probs": {
-                "1": 50,
+                "1": 59,
                 "X": 0,
-                "2": 50
+                "2": 41
             },
-            "corners": "Media Offensiva: 115.5/117.3",
-            "cards": "Handicap: DEN -0.1"
+            "over25": "Linea O/U: 232.0",
+            "btts": "Scarto: 2.3 pt",
+            "corners": "Offesa: 118.5 / 116.2",
+            "cards": "Handicap: DEN -2.3"
         },
         {
             "sport": "Calcio",
@@ -979,13 +1093,15 @@
             "home": "Fiorentina",
             "away": "Bologna",
             "predicted_score": "1 - 2",
-            "expected_goals": "xG Attesi: 1.19 - 1.50",
+            "expected_goals": "xG Attesi: 1.21 - 1.59",
             "probs": {
-                "1": 30,
+                "1": 29,
                 "X": 25,
-                "2": 44
+                "2": 46
             },
-            "corners": "8.9 (Under 9.5)",
+            "over25": "53% (Over 2.5)",
+            "btts": "56% (Gol)",
+            "corners": "9.1 (Under 9.5)",
             "cards": "4.3 (Under 4.5)"
         },
         {
@@ -995,15 +1111,17 @@
             "time": "20/12 12:30",
             "home": "1. FC Heidenheim 1846",
             "away": "TSV Eintracht Braunschweig",
-            "predicted_score": "3 - 1",
-            "expected_goals": "xG Attesi: 2.51 - 1.19",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 2.23 - 1.01",
             "probs": {
-                "1": 66,
-                "X": 18,
+                "1": 65,
+                "X": 19,
                 "2": 16
             },
-            "corners": "12.2 (Over 9.5)",
-            "cards": "4.2 (Under 4.5)"
+            "over25": "63% (Over 2.5)",
+            "btts": "57% (Gol)",
+            "corners": "12.3 (Over 9.5)",
+            "cards": "4.0 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -1013,14 +1131,16 @@
             "home": "Hannover 96",
             "away": "Kaiserslautern",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.46 - 0.96",
+            "expected_goals": "xG Attesi: 1.45 - 0.95",
             "probs": {
                 "1": 49,
                 "X": 27,
                 "2": 25
             },
-            "corners": "10.3 (Over 9.5)",
-            "cards": "4.8 (Over 4.5)"
+            "over25": "43% (Under 2.5)",
+            "btts": "47% (NoGol)",
+            "corners": "10.2 (Over 9.5)",
+            "cards": "4.7 (Over 4.5)"
         },
         {
             "sport": "Calcio",
@@ -1030,13 +1150,15 @@
             "home": "SV Darmstadt 98",
             "away": "SpVgg Greuther Fürth",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 2.13 - 0.98",
+            "expected_goals": "xG Attesi: 2.16 - 0.91",
             "probs": {
-                "1": 64,
-                "X": 20,
-                "2": 16
+                "1": 66,
+                "X": 19,
+                "2": 15
             },
-            "corners": "11.0 (Over 9.5)",
+            "over25": "59% (Over 2.5)",
+            "btts": "53% (Gol)",
+            "corners": "11.1 (Over 9.5)",
             "cards": "4.8 (Over 4.5)"
         },
         {
@@ -1046,13 +1168,15 @@
             "time": "20/12 14:00",
             "home": "Torino",
             "away": "Cagliari",
-            "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.46 - 1.09",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 1.60 - 1.10",
             "probs": {
-                "1": 46,
-                "X": 26,
-                "2": 28
+                "1": 49,
+                "X": 25,
+                "2": 26
             },
+            "over25": "51% (Over 2.5)",
+            "btts": "53% (Gol)",
             "corners": "8.8 (Under 9.5)",
             "cards": "3.4 (Under 4.5)"
         },
@@ -1063,13 +1187,15 @@
             "time": "20/12 14:00",
             "home": "Venezia",
             "away": "Monza",
-            "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.46 - 1.11",
+            "predicted_score": "2 - 1",
+            "expected_goals": "xG Attesi: 1.51 - 1.07",
             "probs": {
-                "1": 45,
+                "1": 47,
                 "X": 26,
-                "2": 29
+                "2": 27
             },
+            "over25": "48% (Under 2.5)",
+            "btts": "51% (Gol)",
             "corners": "9.0 (Under 9.5)",
             "cards": "4.2 (Under 4.5)"
         },
@@ -1081,14 +1207,16 @@
             "home": "Catanzaro",
             "away": "Arezzo",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 2.11 - 0.94",
+            "expected_goals": "xG Attesi: 2.15 - 0.87",
             "probs": {
-                "1": 64,
-                "X": 20,
-                "2": 16
+                "1": 66,
+                "X": 19,
+                "2": 14
             },
-            "corners": "9.0 (Under 9.5)",
-            "cards": "5.1 (Over 4.5)"
+            "over25": "58% (Over 2.5)",
+            "btts": "51% (Gol)",
+            "corners": "9.1 (Under 9.5)",
+            "cards": "5.2 (Over 4.5)"
         },
         {
             "sport": "Calcio",
@@ -1098,12 +1226,14 @@
             "home": "Brighton & Hove Albion",
             "away": "Ipswich Town",
             "predicted_score": "3 - 1",
-            "expected_goals": "xG Attesi: 2.59 - 0.92",
+            "expected_goals": "xG Attesi: 2.67 - 0.85",
             "probs": {
-                "1": 73,
-                "X": 16,
-                "2": 11
+                "1": 75,
+                "X": 15,
+                "2": 9
             },
+            "over25": "68% (Over 2.5)",
+            "btts": "53% (Gol)",
             "corners": "9.7 (Over 9.5)",
             "cards": "4.6 (Over 4.5)"
         },
@@ -1115,14 +1245,16 @@
             "home": "Nottingham Forest",
             "away": "Everton",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 0.93 - 0.73",
+            "expected_goals": "xG Attesi: 0.98 - 0.70",
             "probs": {
-                "1": 39,
+                "1": 41,
                 "X": 34,
-                "2": 27
+                "2": 25
             },
-            "corners": "10.1 (Over 9.5)",
-            "cards": "3.5 (Under 4.5)"
+            "over25": "24% (Under 2.5)",
+            "btts": "32% (NoGol)",
+            "corners": "10.0 (Over 9.5)",
+            "cards": "3.6 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -1132,13 +1264,15 @@
             "home": "Sunderland",
             "away": "Crystal Palace",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.14 - 1.03",
+            "expected_goals": "xG Attesi: 1.16 - 1.05",
             "probs": {
                 "1": 38,
                 "X": 29,
                 "2": 33
             },
-            "corners": "9.2 (Under 9.5)",
+            "over25": "38% (Under 2.5)",
+            "btts": "44% (NoGol)",
+            "corners": "9.3 (Under 9.5)",
             "cards": "4.2 (Under 4.5)"
         },
         {
@@ -1149,14 +1283,16 @@
             "home": "SC Freiburg",
             "away": "VfB Stuttgart",
             "predicted_score": "2 - 2",
-            "expected_goals": "xG Attesi: 2.14 - 1.74",
+            "expected_goals": "xG Attesi: 2.06 - 1.72",
             "probs": {
-                "1": 47,
+                "1": 46,
                 "X": 21,
-                "2": 32
+                "2": 33
             },
-            "corners": "9.6 (Over 9.5)",
-            "cards": "4.1 (Under 4.5)"
+            "over25": "73% (Over 2.5)",
+            "btts": "72% (Gol)",
+            "corners": "9.7 (Over 9.5)",
+            "cards": "4.0 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -1166,14 +1302,16 @@
             "home": "Palermo",
             "away": "Virtus Entella",
             "predicted_score": "2 - 0",
-            "expected_goals": "xG Attesi: 2.16 - 0.46",
+            "expected_goals": "xG Attesi: 2.27 - 0.47",
             "probs": {
-                "1": 77,
-                "X": 17,
-                "2": 7
+                "1": 78,
+                "X": 15,
+                "2": 6
             },
+            "over25": "51% (Over 2.5)",
+            "btts": "33% (NoGol)",
             "corners": "9.3 (Under 9.5)",
-            "cards": "4.3 (Under 4.5)"
+            "cards": "4.2 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -1183,14 +1321,16 @@
             "home": "Arsenal",
             "away": "Manchester United",
             "predicted_score": "2 - 1",
-            "expected_goals": "xG Attesi: 2.13 - 0.66",
+            "expected_goals": "xG Attesi: 2.22 - 0.64",
             "probs": {
-                "1": 71,
-                "X": 18,
-                "2": 10
+                "1": 73,
+                "X": 17,
+                "2": 9
             },
-            "corners": "9.9 (Over 9.5)",
-            "cards": "3.8 (Under 4.5)"
+            "over25": "54% (Over 2.5)",
+            "btts": "42% (NoGol)",
+            "corners": "10.0 (Over 9.5)",
+            "cards": "3.9 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -1199,15 +1339,17 @@
             "time": "20/12 16:30",
             "home": "1. FC Union Berlin",
             "away": "TSG Hoffenheim",
-            "predicted_score": "1 - 2",
-            "expected_goals": "xG Attesi: 1.32 - 1.55",
+            "predicted_score": "1 - 1",
+            "expected_goals": "xG Attesi: 1.26 - 1.49",
             "probs": {
                 "1": 32,
                 "X": 25,
                 "2": 43
             },
+            "over25": "52% (Over 2.5)",
+            "btts": "55% (Gol)",
             "corners": "9.9 (Over 9.5)",
-            "cards": "4.5 (Under 4.5)"
+            "cards": "4.4 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -1217,14 +1359,16 @@
             "home": "Genoa",
             "away": "Udinese",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.40 - 1.42",
+            "expected_goals": "xG Attesi: 1.45 - 1.32",
             "probs": {
-                "1": 37,
+                "1": 40,
                 "X": 25,
-                "2": 38
+                "2": 34
             },
-            "corners": "9.3 (Under 9.5)",
-            "cards": "4.2 (Under 4.5)"
+            "over25": "52% (Over 2.5)",
+            "btts": "56% (Gol)",
+            "corners": "9.2 (Under 9.5)",
+            "cards": "4.1 (Under 4.5)"
         },
         {
             "sport": "Calcio",
@@ -1234,12 +1378,14 @@
             "home": "Schalke 04",
             "away": "Borussia Mönchengladbach",
             "predicted_score": "0 - 1",
-            "expected_goals": "xG Attesi: 0.00 - 0.57",
+            "expected_goals": "xG Attesi: 0.00 - 0.63",
             "probs": {
                 "1": 0,
-                "X": 56,
-                "2": 44
+                "X": 53,
+                "2": 47
             },
+            "over25": "3% (Under 2.5)",
+            "btts": "0% (NoGol)",
             "corners": "9.2 (Under 9.5)",
             "cards": "3.3 (Under 4.5)"
         },
@@ -1251,14 +1397,16 @@
             "home": "Atalanta",
             "away": "Napoli",
             "predicted_score": "1 - 1",
-            "expected_goals": "xG Attesi: 1.17 - 1.35",
+            "expected_goals": "xG Attesi: 1.23 - 1.42",
             "probs": {
-                "1": 32,
-                "X": 27,
+                "1": 33,
+                "X": 26,
                 "2": 41
             },
-            "corners": "9.3 (Under 9.5)",
-            "cards": "3.1 (Under 4.5)"
+            "over25": "50% (Under 2.5)",
+            "btts": "54% (Gol)",
+            "corners": "9.5 (Over 9.5)",
+            "cards": "3.2 (Under 4.5)"
         },
         {
             "sport": "Basket",
@@ -1268,14 +1416,16 @@
             "home": "Brooklyn Nets",
             "away": "Washington Wizards",
             "predicted_score": "115 - 111",
-            "expected_goals": "Totale Punti: 226.4",
+            "expected_goals": "Totale Punti: 226.7",
             "probs": {
-                "1": 64,
+                "1": 65,
                 "X": 0,
-                "2": 36
+                "2": 35
             },
-            "corners": "Media Offensiva: 111.2/109.1",
-            "cards": "Handicap: BKN -3.7"
+            "over25": "Linea O/U: 226.7",
+            "btts": "Scarto: 4.2 pt",
+            "corners": "Offesa: 108.4 / 110.0",
+            "cards": "Handicap: BKN -4.2"
         },
         {
             "sport": "Basket",
@@ -1284,15 +1434,17 @@
             "time": "20/12 20:30",
             "home": "Toronto Raptors",
             "away": "Houston Rockets",
-            "predicted_score": "112 - 113",
-            "expected_goals": "Totale Punti: 225.7",
+            "predicted_score": "113 - 113",
+            "expected_goals": "Totale Punti: 225.6",
             "probs": {
-                "1": 46,
+                "1": 49,
                 "X": 0,
-                "2": 54
+                "2": 51
             },
-            "corners": "Media Offensiva: 111.9/118.0",
-            "cards": "Handicap: TOR +1.0"
+            "over25": "Linea O/U: 225.6",
+            "btts": "Scarto: 0.3 pt",
+            "corners": "Offesa: 112.5 / 116.4",
+            "cards": "Handicap: TOR +0.3"
         },
         {
             "sport": "Basket",
@@ -1301,15 +1453,17 @@
             "time": "20/12 21:00",
             "home": "Memphis Grizzlies",
             "away": "Phoenix Suns",
-            "predicted_score": "117 - 109",
-            "expected_goals": "Totale Punti: 226.2",
+            "predicted_score": "117 - 112",
+            "expected_goals": "Totale Punti: 228.9",
             "probs": {
-                "1": 75,
+                "1": 67,
                 "X": 0,
-                "2": 25
+                "2": 33
             },
-            "corners": "Media Offensiva: 116.2/112.9",
-            "cards": "Handicap: MEM -7.4"
+            "over25": "Linea O/U: 228.9",
+            "btts": "Scarto: 4.9 pt",
+            "corners": "Offesa: 116.8 / 113.0",
+            "cards": "Handicap: MEM -4.9"
         },
         {
             "sport": "Basket",
@@ -1318,15 +1472,17 @@
             "time": "20/12 23:00",
             "home": "Cleveland Cavaliers",
             "away": "Utah Jazz",
-            "predicted_score": "117 - 112",
-            "expected_goals": "Totale Punti: 229.8",
+            "predicted_score": "121 - 113",
+            "expected_goals": "Totale Punti: 233.4",
             "probs": {
-                "1": 68,
+                "1": 76,
                 "X": 0,
-                "2": 32
+                "2": 24
             },
-            "corners": "Media Offensiva: 115.4/110.0",
-            "cards": "Handicap: CLE -5.0"
+            "over25": "Linea O/U: 233.4",
+            "btts": "Scarto: 7.8 pt",
+            "corners": "Offesa: 117.9 / 112.7",
+            "cards": "Handicap: CLE -7.8"
         },
         {
             "sport": "Basket",
@@ -1335,15 +1491,17 @@
             "time": "20/12 23:00",
             "home": "Miami Heat",
             "away": "Sacramento Kings",
-            "predicted_score": "120 - 110",
-            "expected_goals": "Totale Punti: 229.7",
+            "predicted_score": "120 - 111",
+            "expected_goals": "Totale Punti: 230.7",
             "probs": {
-                "1": 82,
+                "1": 78,
                 "X": 0,
-                "2": 18
+                "2": 22
             },
-            "corners": "Media Offensiva: 118.5/106.1",
-            "cards": "Handicap: MIA -10.2"
+            "over25": "Linea O/U: 230.7",
+            "btts": "Scarto: 8.5 pt",
+            "corners": "Offesa: 117.6 / 109.5",
+            "cards": "Handicap: MIA -8.5"
         },
         {
             "sport": "Basket",
@@ -1352,15 +1510,17 @@
             "time": "21/12 00:00",
             "home": "Atlanta Hawks",
             "away": "Oklahoma City Thunder",
-            "predicted_score": "114 - 111",
-            "expected_goals": "Totale Punti: 224.9",
+            "predicted_score": "114 - 114",
+            "expected_goals": "Totale Punti: 228.2",
             "probs": {
-                "1": 59,
+                "1": 50,
                 "X": 0,
-                "2": 41
+                "2": 50
             },
-            "corners": "Media Offensiva: 114.1/113.2",
-            "cards": "Handicap: ATL -2.6"
+            "over25": "Linea O/U: 228.2",
+            "btts": "Scarto: 0.1 pt",
+            "corners": "Offesa: 116.2 / 116.4",
+            "cards": "Handicap: ATL -0.1"
         },
         {
             "sport": "Basket",
@@ -1369,15 +1529,17 @@
             "time": "21/12 00:00",
             "home": "New Orleans Pelicans",
             "away": "San Antonio Spurs",
-            "predicted_score": "112 - 117",
-            "expected_goals": "Totale Punti: 228.6",
+            "predicted_score": "113 - 117",
+            "expected_goals": "Totale Punti: 230.3",
             "probs": {
-                "1": 32,
+                "1": 37,
                 "X": 0,
-                "2": 68
+                "2": 63
             },
-            "corners": "Media Offensiva: 114.2/116.8",
-            "cards": "Handicap: NO +4.9"
+            "over25": "Linea O/U: 230.3",
+            "btts": "Scarto: 3.6 pt",
+            "corners": "Offesa: 113.7 / 117.1",
+            "cards": "Handicap: NO +3.6"
         },
         {
             "sport": "Basket",
@@ -1386,15 +1548,17 @@
             "time": "21/12 01:00",
             "home": "Boston Celtics",
             "away": "Detroit Pistons",
-            "predicted_score": "111 - 105",
-            "expected_goals": "Totale Punti: 216.6",
+            "predicted_score": "113 - 108",
+            "expected_goals": "Totale Punti: 221.0",
             "probs": {
-                "1": 70,
+                "1": 68,
                 "X": 0,
-                "2": 30
+                "2": 32
             },
-            "corners": "Media Offensiva: 112.6/110.6",
-            "cards": "Handicap: BOS -5.8"
+            "over25": "Linea O/U: 221.0",
+            "btts": "Scarto: 5.0 pt",
+            "corners": "Offesa: 114.0 / 113.7",
+            "cards": "Handicap: BOS -5.0"
         },
         {
             "sport": "Basket",
@@ -1403,15 +1567,17 @@
             "time": "21/12 01:00",
             "home": "Milwaukee Bucks",
             "away": "Golden State Warriors",
-            "predicted_score": "113 - 115",
-            "expected_goals": "Totale Punti: 228.7",
+            "predicted_score": "114 - 114",
+            "expected_goals": "Totale Punti: 228.2",
             "probs": {
-                "1": 42,
+                "1": 48,
                 "X": 0,
-                "2": 58
+                "2": 52
             },
-            "corners": "Media Offensiva: 110.0/113.2",
-            "cards": "Handicap: MIL +2.1"
+            "over25": "Linea O/U: 228.2",
+            "btts": "Scarto: 0.5 pt",
+            "corners": "Offesa: 111.3 / 113.7",
+            "cards": "Handicap: MIL +0.5"
         },
         {
             "sport": "Basket",
@@ -1420,15 +1586,17 @@
             "time": "21/12 03:00",
             "home": "LA Clippers",
             "away": "Indiana Pacers",
-            "predicted_score": "113 - 113",
-            "expected_goals": "Totale Punti: 225.5",
+            "predicted_score": "115 - 112",
+            "expected_goals": "Totale Punti: 227.0",
             "probs": {
-                "1": 49,
+                "1": 61,
                 "X": 0,
-                "2": 51
+                "2": 39
             },
-            "corners": "Media Offensiva: 108.4/113.9",
-            "cards": "Handicap: LAC +0.4"
+            "over25": "Linea O/U: 227.0",
+            "btts": "Scarto: 2.9 pt",
+            "corners": "Offesa: 110.9 / 114.2",
+            "cards": "Handicap: LAC -2.9"
         },
         {
             "sport": "Calcio",
@@ -1438,14 +1606,16 @@
             "home": "Chelsea",
             "away": "Aston Villa",
             "predicted_score": "2 - 2",
-            "expected_goals": "xG Attesi: 1.84 - 1.56",
+            "expected_goals": "xG Attesi: 1.82 - 1.72",
             "probs": {
-                "1": 44,
+                "1": 41,
                 "X": 22,
-                "2": 33
+                "2": 37
             },
+            "over25": "69% (Over 2.5)",
+            "btts": "69% (Gol)",
             "corners": "10.2 (Over 9.5)",
-            "cards": "4.9 (Over 4.5)"
+            "cards": "5.0 (Over 4.5)"
         },
         {
             "sport": "Basket",
@@ -1454,15 +1624,17 @@
             "time": "22/12 00:00",
             "home": "Charlotte Hornets",
             "away": "Philadelphia 76ers",
-            "predicted_score": "109 - 108",
-            "expected_goals": "Totale Punti: 217.5",
+            "predicted_score": "112 - 110",
+            "expected_goals": "Totale Punti: 222.1",
             "probs": {
-                "1": 53,
+                "1": 59,
                 "X": 0,
-                "2": 47
+                "2": 41
             },
-            "corners": "Media Offensiva: 103.0/111.3",
-            "cards": "Handicap: CHA -0.7"
+            "over25": "Linea O/U: 222.1",
+            "btts": "Scarto: 2.3 pt",
+            "corners": "Offesa: 107.3 / 112.3",
+            "cards": "Handicap: CHA -2.3"
         },
         {
             "sport": "Basket",
@@ -1471,15 +1643,17 @@
             "time": "22/12 00:00",
             "home": "Cleveland Cavaliers",
             "away": "New York Knicks",
-            "predicted_score": "112 - 112",
-            "expected_goals": "Totale Punti: 224.5",
+            "predicted_score": "115 - 113",
+            "expected_goals": "Totale Punti: 227.7",
             "probs": {
-                "1": 51,
+                "1": 57,
                 "X": 0,
-                "2": 49
+                "2": 43
             },
-            "corners": "Media Offensiva: 115.4/109.5",
-            "cards": "Handicap: CLE -0.4"
+            "over25": "Linea O/U: 227.7",
+            "btts": "Scarto: 1.9 pt",
+            "corners": "Offesa: 117.9 / 112.9",
+            "cards": "Handicap: CLE -1.9"
         },
         {
             "sport": "Basket",
@@ -1488,15 +1662,17 @@
             "time": "22/12 00:00",
             "home": "Orlando Magic",
             "away": "Sacramento Kings",
-            "predicted_score": "115 - 106",
-            "expected_goals": "Totale Punti: 221.8",
+            "predicted_score": "116 - 108",
+            "expected_goals": "Totale Punti: 224.5",
             "probs": {
-                "1": 80,
+                "1": 76,
                 "X": 0,
-                "2": 20
+                "2": 24
             },
-            "corners": "Media Offensiva: 109.4/106.1",
-            "cards": "Handicap: ORL -9.0"
+            "over25": "Linea O/U: 224.5",
+            "btts": "Scarto: 7.6 pt",
+            "corners": "Offesa: 110.5 / 109.5",
+            "cards": "Handicap: ORL -7.6"
         },
         {
             "sport": "Basket",
@@ -1505,15 +1681,17 @@
             "time": "22/12 00:30",
             "home": "Brooklyn Nets",
             "away": "Portland Trail Blazers",
-            "predicted_score": "113 - 114",
-            "expected_goals": "Totale Punti: 226.3",
+            "predicted_score": "112 - 113",
+            "expected_goals": "Totale Punti: 225.3",
             "probs": {
                 "1": 46,
                 "X": 0,
                 "2": 54
             },
-            "corners": "Media Offensiva: 111.2/113.8",
-            "cards": "Handicap: BKN +1.2"
+            "over25": "Linea O/U: 225.3",
+            "btts": "Scarto: 1.0 pt",
+            "corners": "Offesa: 108.4 / 113.7",
+            "cards": "Handicap: BKN +1.0"
         },
         {
             "sport": "Basket",
@@ -1523,14 +1701,16 @@
             "home": "Miami Heat",
             "away": "Chicago Bulls",
             "predicted_score": "120 - 114",
-            "expected_goals": "Totale Punti: 234.5",
+            "expected_goals": "Totale Punti: 234.6",
             "probs": {
                 "1": 71,
                 "X": 0,
                 "2": 29
             },
-            "corners": "Media Offensiva: 118.5/115.1",
-            "cards": "Handicap: MIA -6.0"
+            "over25": "Linea O/U: 234.6",
+            "btts": "Scarto: 5.8 pt",
+            "corners": "Offesa: 117.6 / 116.0",
+            "cards": "Handicap: MIA -5.8"
         },
         {
             "sport": "Basket",
@@ -1539,15 +1719,17 @@
             "time": "22/12 01:00",
             "home": "Minnesota Timberwolves",
             "away": "Phoenix Suns",
-            "predicted_score": "117 - 109",
-            "expected_goals": "Totale Punti: 225.5",
+            "predicted_score": "117 - 110",
+            "expected_goals": "Totale Punti: 226.6",
             "probs": {
-                "1": 77,
+                "1": 73,
                 "X": 0,
-                "2": 23
+                "2": 27
             },
-            "corners": "Media Offensiva: 116.0/112.9",
-            "cards": "Handicap: MIN -7.9"
+            "over25": "Linea O/U: 226.6",
+            "btts": "Scarto: 6.5 pt",
+            "corners": "Offesa: 116.3 / 113.0",
+            "cards": "Handicap: MIN -6.5"
         },
         {
             "sport": "Basket",
@@ -1556,15 +1738,17 @@
             "time": "22/12 01:00",
             "home": "New Orleans Pelicans",
             "away": "Memphis Grizzlies",
-            "predicted_score": "113 - 116",
-            "expected_goals": "Totale Punti: 229.6",
+            "predicted_score": "115 - 117",
+            "expected_goals": "Totale Punti: 232.2",
             "probs": {
-                "1": 38,
+                "1": 45,
                 "X": 0,
-                "2": 62
+                "2": 55
             },
-            "corners": "Media Offensiva: 114.2/116.2",
-            "cards": "Handicap: NO +3.4"
+            "over25": "Linea O/U: 232.2",
+            "btts": "Scarto: 1.4 pt",
+            "corners": "Offesa: 113.7 / 116.8",
+            "cards": "Handicap: NO +1.4"
         },
         {
             "sport": "Basket",
@@ -1573,15 +1757,17 @@
             "time": "22/12 01:00",
             "home": "San Antonio Spurs",
             "away": "Milwaukee Bucks",
-            "predicted_score": "120 - 107",
-            "expected_goals": "Totale Punti: 227.0",
+            "predicted_score": "119 - 109",
+            "expected_goals": "Totale Punti: 228.2",
             "probs": {
-                "1": 88,
+                "1": 82,
                 "X": 0,
-                "2": 12
+                "2": 18
             },
-            "corners": "Media Offensiva: 116.8/110.0",
-            "cards": "Handicap: SA -13.5"
+            "over25": "Linea O/U: 228.2",
+            "btts": "Scarto: 9.9 pt",
+            "corners": "Offesa: 117.1 / 111.3",
+            "cards": "Handicap: SA -9.9"
         },
         {
             "sport": "Basket",
@@ -1590,15 +1776,17 @@
             "time": "22/12 03:00",
             "home": "Los Angeles Lakers",
             "away": "Indiana Pacers",
-            "predicted_score": "117 - 111",
-            "expected_goals": "Totale Punti: 228.5",
+            "predicted_score": "118 - 112",
+            "expected_goals": "Totale Punti: 229.6",
             "probs": {
                 "1": 70,
                 "X": 0,
                 "2": 30
             },
-            "corners": "Media Offensiva: 117.3/113.9",
-            "cards": "Handicap: LAL -5.6"
+            "over25": "Linea O/U: 229.6",
+            "btts": "Scarto: 5.7 pt",
+            "corners": "Offesa: 116.2 / 114.2",
+            "cards": "Handicap: LAL -5.7"
         },
         {
             "sport": "Basket",
@@ -1607,15 +1795,17 @@
             "time": "22/12 03:30",
             "home": "LA Clippers",
             "away": "Denver Nuggets",
-            "predicted_score": "114 - 114",
-            "expected_goals": "Totale Punti: 227.4",
+            "predicted_score": "115 - 114",
+            "expected_goals": "Totale Punti: 229.4",
             "probs": {
-                "1": 50,
+                "1": 53,
                 "X": 0,
-                "2": 50
+                "2": 47
             },
-            "corners": "Media Offensiva: 108.4/115.5",
-            "cards": "Handicap: LAC +0.1"
+            "over25": "Linea O/U: 229.4",
+            "btts": "Scarto: 0.9 pt",
+            "corners": "Offesa: 110.9 / 118.5",
+            "cards": "Handicap: LAC -0.9"
         },
         {
             "sport": "Basket",
@@ -1624,15 +1814,17 @@
             "time": "23/12 00:00",
             "home": "Washington Wizards",
             "away": "Toronto Raptors",
-            "predicted_score": "112 - 112",
-            "expected_goals": "Totale Punti: 224.3",
+            "predicted_score": "113 - 115",
+            "expected_goals": "Totale Punti: 227.2",
             "probs": {
-                "1": 48,
+                "1": 43,
                 "X": 0,
-                "2": 52
+                "2": 57
             },
-            "corners": "Media Offensiva: 109.1/111.9",
-            "cards": "Handicap: WSH +0.5"
+            "over25": "Linea O/U: 227.2",
+            "btts": "Scarto: 1.8 pt",
+            "corners": "Offesa: 110.0 / 112.5",
+            "cards": "Handicap: WSH +1.8"
         },
         {
             "sport": "Basket",
@@ -1641,15 +1833,17 @@
             "time": "23/12 01:00",
             "home": "Oklahoma City Thunder",
             "away": "Detroit Pistons",
-            "predicted_score": "112 - 109",
-            "expected_goals": "Totale Punti: 220.5",
+            "predicted_score": "114 - 110",
+            "expected_goals": "Totale Punti: 224.1",
             "probs": {
-                "1": 59,
+                "1": 66,
                 "X": 0,
-                "2": 41
+                "2": 34
             },
-            "corners": "Media Offensiva: 113.2/110.6",
-            "cards": "Handicap: OKC -2.5"
+            "over25": "Linea O/U: 224.1",
+            "btts": "Scarto: 4.3 pt",
+            "corners": "Offesa: 116.4 / 113.7",
+            "cards": "Handicap: OKC -4.3"
         },
         {
             "sport": "Basket",
@@ -1658,15 +1852,17 @@
             "time": "23/12 03:30",
             "home": "Golden State Warriors",
             "away": "Dallas Mavericks",
-            "predicted_score": "114 - 112",
-            "expected_goals": "Totale Punti: 226.0",
+            "predicted_score": "116 - 112",
+            "expected_goals": "Totale Punti: 227.9",
             "probs": {
-                "1": 57,
+                "1": 64,
                 "X": 0,
-                "2": 43
+                "2": 36
             },
-            "corners": "Media Offensiva: 113.2/113.4",
-            "cards": "Handicap: GS -2.0"
+            "over25": "Linea O/U: 227.9",
+            "btts": "Scarto: 3.7 pt",
+            "corners": "Offesa: 113.7 / 113.8",
+            "cards": "Handicap: GS -3.7"
         },
         {
             "sport": "Basket",
@@ -1675,15 +1871,17 @@
             "time": "24/12 00:00",
             "home": "Atlanta Hawks",
             "away": "Detroit Pistons",
-            "predicted_score": "112 - 110",
-            "expected_goals": "Totale Punti: 221.9",
+            "predicted_score": "114 - 113",
+            "expected_goals": "Totale Punti: 226.9",
             "probs": {
-                "1": 58,
+                "1": 55,
                 "X": 0,
-                "2": 42
+                "2": 45
             },
-            "corners": "Media Offensiva: 114.1/110.6",
-            "cards": "Handicap: ATL -2.1"
+            "over25": "Linea O/U: 226.9",
+            "btts": "Scarto: 1.4 pt",
+            "corners": "Offesa: 116.2 / 113.7",
+            "cards": "Handicap: ATL -1.4"
         },
         {
             "sport": "Basket",
@@ -1692,15 +1890,17 @@
             "time": "24/12 00:00",
             "home": "Orlando Magic",
             "away": "Charlotte Hornets",
-            "predicted_score": "110 - 105",
-            "expected_goals": "Totale Punti: 215.3",
+            "predicted_score": "112 - 107",
+            "expected_goals": "Totale Punti: 219.4",
             "probs": {
-                "1": 70,
+                "1": 67,
                 "X": 0,
-                "2": 30
+                "2": 33
             },
-            "corners": "Media Offensiva: 109.4/103.0",
-            "cards": "Handicap: ORL -5.7"
+            "over25": "Linea O/U: 219.4",
+            "btts": "Scarto: 4.6 pt",
+            "corners": "Offesa: 110.5 / 107.3",
+            "cards": "Handicap: ORL -4.6"
         },
         {
             "sport": "Basket",
@@ -1709,15 +1909,17 @@
             "time": "24/12 00:00",
             "home": "Washington Wizards",
             "away": "Cleveland Cavaliers",
-            "predicted_score": "115 - 114",
-            "expected_goals": "Totale Punti: 229.0",
+            "predicted_score": "114 - 117",
+            "expected_goals": "Totale Punti: 231.7",
             "probs": {
-                "1": 53,
+                "1": 40,
                 "X": 0,
-                "2": 47
+                "2": 60
             },
-            "corners": "Media Offensiva: 109.1/115.4",
-            "cards": "Handicap: WSH -0.7"
+            "over25": "Linea O/U: 231.7",
+            "btts": "Scarto: 2.7 pt",
+            "corners": "Offesa: 110.0 / 117.9",
+            "cards": "Handicap: WSH +2.7"
         },
         {
             "sport": "Basket",
@@ -1726,15 +1928,17 @@
             "time": "24/12 00:30",
             "home": "Boston Celtics",
             "away": "Portland Trail Blazers",
-            "predicted_score": "113 - 107",
-            "expected_goals": "Totale Punti: 220.3",
+            "predicted_score": "115 - 108",
+            "expected_goals": "Totale Punti: 222.9",
             "probs": {
-                "1": 72,
+                "1": 74,
                 "X": 0,
-                "2": 28
+                "2": 26
             },
-            "corners": "Media Offensiva: 112.6/113.8",
-            "cards": "Handicap: BOS -6.2"
+            "over25": "Linea O/U: 222.9",
+            "btts": "Scarto: 7.0 pt",
+            "corners": "Offesa: 114.0 / 113.7",
+            "cards": "Handicap: BOS -7.0"
         },
         {
             "sport": "Basket",
@@ -1743,15 +1947,17 @@
             "time": "24/12 00:30",
             "home": "Brooklyn Nets",
             "away": "San Antonio Spurs",
-            "predicted_score": "110 - 115",
+            "predicted_score": "111 - 115",
             "expected_goals": "Totale Punti: 225.5",
             "probs": {
-                "1": 32,
+                "1": 35,
                 "X": 0,
-                "2": 68
+                "2": 65
             },
-            "corners": "Media Offensiva: 111.2/116.8",
-            "cards": "Handicap: BKN +4.9"
+            "over25": "Linea O/U: 225.5",
+            "btts": "Scarto: 4.1 pt",
+            "corners": "Offesa: 108.4 / 117.1",
+            "cards": "Handicap: BKN +4.1"
         },
         {
             "sport": "Basket",
@@ -1761,14 +1967,16 @@
             "home": "Miami Heat",
             "away": "Chicago Bulls",
             "predicted_score": "120 - 114",
-            "expected_goals": "Totale Punti: 234.5",
+            "expected_goals": "Totale Punti: 234.6",
             "probs": {
                 "1": 71,
                 "X": 0,
                 "2": 29
             },
-            "corners": "Media Offensiva: 118.5/115.1",
-            "cards": "Handicap: MIA -6.0"
+            "over25": "Linea O/U: 234.6",
+            "btts": "Scarto: 5.8 pt",
+            "corners": "Offesa: 117.6 / 116.0",
+            "cards": "Handicap: MIA -5.8"
         },
         {
             "sport": "Basket",
@@ -1777,15 +1985,17 @@
             "time": "24/12 00:30",
             "home": "New York Knicks",
             "away": "Utah Jazz",
-            "predicted_score": "114 - 107",
-            "expected_goals": "Totale Punti: 221.3",
+            "predicted_score": "118 - 109",
+            "expected_goals": "Totale Punti: 227.2",
             "probs": {
-                "1": 76,
+                "1": 79,
                 "X": 0,
-                "2": 24
+                "2": 21
             },
-            "corners": "Media Offensiva: 109.5/110.0",
-            "cards": "Handicap: NY -7.7"
+            "over25": "Linea O/U: 227.2",
+            "btts": "Scarto: 8.9 pt",
+            "corners": "Offesa: 112.9 / 112.7",
+            "cards": "Handicap: NY -8.9"
         },
         {
             "sport": "Basket",
@@ -1794,15 +2004,17 @@
             "time": "24/12 00:30",
             "home": "Philadelphia 76ers",
             "away": "Houston Rockets",
-            "predicted_score": "112 - 114",
-            "expected_goals": "Totale Punti: 225.6",
+            "predicted_score": "113 - 114",
+            "expected_goals": "Totale Punti: 226.3",
             "probs": {
-                "1": 44,
+                "1": 45,
                 "X": 0,
-                "2": 56
+                "2": 55
             },
-            "corners": "Media Offensiva: 111.3/118.0",
-            "cards": "Handicap: PHI +1.7"
+            "over25": "Linea O/U: 226.3",
+            "btts": "Scarto: 1.2 pt",
+            "corners": "Offesa: 112.3 / 116.4",
+            "cards": "Handicap: PHI +1.2"
         },
         {
             "sport": "Basket",
@@ -1811,15 +2023,17 @@
             "time": "24/12 01:00",
             "home": "Memphis Grizzlies",
             "away": "Toronto Raptors",
-            "predicted_score": "115 - 109",
-            "expected_goals": "Totale Punti: 224.4",
+            "predicted_score": "116 - 112",
+            "expected_goals": "Totale Punti: 227.9",
             "probs": {
-                "1": 73,
+                "1": 66,
                 "X": 0,
-                "2": 27
+                "2": 34
             },
-            "corners": "Media Offensiva: 116.2/111.9",
-            "cards": "Handicap: MEM -6.5"
+            "over25": "Linea O/U: 227.9",
+            "btts": "Scarto: 4.3 pt",
+            "corners": "Offesa: 116.8 / 112.5",
+            "cards": "Handicap: MEM -4.3"
         },
         {
             "sport": "Basket",
@@ -1828,15 +2042,17 @@
             "time": "24/12 01:00",
             "home": "Milwaukee Bucks",
             "away": "Minnesota Timberwolves",
-            "predicted_score": "110 - 117",
-            "expected_goals": "Totale Punti: 227.2",
+            "predicted_score": "112 - 116",
+            "expected_goals": "Totale Punti: 227.8",
             "probs": {
-                "1": 27,
+                "1": 37,
                 "X": 0,
-                "2": 73
+                "2": 63
             },
-            "corners": "Media Offensiva: 110.0/116.0",
-            "cards": "Handicap: MIL +6.5"
+            "over25": "Linea O/U: 227.8",
+            "btts": "Scarto: 3.4 pt",
+            "corners": "Offesa: 111.3 / 116.3",
+            "cards": "Handicap: MIL +3.4"
         },
         {
             "sport": "Basket",
@@ -1845,15 +2061,17 @@
             "time": "24/12 01:00",
             "home": "New Orleans Pelicans",
             "away": "Oklahoma City Thunder",
-            "predicted_score": "114 - 115",
-            "expected_goals": "Totale Punti: 228.8",
+            "predicted_score": "113 - 117",
+            "expected_goals": "Totale Punti: 229.5",
             "probs": {
-                "1": 46,
+                "1": 37,
                 "X": 0,
-                "2": 54
+                "2": 63
             },
-            "corners": "Media Offensiva: 114.2/113.2",
-            "cards": "Handicap: NO +1.2"
+            "over25": "Linea O/U: 229.5",
+            "btts": "Scarto: 3.7 pt",
+            "corners": "Offesa: 113.7 / 116.4",
+            "cards": "Handicap: NO +3.7"
         },
         {
             "sport": "Basket",
@@ -1862,15 +2080,17 @@
             "time": "24/12 02:00",
             "home": "Phoenix Suns",
             "away": "Indiana Pacers",
-            "predicted_score": "115 - 113",
-            "expected_goals": "Totale Punti: 227.5",
+            "predicted_score": "116 - 113",
+            "expected_goals": "Totale Punti: 228.5",
             "probs": {
-                "1": 58,
+                "1": 63,
                 "X": 0,
-                "2": 42
+                "2": 37
             },
-            "corners": "Media Offensiva: 112.9/113.9",
-            "cards": "Handicap: PHX -2.2"
+            "over25": "Linea O/U: 228.5",
+            "btts": "Scarto: 3.5 pt",
+            "corners": "Offesa: 113.0 / 114.2",
+            "cards": "Handicap: PHX -3.5"
         },
         {
             "sport": "Basket",
@@ -1879,15 +2099,17 @@
             "time": "24/12 03:00",
             "home": "Los Angeles Lakers",
             "away": "Denver Nuggets",
-            "predicted_score": "118 - 112",
-            "expected_goals": "Totale Punti: 230.3",
+            "predicted_score": "118 - 114",
+            "expected_goals": "Totale Punti: 232.0",
             "probs": {
-                "1": 71,
+                "1": 63,
                 "X": 0,
-                "2": 29
+                "2": 37
             },
-            "corners": "Media Offensiva: 117.3/115.5",
-            "cards": "Handicap: LAL -5.9"
+            "over25": "Linea O/U: 232.0",
+            "btts": "Scarto: 3.7 pt",
+            "corners": "Offesa: 116.2 / 118.5",
+            "cards": "Handicap: LAL -3.7"
         },
         {
             "sport": "Basket",
@@ -1896,15 +2118,17 @@
             "time": "24/12 03:00",
             "home": "Sacramento Kings",
             "away": "Dallas Mavericks",
-            "predicted_score": "110 - 114",
-            "expected_goals": "Totale Punti: 224.9",
+            "predicted_score": "114 - 115",
+            "expected_goals": "Totale Punti: 228.4",
             "probs": {
-                "1": 36,
+                "1": 46,
                 "X": 0,
-                "2": 64
+                "2": 54
             },
-            "corners": "Media Offensiva: 106.1/113.4",
-            "cards": "Handicap: SAC +3.9"
+            "over25": "Linea O/U: 228.4",
+            "btts": "Scarto: 0.9 pt",
+            "corners": "Offesa: 109.5 / 113.8",
+            "cards": "Handicap: SAC +0.9"
         },
         {
             "sport": "Basket",
@@ -1913,15 +2137,17 @@
             "time": "24/12 03:30",
             "home": "LA Clippers",
             "away": "Golden State Warriors",
-            "predicted_score": "113 - 113",
-            "expected_goals": "Totale Punti: 225.1",
+            "predicted_score": "114 - 112",
+            "expected_goals": "Totale Punti: 225.5",
             "probs": {
-                "1": 50,
+                "1": 57,
                 "X": 0,
-                "2": 50
+                "2": 43
             },
-            "corners": "Media Offensiva: 108.4/113.2",
-            "cards": "Handicap: LAC +0.1"
+            "over25": "Linea O/U: 225.5",
+            "btts": "Scarto: 1.9 pt",
+            "corners": "Offesa: 110.9 / 113.7",
+            "cards": "Handicap: LAC -1.9"
         }
     ]
 }
