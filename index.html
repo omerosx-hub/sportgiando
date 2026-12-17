@@ -5,92 +5,103 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#090d16">
+    <meta name="theme-color" content="#050811">
     <title>STATPULSE - AI Sports Analytics</title>
     <script src="https://tailwindcss.com"></script>
-    <link href="https://googleapis.com" rel="stylesheet">
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #090d16;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            background: radial-gradient(circle at top center, #111b33 0%, #050811 55%);
+            background-color: #050811;
             color: #f8fafc;
             -webkit-tap-highlight-color: transparent;
             padding-top: env(safe-area-inset-top);
-            padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+            padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .glass-header {
-            background: rgba(9, 13, 22, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+        .ios-header {
+            background: rgba(5, 8, 17, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
-        .match-card {
-            background: linear-gradient(145deg, rgba(23, 32, 51, 0.9), rgba(15, 23, 42, 0.95));
+        .ios-match-box {
+            background: linear-gradient(165deg, rgba(26, 36, 58, 0.90) 0%, rgba(13, 19, 34, 0.97) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 28px;
+            box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.18s ease;
+        }
+        .ios-match-box:active { transform: scale(0.985); }
+        .ios-top-pick {
+            background: linear-gradient(165deg, rgba(44, 35, 24, 0.92) 0%, rgba(15, 20, 35, 0.98) 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
+            box-shadow: 0 16px 38px -10px rgba(245, 158, 11, 0.24), inset 0 1px 0 0 rgba(251, 191, 36, 0.25);
+        }
+        .scoreboard-pill {
+            background: linear-gradient(180deg, #070b14 0%, #0d1424 100%);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.18), inset 0 1px 2px rgba(0, 0, 0, 0.85);
+        }
+        .stat-sub-box {
+            background: rgba(6, 10, 20, 0.68);
             border: 1px solid rgba(255, 255, 255, 0.07);
-            box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.4);
-        }
-        .top-pick-card {
-            border: 1px solid rgba(251, 191, 36, 0.45);
-            box-shadow: 0 8px 28px -6px rgba(245, 158, 11, 0.15);
+            border-radius: 18px;
         }
     </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500 selection:text-slate-950">
 
-    <!-- Header Sticky iOS Style -->
-    <header class="glass-header border-b border-slate-800/80 sticky top-0 z-30">
-        <div class="max-w-5xl mx-auto px-4 pt-3 pb-3">
-            <div class="flex justify-between items-center mb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg shadow-emerald-500/20">
+    <header class="ios-header sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 pt-3.5 pb-3">
+            <div class="flex justify-between items-center mb-3.5">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 via-emerald-400 to-teal-300 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-emerald-500/25">
                         ⚡
                     </div>
                     <div>
-                        <h1 class="text-lg font-extrabold tracking-tight text-white leading-none">STAT<span class="text-emerald-400">PULSE</span></h1>
-                        <p class="text-[11px] text-slate-400 mt-0.5 font-medium">Modello Storico 3 Anni</p>
+                        <h1 class="text-[19px] font-extrabold tracking-tight text-white leading-none">STAT<span class="text-emerald-400">PULSE</span></h1>
+                        <p class="text-[11px] text-slate-400 mt-1 font-medium">AI Predictor • Storico 3 Anni</p>
                     </div>
                 </div>
                 <div class="text-right">
-                    <span id="match-counter" class="inline-block text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-full">
-                        -- partite
+                    <span id="match-counter" class="inline-flex items-center gap-1 text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full">
+                        -- gare
                     </span>
-                    <div id="last-update" class="text-[10px] text-slate-500 mt-1">Caricamento...</div>
+                    <div id="last-update" class="text-[10px] text-slate-500 mt-1 font-medium">Sincronizzazione...</div>
                 </div>
             </div>
 
-            <!-- Barra di Ricerca (font 16px evita auto-zoom su iPhone) -->
             <div class="relative">
                 <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 text-sm">🔍</span>
-                <input type="text" id="search-input" oninput="applyFilters()" placeholder="Cerca squadra (es. Inter, Lakers, Arsenal)..."
-                    class="w-full bg-slate-900/90 text-white placeholder-slate-500 text-[16px] sm:text-sm rounded-xl pl-10 pr-9 py-2.5 border border-slate-800 focus:outline-none focus:border-emerald-500/60 transition">
-                <button id="clear-search" onclick="clearSearch()" class="hidden absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-white text-sm">✕</button>
+                <input type="text" id="search-input" oninput="applyFilters()" placeholder="Cerca squadra (es. Inter, Palermo, Lakers)..."
+                    class="w-full bg-slate-900/95 text-white placeholder-slate-500 text-[16px] sm:text-sm rounded-2xl pl-10 pr-9 py-2.5 border border-white/10 focus:outline-none focus:border-emerald-400/70 shadow-inner transition">
+                <button id="clear-search" onclick="clearSearch()" class="hidden absolute inset-y-0 right-3.5 flex items-center text-slate-400 hover:text-white text-sm font-bold">✕</button>
             </div>
         </div>
 
-        <!-- Barra Filtri Orizzontali Scorrevoli -->
-        <div class="max-w-5xl mx-auto px-4 pb-2.5 space-y-2">
-            <!-- Riga 1: Campionati e Top Pick -->
+        <div class="max-w-5xl mx-auto px-4 pb-3 space-y-2.5">
             <div class="flex gap-2 overflow-x-auto no-scrollbar py-0.5" id="league-filters">
-                <button onclick="setLeague('ALL', this)" class="league-btn shrink-0 bg-emerald-500 text-slate-950 font-bold px-3.5 py-1.5 rounded-full text-xs transition">Tutti</button>
-                <button onclick="setLeague('TOP', this)" class="league-btn shrink-0 bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold px-3.5 py-1.5 rounded-full text-xs transition">🔥 Top Pick</button>
-                <button onclick="setLeague('Serie A', this)" class="league-btn shrink-0 bg-slate-800/90 text-slate-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">🇮🇹 Serie A</button>
-                <button onclick="setLeague('Premier League', this)" class="league-btn shrink-0 bg-slate-800/90 text-slate-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</button>
-                <button onclick="setLeague('Bundesliga', this)" class="league-btn shrink-0 bg-slate-800/90 text-slate-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">🇩🇪 Bundesliga</button>
-                <button onclick="setLeague('NBA', this)" class="league-btn shrink-0 bg-slate-800/90 text-slate-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">🏀 NBA</button>
-                <button onclick="setLeague('WNBA', this)" class="league-btn shrink-0 bg-slate-800/90 text-slate-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">🏀 WNBA</button>
+                <button onclick="setLeague('ALL', this)" class="league-btn shrink-0 bg-emerald-400 text-slate-950 font-extrabold px-4 py-1.5 rounded-full text-xs shadow-md shadow-emerald-500/20 transition">Tutti</button>
+                <button onclick="setLeague('TOP', this)" class="league-btn shrink-0 bg-amber-500/15 text-amber-300 border border-amber-400/35 font-bold px-4 py-1.5 rounded-full text-xs transition">🔥 Top Pick</button>
+                <button onclick="setLeague('Serie A', this)" class="league-btn shrink-0 bg-white/5 text-slate-300 border border-white/10 font-semibold px-4 py-1.5 rounded-full text-xs transition">🇮🇹 Serie A</button>
+                <button onclick="setLeague('Serie B', this)" class="league-btn shrink-0 bg-white/5 text-slate-300 border border-white/10 font-semibold px-4 py-1.5 rounded-full text-xs transition">🇮🇹 Serie B</button>
+                <button onclick="setLeague('Premier League', this)" class="league-btn shrink-0 bg-white/5 text-slate-300 border border-white/10 font-semibold px-4 py-1.5 rounded-full text-xs transition">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</button>
+                <button onclick="setLeague('Championship', this)" class="league-btn shrink-0 bg-white/5 text-slate-300 border border-white/10 font-semibold px-4 py-1.5 rounded-full text-xs transition">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Championship</button>
+                <button onclick="setLeague('Bundesliga', this)" class="league-btn shrink-0 bg-white/5 text-slate-300 border border-white/10 font-semibold px-4 py-1.5 rounded-full text-xs transition">🇩🇪 Bundesliga</button>
+                <button onclick="setLeague('2. Bundesliga', this)" class="league-btn shrink-0 bg-white/5 text-slate-300 border border-white/10 font-semibold px-4 py-1.5 rounded-full text-xs transition">🇩🇪 2. Bundesliga</button>
+                <button onclick="setLeague('NBA', this)" class="league-btn shrink-0 bg-white/5 text-slate-300 border border-white/10 font-semibold px-4 py-1.5 rounded-full text-xs transition">🏀 NBA</button>
+                <button onclick="setLeague('WNBA', this)" class="league-btn shrink-0 bg-white/5 text-slate-300 border border-white/10 font-semibold px-4 py-1.5 rounded-full text-xs transition">🏀 WNBA</button>
             </div>
 
-            <!-- Riga 2: Giorni della settimana (popolato via JS) -->
-            <div class="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="date-filters"></div>
+            <div class="flex gap-2 overflow-x-auto no-scrollbar py-0.5" id="date-filters"></div>
         </div>
     </header>
 
-    <!-- Contenuto Principale -->
-    <main class="max-w-5xl mx-auto px-4 mt-4">
-        <div id="matches-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <main class="max-w-5xl mx-auto px-4 mt-5">
+        <div id="matches-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </main>
-
     <script>
         let allMatches = [];
         let selectedLeague = 'ALL';
@@ -111,7 +122,7 @@
                 applyFilters();
             } catch (e) {
                 document.getElementById('matches-grid').innerHTML = `
-                    <div class="col-span-full text-center py-16 text-slate-400 bg-slate-900/50 rounded-2xl border border-slate-800">
+                    <div class="col-span-full text-center py-16 text-slate-400 ios-match-box p-6">
                         <p class="text-base font-bold text-white mb-1">Nessun dato disponibile</p>
                         <p class="text-xs">Avvia la GitHub Action per generare i pronostici.</p>
                     </div>`;
@@ -128,13 +139,13 @@
             tom.setDate(tom.getDate() + 1);
             const tomStr = String(tom.getDate()).padStart(2, '0') + '/' + String(tom.getMonth() + 1).padStart(2, '0');
 
-            let html = `<button onclick="setDate('ALL', this)" class="date-btn shrink-0 bg-slate-700 text-white font-bold px-3 py-1 rounded-lg text-[11px] transition">📅 Tutta la settimana</button>`;
+            let html = `<button onclick="setDate('ALL', this)" class="date-btn shrink-0 bg-white/15 text-white border border-white/20 font-bold px-3.5 py-1.5 rounded-xl text-[11px] transition">📅 Tutta la settimana</button>`;
 
             uniqueDates.forEach(d => {
                 let label = d;
-                if (d === todayStr) label = `Oggi (${d})`;
-                else if (d === tomStr) label = `Domani (${d})`;
-                html += `<button onclick="setDate('${d}', this)" class="date-btn shrink-0 bg-slate-900/90 text-slate-400 border border-slate-800 font-semibold px-3 py-1 rounded-lg text-[11px] transition">${label}</button>`;
+                if (d === todayStr) label = `Oggi • ${d}`;
+                else if (d === tomStr) label = `Domani • ${d}`;
+                html += `<button onclick="setDate('${d}', this)" class="date-btn shrink-0 bg-white/5 text-slate-400 border border-white/10 font-semibold px-3.5 py-1.5 rounded-xl text-[11px] transition">${label}</button>`;
             });
 
             container.innerHTML = html;
@@ -144,15 +155,15 @@
             selectedLeague = league;
             document.querySelectorAll('.league-btn').forEach(b => {
                 if (b.innerText.includes('Top Pick')) {
-                    b.className = 'league-btn shrink-0 bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold px-3.5 py-1.5 rounded-full text-xs transition';
+                    b.className = 'league-btn shrink-0 bg-amber-500/15 text-amber-300 border border-amber-400/35 font-bold px-4 py-1.5 rounded-full text-xs transition';
                 } else {
-                    b.className = 'league-btn shrink-0 bg-slate-800/90 text-slate-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition';
+                    b.className = 'league-btn shrink-0 bg-white/5 text-slate-300 border border-white/10 font-semibold px-4 py-1.5 rounded-full text-xs transition';
                 }
             });
             if (league === 'TOP') {
-                btn.className = 'league-btn shrink-0 bg-amber-400 text-slate-950 font-extrabold px-3.5 py-1.5 rounded-full text-xs shadow-md shadow-amber-500/20 transition';
+                btn.className = 'league-btn shrink-0 bg-amber-400 text-slate-950 font-extrabold px-4 py-1.5 rounded-full text-xs shadow-lg shadow-amber-500/25 transition';
             } else {
-                btn.className = 'league-btn shrink-0 bg-emerald-500 text-slate-950 font-bold px-3.5 py-1.5 rounded-full text-xs shadow-md shadow-emerald-500/20 transition';
+                btn.className = 'league-btn shrink-0 bg-emerald-400 text-slate-950 font-extrabold px-4 py-1.5 rounded-full text-xs shadow-lg shadow-emerald-500/25 transition';
             }
             applyFilters();
         }
@@ -160,9 +171,9 @@
         function setDate(dateStr, btn) {
             selectedDate = dateStr;
             document.querySelectorAll('.date-btn').forEach(b => {
-                b.className = 'date-btn shrink-0 bg-slate-900/90 text-slate-400 border border-slate-800 font-semibold px-3 py-1 rounded-lg text-[11px] transition';
+                b.className = 'date-btn shrink-0 bg-white/5 text-slate-400 border border-white/10 font-semibold px-3.5 py-1.5 rounded-xl text-[11px] transition';
             });
-            btn.className = 'date-btn shrink-0 bg-slate-700 text-white font-bold px-3 py-1 rounded-lg text-[11px] transition';
+            btn.className = 'date-btn shrink-0 bg-white/15 text-white border border-white/25 font-bold px-3.5 py-1.5 rounded-xl text-[11px] transition';
             applyFilters();
         }
 
@@ -182,7 +193,7 @@
                 return matchLeague && matchDate && matchQuery;
             });
 
-            document.getElementById('match-counter').innerText = `${filtered.length} ${filtered.length === 1 ? 'partita' : 'partite'}`;
+            document.getElementById('match-counter').innerText = `${filtered.length} ${filtered.length === 1 ? 'gara' : 'gare'}`;
             renderMatches(filtered);
         }
 
@@ -190,9 +201,9 @@
             const grid = document.getElementById('matches-grid');
             if (matches.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full text-center py-12 text-slate-400 bg-slate-900/40 rounded-2xl border border-slate-800/80">
-                        <p class="text-sm font-semibold text-slate-300">Nessuna partita trovata con questi filtri</p>
-                        <p class="text-xs mt-1">Prova a cambiare giorno o campionato.</p>
+                    <div class="col-span-full text-center py-12 text-slate-400 ios-match-box p-6">
+                        <p class="text-sm font-bold text-slate-200">Nessuna partita trovata</p>
+                        <p class="text-xs mt-1 text-slate-400">Prova a cambiare giorno o campionato.</p>
                     </div>`;
                 return;
             }
@@ -200,67 +211,74 @@
             grid.innerHTML = matches.map(m => {
                 const isBasket = m.sport === 'Basket';
                 const top = isTopPick(m);
-                const badgeColor = isBasket
-                    ? 'bg-orange-500/15 text-orange-400 border-orange-500/30'
-                    : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+                const leagueStyle = isBasket
+                    ? 'bg-orange-500/15 text-orange-300 border-orange-400/30'
+                    : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30';
+                const sportIcon = isBasket ? '🏀' : '⚽';
 
                 return `
-                <div class="match-card ${top ? 'top-pick-card' : ''} rounded-2xl p-4 flex flex-col justify-between transition active:scale-[0.99]">
+                <article class="ios-match-box ${top ? 'ios-top-pick' : ''} p-5 flex flex-col justify-between">
                     <div>
-                        <!-- Top Row: Lega, Top Badge e Orario -->
-                        <div class="flex justify-between items-center gap-2 mb-3">
+                        <div class="flex justify-between items-center gap-2 mb-4">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${badgeColor}">${m.league}</span>
-                                ${top ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/40">🔥 TOP</span>` : ''}
+                                <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border ${leagueStyle}">
+                                    ${sportIcon} ${m.league}
+                                </span>
+                                ${top ? `<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 shadow-sm">🔥 TOP</span>` : ''}
                             </div>
-                            <span class="text-[11px] text-slate-400 font-semibold">🕒 ${m.time}</span>
+                            <span class="text-[11px] text-slate-300 font-semibold bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
+                                🕒 ${m.time}
+                            </span>
                         </div>
 
-                        <!-- Squadre e Risultato Esatto Atteso -->
-                        <div class="flex items-center justify-between gap-2 my-3">
-                            <div class="w-[38%] font-bold text-[15px] text-white leading-tight">${m.home}</div>
-                            <div class="w-[24%] text-center">
-                                <div class="bg-slate-950/90 border border-slate-700/80 px-2 py-1.5 rounded-xl font-extrabold text-emerald-400 text-base tracking-tight shadow-inner">
+                        <div class="flex items-center justify-between gap-2.5 my-3">
+                            <div class="w-[36%] font-extrabold text-[15px] text-white leading-snug tracking-tight">
+                                ${m.home}
+                            </div>
+                            <div class="w-[28%] flex flex-col items-center">
+                                <div class="scoreboard-pill w-full py-2 px-1 rounded-2xl text-center font-black text-emerald-400 text-[17px] tracking-tight">
                                     ${m.predicted_score}
                                 </div>
+                                <span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold mt-1">Previsto</span>
                             </div>
-                            <div class="w-[38%] font-bold text-[15px] text-white text-right leading-tight">${m.away}</div>
+                            <div class="w-[36%] font-extrabold text-[15px] text-white text-right leading-snug tracking-tight">
+                                ${m.away}
+                            </div>
                         </div>
 
-                        <div class="text-center text-[11px] text-slate-400 font-medium mb-3">${m.expected_goals}</div>
+                        <div class="text-center text-[11px] text-slate-400 font-semibold mb-4">
+                            ${m.expected_goals}
+                        </div>
 
-                        <!-- Barra Probabilità -->
-                        <div class="mb-3.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/60">
-                            <div class="flex justify-between text-[11px] font-bold mb-1.5">
-                                <span class="text-emerald-400">1: ${m.probs['1']}%</span>
-                                ${!isBasket ? `<span class="text-slate-400">X: ${m.probs['X']}%</span>` : ''}
-                                <span class="text-sky-400">2: ${m.probs['2']}%</span>
+                        <div class="stat-sub-box p-3 mb-3.5">
+                            <div class="flex justify-between text-[11px] font-extrabold mb-2">
+                                <span class="text-emerald-400">1 • ${m.probs['1']}%</span>
+                                ${!isBasket ? `<span class="text-slate-400">X • ${m.probs['X']}%</span>` : ''}
+                                <span class="text-sky-400">2 • ${m.probs['2']}%</span>
                             </div>
-                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden flex gap-0.5">
-                                <div style="width: ${m.probs['1']}%" class="bg-emerald-500 rounded-l-full"></div>
-                                ${!isBasket ? `<div style="width: ${m.probs['X']}%" class="bg-slate-500"></div>` : ''}
-                                <div style="width: ${m.probs['2']}%" class="bg-sky-500 rounded-r-full"></div>
+                            <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden flex p-0.5 gap-0.5">
+                                <div style="width: ${m.probs['1']}%" class="bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full"></div>
+                                ${!isBasket ? `<div style="width: ${m.probs['X']}%" class="bg-slate-500 rounded-full"></div>` : ''}
+                                <div style="width: ${m.probs['2']}%" class="bg-gradient-to-r from-sky-400 to-blue-500 rounded-full"></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Statistiche Corner / Cartellini / Basket -->
-                    <div class="grid grid-cols-2 gap-2 text-[11px]">
-                        <div class="bg-slate-950/60 px-2.5 py-2 rounded-xl border border-slate-800/50">
-                            <div class="text-slate-400 text-[10px] mb-0.5">${isBasket ? '🏀 Medie Punti' : '🚩 Corner Attesi'}</div>
+                    <div class="grid grid-cols-2 gap-2.5 text-[11px]">
+                        <div class="stat-sub-box px-3 py-2.5">
+                            <div class="text-slate-400 text-[10px] font-semibold mb-0.5">
+                                ${isBasket ? '🏀 Medie Punti' : '🚩 Corner Attesi'}
+                            </div>
                             <div class="font-bold text-slate-200 truncate">${m.corners}</div>
                         </div>
-                        <div class="bg-slate-950/60 px-2.5 py-2 rounded-xl border border-slate-800/50">
-                            <div class="text-slate-400 text-[10px] mb-0.5">${isBasket ? '📊 Linea Spread' : '🟨 Cartellini'}</div>
-                            <div class="font-bold text-slate-200 truncate">${m.cards}</div>
-                        </div>
-                    </div>
-                </div>`;
-            }).join('');
-        }
+                        <div class="stat-sub-box px-3 py-2.5">
+                            <div class="text-slate-400 text-[10px] font-semibold mb-0.5">
+${isBasket ? '📊 Linea Spread' : '🟨 Cartellini'}
 
-        loadData();
-    </script>
-</body>
-</html>
+${m.cards}
 
+
+`;
+}).join('');
+}
+loadData();

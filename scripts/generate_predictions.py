@@ -10,11 +10,15 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
 FOOTBALL_LEAGUES = {
     "ita.1": {"name": "Serie A", "code": "I1"},
+    "ita.2": {"name": "Serie B", "code": "I2"},
     "eng.1": {"name": "Premier League", "code": "E0"},
-    "ger.1": {"name": "Bundesliga", "code": "D1"}
+    "eng.2": {"name": "Championship", "code": "E1"},
+    "ger.1": {"name": "Bundesliga", "code": "D1"},
+    "ger.2": {"name": "2. Bundesliga", "code": "D2"}
 }
 
 TEAM_MAPPING = {
+    # Italia (Serie A & Serie B)
     "AC Milan": "Milan", "Internazionale": "Inter", "Inter Milan": "Inter",
     "AS Roma": "Roma", "Lazio": "Lazio", "Juventus": "Juventus",
     "Napoli": "Napoli", "Atalanta": "Atalanta", "Fiorentina": "Fiorentina",
@@ -23,6 +27,13 @@ TEAM_MAPPING = {
     "Empoli": "Empoli", "Lecce": "Lecce", "Parma": "Parma",
     "Como": "Como", "Venezia": "Venezia", "Monza": "Monza",
     "Cremonese": "Cremonese", "Pisa": "Pisa", "Sassuolo": "Sassuolo",
+    "Palermo": "Palermo", "Sampdoria": "Sampdoria", "Bari": "Bari",
+    "Spezia": "Spezia", "Catanzaro": "Catanzaro", "Modena": "Modena",
+    "Reggiana": "Reggiana", "Brescia": "Brescia", "Cosenza": "Cosenza",
+    "Sudtirol": "Sudtirol", "FC Südtirol": "Sudtirol", "Salernitana": "Salernitana",
+    "Frosinone": "Frosinone", "Cesena": "Cesena", "Mantova": "Mantova",
+    "Juve Stabia": "Juve Stabia", "Carrarese": "Carrarese", "Cittadella": "Cittadella",
+    # Inghilterra (Premier & Championship)
     "Manchester United": "Man United", "Manchester City": "Man City",
     "Newcastle United": "Newcastle", "Tottenham Hotspur": "Tottenham",
     "Arsenal": "Arsenal", "Liverpool": "Liverpool", "Chelsea": "Chelsea",
@@ -34,6 +45,17 @@ TEAM_MAPPING = {
     "Leicester City": "Leicester", "Southampton": "Southampton",
     "Ipswich Town": "Ipswich", "Leeds United": "Leeds",
     "Burnley": "Burnley", "Sunderland": "Sunderland",
+    "Sheffield United": "Sheffield United", "Sheffield Wednesday": "Sheffield Weds",
+    "West Bromwich Albion": "West Brom", "Middlesbrough": "Middlesbrough",
+    "Norwich City": "Norwich", "Coventry City": "Coventry",
+    "Hull City": "Hull", "Stoke City": "Stoke", "Watford": "Watford",
+    "Bristol City": "Bristol City", "Preston North End": "Preston",
+    "Cardiff City": "Cardiff", "Swansea City": "Swansea",
+    "Blackburn Rovers": "Blackburn", "Millwall": "Millwall",
+    "Queens Park Rangers": "QPR", "Plymouth Argyle": "Plymouth",
+    "Luton Town": "Luton", "Derby County": "Derby",
+    "Portsmouth": "Portsmouth", "Oxford United": "Oxford",
+    # Germania (Bundesliga & 2. Bundesliga)
     "Bayern Munich": "Bayern Munich", "Borussia Dortmund": "Dortmund",
     "RB Leipzig": "RB Leipzig", "Bayer Leverkusen": "Leverkusen",
     "Eintracht Frankfurt": "Ein Frankfurt", "VfB Stuttgart": "Stuttgart",
@@ -43,7 +65,16 @@ TEAM_MAPPING = {
     "Werder Bremen": "Werder Bremen", "1. FC Union Berlin": "Union Berlin",
     "VfL Bochum": "Bochum", "FC St. Pauli": "St Pauli",
     "Holstein Kiel": "Holstein Kiel", "1. FC Heidenheim": "Heidenheim",
-    "1. FC Cologne": "FC Koln", "Hamburg SV": "Hamburg"
+    "1. FC Cologne": "FC Koln", "FC Cologne": "FC Koln",
+    "Hamburg SV": "Hamburg", "Hamburger SV": "Hamburg",
+    "Hertha Berlin": "Hertha", "FC Schalke 04": "Schalke 04",
+    "Fortuna Düsseldorf": "Fortuna Dusseldorf", "Hannover 96": "Hannover",
+    "Karlsruher SC": "Karlsruhe", "SC Paderborn 07": "Paderborn",
+    "1. FC Nürnberg": "Nurnberg", "1. FC Kaiserslautern": "Kaiserslautern",
+    "1. FC Magdeburg": "Magdeburg", "SpVgg Greuther Fürth": "Greuther Furth",
+    "SV Elversberg": "Elversberg", "SV Darmstadt 98": "Darmstadt",
+    "Eintracht Braunschweig": "Braunschweig", "SSV Ulm 1846": "Ulm",
+    "Preussen Münster": "Preussen Munster", "Jahn Regensburg": "Regensburg"
 }
 
 def normalize_team(name):
@@ -107,7 +138,7 @@ def get_football_predictions(now_dt):
                 match_dt = datetime.strptime(ev["date"][:16], "%Y-%m-%dT%H:%M")
 
                 if home not in df['HomeTeam'].values or away not in df['AwayTeam'].values:
-                    print(f"Squadra da mappare: {raw_home} ({home}) vs {raw_away} ({away})")
+                    print(f"Squadra da mappare ({info['name']}): {raw_home} ({home}) vs {raw_away} ({away})")
                     continue
 
                 h_games = df[df['HomeTeam'] == home]
@@ -124,7 +155,7 @@ def get_football_predictions(now_dt):
                 p1, px, p2 = 0, 0, 0
                 for g1 in range(8):
                     for g2 in range(8):
-                        p = poisson.pmf(g1, exp_hg) * poisson.pmf(g2, exp_ag)
+                        p = poisson.pmf(g1, exp_hg) * poisson.pmf(j if False else g2, exp_ag)
                         if g1 > g2: p1 += p
                         elif g1 == g2: px += p
                         else: p2 += p
