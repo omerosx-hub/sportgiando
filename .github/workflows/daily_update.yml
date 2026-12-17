@@ -1,1 +1,37 @@
+name: Aggiornamento Giornaliero Pronostici
 
+on:
+  schedule:
+    - cron: '0 6 * * *' # Gira ogni giorno alle 06:00 UTC (07:00/08:00 Italia)
+  workflow_dispatch:     # Permette di avviarlo manualmente con un clic su GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  update-predictions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installa dipendenze
+        run: pip install -r requirements.txt
+
+      - name: Esegui calcolo pronostici
+        env:
+          API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
+        run: python scripts/generate_predictions.py
+
+      - name: Salva e fai commit del file JSON
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data/pronostici.json
+          git commit -m "Aggiornamento pronostici giornalieri" || exit 0
+          git push
