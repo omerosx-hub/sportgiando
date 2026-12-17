@@ -119,13 +119,13 @@ def get_basketball_predictions(now_dt):
         ("NBA", "nba"),
         ("WNBA", "wnba")
     ]
-    base_url = "https://" + "https://espn.com"
+    domain = "https://espn.com"
+    base_url = f"https://{domain}/apis/site/v2/sports/basketball"
 
     for league_name, slug in leagues:
-        # 1. Scarica le medie punti reali delle squadre
         team_stats = {}
         try:
-            standings_url = f"{base_url}/{slug}/standings"
+            standings_url = f"https://{domain}/apis/v2/sports/basketball/{slug}/standings"
             st_data = requests.get(standings_url, timeout=10).json()
             for child in st_data.get("children", []):
                 for entry in child.get("standings", {}).get("entries", []):
@@ -137,7 +137,6 @@ def get_basketball_predictions(now_dt):
         except Exception as e:
             print(f"Info standings {league_name}: {e}")
 
-        # 2. Scarica le partite dei prossimi 7 giorni
         for i in range(8):
             day_dt = now_dt + timedelta(days=i)
             date_param = day_dt.strftime("%Y%m%d")
@@ -163,7 +162,6 @@ def get_basketball_predictions(now_dt):
                 h_st = team_stats.get(home_name, {"ppg": default_pts, "oppg": default_pts})
                 a_st = team_stats.get(away_name, {"ppg": default_pts, "oppg": default_pts})
 
-                # Fattore campo +2.5 punti in casa
                 exp_home = (h_st["ppg"] + a_st["oppg"]) / 2 + 1.5
                 exp_away = (a_st["ppg"] + h_st["oppg"]) / 2 - 1.5
                 diff = exp_home - exp_away
@@ -206,5 +204,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
