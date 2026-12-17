@@ -53,8 +53,9 @@ def load_historical_football(code):
     seasons = ["2627", "2526", "2425"]
     weights = [0.50, 0.30, 0.20]
     dfs = []
+    domain = "https://" + "www.football-data.co.uk" + "/mmz4281"
     for idx, s in enumerate(seasons):
-        url = f"https://football-data.co.uk{s}/{code}.csv"
+        url = f"{domain}/{s}/{code}.csv"
         try:
             df = pd.read_csv(url, encoding='latin1')
             cols = ['HomeTeam', 'AwayTeam', 'FTHG', 'FTAG', 'HC', 'AC', 'HY', 'AY', 'HR', 'AR']
@@ -73,7 +74,7 @@ def get_football_predictions(start_date, end_date):
         return results
 
     headers = {"x-apisports-key": API_KEY}
-    host = "https://api-sports.io"
+    host = "https://" + "v3.football.api-sports.io"
 
     for league_id, info in FOOTBALL_LEAGUES.items():
         df = load_historical_football(info["code"])
@@ -87,6 +88,7 @@ def get_football_predictions(start_date, end_date):
         try:
             resp = requests.get(url, headers=headers).json()
             fixtures = resp.get("response", [])
+            print(f"Calcio {info['name']}: trovate {len(fixtures)} partite API")
         except Exception as e:
             print(f"Errore API Calcio {info['name']}: {e}")
             continue
@@ -100,7 +102,7 @@ def get_football_predictions(start_date, end_date):
             match_date = f"{raw_dt[8:10]}/{raw_dt[5:7]} {raw_dt[11:16]}"
 
             if home not in df['HomeTeam'].values or away not in df['AwayTeam'].values:
-                print(f"Squadra non trovata nello storico: {home} vs {away}")
+                print(f"Squadra mancante nel CSV: {home} vs {away}")
                 continue
 
             h_games = df[df['HomeTeam'] == home]
@@ -151,8 +153,8 @@ def get_basketball_predictions(dates_list):
         return results
 
     headers = {"x-apisports-key": API_KEY}
-    host = "https://api-sports.io"
-    team_cache = {}  # Cache per non sprecare chiamate API sulle stesse squadre nella settimana
+    host = "https://" + "v1.basketball.api-sports.io"
+    team_cache = {}
 
     for league_id, info in BASKETBALL_LEAGUES.items():
         current_season = info["seasons"][0]
@@ -174,7 +176,6 @@ def get_basketball_predictions(dates_list):
                 raw_dt = g["date"]
                 match_date = f"{d_str[8:10]}/{d_str[5:7]} {g['time']}"
 
-                # Recupero statistiche con cache
                 for t_id in [home_id, away_id]:
                     if (league_id, t_id) not in team_cache:
                         stats_seasons = {}
@@ -215,7 +216,7 @@ def get_basketball_predictions(dates_list):
 
                 results.append({
                     "sport": "Basket",
-					"league": info["name"],
+"league": info["name"],
 "sort_key": raw_dt,
 "time": match_date,
 "home": home_name,
@@ -246,4 +247,3 @@ json.dump(output, f, indent=4, ensure_ascii=False)
 print(f"Completato! Trovate e ordinate {len(all_predictions)} partite nei prossimi 7 giorni.")
 if name == "main":
 main()
-					
