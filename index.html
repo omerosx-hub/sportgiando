@@ -196,7 +196,6 @@
             document.getElementById('match-counter').innerText = `${filtered.length} ${filtered.length === 1 ? 'gara' : 'gare'}`;
             renderMatches(filtered);
         }
-
         function renderMatches(matches) {
             const grid = document.getElementById('matches-grid');
             if (matches.length === 0) {
@@ -273,12 +272,16 @@
                         </div>
                         <div class="stat-sub-box px-3 py-2.5">
                             <div class="text-slate-400 text-[10px] font-semibold mb-0.5">
-${isBasket ? '📊 Linea Spread' : '🟨 Cartellini'}
+                                ${isBasket ? '📊 Linea Spread' : '🟨 Cartellini'}
+                            </div>
+                            <div class="font-bold text-slate-200 truncate">${m.cards}</div>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
 
-${m.cards}
-
-
-`;
-}).join('');
-}
-loadData();
+        loadData();
+    </script>
+</body>
+</html>

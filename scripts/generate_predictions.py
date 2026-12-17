@@ -74,7 +74,15 @@ TEAM_MAPPING = {
     "1. FC Magdeburg": "Magdeburg", "SpVgg Greuther Fürth": "Greuther Furth",
     "SV Elversberg": "Elversberg", "SV Darmstadt 98": "Darmstadt",
     "Eintracht Braunschweig": "Braunschweig", "SSV Ulm 1846": "Ulm",
-    "Preussen Münster": "Preussen Munster", "Jahn Regensburg": "Regensburg"
+    "Preussen Münster": "Preussen Munster", "Jahn Regensburg": "Regensburg",
+    "US Avellino": "Avellino",
+    "Birmingham City": "Birmingham",
+    "Charlton Athletic": "Charlton",
+    "St. Pauli": "St Pauli",
+    "1. FC Heidenheim 1846": "Heidenheim",
+    "TSV Eintracht Braunschweig": "Braunschweig",
+    "Dynamo Dresden": "Dresden",
+    "Arminia Bielefeld": "Bielefeld"	
 }
 
 def normalize_team(name):
