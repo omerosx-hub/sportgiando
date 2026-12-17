@@ -1,110 +1,12 @@
-import json
-import os
-from datetime import datetime, timedelta
-import numpy as np
-import pandas as pd
-import requests
-from scipy.stats import poisson
-
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-
-FOOTBALL_LEAGUES = {
-    "ita.1": {"name": "Serie A", "code": "I1"},
-    "ita.2": {"name": "Serie B", "code": "I2"},
-    "eng.1": {"name": "Premier League", "code": "E0"},
-    "eng.2": {"name": "Championship", "code": "E1"},
-    "ger.1": {"name": "Bundesliga", "code": "D1"},
-    "ger.2": {"name": "2. Bundesliga", "code": "D2"}
-}
-
-TEAM_MAPPING = {
-    # Italia (Serie A & Serie B)
-    "AC Milan": "Milan", "Internazionale": "Inter", "Inter Milan": "Inter",
-    "AS Roma": "Roma", "Lazio": "Lazio", "Juventus": "Juventus",
-    "Napoli": "Napoli", "Atalanta": "Atalanta", "Fiorentina": "Fiorentina",
-    "Bologna": "Bologna", "Torino": "Torino", "Udinese": "Udinese",
-    "Genoa": "Genoa", "Cagliari": "Cagliari", "Hellas Verona": "Verona",
-    "Empoli": "Empoli", "Lecce": "Lecce", "Parma": "Parma",
-    "Como": "Como", "Venezia": "Venezia", "Monza": "Monza",
-    "Cremonese": "Cremonese", "Pisa": "Pisa", "Sassuolo": "Sassuolo",
-    "Palermo": "Palermo", "Sampdoria": "Sampdoria", "Bari": "Bari",
-    "Spezia": "Spezia", "Catanzaro": "Catanzaro", "Modena": "Modena",
-    "Reggiana": "Reggiana", "Brescia": "Brescia", "Cosenza": "Cosenza",
-    "Sudtirol": "Sudtirol", "FC Südtirol": "Sudtirol", "Salernitana": "Salernitana",
-    "Frosinone": "Frosinone", "Cesena": "Cesena", "Mantova": "Mantova",
-    "Juve Stabia": "Juve Stabia", "Carrarese": "Carrarese", "Cittadella": "Cittadella",
-    # Inghilterra (Premier & Championship)
-    "Manchester United": "Man United", "Manchester City": "Man City",
-    "Newcastle United": "Newcastle", "Tottenham Hotspur": "Tottenham",
-    "Arsenal": "Arsenal", "Liverpool": "Liverpool", "Chelsea": "Chelsea",
-    "Aston Villa": "Aston Villa", "West Ham United": "West Ham",
-    "Brighton & Hove Albion": "Brighton", "Wolverhampton Wanderers": "Wolves",
-    "Crystal Palace": "Crystal Palace", "Fulham": "Fulham",
-    "Brentford": "Brentford", "Everton": "Everton",
-    "Nottingham Forest": "Nott'm Forest", "AFC Bournemouth": "Bournemouth",
-    "Leicester City": "Leicester", "Southampton": "Southampton",
-    "Ipswich Town": "Ipswich", "Leeds United": "Leeds",
-    "Burnley": "Burnley", "Sunderland": "Sunderland",
-    "Sheffield United": "Sheffield United", "Sheffield Wednesday": "Sheffield Weds",
-    "West Bromwich Albion": "West Brom", "Middlesbrough": "Middlesbrough",
-    "Norwich City": "Norwich", "Coventry City": "Coventry",
-    "Hull City": "Hull", "Stoke City": "Stoke", "Watford": "Watford",
-    "Bristol City": "Bristol City", "Preston North End": "Preston",
-    "Cardiff City": "Cardiff", "Swansea City": "Swansea",
-    "Blackburn Rovers": "Blackburn", "Millwall": "Millwall",
-    "Queens Park Rangers": "QPR", "Plymouth Argyle": "Plymouth",
-    "Luton Town": "Luton", "Derby County": "Derby",
-    "Portsmouth": "Portsmouth", "Oxford United": "Oxford",
-    # Germania (Bundesliga & 2. Bundesliga)
-    "Bayern Munich": "Bayern Munich", "Borussia Dortmund": "Dortmund",
-    "RB Leipzig": "RB Leipzig", "Bayer Leverkusen": "Leverkusen",
-    "Eintracht Frankfurt": "Ein Frankfurt", "VfB Stuttgart": "Stuttgart",
-    "Borussia Mönchengladbach": "M'gladbach", "VfL Wolfsburg": "Wolfsburg",
-    "SC Freiburg": "Freiburg", "TSG Hoffenheim": "Hoffenheim",
-    "Mainz": "Mainz", "FC Augsburg": "Augsburg",
-    "Werder Bremen": "Werder Bremen", "1. FC Union Berlin": "Union Berlin",
-    "VfL Bochum": "Bochum", "FC St. Pauli": "St Pauli",
-    "Holstein Kiel": "Holstein Kiel", "1. FC Heidenheim": "Heidenheim",
-    "1. FC Cologne": "FC Koln", "FC Cologne": "FC Koln",
-    "Hamburg SV": "Hamburg", "Hamburger SV": "Hamburg",
-    "Hertha Berlin": "Hertha", "FC Schalke 04": "Schalke 04",
-    "Fortuna Düsseldorf": "Fortuna Dusseldorf", "Hannover 96": "Hannover",
-    "Karlsruher SC": "Karlsruhe", "SC Paderborn 07": "Paderborn",
-    "1. FC Nürnberg": "Nurnberg", "1. FC Kaiserslautern": "Kaiserslautern",
-    "1. FC Magdeburg": "Magdeburg", "SpVgg Greuther Fürth": "Greuther Furth",
-    "SV Elversberg": "Elversberg", "SV Darmstadt 98": "Darmstadt",
-    "Eintracht Braunschweig": "Braunschweig", "SSV Ulm 1846": "Ulm",
-    "Preussen Münster": "Preussen Munster", "Jahn Regensburg": "Regensburg",
-    "US Avellino": "Avellino",
-    "Birmingham City": "Birmingham",
-    "Charlton Athletic": "Charlton",
-    "St. Pauli": "St Pauli",
-    "1. FC Heidenheim 1846": "Heidenheim",
-    "TSV Eintracht Braunschweig": "Braunschweig",
-    "Dynamo Dresden": "Dresden",
-    "Arminia Bielefeld": "Bielefeld"	
-}
-
-def normalize_team(name):
-    return TEAM_MAPPING.get(name, name)
-
-def load_historical_football(code):
-    seasons = ["2627", "2526", "2425"]
-    weights = [0.50, 0.30, 0.20]
-    dfs = []
-    host = ".".join(["www", "football-data", "co", "uk"])
-    for idx, s in enumerate(seasons):
-        url = f"https://{host}/mmz4281/{s}/{code}.csv"
-        try:
-            df = pd.read_csv(url, encoding='latin1')
-            cols = ['HomeTeam', 'AwayTeam', 'FTHG', 'FTAG', 'HC', 'AC', 'HY', 'AY', 'HR', 'AR']
-            df = df[[c for c in cols if c in df.columns]].dropna()
-            if not df.empty:
-                df['Weight'] = weights[idx]
-                dfs.append(df)
-        except Exception as e:
-            print(f"CSV storico non disponibile {code} {s}: {e}")
-    return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
+def apply_recent_form_boost(games_df):
+    w = games_df['Weight'].copy().values
+    # Diamo peso extra (0.75) alle ultime 5 partite della stagione corrente
+    current_mask = (games_df['SeasonIdx'] == 0).values
+    current_indices = np.where(current_mask)[0]
+    if len(current_indices) > 0:
+        last_5 = current_indices[-5:]
+        w[last_5] = 0.75
+    return w
 
 def get_football_predictions(now_dt):
     results = []
@@ -146,35 +48,38 @@ def get_football_predictions(now_dt):
                 match_dt = datetime.strptime(ev["date"][:16], "%Y-%m-%dT%H:%M")
 
                 if home not in df['HomeTeam'].values or away not in df['AwayTeam'].values:
-                    print(f"Squadra da mappare ({info['name']}): {raw_home} ({home}) vs {raw_away} ({away})")
                     continue
 
                 h_games = df[df['HomeTeam'] == home]
                 a_games = df[df['AwayTeam'] == away]
+                h_w = apply_recent_form_boost(h_games)
+                a_w = apply_recent_form_boost(a_games)
 
-                h_att = np.average(h_games['FTHG'], weights=h_games['Weight']) / avg_hg
-                h_def = np.average(h_games['FTAG'], weights=h_games['Weight']) / avg_ag
-                a_att = np.average(a_games['FTAG'], weights=a_games['Weight']) / avg_ag
-                a_def = np.average(a_games['FTHG'], weights=a_games['Weight']) / avg_hg
+                h_att = np.average(h_games['FTHG'], weights=h_w) / avg_hg
+                h_def = np.average(h_games['FTAG'], weights=h_w) / avg_ag
+                a_att = np.average(a_games['FTAG'], weights=a_w) / avg_ag
+                a_def = np.average(a_games['FTHG'], weights=a_w) / avg_hg
 
                 exp_hg = h_att * a_def * avg_hg
                 exp_ag = a_att * h_def * avg_ag
 
-                p1, px, p2 = 0, 0, 0
+                p1, px, p2, p_over25, p_btts = 0, 0, 0, 0, 0
                 for g1 in range(8):
                     for g2 in range(8):
-                        p = poisson.pmf(g1, exp_hg) * poisson.pmf(j if False else g2, exp_ag)
+                        p = poisson.pmf(g1, exp_hg) * poisson.pmf(g2, exp_ag)
                         if g1 > g2: p1 += p
                         elif g1 == g2: px += p
                         else: p2 += p
+                        if (g1 + g2) > 2.5: p_over25 += p
+                        if g1 > 0 and g2 > 0: p_btts += p
 
-                exp_corners = (np.average(h_games['HC'] + h_games['AC'], weights=h_games['Weight']) +
-                               np.average(a_games['HC'] + a_games['AC'], weights=a_games['Weight'])) / 2
+                exp_corners = (np.average(h_games['HC'] + h_games['AC'], weights=h_w) +
+                               np.average(a_games['HC'] + a_games['AC'], weights=a_w)) / 2
 
                 h_cards = h_games['HY'] + h_games['AY'] + (h_games['HR'] + h_games['AR']) * 2
                 a_cards = a_games['HY'] + a_games['AY'] + (a_games['HR'] + a_games['AR']) * 2
-                exp_cards = (np.average(h_cards, weights=h_games['Weight']) +
-                             np.average(a_cards, weights=a_games['Weight'])) / 2
+                exp_cards = (np.average(h_cards, weights=h_w) +
+                             np.average(a_cards, weights=a_w)) / 2
 
                 results.append({
                     "sport": "Calcio",
@@ -186,38 +91,55 @@ def get_football_predictions(now_dt):
                     "predicted_score": f"{round(exp_hg)} - {round(exp_ag)}",
                     "expected_goals": f"xG Attesi: {exp_hg:.2f} - {exp_ag:.2f}",
                     "probs": {"1": round(p1 * 100), "X": round(px * 100), "2": round(p2 * 100)},
+                    "over25": f"{round(p_over25 * 100)}% ({'Over 2.5' if p_over25 >= 0.5 else 'Under 2.5'})",
+                    "btts": f"{round(p_btts * 100)}% ({'Gol' if p_btts >= 0.5 else 'NoGol'})",
                     "corners": f"{exp_corners:.1f} ({'Over 9.5' if exp_corners > 9.5 else 'Under 9.5'})",
                     "cards": f"{exp_cards:.1f} ({'Over 4.5' if exp_cards > 4.5 else 'Under 4.5'})"
                 })
                 league_count += 1
-        print(f"Calcio {info['name']}: elaborate {league_count} partite nei prossimi 7 giorni")
+        print(f"Calcio {info['name']}: elaborate {league_count} partite")
     return results
+def load_3yr_basketball_stats(api_host, slug, default_pts):
+    seasons = [2027, 2026, 2025] if slug == "nba" else [2026, 2025, 2024]
+    weights = [0.50, 0.30, 0.20]
+    raw_stats = {}
+
+    for idx, yr in enumerate(seasons):
+        url = f"https://{api_host}/apis/v2/sports/basketball/{slug}/standings?season={yr}"
+        try:
+            st_data = requests.get(url, headers=HEADERS, timeout=10).json()
+            for child in st_data.get("children", []):
+                for entry in child.get("standings", {}).get("entries", []):
+                    t_name = entry["team"]["displayName"]
+                    s_map = {s["name"]: float(s["value"]) for s in entry.get("stats", []) if "value" in s}
+                    if "avgPointsFor" in s_map and "avgPointsAgainst" in s_map:
+                        raw_stats.setdefault(t_name, []).append((s_map["avgPointsFor"], s_map["avgPointsAgainst"], weights[idx]))
+        except:
+            continue
+
+    weighted_stats = {}
+    for t_name, records in raw_stats.items():
+        ppgs = [r[0] for r in records]
+        oppgs = [r[1] for r in records]
+        ws = [r[2] for r in records]
+        weighted_stats[t_name] = {
+            "ppg": np.average(ppgs, weights=ws),
+            "oppg": np.average(oppgs, weights=ws)
+        }
+    return weighted_stats
+
 def get_basketball_predictions(now_dt):
     results = []
-    leagues = [
-        ("NBA", "nba"),
-        ("WNBA", "wnba")
-    ]
+    leagues = [("NBA", "nba"), ("WNBA", "wnba")]
     api_host = ".".join(["site", "api", "espn", "com"])
     base_url = f"https://{api_host}/apis/site/v2/sports/basketball"
     seen_ids = set()
 
     for league_name, slug in leagues:
-        team_stats = {}
-        try:
-            standings_url = f"https://{api_host}/apis/v2/sports/basketball/{slug}/standings"
-            st_data = requests.get(standings_url, headers=HEADERS, timeout=10).json()
-            for child in st_data.get("children", []):
-                for entry in child.get("standings", {}).get("entries", []):
-                    t_name = entry["team"]["displayName"]
-                    stats_map = {s["name"]: float(s["value"]) for s in entry.get("stats", []) if "value" in s}
-                    ppg = stats_map.get("avgPointsFor", 112.0 if slug == "nba" else 82.0)
-                    oppg = stats_map.get("avgPointsAgainst", 112.0 if slug == "nba" else 82.0)
-                    team_stats[t_name] = {"ppg": ppg, "oppg": oppg}
-        except Exception as e:
-            print(f"Info standings {league_name}: {e}")
-
+        default_pts = 113.0 if slug == "nba" else 82.0
+        team_stats = load_3yr_basketball_stats(api_host, slug, default_pts)
         league_count = 0
+
         for i in range(8):
             day_str = (now_dt + timedelta(days=i)).strftime("%Y%m%d")
             sb_url = f"{base_url}/{slug}/scoreboard?dates={day_str}"
@@ -240,13 +162,13 @@ def get_basketball_predictions(now_dt):
                 away_name = away_c["team"]["displayName"]
                 match_dt = datetime.strptime(ev["date"][:16], "%Y-%m-%dT%H:%M")
 
-                default_pts = 113.0 if slug == "nba" else 82.0
                 h_st = team_stats.get(home_name, {"ppg": default_pts, "oppg": default_pts})
                 a_st = team_stats.get(away_name, {"ppg": default_pts, "oppg": default_pts})
 
                 exp_home = (h_st["ppg"] + a_st["oppg"]) / 2 + 1.5
                 exp_away = (a_st["ppg"] + h_st["oppg"]) / 2 - 1.5
                 diff = exp_home - exp_away
+                tot_pts = exp_home + exp_away
 
                 prob_1 = round(100 / (1 + np.exp(-0.15 * diff)))
                 prob_2 = 100 - prob_1
@@ -259,18 +181,20 @@ def get_basketball_predictions(now_dt):
                     "home": home_name,
                     "away": away_name,
                     "predicted_score": f"{round(exp_home)} - {round(exp_away)}",
-                    "expected_goals": f"Totale Punti: {exp_home + exp_away:.1f}",
+                    "expected_goals": f"Totale Punti: {tot_pts:.1f}",
                     "probs": {"1": prob_1, "X": 0, "2": prob_2},
-                    "corners": f"Media Offensiva: {h_st['ppg']:.1f}/{a_st['ppg']:.1f}",
+                    "over25": f"Linea O/U: {tot_pts:.1f}",
+                    "btts": f"Scarto: {abs(diff):.1f} pt",
+                    "corners": f"Offesa: {h_st['ppg']:.1f} / {a_st['ppg']:.1f}",
                     "cards": f"Handicap: {home_c['team']['abbreviation']} {-diff:+.1f}"
                 })
                 league_count += 1
-        print(f"Basket {league_name}: elaborate {league_count} partite nei prossimi 7 giorni")
+        print(f"Basket {league_name}: elaborate {league_count} partite")
     return results
 
 def main():
     now = datetime.now()
-    print(f"Avvio calcolo pronostici 7 giorni dal {now.strftime('%d/%m/%Y')}...")
+    print(f"Avvio calcolo pronostici avanzati dal {now.strftime('%d/%m/%Y')}...")
 
     all_predictions = get_football_predictions(now) + get_basketball_predictions(now)
     all_predictions.sort(key=lambda x: x["sort_key"])
@@ -284,7 +208,86 @@ def main():
     os.makedirs("data", exist_ok=True)
     with open("data/pronostici.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=4, ensure_ascii=False)
-    print(f"Completato! Salvate {len(all_predictions)} partite nei prossimi 7 giorni.")
+    print(f"Completato! Salvate {len(all_predictions)} partite.")
 
 if __name__ == "__main__":
     main()
+        function renderMatches(matches) {
+            const grid = document.getElementById('matches-grid');
+            if (matches.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-14 text-slate-400 match-box p-8">
+                        <p class="text-sm font-bold text-slate-200">Nessuna partita trovata</p>
+                        <p class="text-xs mt-1.5 text-slate-400">Prova a cambiare campionato o data.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = matches.map(m => {
+                const isBasket = m.sport === 'Basket';
+                const top = isTopPick(m);
+                const sportIcon = isBasket ? '🏀' : '⚽';
+
+                return `
+                <article class="match-box ${top ? 'top-pick-box' : ''} p-6 flex flex-col justify-between space-y-5">
+                    
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-slate-400">
+                            ${sportIcon} ${m.league} ${top ? '• <span class="text-amber-400">🔥 TOP</span>' : ''}
+                        </span>
+                        <span class="font-semibold text-slate-400">
+                            ${m.time}
+                        </span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 py-1">
+                        <div class="w-[37%] font-extrabold text-base text-white leading-snug">
+                            ${m.home}
+                        </div>
+                        <div class="w-[26%] text-center">
+                            <span class="font-black text-2xl text-emerald-400 tracking-tight">
+                                ${m.predicted_score}
+                            </span>
+                        </div>
+                        <div class="w-[37%] font-extrabold text-base text-white text-right leading-snug">
+                            ${m.away}
+                        </div>
+                    </div>
+
+                    <div class="text-center text-xs text-slate-400 font-medium">
+                        ${m.expected_goals}
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs font-bold pt-1">
+                        <span class="text-slate-200">1: <span class="text-emerald-400">${m.probs['1']}%</span></span>
+                        ${!isBasket ? `<span class="text-slate-200">X: <span class="text-slate-400">${m.probs['X']}%</span></span>` : ''}
+                        <span class="text-slate-200">2: <span class="text-sky-400">${m.probs['2']}%</span></span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-y-4 gap-x-3 text-xs text-slate-300 pt-1">
+                        <div>
+                            <span class="text-slate-500 block text-[11px] mb-0.5">${isBasket ? 'Totale Atteso' : 'Gol Over/Under'}</span>
+                            <span class="font-bold">${m.over25 || '-'}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-slate-500 block text-[11px] mb-0.5">${isBasket ? 'Differenza Punti' : 'Gol / NoGol'}</span>
+                            <span class="font-bold">${m.btts || '-'}</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block text-[11px] mb-0.5">${isBasket ? 'Medie Punti' : 'Corner Attesi'}</span>
+                            <span class="font-bold">${m.corners}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-slate-500 block text-[11px] mb-0.5">${isBasket ? 'Linea Spread' : 'Cartellini'}</span>
+                            <span class="font-bold">${m.cards}</span>
+                        </div>
+                    </div>
+
+                </article>`;
+            }).join('');
+        }
+
+        loadData();
+    </script>
+</body>
+</html>
