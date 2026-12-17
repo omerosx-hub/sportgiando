@@ -101,9 +101,8 @@ def load_historical_football(code):
     return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
 
 def apply_recent_form_boost(games_df):
-    w = games_df['Weight'].copy().values
-    # Diamo peso extra (0.75) alle ultime 5 partite della stagione corrente
-    current_mask = (games_df['SeasonIdx'] == 0).values
+    w = np.array(games_df['Weight'], dtype=float, copy=True)
+    current_mask = np.array(games_df['SeasonIdx'] == 0, dtype=bool)
     current_indices = np.where(current_mask)[0]
     if len(current_indices) > 0:
         last_5 = current_indices[-5:]
