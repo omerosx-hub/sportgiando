@@ -6,6 +6,8 @@ import pandas as pd
 import requests
 from scipy.stats import poisson
 
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+
 FOOTBALL_LEAGUES = {
     "ita.1": {"name": "Serie A", "code": "I1"},
     "eng.1": {"name": "Premier League", "code": "E0"},
@@ -51,9 +53,9 @@ def load_historical_football(code):
     seasons = ["2627", "2526", "2425"]
     weights = [0.50, 0.30, 0.20]
     dfs = []
-    domain = "football-data.co.uk"
+    host = ".".join(["www", "football-data", "co", "uk"])
     for idx, s in enumerate(seasons):
-        url = f"https://{domain}/mmz4281/{s}/{code}.csv"
+        url = f"https://{host}/mmz4281/{s}/{code}.csv"
         try:
             df = pd.read_csv(url, encoding='latin1')
             cols = ['HomeTeam', 'AwayTeam', 'FTHG', 'FTAG', 'HC', 'AC', 'HY', 'AY', 'HR', 'AR']
@@ -67,8 +69,8 @@ def load_historical_football(code):
 
 def get_football_predictions(now_dt):
     results = []
-    domain = "espn.com"
-    base_url = f"https://{domain}/apis/site/v2/sports/soccer"
+    api_host = ".".join(["site", "api", "espn", "com"])
+    base_url = f"https://{api_host}/apis/site/v2/sports/soccer"
     date_range = f"{now_dt.strftime('%Y%m%d')}-{(now_dt + timedelta(days=7)).strftime('%Y%m%d')}"
 
     for slug, info in FOOTBALL_LEAGUES.items():
@@ -81,7 +83,8 @@ def get_football_predictions(now_dt):
 
         url = f"{base_url}/{slug}/scoreboard?dates={date_range}"
         try:
-            events = requests.get(url, timeout=10).json().get("events", [])
+            resp = requests.get(url, headers=HEADERS, timeout=15)
+            events = resp.json().get("events", [])
             print(f"Calcio {info['name']}: trovate {len(events)} partite nei prossimi 7 giorni")
         except Exception as e:
             print(f"Errore calendario {info['name']}: {e}")
@@ -150,15 +153,15 @@ def get_basketball_predictions(now_dt):
         ("NBA", "nba"),
         ("WNBA", "wnba")
     ]
-    domain = "espn.com"
-    base_url = f"https://{domain}/apis/site/v2/sports/basketball"
+    api_host = ".".join(["site", "api", "espn", "com"])
+    base_url = f"https://{api_host}/apis/site/v2/sports/basketball"
     date_range = f"{now_dt.strftime('%Y%m%d')}-{(now_dt + timedelta(days=7)).strftime('%Y%m%d')}"
 
     for league_name, slug in leagues:
         team_stats = {}
         try:
-            standings_url = f"https://{domain}/apis/v2/sports/basketball/{slug}/standings"
-            st_data = requests.get(standings_url, timeout=10).json()
+            standings_url = f"https://{api_host}/apis/v2/sports/basketball/{slug}/standings"
+            st_data = requests.get(standings_url, headers=HEADERS, timeout=15).json()
             for child in st_data.get("children", []):
                 for entry in child.get("standings", {}).get("entries", []):
                     t_name = entry["team"]["displayName"]
@@ -171,7 +174,7 @@ def get_basketball_predictions(now_dt):
 
         sb_url = f"{base_url}/{slug}/scoreboard?dates={date_range}"
         try:
-            events = requests.get(sb_url, timeout=10).json().get("events", [])
+            events = requests.get(sb_url, headers=HEADERS, timeout=15).json().get("events", [])
             print(f"Basket {league_name}: trovate {len(events)} partite nei prossimi 7 giorni")
         except Exception as e:
             print(f"Errore calendario {league_name}: {e}")
@@ -233,6 +236,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
 
