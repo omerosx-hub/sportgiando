@@ -7,6 +7,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#070b14">
     <title>Sport Giando</title>
+    <script src="https://cloudflare.com"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -16,15 +17,8 @@
             padding: calc(16px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)) 16px;
             -webkit-tap-highlight-color: transparent;
         }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        /* Titolo e 3 pillole info orizzontali */
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 20px; }
         .header h1 {
             font-size: 28px;
             font-weight: 900;
@@ -50,11 +44,7 @@
         }
         .info-pill.highlight { color: #34d399; }
 
-        /* Campo Cerca Squadra grande */
-        .search-wrap {
-            position: relative;
-            margin-bottom: 14px;
-        }
+        .search-wrap { position: relative; margin-bottom: 14px; }
         .search-input {
             width: 100%;
             height: 52px;
@@ -73,7 +63,7 @@
             left: 15px;
             top: 50%;
             transform: translateY(-50%);
-            font-size: 18px;
+            font-size: 17px;
         }
         .clear-btn {
             position: absolute;
@@ -91,7 +81,6 @@
             display: none;
         }
 
-        /* Filtri in riga: Campionati a sinistra, Date a destra */
         .filters-row {
             display: flex;
             gap: 12px;
@@ -116,10 +105,9 @@
             background-size: 16px;
         }
 
-        /* Pulsante Stampa PDF */
         .print-btn {
             width: 100%;
-            height: 46px;
+            height: 48px;
             background: linear-gradient(135deg, #10b981, #059669);
             color: #04100b;
             border: none;
@@ -135,7 +123,6 @@
         }
         .print-btn:active { transform: scale(0.98); }
 
-        /* Griglia Partite con ampio stacco tra i box */
         .matches-list {
             display: flex;
             flex-direction: column;
@@ -214,72 +201,47 @@
             margin-bottom: 3px;
             font-weight: 600;
         }
-        .stat-val {
-            font-weight: 700;
-            color: #e2e8f0;
-        }
-
-        /* Stile dedicato alla Stampa / Salvataggio PDF */
-        @media print {
-            body { background: #ffffff !important; color: #000000 !important; padding: 10px; }
-            .search-wrap, .filters-row, .print-btn, .clear-btn { display: none !important; }
-            .header h1 { color: #000000 !important; }
-            .header h1 span { color: #059669 !important; }
-            .info-pill { background: #f1f5f9 !important; color: #000000 !important; border: 1px solid #cbd5e1 !important; }
-            .matches-list { gap: 14px !important; }
-            .match-box {
-                background: #ffffff !important;
-                border: 1.5px solid #cbd5e1 !important;
-                box-shadow: none !important;
-                page-break-inside: avoid;
-                break-inside: avoid;
-                padding: 14px 16px !important;
-            }
-            .team-name, .stat-val { color: #000000 !important; }
-            .score-val, .c-1 { color: #059669 !important; }
-            .c-2 { color: #0284c7 !important; }
-            .row-top, .row-xg, .stat-label { color: #475569 !important; }
-        }
+        .stat-val { font-weight: 700; color: #e2e8f0; }
     </style>
 </head>
 <body>
     <div class="container">
         <header class="header">
-            <h1>? Sport <span>Giando</span></h1>
+            <h1>&#9917; Sport <span>Giando</span></h1>
             <div class="info-row">
-                <div class="info-pill">?? Storico 3 Anni</div>
-                <div id="match-counter" class="info-pill highlight">?? -- gare</div>
-                <div id="last-update" class="info-pill">?? --:--</div>
+                <div class="info-pill">&#128202; Storico 3 Anni</div>
+                <div id="match-counter" class="info-pill highlight">&#127919; -- gare</div>
+                <div id="last-update" class="info-pill">&#128339; --:--</div>
             </div>
         </header>
 
         <div class="search-wrap">
-            <span class="search-icon">??</span>
+            <span class="search-icon">&#128269;</span>
             <input type="text" id="search-input" class="search-input" oninput="applyFilters()" placeholder="Cerca squadra...">
-            <button id="clear-search" class="clear-btn" onclick="clearSearch()">?</button>
+            <button id="clear-search" class="clear-btn" onclick="clearSearch()">&#10005;</button>
         </div>
 
         <div class="filters-row">
             <select id="league-select" class="filter-select" onchange="applyFilters()">
-                <option value="ALL">?? Campionati</option>
-                <option value="TOP">?? Solo Top Pick</option>
-                <option value="Serie A">???? Serie A</option>
-                <option value="Serie B">???? Serie B</option>
-                <option value="Premier League">?????????????? Premier League</option>
-                <option value="Championship">?????????????? Championship</option>
-                <option value="Bundesliga">???? Bundesliga</option>
-                <option value="2. Bundesliga">???? 2. Bundesliga</option>
-                <option value="NBA">?? NBA</option>
-                <option value="WNBA">?? WNBA</option>
+                <option value="ALL">&#127942; Campionati</option>
+                <option value="TOP">&#128293; Solo Top Pick</option>
+                <option value="Serie A">&#127470;&#127481; Serie A</option>
+                <option value="Serie B">&#127470;&#127481; Serie B</option>
+                <option value="Premier League">&#127988;&#917607;&#917602;&#917605;&#917614;&#917607;&#917631; Premier League</option>
+                <option value="Championship">&#127988;&#917607;&#917602;&#917605;&#917614;&#917607;&#917631; Championship</option>
+                <option value="Bundesliga">&#127465;&#127466; Bundesliga</option>
+                <option value="2. Bundesliga">&#127465;&#127466; 2. Bundesliga</option>
+                <option value="NBA">&#127936; NBA</option>
+                <option value="WNBA">&#127936; WNBA</option>
             </select>
 
             <select id="date-select" class="filter-select" onchange="applyFilters()">
-                <option value="ALL">?? Tutte le date</option>
+                <option value="ALL">&#128197; Tutte le date</option>
             </select>
         </div>
 
-        <button class="print-btn" onclick="window.print()">
-            ?? Stampa / Salva PDF Risultati Filtrati
+        <button class="print-btn" onclick="downloadPDF()">
+            &#128196; Salva PDF Risultati Filtrati
         </button>
 
         <main id="matches-grid" class="matches-list"></main>
@@ -287,6 +249,7 @@
 
     <script>
         let allMatches = [];
+        let currentFiltered = [];
 
         function isTopPick(m) {
             return Math.max(m.probs['1'], m.probs['2']) >= 64;
@@ -297,7 +260,7 @@
                 const res = await fetch('data/pronostici.json?t=' + new Date().getTime());
                 const data = await res.json();
                 const shortDate = data.last_update ? data.last_update.slice(0, 5) + ' ' + data.last_update.slice(11) : '--';
-                document.getElementById('last-update').innerText = `?? ${shortDate}`;
+                document.getElementById('last-update').innerHTML = `&#128339; ${shortDate}`;
                 allMatches = data.matches || [];
                 buildDateSelect();
                 applyFilters();
@@ -320,7 +283,7 @@
             tom.setDate(tom.getDate() + 1);
             const tomStr = String(tom.getDate()).padStart(2, '0') + '/' + String(tom.getMonth() + 1).padStart(2, '0');
 
-            let html = `<option value="ALL">?? Tutte le date</option>`;
+            let html = `<option value="ALL">&#128197; Tutte le date</option>`;
             uniqueDates.forEach(d => {
                 let label = d;
                 if (d === todayStr) label = `Oggi (${d})`;
@@ -341,15 +304,15 @@
 
             document.getElementById('clear-search').style.display = query === '' ? 'none' : 'block';
 
-            const filtered = allMatches.filter(m => {
+            currentFiltered = allMatches.filter(m => {
                 const matchLeague = selectedLeague === 'ALL' ? true : (selectedLeague === 'TOP' ? isTopPick(m) : m.league === selectedLeague);
                 const matchDate = selectedDate === 'ALL' ? true : m.time.startsWith(selectedDate);
                 const matchQuery = query === '' ? true : (m.home.toLowerCase().includes(query) || m.away.toLowerCase().includes(query));
                 return matchLeague && matchDate && matchQuery;
             });
 
-            document.getElementById('match-counter').innerText = `?? ${filtered.length} ${filtered.length === 1 ? 'gara' : 'gare'}`;
-            renderMatches(filtered);
+            document.getElementById('match-counter').innerHTML = `&#127919; ${currentFiltered.length} ${currentFiltered.length === 1 ? 'gara' : 'gare'}`;
+            renderMatches(currentFiltered);
         }
 
         function renderMatches(matches) {
@@ -366,12 +329,12 @@
             grid.innerHTML = matches.map(m => {
                 const isBasket = m.sport === 'Basket';
                 const top = isTopPick(m);
-                const sportIcon = isBasket ? '??' : '?';
+                const sportIcon = isBasket ? '&#127936;' : '&#9917;';
 
                 return `
                 <article class="match-box ${top ? 'top-pick' : ''}">
                     <div class="row-top">
-                        <span>${sportIcon} ${m.league} ${top ? '• <span class="top-badge">?? TOP</span>' : ''}</span>
+                        <span>${sportIcon} ${m.league} ${top ? '&bull; <span class="top-badge">&#128293; TOP</span>' : ''}</span>
                         <span>${m.time}</span>
                     </div>
 
@@ -409,6 +372,62 @@
                     </div>
                 </article>`;
             }).join('');
+        }
+
+        function downloadPDF() {
+            if (!currentFiltered || currentFiltered.length === 0) {
+                alert("Nessuna partita filtrata da salvare!");
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            let y = 18;
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(18);
+            doc.setTextColor(16, 185, 129);
+            doc.text("SPORT GIANDO - Pronostici", 14, y);
+            y += 7;
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            doc.setTextColor(100);
+            doc.text(`Gare selezionate: ${currentFiltered.length} | Generato il ${new Date().toLocaleDateString('it-IT')}`, 14, y);
+            y += 10;
+
+            currentFiltered.forEach((m) => {
+                if (y > 260) {
+                    doc.addPage();
+                    y = 18;
+                }
+                doc.setDrawColor(210);
+                doc.setFillColor(248, 250, 252);
+                doc.roundedRect(14, y, 182, 26, 3, 3, "FD");
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(9);
+                doc.setTextColor(100);
+                doc.text(`${m.league.toUpperCase()}  |  ${m.time}`, 18, y + 6);
+
+                doc.setFontSize(11);
+                doc.setTextColor(15, 23, 42);
+                doc.text(`${m.home}  vs  ${m.away}`, 18, y + 13);
+
+                doc.setTextColor(5, 150, 105);
+                doc.text(`Previsto: ${m.predicted_score}`, 152, y + 13);
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8.5);
+                doc.setTextColor(60);
+                const probLine = m.sport === 'Basket'
+                    ? `1: ${m.probs['1']}% | 2: ${m.probs['2']}% | ${m.over25} | ${m.cards}`
+                    : `1: ${m.probs['1']}%  X: ${m.probs['X']}%  2: ${m.probs['2']}% | ${m.over25} | ${m.btts} | Corner: ${m.corners} | Cart: ${m.cards}`;
+                doc.text(probLine, 18, y + 21);
+
+                y += 31;
+            });
+
+            doc.save("Sport_Giando_Pronostici.pdf");
         }
 
         loadData();
