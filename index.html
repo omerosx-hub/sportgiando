@@ -18,7 +18,7 @@
             -webkit-tap-highlight-color: transparent;
         }
         .container { max-width: 900px; margin: 0 auto; }
-        .header { text-align: center; margin-bottom: 20px; }
+        .header { text-align: center; margin-bottom: 18px; }
         .header h1 {
             font-size: 28px;
             font-weight: 900;
@@ -43,6 +43,29 @@
             color: #cbd5e1;
         }
         .info-pill.highlight { color: #34d399; }
+
+        /* Selettore Schede: Pronostici vs Verifica */
+        .tabs-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .tab-btn {
+            flex: 1;
+            height: 48px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 800;
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            background-color: #111827;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background-color: #34d399;
+            color: #04100b;
+            border-color: #34d399;
+        }
 
         .search-wrap { position: relative; margin-bottom: 14px; }
         .search-input {
@@ -114,20 +137,32 @@
             border-radius: 16px;
             font-size: 15px;
             font-weight: 800;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
         }
-        .print-btn:active { transform: scale(0.98); }
 
-        .matches-list {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
+        /* Riepilogo Percentuali Verifica */
+        .verify-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
         }
+        .summary-card {
+            background-color: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+        .summary-num { font-size: 22px; font-weight: 900; color: #34d399; }
+        .summary-lbl { font-size: 11px; color: #94a3b8; font-weight: 700; margin-top: 4px; }
+
+        .matches-list { display: flex; flex-direction: column; gap: 24px; }
         .match-box {
             background-color: #111827;
             border: 1px solid rgba(255, 255, 255, 0.11);
@@ -139,6 +174,9 @@
             background-color: #161d2e;
             border: 1.5px solid rgba(251, 191, 36, 0.55);
         }
+        .match-box.hit-box { border: 1.5px solid rgba(52, 211, 153, 0.5); }
+        .match-box.miss-box { border: 1.5px solid rgba(248, 113, 113, 0.45); }
+
         .row-top {
             display: flex;
             justify-content: space-between;
@@ -155,52 +193,18 @@
             gap: 10px;
             margin-bottom: 10px;
         }
-        .team-name {
-            width: 38%;
-            font-size: 17px;
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.25;
-        }
+        .team-name { width: 36%; font-size: 17px; font-weight: 800; color: #ffffff; line-height: 1.25; }
         .team-name.away { text-align: right; }
-        .score-val {
-            width: 24%;
-            text-align: center;
-            font-size: 24px;
-            font-weight: 900;
-            color: #34d399;
-        }
-        .row-xg {
-            text-align: center;
-            font-size: 13px;
-            color: #94a3b8;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-        .row-probs {
-            display: flex;
-            justify-content: space-between;
-            font-size: 14px;
-            font-weight: 800;
-            margin-bottom: 16px;
-        }
+        .score-val { width: 28%; text-align: center; font-size: 23px; font-weight: 900; color: #34d399; }
+        .actual-sub { display: block; font-size: 11px; color: #94a3b8; font-weight: 700; margin-top: 2px; }
+        .row-xg { text-align: center; font-size: 13px; color: #94a3b8; font-weight: 600; margin-bottom: 16px; }
+        .row-probs { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; margin-bottom: 16px; }
         .c-1 { color: #34d399; }
         .c-x { color: #94a3b8; }
         .c-2 { color: #38bdf8; }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px 12px;
-            font-size: 13px;
-        }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; font-size: 13px; }
         .stat-right { text-align: right; }
-        .stat-label {
-            display: block;
-            font-size: 11px;
-            color: #64748b;
-            margin-bottom: 3px;
-            font-weight: 600;
-        }
+        .stat-label { display: block; font-size: 11px; color: #64748b; margin-bottom: 3px; font-weight: 600; }
         .stat-val { font-weight: 700; color: #e2e8f0; }
     </style>
 </head>
@@ -215,41 +219,53 @@
             </div>
         </header>
 
-        <div class="search-wrap">
-            <span class="search-icon">&#128269;</span>
-            <input type="text" id="search-input" class="search-input" oninput="applyFilters()" placeholder="Cerca squadra...">
-            <button id="clear-search" class="clear-btn" onclick="clearSearch()">&#10005;</button>
+        <!-- Schede Pronostici / Verifica -->
+        <div class="tabs-row">
+            <button id="tab-pred" class="tab-btn active" onclick="switchTab('pred')">&#128302; Pronostici</button>
+            <button id="tab-ver" class="tab-btn" onclick="switchTab('ver')">&#9989; Verifica Esiti</button>
         </div>
 
-        <div class="filters-row">
-            <select id="league-select" class="filter-select" onchange="applyFilters()">
-                <option value="ALL">&#127942; Campionati</option>
-                <option value="TOP">&#128293; Solo Top Pick</option>
-                <option value="Serie A">&#127470;&#127481; Serie A</option>
-                <option value="Serie B">&#127470;&#127481; Serie B</option>
-                <option value="Premier League">&#127988;&#917607;&#917602;&#917605;&#917614;&#917607;&#917631; Premier League</option>
-                <option value="Championship">&#127988;&#917607;&#917602;&#917605;&#917614;&#917607;&#917631; Championship</option>
-                <option value="Bundesliga">&#127465;&#127466; Bundesliga</option>
-                <option value="2. Bundesliga">&#127465;&#127466; 2. Bundesliga</option>
-                <option value="NBA">&#127936; NBA</option>
-                <option value="WNBA">&#127936; WNBA</option>
-            </select>
+        <div id="controls-area">
+            <div class="search-wrap">
+                <span class="search-icon">&#128269;</span>
+                <input type="text" id="search-input" class="search-input" oninput="applyFilters()" placeholder="Cerca squadra...">
+                <button id="clear-search" class="clear-btn" onclick="clearSearch()">&#10005;</button>
+            </div>
 
-            <select id="date-select" class="filter-select" onchange="applyFilters()">
-                <option value="ALL">&#128197; Tutte le date</option>
-            </select>
+            <div class="filters-row">
+                <select id="league-select" class="filter-select" onchange="applyFilters()">
+                    <option value="ALL">&#127942; Campionati</option>
+                    <option value="TOP">&#128293; Solo Top Pick</option>
+                    <option value="Serie A">&#127470;&#127481; Serie A</option>
+                    <option value="Serie B">&#127470;&#127481; Serie B</option>
+                    <option value="Premier League">&#127988;&#917607;&#917602;&#917605;&#917614;&#917607;&#917631; Premier League</option>
+                    <option value="Championship">&#127988;&#917607;&#917602;&#917605;&#917614;&#917607;&#917631; Championship</option>
+                    <option value="Bundesliga">&#127465;&#127466; Bundesliga</option>
+                    <option value="2. Bundesliga">&#127465;&#127466; 2. Bundesliga</option>
+                    <option value="NBA">&#127936; NBA</option>
+                    <option value="WNBA">&#127936; WNBA</option>
+                </select>
+
+                <select id="date-select" class="filter-select" onchange="applyFilters()">
+                    <option value="ALL">&#128197; Tutte le date</option>
+                </select>
+            </div>
+
+            <button class="print-btn" onclick="downloadPDF()">
+                &#128196; Salva PDF Risultati Filtrati
+            </button>
         </div>
 
-        <button class="print-btn" onclick="downloadPDF()">
-            &#128196; Salva PDF Risultati Filtrati
-        </button>
-
+        <div id="verify-summary-box" class="verify-summary" style="display:none;"></div>
         <main id="matches-grid" class="matches-list"></main>
     </div>
 
     <script>
         let allMatches = [];
         let currentFiltered = [];
+        let verifiedRecords = [];
+        let verifyStats = { total: 0, acc_1x2: 0, acc_over: 0, acc_btts: 0 };
+        let activeTab = 'pred';
 
         function isTopPick(m) {
             return Math.max(m.probs['1'], m.probs['2']) >= 64;
@@ -257,7 +273,8 @@
 
         async function loadData() {
             try {
-                const res = await fetch('data/pronostici.json?t=' + new Date().getTime());
+                const t = new Date().getTime();
+                const res = await fetch('data/pronostici.json?t=' + t);
                 const data = await res.json();
                 const shortDate = data.last_update ? data.last_update.slice(0, 5) + ' ' + data.last_update.slice(11) : '--';
                 document.getElementById('last-update').innerHTML = `&#128339; ${shortDate}`;
@@ -265,18 +282,35 @@
                 buildDateSelect();
                 applyFilters();
             } catch (e) {
-                document.getElementById('matches-grid').innerHTML = `
-                    <div class="match-box" style="text-align:center;">
-                        <p style="font-weight:800; margin-bottom:6px;">Nessun dato disponibile</p>
-                        <p style="font-size:13px; color:#94a3b8;">Avvia la GitHub Action per generare i pronostici.</p>
-                    </div>`;
+                document.getElementById('matches-grid').innerHTML = `<div class="match-box" style="text-align:center;">Errore caricamento dati.</div>`;
+            }
+
+            try {
+                const resV = await fetch('data/storico_verifiche.json?t=' + new Date().getTime());
+                const dataV = await resV.json();
+                verifyStats = dataV.stats || verifyStats;
+                verifiedRecords = (dataV.records || []).filter(r => r.status === 'finished');
+            } catch (e) {}
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.getElementById('tab-pred').classList.toggle('active', tab === 'pred');
+            document.getElementById('tab-ver').classList.toggle('active', tab === 'ver');
+            document.getElementById('controls-area').style.display = tab === 'pred' ? 'block' : 'none';
+            document.getElementById('verify-summary-box').style.display = tab === 'ver' ? 'grid' : 'none';
+
+            if (tab === 'pred') {
+                applyFilters();
+            } else {
+                document.getElementById('match-counter').innerHTML = `&#9989; ${verifiedRecords.length} verificate`;
+                renderVerified();
             }
         }
 
         function buildDateSelect() {
             const select = document.getElementById('date-select');
             const uniqueDates = [...new Set(allMatches.map(m => m.time.split(' ')[0]))];
-            
             const now = new Date();
             const todayStr = String(now.getDate()).padStart(2, '0') + '/' + String(now.getMonth() + 1).padStart(2, '0');
             const tom = new Date(now);
@@ -318,11 +352,7 @@
         function renderMatches(matches) {
             const grid = document.getElementById('matches-grid');
             if (matches.length === 0) {
-                grid.innerHTML = `
-                    <div class="match-box" style="text-align:center;">
-                        <p style="font-weight:800; margin-bottom:6px;">Nessuna partita trovata</p>
-                        <p style="font-size:13px; color:#94a3b8;">Prova a cambiare campionato o data.</p>
-                    </div>`;
+                grid.innerHTML = `<div class="match-box" style="text-align:center;"><p style="font-weight:800;">Nessuna partita trovata</p></div>`;
                 return;
             }
 
@@ -337,21 +367,17 @@
                         <span>${sportIcon} ${m.league} ${top ? '&bull; <span class="top-badge">&#128293; TOP</span>' : ''}</span>
                         <span>${m.time}</span>
                     </div>
-
                     <div class="row-teams">
                         <div class="team-name">${m.home}</div>
                         <div class="score-val">${m.predicted_score}</div>
                         <div class="team-name away">${m.away}</div>
                     </div>
-
                     <div class="row-xg">${m.expected_goals}</div>
-
                     <div class="row-probs">
                         <span>1: <span class="c-1">${m.probs['1']}%</span></span>
                         ${!isBasket ? `<span>X: <span class="c-x">${m.probs['X']}%</span></span>` : ''}
                         <span>2: <span class="c-2">${m.probs['2']}%</span></span>
                     </div>
-
                     <div class="stats-grid">
                         <div>
                             <span class="stat-label">${isBasket ? 'Totale Atteso' : 'Gol Over/Under'}</span>
@@ -369,6 +395,71 @@
                             <span class="stat-label">${isBasket ? 'Linea Spread' : 'Cartellini'}</span>
                             <span class="stat-val">${m.cards}</span>
                         </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function renderVerified() {
+            const sumBox = document.getElementById('verify-summary-box');
+            sumBox.innerHTML = `
+                <div class="summary-card">
+                    <div class="summary-num">${verifyStats.acc_1x2}%</div>
+                    <div class="summary-lbl">Esito 1X2</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-num">${verifyStats.acc_over}%</div>
+                    <div class="summary-lbl">Over/Under 2.5</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-num">${verifyStats.acc_btts}%</div>
+                    <div class="summary-lbl">Gol / NoGol</div>
+                </div>
+            `;
+
+            const grid = document.getElementById('matches-grid');
+            if (verifiedRecords.length === 0) {
+                grid.innerHTML = `
+                    <div class="match-box" style="text-align:center;">
+                        <p style="font-weight:800; margin-bottom:6px;">Nessuna gara ancora conclusa</p>
+                        <p style="font-size:13px; color:#94a3b8;">Da domani mattina qui vedrai i risultati reali confrontati con i pronostici di oggi!</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = verifiedRecords.map(m => {
+                const isBasket = m.sport === 'Basket';
+                const sportIcon = isBasket ? '&#127936;' : '&#9917;';
+                const hit1x2 = m.hit_1x2;
+
+                return `
+                <article class="match-box ${hit1x2 ? 'hit-box' : 'miss-box'}">
+                    <div class="row-top">
+                        <span>${sportIcon} ${m.league} &bull; ${m.time}</span>
+                        <span>${hit1x2 ? '&#9989; PRESO' : '&#10060; PERSO'}</span>
+                    </div>
+                    <div class="row-teams">
+                        <div class="team-name">${m.home}</div>
+                        <div class="score-val">
+                            ${m.actual_score}
+                            <span class="actual-sub">Prev: ${m.predicted_score}</span>
+                        </div>
+                        <div class="team-name away">${m.away}</div>
+                    </div>
+                    <div class="stats-grid" style="margin-top:14px;">
+                        <div>
+                            <span class="stat-label">Pronostico Esito (${m.pred_sign})</span>
+                            <span class="stat-val">${hit1x2 ? '&#9989; Corretto' : '&#10060; Errato'}</span>
+                        </div>
+                        ${!isBasket ? `
+                        <div class="stat-right">
+                            <span class="stat-label">Over/Under &amp; Gol</span>
+                            <span class="stat-val">${m.hit_over ? '&#9989;' : '&#10060;'} O/U &bull; ${m.hit_btts ? '&#9989;' : '&#10060;'} GG</span>
+                        </div>` : `
+                        <div class="stat-right">
+                            <span class="stat-label">Totale Previsto</span>
+                            <span class="stat-val">${m.expected_goals}</span>
+                        </div>`}
                     </div>
                 </article>`;
             }).join('');

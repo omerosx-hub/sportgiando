@@ -9,12 +9,12 @@ from scipy.stats import poisson
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
 FOOTBALL_LEAGUES = {
-    "ita.1": {"name": "Serie A", "code": "I1"},
-    "ita.2": {"name": "Serie B", "code": "I2"},
-    "eng.1": {"name": "Premier League", "code": "E0"},
-    "eng.2": {"name": "Championship", "code": "E1"},
-    "ger.1": {"name": "Bundesliga", "code": "D1"},
-    "ger.2": {"name": "2. Bundesliga", "code": "D2"}
+    "ita.1": {"name": "Serie A", "code": "I1", "sport": "soccer"},
+    "ita.2": {"name": "Serie B", "code": "I2", "sport": "soccer"},
+    "eng.1": {"name": "Premier League", "code": "E0", "sport": "soccer"},
+    "eng.2": {"name": "Championship", "code": "E1", "sport": "soccer"},
+    "ger.1": {"name": "Bundesliga", "code": "D1", "sport": "soccer"},
+    "ger.2": {"name": "2. Bundesliga", "code": "D2", "sport": "soccer"}
 }
 
 TEAM_MAPPING = {
@@ -96,8 +96,8 @@ def load_historical_football(code):
                 df['Weight'] = weights[idx]
                 df['SeasonIdx'] = idx
                 dfs.append(df)
-        except Exception as e:
-            print(f"CSV storico non disponibile {code} {s}: {e}")
+        except:
+            continue
     return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
 
 def apply_recent_form_boost(games_df):
@@ -108,7 +108,6 @@ def apply_recent_form_boost(games_df):
         last_5 = current_indices[-5:]
         w[last_5] = 0.75
     return w
-
 def get_football_predictions(now_dt):
     results = []
     api_host = ".".join(["site", "api", "espn", "com"])
@@ -122,7 +121,6 @@ def get_football_predictions(now_dt):
 
         avg_hg = np.average(df['FTHG'], weights=df['Weight'])
         avg_ag = np.average(df['FTAG'], weights=df['Weight'])
-        league_count = 0
 
         for i in range(8):
             day_str = (now_dt + timedelta(days=i)).strftime("%Y%m%d")
@@ -136,6 +134,10 @@ def get_football_predictions(now_dt):
                 if ev["id"] in seen_ids:
                     continue
                 seen_ids.add(ev["id"])
+
+                status_state = ev.get("status", {}).get("type", {}).get("state", "pre")
+                if status_state != "pre":
+                    continue
 
                 comp = ev["competitions"][0]
                 competitors = comp["competitors"]
@@ -183,6 +185,9 @@ def get_football_predictions(now_dt):
                              np.average(a_cards, weights=a_w)) / 2
 
                 results.append({
+                    "event_id": str(ev["id"]),
+                    "sport_slug": "soccer",
+                    "league_slug": slug,
                     "sport": "Calcio",
                     "league": info["name"],
                     "sort_key": match_dt.strftime("%Y-%m-%d %H:%M"),
@@ -197,10 +202,9 @@ def get_football_predictions(now_dt):
                     "corners": f"{exp_corners:.1f} ({'Over 9.5' if exp_corners > 9.5 else 'Under 9.5'})",
                     "cards": f"{exp_cards:.1f} ({'Over 4.5' if exp_cards > 4.5 else 'Under 4.5'})"
                 })
-                league_count += 1
-        print(f"Calcio {info['name']}: elaborate {league_count} partite")
     return results
-def load_3yr_basketball_stats(api_host, slug, default_pts):
+
+def load_3yr_basketball_stats(api_host, slug):
     seasons = [2027, 2026, 2025] if slug == "nba" else [2026, 2025, 2024]
     weights = [0.50, 0.30, 0.20]
     raw_stats = {}
@@ -220,12 +224,9 @@ def load_3yr_basketball_stats(api_host, slug, default_pts):
 
     weighted_stats = {}
     for t_name, records in raw_stats.items():
-        ppgs = [r[0] for r in records]
-        oppgs = [r[1] for r in records]
-        ws = [r[2] for r in records]
         weighted_stats[t_name] = {
-            "ppg": np.average(ppgs, weights=ws),
-            "oppg": np.average(oppgs, weights=ws)
+            "ppg": np.average([r[0] for r in records], weights=[r[2] for r in records]),
+            "oppg": np.average([r[1] for r in records], weights=[r[2] for r in records])
         }
     return weighted_stats
 
@@ -238,8 +239,7 @@ def get_basketball_predictions(now_dt):
 
     for league_name, slug in leagues:
         default_pts = 113.0 if slug == "nba" else 82.0
-        team_stats = load_3yr_basketball_stats(api_host, slug, default_pts)
-        league_count = 0
+        team_stats = load_3yr_basketball_stats(api_host, slug)
 
         for i in range(8):
             day_str = (now_dt + timedelta(days=i)).strftime("%Y%m%d")
@@ -253,6 +253,10 @@ def get_basketball_predictions(now_dt):
                 if ev["id"] in seen_ids:
                     continue
                 seen_ids.add(ev["id"])
+
+                status_state = ev.get("status", {}).get("type", {}).get("state", "pre")
+                if status_state != "pre":
+                    continue
 
                 comp = ev["competitions"][0]
                 competitors = comp["competitors"]
@@ -275,6 +279,9 @@ def get_basketball_predictions(now_dt):
                 prob_2 = 100 - prob_1
 
                 results.append({
+                    "event_id": str(ev["id"]),
+                    "sport_slug": "basketball",
+                    "league_slug": slug,
                     "sport": "Basket",
                     "league": league_name,
                     "sort_key": match_dt.strftime("%Y-%m-%d %H:%M"),
@@ -289,16 +296,119 @@ def get_basketball_predictions(now_dt):
                     "corners": f"Offesa: {h_st['ppg']:.1f} / {a_st['ppg']:.1f}",
                     "cards": f"Handicap: {home_c['team']['abbreviation']} {-diff:+.1f}"
                 })
-                league_count += 1
-        print(f"Basket {league_name}: elaborate {league_count} partite")
     return results
+def update_and_verify_history(now_dt, new_predictions):
+    history_file = "data/storico_verifiche.json"
+    archive = {}
+
+    # 1. Carica l'archivio esistente e i pronostici del giro precedente
+    for path in [history_file, "data/pronostici.json"]:
+        if os.path.exists(path):
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    items = data.get("records", []) if path == history_file else data.get("matches", [])
+                    for item in items:
+                        eid = item.get("event_id")
+                        if eid and eid not in archive:
+                            archive[eid] = item
+            except:
+                pass
+
+    # Aggiunge/aggiorna i pronostici delle partite non ancora iniziate
+    for pred in new_predictions:
+        eid = pred.get("event_id")
+        if eid and archive.get(eid, {}).get("status") != "finished":
+            archive[eid] = pred
+
+    # 2. Scarica i risultati reali degli ultimi 4 giorni per verificare le gare concluse
+    api_host = ".".join(["site", "api", "espn", "com"])
+    leagues_to_check = [
+        ("soccer", "ita.1"), ("soccer", "ita.2"),
+        ("soccer", "eng.1"), ("soccer", "eng.2"),
+        ("soccer", "ger.1"), ("soccer", "ger.2"),
+        ("basketball", "nba"), ("basketball", "wnba")
+    ]
+    completed_scores = {}
+
+    for sport_slug, league_slug in leagues_to_check:
+        for d in range(5):
+            day_str = (now_dt - timedelta(days=d)).strftime("%Y%m%d")
+            url = f"https://{api_host}/apis/site/v2/sports/{sport_slug}/{league_slug}/scoreboard?dates={day_str}"
+            try:
+                events = requests.get(url, headers=HEADERS, timeout=8).json().get("events", [])
+                for ev in events:
+                    st = ev.get("status", {}).get("type", {})
+                    if st.get("completed") or st.get("state") == "post":
+                        comp = ev["competitions"][0]["competitors"]
+                        h_c = next(c for c in comp if c["homeAway"] == "home")
+                        a_c = next(c for c in comp if c["homeAway"] == "away")
+                        completed_scores[str(ev["id"])] = (int(h_c["score"]), int(a_c["score"]))
+            except:
+                continue
+
+    # 3. Confronta Pronostico vs Risultato Reale
+    verified_list = []
+    for eid, rec in archive.items():
+        if eid in completed_scores and rec.get("status") != "finished":
+            hg, ag = completed_scores[eid]
+            rec["status"] = "finished"
+            rec["actual_score"] = f"{hg} - {ag}"
+
+            # Esito reale
+            actual_sign = "1" if hg > ag else ("2" if ag > hg else "X")
+            p = rec["probs"]
+            pred_sign = max(p, key=p.get)
+            rec["hit_1x2"] = (actual_sign == pred_sign)
+            rec["pred_sign"] = pred_sign
+
+            if rec["sport"] == "Calcio":
+                pred_over = "Over 2.5" in rec.get("over25", "")
+                actual_over = (hg + ag) > 2.5
+                rec["hit_over"] = (pred_over == actual_over)
+
+                pred_btts = "(Gol)" in rec.get("btts", "")
+                actual_btts = (hg > 0 and ag > 0)
+                rec["hit_btts"] = (pred_btts == actual_btts)
+            else:
+                rec["hit_over"] = None
+                rec["hit_btts"] = None
+
+        if rec.get("status") == "finished":
+            verified_list.append(rec)
+
+    verified_list.sort(key=lambda x: x.get("sort_key", ""), reverse=True)
+    verified_list = verified_list[:150]  # Mantiene le ultime 150 partite verificate
+
+    # Calcolo statistiche di precisione
+    tot_1x2 = len(verified_list)
+    win_1x2 = sum(1 for r in verified_list if r.get("hit_1x2"))
+    soccer_list = [r for r in verified_list if r.get("sport") == "Calcio"]
+    win_over = sum(1 for r in soccer_list if r.get("hit_over"))
+    win_btts = sum(1 for r in soccer_list if r.get("hit_btts"))
+
+    stats = {
+        "total": tot_1x2,
+        "acc_1x2": round((win_1x2 / tot_1x2) * 100) if tot_1x2 > 0 else 0,
+        "acc_over": round((win_over / len(soccer_list)) * 100) if len(soccer_list) > 0 else 0,
+        "acc_btts": round((win_btts / len(soccer_list)) * 100) if len(soccer_list) > 0 else 0
+    }
+
+    # Salva tutto (anche le gare in attesa di verifica)
+    all_records = verified_list + [r for r in archive.values() if r.get("status") != "finished"]
+    with open(history_file, "w", encoding="utf-8") as f:
+        json.dump({"stats": stats, "records": all_records}, f, indent=4, ensure_ascii=False)
+    print(f"Verifica completata: {tot_1x2} gare archiviate (Precisione 1X2: {stats['acc_1x2']}%)")
 
 def main():
     now = datetime.now()
-    print(f"Avvio calcolo pronostici avanzati dal {now.strftime('%d/%m/%Y')}...")
+    print(f"Avvio calcolo e verifica dal {now.strftime('%d/%m/%Y')}...")
 
     all_predictions = get_football_predictions(now) + get_basketball_predictions(now)
     all_predictions.sort(key=lambda x: x["sort_key"])
+
+    os.makedirs("data", exist_ok=True)
+    update_and_verify_history(now, all_predictions)
 
     output = {
         "last_update": now.strftime("%d/%m/%Y %H:%M"),
@@ -306,10 +416,9 @@ def main():
         "matches": all_predictions
     }
 
-    os.makedirs("data", exist_ok=True)
     with open("data/pronostici.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=4, ensure_ascii=False)
-    print(f"Completato! Salvate {len(all_predictions)} partite.")
+    print(f"Completato! Salvate {len(all_predictions)} partite future.")
 
 if __name__ == "__main__":
     main()
