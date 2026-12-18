@@ -2,8 +2,8 @@ name: Aggiornamento Giornaliero Pronostici
 
 on:
   schedule:
-    - cron: '0 6 * * *' # Gira ogni giorno alle 06:00 UTC (07:00/08:00 Italia)
-  workflow_dispatch:     # Permette di avviarlo manualmente con un clic su GitHub
+    - cron: '0 6 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -25,13 +25,13 @@ jobs:
 
       - name: Esegui calcolo pronostici
         env:
-          API_SPORTS_KEY: ${{ secrets.API_SPORTS_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python scripts/generate_predictions.py
 
       - name: Salva e fai commit del file JSON
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add data/pronostici.json
-          git commit -m "Aggiornamento pronostici giornalieri" || exit 0
+          git add data/*.json
+          git commit -m "Aggiornamento pronostici, quote e verifica" || exit 0
           git push
