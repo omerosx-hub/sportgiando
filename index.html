@@ -250,7 +250,7 @@
         let slipOnlyToday = false;
         let slipSport = 'ALL';
         let verifyLeagueFilter = 'ALL';
-        let userBankroll = Number(localStorage.getItem('sg_bankroll')) || 100;
+        let userStake = Number(localStorage.getItem('sg_stake')) || 10;
         let excludedSlipIds = new Set();
         let currentSlipPicks = new Array();
 
@@ -415,10 +415,10 @@
                 </article>`;
             }).join('');
         }
-        function updateBankroll(val) {
-            const num = Math.max(5, Number(val) || 100);
-            userBankroll = num;
-            localStorage.setItem('sg_bankroll', String(num));
+function updateStake(val) {
+            const num = Math.max(1, Number(val) || 10);
+            userStake = num;
+            localStorage.setItem('sg_stake', String(num));
             renderSlipBuilder();
         }
 
@@ -449,8 +449,10 @@
                 lines.push(`   👉 Esito: *${pick.market}* (Prob. ${pick.prob}% • @${pick.odd})`);
             });
 
+            const potentialWin = (userStake * totalOdd).toFixed(2);
             lines.push("");
-            lines.push(`🔥 *Quota Totale Stimata: ${totalOdd.toFixed(2)}*`);
+            lines.push(`🔥 *Quota Totale: ${totalOdd.toFixed(2)}*`);
+            lines.push(`💰 *Puntata: ${userStake}€ ➔ Vincita Potenziale: ${potentialWin}€*`);
 
             const text = lines.join("\n");
             if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -492,18 +494,12 @@
             currentSlipPicks = pool.slice(0, slipCount);
 
             let totalOdd = 1.0;
-            let combProb = 1.0;
             currentSlipPicks.forEach(p => {
                 totalOdd *= p.chosen_pick.odd;
-                combProb *= (p.chosen_pick.prob / 100);
             });
 
-            const bNet = totalOdd - 1.0;
-            const qLose = 1.0 - combProb;
-            let kellyFraction = bNet > 0 ? ((bNet * combProb) - qLose) / bNet : 0;
-            kellyFraction = Math.max(0.01, Math.min(0.08, kellyFraction * 0.25));
-            const suggestedStake = currentSlipPicks.length > 0 ? Math.max(2, Math.round(userBankroll * kellyFraction)) : 0;
-            const potentialWin = (suggestedStake * totalOdd).toFixed(2);
+            const activeStake = currentSlipPicks.length > 0 ? userStake : 0;
+            const potentialWin = (activeStake * totalOdd).toFixed(2);
 
             document.getElementById('match-counter').innerHTML = `&#127915; Quota Tot: ${totalOdd.toFixed(2)}`;
 
@@ -547,12 +543,12 @@
 
                     <div class="kelly-box">
                         <div>
-                            <span style="color:#94a3b8; font-weight:700;">Cassa (&euro;): </span>
-                            <input type="number" class="bankroll-input" value="${userBankroll}" onchange="updateBankroll(this.value)">
+                            <span style="color:#94a3b8; font-weight:700;">Puntata (&euro;): </span>
+                            <input type="number" min="1" step="1" class="bankroll-input" value="${userStake}" onchange="updateStake(this.value)">
                         </div>
                         <div style="text-align:right;">
-                            <div style="color:#34d399; font-weight:800;">Puntata Kelly: <strong>${suggestedStake}&euro;</strong></div>
-                            <div style="color:#94a3b8; font-size:11px;">Potenziale: ${potentialWin}&euro;</div>
+                            <div style="color:#94a3b8; font-size:11px;">Vincita Potenziale</div>
+                            <div style="color:#34d399; font-weight:900; font-size:17px;">${potentialWin}&euro;</div>
                         </div>
                     </div>
 
