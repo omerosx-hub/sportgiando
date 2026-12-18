@@ -31,6 +31,38 @@
             color: #cbd5e1;
         }
         .info-pill.highlight { color: #34d399; }
+        .guide-pill {
+            background-color: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #38bdf8;
+            cursor: pointer;
+        }
+        .guide-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 11, 20, 0.92);
+            z-index: 9999;
+            padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)) 16px;
+            overflow-y: auto;
+        }
+        .guide-box {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 24px;
+            padding: 20px;
+            line-height: 1.6;
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+        .guide-box h1, .guide-box h2 { color: #34d399; margin: 16px 0 8px 0; font-size: 18px; }
+        .guide-box h3 { color: #38bdf8; margin: 12px 0 6px 0; font-size: 15px; }
+        .guide-box ul, .guide-box ol { padding-left: 18px; margin-bottom: 10px; }
+        .guide-box li { margin-bottom: 5px; }
+        .guide-box hr { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 14px 0; }
+		
         .tabs-row { display: flex; gap: 8px; margin-bottom: 16px; }
         .tab-btn {
             flex: 1;
@@ -217,12 +249,22 @@
         <header class="header">
             <h1>⚽ Sport <span>Giando</span></h1>
             <div class="info-row">
-                <div class="info-pill">📊 Storico 3 Anni</div>
-                <div id="match-counter" class="info-pill highlight">🎯 -- gare</div>
-                <div id="last-update" class="info-pill">🕒 --:--</div>
+                <div class="info-pill">?? Storico 3 Anni</div>
+                <div id="match-counter" class="info-pill highlight">?? -- gare</div>
+                <div id="last-update" class="info-pill">?? --:--</div>
+                <button class="info-pill guide-pill" onclick="openGuide()">? Guida</button>
             </div>
         </header>
 
+        <div id="guide-modal" class="guide-modal" onclick="if(event.target === this) closeGuide()">
+            <div class="guide-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <strong style="font-size:16px; color:#38bdf8;">?? Manuale d'Uso</strong>
+                    <button class="exclude-btn" onclick="closeGuide()">? Chiudi</button>
+                </div>
+                <div id="guide-content">Caricamento manuale...</div>
+            </div>
+        </div>
         <div class="tabs-row">
             <button id="tab-pred" class="tab-btn active" onclick="switchTab('pred')">🔮 Pronostici</button>
             <button id="tab-slip" class="tab-btn" onclick="switchTab('slip')">🎫 Schedina</button>
@@ -890,6 +932,36 @@
         }
 
         loadData();
+        async function openGuide() {
+            const modal = document.getElementById('guide-modal');
+            const box = document.getElementById('guide-content');
+            modal.style.display = 'block';
+            try {
+                const res = await fetch('MANUALE.md?t=' + Date.now());
+                const md = await res.text();
+                box.innerHTML = renderSimpleMarkdown(md);
+            } catch (e) {
+                box.innerHTML = '<p>Impossibile caricare MANUALE.md. Verifica che il file sia presente nella cartella principale.</p>';
+            }
+        }
+
+        function closeGuide() {
+            document.getElementById('guide-modal').style.display = 'none';
+        }
+
+        function renderSimpleMarkdown(text) {
+            return text
+                .replace(/^---$/gm, '<hr>')
+                .replace(/^### (.*)$/gm, '<h3>$1</h3>')
+                .replace(/^## (.*)$/gm, '<h2>$1</h2>')
+                .replace(/^# (.*)$/gm, '<h1>$1</h1>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/`(.*?)`/g, '<code style="background:#070b14;padding:2px 5px;border-radius:6px;color:#fbbf24;">$1</code>')
+                .replace(/^- (.*)$/gm, '<li>$1</li>')
+                .replace(/^\d+\. (.*)$/gm, '<li>$1</li>')
+                .replace(/\n\n/g, '<br>');
+        }
+		
     </script>
 </body>
 </html>
