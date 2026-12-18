@@ -42,13 +42,7 @@
             color: #cbd5e1;
         }
         .info-pill.highlight { color: #34d399; }
-
-        /* Selettore Schede: Pronostici vs Verifica */
-        .tabs-row {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
+        .tabs-row { display: flex; gap: 10px; margin-bottom: 16px; }
         .tab-btn {
             flex: 1;
             height: 48px;
@@ -65,7 +59,6 @@
             color: #04100b;
             border-color: #34d399;
         }
-
         .search-wrap { position: relative; margin-bottom: 14px; }
         .search-input {
             width: 100%;
@@ -102,12 +95,7 @@
             font-weight: bold;
             display: none;
         }
-
-        .filters-row {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
+        .filters-row { display: flex; gap: 12px; margin-bottom: 14px; }
         .filter-select {
             flex: 1;
             width: 50%;
@@ -126,7 +114,6 @@
             background-position: right 12px center;
             background-size: 16px;
         }
-
         .print-btn {
             width: 100%;
             height: 48px;
@@ -143,8 +130,7 @@
             justify-content: center;
             gap: 8px;
         }
-
-        /* Riepilogo Percentuali Verifica */
+        .print-btn:active { transform: scale(0.98); }
         .verify-summary {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -160,7 +146,6 @@
         }
         .summary-num { font-size: 22px; font-weight: 900; color: #34d399; }
         .summary-lbl { font-size: 11px; color: #94a3b8; font-weight: 700; margin-top: 4px; }
-
         .matches-list { display: flex; flex-direction: column; gap: 24px; }
         .match-box {
             background-color: #111827;
@@ -175,7 +160,6 @@
         }
         .match-box.hit-box { border: 1.5px solid rgba(52, 211, 153, 0.5); }
         .match-box.miss-box { border: 1.5px solid rgba(248, 113, 113, 0.45); }
-
         .row-top {
             display: flex;
             justify-content: space-between;
@@ -218,7 +202,6 @@
             </div>
         </header>
 
-        <!-- Schede Pronostici / Verifica -->
         <div class="tabs-row">
             <button id="tab-pred" class="tab-btn active" onclick="switchTab('pred')">&#128302; Pronostici</button>
             <button id="tab-ver" class="tab-btn" onclick="switchTab('ver')">&#9989; Verifica Esiti</button>
@@ -463,7 +446,6 @@
                 </article>`;
             }).join('');
         }
-
         function downloadPDF() {
             if (!currentFiltered || currentFiltered.length === 0) {
                 alert("Nessuna partita filtrata da salvare!");
@@ -509,7 +491,7 @@
 
             let pdf = "%PDF-1.4\n";
             const offsets =;
-            const addObj = (str) => { offsets.push(pdf.length); pdf += offsets.length - 1 + " 0 obj\n" + str + "\nendobj\n"; };
+            const addObj = (str) => { offsets.push(pdf.length); pdf += (offsets.length - 1) + " 0 obj\n" + str + "\nendobj\n"; };
 
             const pageIds = pages.map((_, i) => 5 + i * 2);
             addObj("<< /Type /Catalog /Pages 2 0 R >>");
@@ -541,7 +523,6 @@
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-
 
         loadData();
     </script>
