@@ -1,64 +1,7 @@
 {
-    "last_update": "17/12/2026 15:40",
-    "date_range": "17/12 - 24/12",
+    "last_update": "18/12/2026 06:53",
+    "date_range": "18/12 - 25/12",
     "matches": [
-        {
-            "sport": "Basket",
-            "league": "NBA",
-            "sort_key": "2026-12-18 00:00",
-            "time": "18/12 00:00",
-            "home": "Indiana Pacers",
-            "away": "Portland Trail Blazers",
-            "predicted_score": "115 - 113",
-            "expected_goals": "Totale Punti: 228.5",
-            "probs": {
-                "1": 56,
-                "X": 0,
-                "2": 44
-            },
-            "over25": "Linea O/U: 228.5",
-            "btts": "Scarto: 1.7 pt",
-            "corners": "Offesa: 114.2 / 113.7",
-            "cards": "Handicap: IND -1.7"
-        },
-        {
-            "sport": "Basket",
-            "league": "NBA",
-            "sort_key": "2026-12-18 00:00",
-            "time": "18/12 00:00",
-            "home": "Philadelphia 76ers",
-            "away": "Dallas Mavericks",
-            "predicted_score": "115 - 112",
-            "expected_goals": "Totale Punti: 227.6",
-            "probs": {
-                "1": 60,
-                "X": 0,
-                "2": 40
-            },
-            "over25": "Linea O/U: 227.6",
-            "btts": "Scarto: 2.7 pt",
-            "corners": "Offesa: 112.3 / 113.8",
-            "cards": "Handicap: PHI -2.7"
-        },
-        {
-            "sport": "Basket",
-            "league": "NBA",
-            "sort_key": "2026-12-18 02:00",
-            "time": "18/12 02:00",
-            "home": "Denver Nuggets",
-            "away": "Atlanta Hawks",
-            "predicted_score": "118 - 115",
-            "expected_goals": "Totale Punti: 233.0",
-            "probs": {
-                "1": 62,
-                "X": 0,
-                "2": 38
-            },
-            "over25": "Linea O/U: 233.0",
-            "btts": "Scarto: 3.3 pt",
-            "corners": "Offesa: 118.5 / 116.2",
-            "cards": "Handicap: DEN -3.3"
-        },
         {
             "sport": "Calcio",
             "league": "Serie A",
@@ -1017,15 +960,15 @@
             "home": "Charlotte Hornets",
             "away": "Portland Trail Blazers",
             "predicted_score": "112 - 111",
-            "expected_goals": "Totale Punti: 222.2",
+            "expected_goals": "Totale Punti: 222.1",
             "probs": {
                 "1": 54,
                 "X": 0,
                 "2": 46
             },
-            "over25": "Linea O/U: 222.2",
+            "over25": "Linea O/U: 222.1",
             "btts": "Scarto: 1.0 pt",
-            "corners": "Offesa: 107.3 / 113.7",
+            "corners": "Offesa: 107.3 / 113.6",
             "cards": "Handicap: CHA -1.0"
         },
         {
@@ -1036,15 +979,15 @@
             "home": "Atlanta Hawks",
             "away": "Orlando Magic",
             "predicted_score": "115 - 111",
-            "expected_goals": "Totale Punti: 226.0",
+            "expected_goals": "Totale Punti: 226.1",
             "probs": {
                 "1": 64,
                 "X": 0,
                 "2": 36
             },
-            "over25": "Linea O/U: 226.0",
+            "over25": "Linea O/U: 226.1",
             "btts": "Scarto: 3.7 pt",
-            "corners": "Offesa: 116.2 / 110.5",
+            "corners": "Offesa: 116.4 / 110.5",
             "cards": "Handicap: ATL -3.7"
         },
         {
@@ -1055,15 +998,15 @@
             "home": "Dallas Mavericks",
             "away": "Chicago Bulls",
             "predicted_score": "118 - 114",
-            "expected_goals": "Totale Punti: 232.3",
+            "expected_goals": "Totale Punti: 232.2",
             "probs": {
                 "1": 66,
                 "X": 0,
                 "2": 34
             },
-            "over25": "Linea O/U: 232.3",
+            "over25": "Linea O/U: 232.2",
             "btts": "Scarto: 4.3 pt",
-            "corners": "Offesa: 113.8 / 116.0",
+            "corners": "Offesa: 113.7 / 116.0",
             "cards": "Handicap: DAL -4.3"
         },
         {
@@ -1076,9 +1019,9 @@
             "predicted_score": "117 - 115",
             "expected_goals": "Totale Punti: 232.0",
             "probs": {
-                "1": 59,
+                "1": 58,
                 "X": 0,
-                "2": 41
+                "2": 42
             },
             "over25": "Linea O/U: 232.0",
             "btts": "Scarto: 2.3 pt",
@@ -1511,15 +1454,15 @@
             "home": "Atlanta Hawks",
             "away": "Oklahoma City Thunder",
             "predicted_score": "114 - 114",
-            "expected_goals": "Totale Punti: 228.2",
+            "expected_goals": "Totale Punti: 228.3",
             "probs": {
                 "1": 50,
                 "X": 0,
                 "2": 50
             },
-            "over25": "Linea O/U: 228.2",
+            "over25": "Linea O/U: 228.3",
             "btts": "Scarto: 0.1 pt",
-            "corners": "Offesa: 116.2 / 116.4",
+            "corners": "Offesa: 116.4 / 116.4",
             "cards": "Handicap: ATL -0.1"
         },
         {
@@ -1587,16 +1530,16 @@
             "home": "LA Clippers",
             "away": "Indiana Pacers",
             "predicted_score": "115 - 112",
-            "expected_goals": "Totale Punti: 227.0",
+            "expected_goals": "Totale Punti: 226.8",
             "probs": {
                 "1": 61,
                 "X": 0,
                 "2": 39
             },
-            "over25": "Linea O/U: 227.0",
-            "btts": "Scarto: 2.9 pt",
-            "corners": "Offesa: 110.9 / 114.2",
-            "cards": "Handicap: LAC -2.9"
+            "over25": "Linea O/U: 226.8",
+            "btts": "Scarto: 3.0 pt",
+            "corners": "Offesa: 110.9 / 113.9",
+            "cards": "Handicap: LAC -3.0"
         },
         {
             "sport": "Calcio",
@@ -1682,15 +1625,15 @@
             "home": "Brooklyn Nets",
             "away": "Portland Trail Blazers",
             "predicted_score": "112 - 113",
-            "expected_goals": "Totale Punti: 225.3",
+            "expected_goals": "Totale Punti: 225.2",
             "probs": {
                 "1": 46,
                 "X": 0,
                 "2": 54
             },
-            "over25": "Linea O/U: 225.3",
+            "over25": "Linea O/U: 225.2",
             "btts": "Scarto: 1.0 pt",
-            "corners": "Offesa: 108.4 / 113.7",
+            "corners": "Offesa: 108.4 / 113.6",
             "cards": "Handicap: BKN +1.0"
         },
         {
@@ -1777,15 +1720,15 @@
             "home": "Los Angeles Lakers",
             "away": "Indiana Pacers",
             "predicted_score": "118 - 112",
-            "expected_goals": "Totale Punti: 229.6",
+            "expected_goals": "Totale Punti: 229.4",
             "probs": {
                 "1": 70,
                 "X": 0,
                 "2": 30
             },
-            "over25": "Linea O/U: 229.6",
+            "over25": "Linea O/U: 229.4",
             "btts": "Scarto: 5.7 pt",
-            "corners": "Offesa: 116.2 / 114.2",
+            "corners": "Offesa: 116.2 / 113.9",
             "cards": "Handicap: LAL -5.7"
         },
         {
@@ -1798,14 +1741,14 @@
             "predicted_score": "115 - 114",
             "expected_goals": "Totale Punti: 229.4",
             "probs": {
-                "1": 53,
+                "1": 54,
                 "X": 0,
-                "2": 47
+                "2": 46
             },
             "over25": "Linea O/U: 229.4",
-            "btts": "Scarto: 0.9 pt",
+            "btts": "Scarto: 1.0 pt",
             "corners": "Offesa: 110.9 / 118.5",
-            "cards": "Handicap: LAC -0.9"
+            "cards": "Handicap: LAC -1.0"
         },
         {
             "sport": "Basket",
@@ -1861,7 +1804,7 @@
             },
             "over25": "Linea O/U: 227.9",
             "btts": "Scarto: 3.7 pt",
-            "corners": "Offesa: 113.7 / 113.8",
+            "corners": "Offesa: 113.7 / 113.7",
             "cards": "Handicap: GS -3.7"
         },
         {
@@ -1872,15 +1815,15 @@
             "home": "Atlanta Hawks",
             "away": "Detroit Pistons",
             "predicted_score": "114 - 113",
-            "expected_goals": "Totale Punti: 226.9",
+            "expected_goals": "Totale Punti: 227.0",
             "probs": {
                 "1": 55,
                 "X": 0,
                 "2": 45
             },
-            "over25": "Linea O/U: 226.9",
+            "over25": "Linea O/U: 227.0",
             "btts": "Scarto: 1.4 pt",
-            "corners": "Offesa: 116.2 / 113.7",
+            "corners": "Offesa: 116.4 / 113.7",
             "cards": "Handicap: ATL -1.4"
         },
         {
@@ -1929,15 +1872,15 @@
             "home": "Boston Celtics",
             "away": "Portland Trail Blazers",
             "predicted_score": "115 - 108",
-            "expected_goals": "Totale Punti: 222.9",
+            "expected_goals": "Totale Punti: 222.8",
             "probs": {
                 "1": 74,
                 "X": 0,
                 "2": 26
             },
-            "over25": "Linea O/U: 222.9",
+            "over25": "Linea O/U: 222.8",
             "btts": "Scarto: 7.0 pt",
-            "corners": "Offesa: 114.0 / 113.7",
+            "corners": "Offesa: 114.0 / 113.6",
             "cards": "Handicap: BOS -7.0"
         },
         {
@@ -2007,9 +1950,9 @@
             "predicted_score": "113 - 114",
             "expected_goals": "Totale Punti: 226.3",
             "probs": {
-                "1": 45,
+                "1": 46,
                 "X": 0,
-                "2": 55
+                "2": 54
             },
             "over25": "Linea O/U: 226.3",
             "btts": "Scarto: 1.2 pt",
@@ -2080,17 +2023,17 @@
             "time": "24/12 02:00",
             "home": "Phoenix Suns",
             "away": "Indiana Pacers",
-            "predicted_score": "116 - 113",
-            "expected_goals": "Totale Punti: 228.5",
+            "predicted_score": "116 - 112",
+            "expected_goals": "Totale Punti: 228.3",
             "probs": {
                 "1": 63,
                 "X": 0,
                 "2": 37
             },
-            "over25": "Linea O/U: 228.5",
-            "btts": "Scarto: 3.5 pt",
-            "corners": "Offesa: 113.0 / 114.2",
-            "cards": "Handicap: PHX -3.5"
+            "over25": "Linea O/U: 228.3",
+            "btts": "Scarto: 3.6 pt",
+            "corners": "Offesa: 113.0 / 113.9",
+            "cards": "Handicap: PHX -3.6"
         },
         {
             "sport": "Basket",
@@ -2102,9 +2045,9 @@
             "predicted_score": "118 - 114",
             "expected_goals": "Totale Punti: 232.0",
             "probs": {
-                "1": 63,
+                "1": 64,
                 "X": 0,
-                "2": 37
+                "2": 36
             },
             "over25": "Linea O/U: 232.0",
             "btts": "Scarto: 3.7 pt",
@@ -2119,15 +2062,15 @@
             "home": "Sacramento Kings",
             "away": "Dallas Mavericks",
             "predicted_score": "114 - 115",
-            "expected_goals": "Totale Punti: 228.4",
+            "expected_goals": "Totale Punti: 228.3",
             "probs": {
-                "1": 46,
+                "1": 47,
                 "X": 0,
-                "2": 54
+                "2": 53
             },
-            "over25": "Linea O/U: 228.4",
+            "over25": "Linea O/U: 228.3",
             "btts": "Scarto: 0.9 pt",
-            "corners": "Offesa: 109.5 / 113.8",
+            "corners": "Offesa: 109.5 / 113.7",
             "cards": "Handicap: SAC +0.9"
         },
         {
@@ -2148,6 +2091,101 @@
             "btts": "Scarto: 1.9 pt",
             "corners": "Offesa: 110.9 / 113.7",
             "cards": "Handicap: LAC -1.9"
+        },
+        {
+            "sport": "Basket",
+            "league": "NBA",
+            "sort_key": "2026-12-25 17:00",
+            "time": "25/12 17:00",
+            "home": "New York Knicks",
+            "away": "San Antonio Spurs",
+            "predicted_score": "113 - 111",
+            "expected_goals": "Totale Punti: 224.3",
+            "probs": {
+                "1": 56,
+                "X": 0,
+                "2": 44
+            },
+            "over25": "Linea O/U: 224.3",
+            "btts": "Scarto: 1.6 pt",
+            "corners": "Offesa: 112.9 / 117.1",
+            "cards": "Handicap: NY -1.6"
+        },
+        {
+            "sport": "Basket",
+            "league": "NBA",
+            "sort_key": "2026-12-25 19:30",
+            "time": "25/12 19:30",
+            "home": "Boston Celtics",
+            "away": "Miami Heat",
+            "predicted_score": "116 - 110",
+            "expected_goals": "Totale Punti: 226.3",
+            "probs": {
+                "1": 72,
+                "X": 0,
+                "2": 28
+            },
+            "over25": "Linea O/U: 226.3",
+            "btts": "Scarto: 6.5 pt",
+            "corners": "Offesa: 114.0 / 117.6",
+            "cards": "Handicap: BOS -6.5"
+        },
+        {
+            "sport": "Basket",
+            "league": "NBA",
+            "sort_key": "2026-12-25 22:00",
+            "time": "25/12 22:00",
+            "home": "Los Angeles Lakers",
+            "away": "Philadelphia 76ers",
+            "predicted_score": "117 - 111",
+            "expected_goals": "Totale Punti: 227.7",
+            "probs": {
+                "1": 70,
+                "X": 0,
+                "2": 30
+            },
+            "over25": "Linea O/U: 227.7",
+            "btts": "Scarto: 5.6 pt",
+            "corners": "Offesa: 116.2 / 112.3",
+            "cards": "Handicap: LAL -5.6"
+        },
+        {
+            "sport": "Basket",
+            "league": "NBA",
+            "sort_key": "2026-12-26 01:00",
+            "time": "26/12 01:00",
+            "home": "Minnesota Timberwolves",
+            "away": "Oklahoma City Thunder",
+            "predicted_score": "114 - 112",
+            "expected_goals": "Totale Punti: 225.9",
+            "probs": {
+                "1": 59,
+                "X": 0,
+                "2": 41
+            },
+            "over25": "Linea O/U: 225.9",
+            "btts": "Scarto: 2.4 pt",
+            "corners": "Offesa: 116.3 / 116.4",
+            "cards": "Handicap: MIN -2.4"
+        },
+        {
+            "sport": "Basket",
+            "league": "NBA",
+            "sort_key": "2026-12-26 03:30",
+            "time": "26/12 03:30",
+            "home": "Golden State Warriors",
+            "away": "Denver Nuggets",
+            "predicted_score": "117 - 114",
+            "expected_goals": "Totale Punti: 231.1",
+            "probs": {
+                "1": 58,
+                "X": 0,
+                "2": 42
+            },
+            "over25": "Linea O/U: 231.1",
+            "btts": "Scarto: 2.1 pt",
+            "corners": "Offesa: 113.7 / 118.5",
+            "cards": "Handicap: GS -2.1"
         }
     ]
 }
