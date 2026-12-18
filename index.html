@@ -42,12 +42,12 @@
             color: #cbd5e1;
         }
         .info-pill.highlight { color: #34d399; }
-        .tabs-row { display: flex; gap: 10px; margin-bottom: 16px; }
+        .tabs-row { display: flex; gap: 8px; margin-bottom: 16px; }
         .tab-btn {
             flex: 1;
             height: 48px;
             border-radius: 16px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 800;
             border: 1.5px solid rgba(255, 255, 255, 0.12);
             background-color: #111827;
@@ -204,7 +204,8 @@
 
         <div class="tabs-row">
             <button id="tab-pred" class="tab-btn active" onclick="switchTab('pred')">&#128302; Pronostici</button>
-            <button id="tab-ver" class="tab-btn" onclick="switchTab('ver')">&#9989; Verifica Esiti</button>
+            <button id="tab-slip" class="tab-btn" onclick="switchTab('slip')">&#127915; Schedina</button>
+            <button id="tab-ver" class="tab-btn" onclick="switchTab('ver')">&#9989; Verifica</button>
         </div>
 
         <div id="controls-area">
@@ -218,6 +219,7 @@
                 <select id="league-select" class="filter-select" onchange="applyFilters()">
                     <option value="ALL">&#127942; Campionati</option>
                     <option value="TOP">&#128293; Solo Top Pick</option>
+                    <option value="VALUE">&#128142; Solo Quote Value</option>
                     <option value="Serie A">&#127470;&#127481; Serie A</option>
                     <option value="Serie B">&#127470;&#127481; Serie B</option>
                     <option value="Premier League">&#127988;&#917607;&#917602;&#917605;&#917614;&#917607;&#917631; Premier League</option>
@@ -243,9 +245,9 @@
     </div>
 
     <script>
-        let allMatches = [];
-        let currentFiltered = [];
-        let verifiedRecords = [];
+        let allMatches = new Array();
+        let currentFiltered = new Array();
+        let verifiedRecords = new Array();
         let verifyStats = { total: 0, acc_1x2: 0, acc_over: 0, acc_btts: 0 };
         let activeTab = 'pred';
 
@@ -260,7 +262,7 @@
                 const data = await res.json();
                 const shortDate = data.last_update ? data.last_update.slice(0, 5) + ' ' + data.last_update.slice(11) : '--';
                 document.getElementById('last-update').innerHTML = `&#128339; ${shortDate}`;
-                allMatches = data.matches || [];
+                allMatches = data.matches || new Array();
                 buildDateSelect();
                 applyFilters();
             } catch (e) {
@@ -271,19 +273,22 @@
                 const resV = await fetch('data/storico_verifiche.json?t=' + new Date().getTime());
                 const dataV = await resV.json();
                 verifyStats = dataV.stats || verifyStats;
-                verifiedRecords = (dataV.records || []).filter(r => r.status === 'finished');
+                verifiedRecords = (dataV.records || new Array()).filter(r => r.status === 'finished');
             } catch (e) {}
         }
 
         function switchTab(tab) {
             activeTab = tab;
             document.getElementById('tab-pred').classList.toggle('active', tab === 'pred');
+            document.getElementById('tab-slip').classList.toggle('active', tab === 'slip');
             document.getElementById('tab-ver').classList.toggle('active', tab === 'ver');
             document.getElementById('controls-area').style.display = tab === 'pred' ? 'block' : 'none';
             document.getElementById('verify-summary-box').style.display = tab === 'ver' ? 'grid' : 'none';
 
             if (tab === 'pred') {
                 applyFilters();
+            } else if (tab === 'slip') {
+                renderSlipBuilder(4);
             } else {
                 document.getElementById('match-counter').innerHTML = `&#9989; ${verifiedRecords.length} verificate`;
                 renderVerified();
@@ -321,7 +326,11 @@
             document.getElementById('clear-search').style.display = query === '' ? 'none' : 'block';
 
             currentFiltered = allMatches.filter(m => {
-                const matchLeague = selectedLeague === 'ALL' ? true : (selectedLeague === 'TOP' ? isTopPick(m) : m.league === selectedLeague);
+                let matchLeague = true;
+                if (selectedLeague === 'TOP') matchLeague = isTopPick(m);
+                else if (selectedLeague === 'VALUE') matchLeague = Boolean(m.is_value);
+                else if (selectedLeague !== 'ALL') matchLeague = (m.league === selectedLeague);
+
                 const matchDate = selectedDate === 'ALL' ? true : m.time.startsWith(selectedDate);
                 const matchQuery = query === '' ? true : (m.home.toLowerCase().includes(query) || m.away.toLowerCase().includes(query));
                 return matchLeague && matchDate && matchQuery;
@@ -342,11 +351,18 @@
                 const isBasket = m.sport === 'Basket';
                 const top = isTopPick(m);
                 const sportIcon = isBasket ? '&#127936;' : '&#9917;';
+                const b = m.bookie_odds || { "1": 0, "X": 0, "2": 0 };
+                const f = m.fair_odds || { "1": 0, "X": 0, "2": 0 };
+                const hasBookie = b["1"] > 1;
+
+                const q1Text = hasBookie ? `Book: ${b["1"]} (AI: ${f["1"]})` : `Quota AI: ${f["1"]}`;
+                const qxText = hasBookie ? `Book: ${b["X"]} (AI: ${f["X"]})` : `Quota AI: ${f["X"]}`;
+                const q2Text = hasBookie ? `Book: ${b["2"]} (AI: ${f["2"]})` : `Quota AI: ${f["2"]}`;
 
                 return `
                 <article class="match-box ${top ? 'top-pick' : ''}">
                     <div class="row-top">
-                        <span>${sportIcon} ${m.league} ${top ? '&bull; <span class="top-badge">&#128293; TOP</span>' : ''}</span>
+                        <span>${sportIcon} ${m.league} ${top ? '&bull; <span class="top-badge">&#128293; TOP</span>' : ''} ${m.is_value ? '&bull; <span style="color:#38bdf8;">&#128142; VALUE</span>' : ''}</span>
                         <span>${m.time}</span>
                     </div>
                     <div class="row-teams">
@@ -356,9 +372,18 @@
                     </div>
                     <div class="row-xg">${m.expected_goals}</div>
                     <div class="row-probs">
-                        <span>1: <span class="c-1">${m.probs['1']}%</span></span>
-                        ${!isBasket ? `<span>X: <span class="c-x">${m.probs['X']}%</span></span>` : ''}
-                        <span>2: <span class="c-2">${m.probs['2']}%</span></span>
+                        <div>
+                            <span>1: <span class="c-1">${m.probs['1']}%</span></span>
+                            <span class="stat-label" style="margin-top:2px;">${q1Text}</span>
+                        </div>
+                        ${!isBasket ? `<div style="text-align:center;">
+                            <span>X: <span class="c-x">${m.probs['X']}%</span></span>
+                            <span class="stat-label" style="margin-top:2px;">${qxText}</span>
+                        </div>` : ''}
+                        <div style="text-align:right;">
+                            <span>2: <span class="c-2">${m.probs['2']}%</span></span>
+                            <span class="stat-label" style="margin-top:2px;">${q2Text}</span>
+                        </div>
                     </div>
                     <div class="stats-grid">
                         <div>
@@ -382,6 +407,55 @@
             }).join('');
         }
 
+        function renderSlipBuilder(count = 4) {
+            const grid = document.getElementById('matches-grid');
+            const sortedSafe = [...allMatches]
+                .filter(m => m.safe_pick && m.safe_pick.prob >= 65)
+                .sort((a, b) => b.safe_pick.prob - a.safe_pick.prob);
+
+            const picked = sortedSafe.slice(0, count);
+            let totalOdd = 1.0;
+            picked.forEach(p => { totalOdd *= (p.safe_pick.odd || 1.25); });
+
+            document.getElementById('match-counter').innerHTML = `&#127915; Quota Tot: ${totalOdd.toFixed(2)}`;
+
+            const optionsList = [2, 3, 4, 5, 6, 7, 8]
+                .map(n => `<option value="${n}" ${n === count ? 'selected' : ''}>${n} gare</option>`)
+                .join('');
+
+            const selectorHtml = `
+                <div class="match-box" style="margin-bottom:4px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                        <span style="font-weight:800; font-size:16px;">&#127915; Schedina Statistica Prudente</span>
+                        <span style="font-weight:900; font-size:18px; color:#34d399;">Tot: ${totalOdd.toFixed(2)}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                        <span style="font-size:13px; color:#94a3b8; font-weight:700;">Quante partite inserire?</span>
+                        <select onchange="renderSlipBuilder(Number(this.value))" class="filter-select" style="width:125px; height:42px;">
+                            ${optionsList}
+                        </select>
+                    </div>
+                </div>
+            `;
+
+            const cardsHtml = picked.map(m => `
+                <article class="match-box hit-box">
+                    <div class="row-top">
+                        <span>${m.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${m.league} &bull; ${m.time}</span>
+                        <span style="color:#34d399;">Prob. ${m.safe_pick.prob}%</span>
+                    </div>
+                    <div class="row-teams" style="margin-bottom:6px;">
+                        <div style="font-weight:800; font-size:16px;">${m.home} - ${m.away}</div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                        <span style="font-weight:800; color:#fbbf24; font-size:15px;">Esito: ${m.safe_pick.market}</span>
+                        <span style="font-weight:900; color:#34d399; font-size:16px;">Quota: @${m.safe_pick.odd}</span>
+                    </div>
+                </article>
+            `).join('');
+
+            grid.innerHTML = selectorHtml + (cardsHtml || `<div class="match-box" style="text-align:center;">Avvia il workflow su GitHub per generare i dati della schedina.</div>`);
+        }
         function renderVerified() {
             const w = verifyStats.ai_weights || { active: false, samples: 0, home_goal_mult: 1, away_goal_mult: 1, over25_thresh: 0.5, basket_home_adv: 1.5 };
             const aiBanner = w.active
@@ -456,6 +530,7 @@
                 </article>`;
             }).join('');
         }
+
         function downloadPDF() {
             if (!currentFiltered || currentFiltered.length === 0) {
                 alert("Nessuna partita filtrata da salvare!");
@@ -463,8 +538,8 @@
             }
             const clean = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E]/g, "").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
 
-            const pages = [];
-            let cmds = [];
+            const pages = new Array();
+            let cmds = new Array();
             let y = 795;
 
             const addHeader = () => {
@@ -479,7 +554,7 @@
             currentFiltered.forEach((m) => {
                 if (y < 90) {
                     pages.push(cmds.join("\n"));
-                    cmds = [];
+                    cmds = new Array();
                     y = 795;
                     addHeader();
                 }
@@ -500,7 +575,7 @@
             pages.push(cmds.join("\n"));
 
             let pdf = "%PDF-1.4\n";
-            const offsets =[0];
+            const offsets = new Array(0);
             const addObj = (str) => { offsets.push(pdf.length); pdf += (offsets.length - 1) + " 0 obj\n" + str + "\nendobj\n"; };
 
             const pageIds = pages.map((_, i) => 5 + i * 2);
