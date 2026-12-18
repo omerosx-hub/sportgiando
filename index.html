@@ -490,7 +490,7 @@
             pages.push(cmds.join("\n"));
 
             let pdf = "%PDF-1.4\n";
-            const offsets =;
+            const offsets =[0];
             const addObj = (str) => { offsets.push(pdf.length); pdf += (offsets.length - 1) + " 0 obj\n" + str + "\nendobj\n"; };
 
             const pageIds = pages.map((_, i) => 5 + i * 2);
