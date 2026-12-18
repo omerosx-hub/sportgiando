@@ -23,7 +23,6 @@ FOOTBALL_LEAGUES = {
     "ned.1": {"name": "Eredivisie", "code": "N1", "odds_key": "soccer_netherlands_eredivisie"}
 }
 
-
 TEAM_MAPPING = {
     "AC Milan": "Milan", "Internazionale": "Inter", "Inter Milan": "Inter",
     "AS Roma": "Roma", "Lazio": "Lazio", "Juventus": "Juventus",
@@ -260,9 +259,11 @@ def get_football_predictions(now_dt, ai_w):
                 exp_hg = h_att * a_def * avg_hg * lg_p["home_mult"]
                 exp_ag = a_att * h_def * avg_ag * lg_p["away_mult"]
                 p1, px, p2, p_o25, p_btts, p_mg13, p_mg24 = 0, 0, 0, 0, 0, 0, 0
+                score_probs = list()
                 for g1 in range(8):
                     for g2 in range(8):
                         p = poisson.pmf(g1, exp_hg) * poisson.pmf(g2, exp_ag)
+                        score_probs.append((f"{g1}-{g2}", p))
                         tot_g = g1 + g2
                         if g1 > g2: p1 += p
                         elif g1 == g2: px += p
@@ -271,6 +272,9 @@ def get_football_predictions(now_dt, ai_w):
                         if g1 > 0 and g2 > 0: p_btts += p
                         if 1 <= tot_g <= 3: p_mg13 += p
                         if 2 <= tot_g <= 4: p_mg24 += p
+
+                score_probs.sort(key=lambda x: x[1], reverse=True)
+                top_3_str = " • ".join([f"{s[0]} ({round(s[1]*100)}%)" for s in score_probs[:3]])
 
                 exp_corners = (np.average(h_games['HC'] + h_games['AC'], weights=h_w) +
                                np.average(a_games['HC'] + a_games['AC'], weights=a_w)) / 2
@@ -320,6 +324,7 @@ def get_football_predictions(now_dt, ai_w):
                     "home": raw_home, "away": raw_away,
                     "raw_xg_h": round(exp_hg, 3), "raw_xg_a": round(exp_ag, 3),
                     "predicted_score": f"{round(exp_hg)} - {round(exp_ag)}",
+                    "top_scores": top_3_str,
                     "expected_goals": f"xG Attesi: {exp_hg:.2f} - {exp_ag:.2f}",
                     "probs": {"1": round(p1 * 100), "X": round(px * 100), "2": round(p2 * 100)},
                     "fair_odds": {"1": fair_1, "X": fair_x, "2": fair_2},
@@ -434,6 +439,7 @@ def get_basketball_predictions(now_dt, ai_w):
                     "time": match_dt.strftime("%d/%m %H:%M"),
                     "home": home_name, "away": away_name,
                     "predicted_score": f"{round(exp_home)} - {round(exp_away)}",
+                    "top_scores": f"Margine atteso: {diff:+.1f} pt",
                     "expected_goals": f"Totale Punti: {tot_pts:.1f}",
                     "probs": {"1": prob_1, "X": 0, "2": prob_2},
                     "fair_odds": {"1": fair_1, "X": 0, "2": fair_2},
@@ -481,6 +487,7 @@ def recalibrate_ai_weights(verified_list, current_w):
 
     current_w["leagues"] = leagues_dict
     return current_w
+
 def update_and_verify_history(now_dt, new_predictions, ai_w):
     history_file = "data/storico_verifiche.json"
     archive = dict()
@@ -504,12 +511,9 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
 
     api_host = ".".join(["site", "api", "espn", "com"])
     leagues_to_check = [
-        ("soccer", "ita.1"), ("soccer", "ita.2"),
-        ("soccer", "eng.1"), ("soccer", "eng.2"),
-        ("soccer", "ger.1"), ("soccer", "ger.2"),
-        ("soccer", "esp.1"), ("soccer", "esp.2"),
-        ("soccer", "fra.1"), ("soccer", "fra.2"),
-        ("soccer", "ned.1"),
+        ("soccer", "ita.1"), ("soccer", "ita.2"), ("soccer", "eng.1"), ("soccer", "eng.2"),
+        ("soccer", "ger.1"), ("soccer", "ger.2"), ("soccer", "esp.1"), ("soccer", "esp.2"),
+        ("soccer", "fra.1"), ("soccer", "fra.2"), ("soccer", "ned.1"),
         ("basketball", "nba"), ("basketball", "wnba")
     ]
     completed_scores = dict()
@@ -529,7 +533,6 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
                         completed_scores[str(ev["id"])] = (int(h_c["score"]), int(a_c["score"]))
             except:
                 continue
-
     verified_list = list()
     for eid, rec in archive.items():
         if eid in completed_scores and rec.get("status") != "finished":
@@ -553,7 +556,7 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
             verified_list.append(rec)
 
     verified_list.sort(key=lambda x: x.get("sort_key", ""), reverse=True)
-    verified_list = verified_list[:200]
+    verified_list = verified_list[:250]
     updated_w = recalibrate_ai_weights(verified_list, ai_w)
     with open("data/ai_weights.json", "w", encoding="utf-8") as f:
         json.dump(updated_w, f, indent=4, default=bool)
@@ -564,11 +567,19 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
     win_over = sum(1 for r in soccer_list if r.get("hit_over"))
     win_btts = sum(1 for r in soccer_list if r.get("hit_btts"))
 
+    # Calcolo trend ultimi 7 giorni
+    cutoff_7d = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
+    recent_7d = [r for r in verified_list if r.get("sort_key", "") >= cutoff_7d]
+    win_7d = sum(1 for r in recent_7d if r.get("hit_1x2"))
+    acc_7d = round((win_7d / len(recent_7d)) * 100) if len(recent_7d) > 0 else 0
+
     stats = {
         "total": tot_1x2,
         "acc_1x2": round((win_1x2 / tot_1x2) * 100) if tot_1x2 > 0 else 0,
         "acc_over": round((win_over / len(soccer_list)) * 100) if len(soccer_list) > 0 else 0,
         "acc_btts": round((win_btts / len(soccer_list)) * 100) if len(soccer_list) > 0 else 0,
+        "recent_7d_total": len(recent_7d),
+        "recent_7d_acc": acc_7d,
         "ai_weights": updated_w
     }
 
@@ -596,4 +607,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
