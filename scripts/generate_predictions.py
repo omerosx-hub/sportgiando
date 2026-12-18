@@ -81,6 +81,24 @@ TEAM_MAPPING = {
 def normalize_team(name):
     return TEAM_MAPPING.get(name, name)
 
+def load_ai_weights():
+    default_w = {
+        "active": False,
+        "samples": 0,
+        "home_goal_mult": 1.0,
+        "away_goal_mult": 1.0,
+        "over25_thresh": 0.50,
+        "basket_home_adv": 1.5
+    }
+    if os.path.exists("data/ai_weights.json"):
+        try:
+            with open("data/ai_weights.json", "r", encoding="utf-8") as f:
+                saved = json.load(f)
+                default_w.update(saved)
+        except:
+            pass
+    return default_w
+
 def load_historical_football(code):
     seasons = ["2627", "2526", "2425"]
     weights = [0.50, 0.30, 0.20]
@@ -108,7 +126,7 @@ def apply_recent_form_boost(games_df):
         last_5 = current_indices[-5:]
         w[last_5] = 0.75
     return w
-def get_football_predictions(now_dt):
+def get_football_predictions(now_dt, ai_w):
     results = []
     api_host = ".".join(["site", "api", "espn", "com"])
     base_url = f"https://{api_host}/apis/site/v2/sports/soccer"
@@ -163,8 +181,9 @@ def get_football_predictions(now_dt):
                 a_att = np.average(a_games['FTAG'], weights=a_w) / avg_ag
                 a_def = np.average(a_games['FTHG'], weights=a_w) / avg_hg
 
-                exp_hg = h_att * a_def * avg_hg
-                exp_ag = a_att * h_def * avg_ag
+                # Applica i moltiplicatori appresi dall'AI
+                exp_hg = h_att * a_def * avg_hg * ai_w["home_goal_mult"]
+                exp_ag = a_att * h_def * avg_ag * ai_w["away_goal_mult"]
 
                 p1, px, p2, p_over25, p_btts = 0, 0, 0, 0, 0
                 for g1 in range(8):
@@ -184,6 +203,8 @@ def get_football_predictions(now_dt):
                 exp_cards = (np.average(h_cards, weights=h_w) +
                              np.average(a_cards, weights=a_w)) / 2
 
+                over_label = 'Over 2.5' if p_over25 >= ai_w["over25_thresh"] else 'Under 2.5'
+
                 results.append({
                     "event_id": str(ev["id"]),
                     "sport_slug": "soccer",
@@ -194,10 +215,12 @@ def get_football_predictions(now_dt):
                     "time": match_dt.strftime("%d/%m %H:%M"),
                     "home": raw_home,
                     "away": raw_away,
+                    "raw_xg_h": round(exp_hg, 3),
+                    "raw_xg_a": round(exp_ag, 3),
                     "predicted_score": f"{round(exp_hg)} - {round(exp_ag)}",
                     "expected_goals": f"xG Attesi: {exp_hg:.2f} - {exp_ag:.2f}",
                     "probs": {"1": round(p1 * 100), "X": round(px * 100), "2": round(p2 * 100)},
-                    "over25": f"{round(p_over25 * 100)}% ({'Over 2.5' if p_over25 >= 0.5 else 'Under 2.5'})",
+                    "over25": f"{round(p_over25 * 100)}% ({over_label})",
                     "btts": f"{round(p_btts * 100)}% ({'Gol' if p_btts >= 0.5 else 'NoGol'})",
                     "corners": f"{exp_corners:.1f} ({'Over 9.5' if exp_corners > 9.5 else 'Under 9.5'})",
                     "cards": f"{exp_cards:.1f} ({'Over 4.5' if exp_cards > 4.5 else 'Under 4.5'})"
@@ -230,7 +253,7 @@ def load_3yr_basketball_stats(api_host, slug):
         }
     return weighted_stats
 
-def get_basketball_predictions(now_dt):
+def get_basketball_predictions(now_dt, ai_w):
     results = []
     leagues = [("NBA", "nba"), ("WNBA", "wnba")]
     api_host = ".".join(["site", "api", "espn", "com"])
@@ -270,8 +293,9 @@ def get_basketball_predictions(now_dt):
                 h_st = team_stats.get(home_name, {"ppg": default_pts, "oppg": default_pts})
                 a_st = team_stats.get(away_name, {"ppg": default_pts, "oppg": default_pts})
 
-                exp_home = (h_st["ppg"] + a_st["oppg"]) / 2 + 1.5
-                exp_away = (a_st["ppg"] + h_st["oppg"]) / 2 - 1.5
+                adv = ai_w["basket_home_adv"]
+                exp_home = (h_st["ppg"] + a_st["oppg"]) / 2 + adv
+                exp_away = (a_st["ppg"] + h_st["oppg"]) / 2 - adv
                 diff = exp_home - exp_away
                 tot_pts = exp_home + exp_away
 
@@ -297,11 +321,62 @@ def get_basketball_predictions(now_dt):
                     "cards": f"Handicap: {home_c['team']['abbreviation']} {-diff:+.1f}"
                 })
     return results
-def update_and_verify_history(now_dt, new_predictions):
+def recalibrate_ai_weights(verified_list, current_w):
+    total_samples = len(verified_list)
+    current_w["samples"] = total_samples
+
+    # Attiva l'auto-calibrazione solo dopo almeno 15 partite verificate
+    if total_samples < 15:
+        current_w["active"] = False
+        return current_w
+
+    current_w["active"] = True
+
+    # 1. Calibrazione Gol Calcio (confronto tra xG previsti e gol reali)
+    soccer_with_xg = [r for r in verified_list if r.get("sport") == "Calcio" and "raw_xg_h" in r and "actual_hg" in r]
+    if len(soccer_with_xg) >= 10:
+        pred_h = np.mean([r["raw_xg_h"] for r in soccer_with_xg])
+        real_h = np.mean([r["actual_hg"] for r in soccer_with_xg])
+        pred_a = np.mean([r["raw_xg_a"] for r in soccer_with_xg])
+        real_a = np.mean([r["actual_ag"] for r in soccer_with_xg])
+
+        if pred_h > 0:
+            ratio_h = real_h / pred_h
+            # Aggiornamento dolce (learning rate 0.15) entro limiti sicuri [0.82 - 1.18]
+            new_h = current_w["home_goal_mult"] * (1 + 0.15 * (ratio_h - 1))
+            current_w["home_goal_mult"] = round(float(np.clip(new_h, 0.82, 1.18)), 3)
+
+        if pred_a > 0:
+            ratio_a = real_a / pred_a
+            new_a = current_w["away_goal_mult"] * (1 + 0.15 * (ratio_a - 1))
+            current_w["away_goal_mult"] = round(float(np.clip(new_a, 0.82, 1.18)), 3)
+
+    # 2. Calibrazione Soglia Over 2.5
+    soccer_all = [r for r in verified_list if r.get("sport") == "Calcio" and r.get("hit_over") is not None]
+    if len(soccer_all) >= 10:
+        over_preds = [r for r in soccer_all if "Over 2.5" in r.get("over25", "")]
+        if len(over_preds) >= 5:
+            over_win_rate = sum(1 for r in over_preds if r.get("hit_over")) / len(over_preds)
+            if over_win_rate < 0.48:
+                current_w["over25_thresh"] = round(min(0.58, current_w["over25_thresh"] + 0.01), 2)
+            elif over_win_rate > 0.62:
+                current_w["over25_thresh"] = round(max(0.46, current_w["over25_thresh"] - 0.01), 2)
+
+    # 3. Calibrazione Fattore Campo Basket
+    basket_all = [r for r in verified_list if r.get("sport") == "Basket" and "actual_hg" in r]
+    if len(basket_all) >= 10:
+        real_margins = [r["actual_hg"] - r["actual_ag"] for r in basket_all]
+        avg_margin = np.mean(real_margins)
+        target_adv = np.clip(avg_margin / 2.0, 0.5, 3.5)
+        new_adv = current_w["basket_home_adv"] + 0.15 * (target_adv - current_w["basket_home_adv"])
+        current_w["basket_home_adv"] = round(float(new_adv), 2)
+
+    return current_w
+
+def update_and_verify_history(now_dt, new_predictions, ai_w):
     history_file = "data/storico_verifiche.json"
     archive = {}
 
-    # 1. Carica l'archivio esistente e i pronostici del giro precedente
     for path in [history_file, "data/pronostici.json"]:
         if os.path.exists(path):
             try:
@@ -315,13 +390,11 @@ def update_and_verify_history(now_dt, new_predictions):
             except:
                 pass
 
-    # Aggiunge/aggiorna i pronostici delle partite non ancora iniziate
     for pred in new_predictions:
         eid = pred.get("event_id")
         if eid and archive.get(eid, {}).get("status") != "finished":
             archive[eid] = pred
 
-    # 2. Scarica i risultati reali degli ultimi 4 giorni per verificare le gare concluse
     api_host = ".".join(["site", "api", "espn", "com"])
     leagues_to_check = [
         ("soccer", "ita.1"), ("soccer", "ita.2"),
@@ -347,15 +420,15 @@ def update_and_verify_history(now_dt, new_predictions):
             except:
                 continue
 
-    # 3. Confronta Pronostico vs Risultato Reale
     verified_list = []
     for eid, rec in archive.items():
         if eid in completed_scores and rec.get("status") != "finished":
             hg, ag = completed_scores[eid]
             rec["status"] = "finished"
             rec["actual_score"] = f"{hg} - {ag}"
+            rec["actual_hg"] = hg
+            rec["actual_ag"] = ag
 
-            # Esito reale
             actual_sign = "1" if hg > ag else ("2" if ag > hg else "X")
             p = rec["probs"]
             pred_sign = max(p, key=p.get)
@@ -378,9 +451,13 @@ def update_and_verify_history(now_dt, new_predictions):
             verified_list.append(rec)
 
     verified_list.sort(key=lambda x: x.get("sort_key", ""), reverse=True)
-    verified_list = verified_list[:150]  # Mantiene le ultime 150 partite verificate
+    verified_list = verified_list[:200]
 
-    # Calcolo statistiche di precisione
+    # Ricalibra i pesi AI in base ai risultati verificati
+    updated_w = recalibrate_ai_weights(verified_list, ai_w)
+    with open("data/ai_weights.json", "w", encoding="utf-8") as f:
+        json.dump(updated_w, f, indent=4)
+
     tot_1x2 = len(verified_list)
     win_1x2 = sum(1 for r in verified_list if r.get("hit_1x2"))
     soccer_list = [r for r in verified_list if r.get("sport") == "Calcio"]
@@ -391,24 +468,25 @@ def update_and_verify_history(now_dt, new_predictions):
         "total": tot_1x2,
         "acc_1x2": round((win_1x2 / tot_1x2) * 100) if tot_1x2 > 0 else 0,
         "acc_over": round((win_over / len(soccer_list)) * 100) if len(soccer_list) > 0 else 0,
-        "acc_btts": round((win_btts / len(soccer_list)) * 100) if len(soccer_list) > 0 else 0
+        "acc_btts": round((win_btts / len(soccer_list)) * 100) if len(soccer_list) > 0 else 0,
+        "ai_weights": updated_w
     }
 
-    # Salva tutto (anche le gare in attesa di verifica)
     all_records = verified_list + [r for r in archive.values() if r.get("status") != "finished"]
     with open(history_file, "w", encoding="utf-8") as f:
         json.dump({"stats": stats, "records": all_records}, f, indent=4, ensure_ascii=False)
-    print(f"Verifica completata: {tot_1x2} gare archiviate (Precisione 1X2: {stats['acc_1x2']}%)")
+    print(f"Verifica completata: {tot_1x2} gare archiviate | AI Active: {updated_w['active']}")
 
 def main():
     now = datetime.now()
-    print(f"Avvio calcolo e verifica dal {now.strftime('%d/%m/%Y')}...")
+    ai_w = load_ai_weights()
+    print(f"Avvio calcolo AI Auto-Adattivo dal {now.strftime('%d/%m/%Y')} (Pesi: {ai_w})...")
 
-    all_predictions = get_football_predictions(now) + get_basketball_predictions(now)
+    all_predictions = get_football_predictions(now, ai_w) + get_basketball_predictions(now, ai_w)
     all_predictions.sort(key=lambda x: x["sort_key"])
 
     os.makedirs("data", exist_ok=True)
-    update_and_verify_history(now, all_predictions)
+    update_and_verify_history(now, all_predictions, ai_w)
 
     output = {
         "last_update": now.strftime("%d/%m/%Y %H:%M"),

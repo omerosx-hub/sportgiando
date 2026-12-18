@@ -383,8 +383,18 @@
         }
 
         function renderVerified() {
+            const w = verifyStats.ai_weights || { active: false, samples: 0, home_goal_mult: 1, away_goal_mult: 1, over25_thresh: 0.5, basket_home_adv: 1.5 };
+            const aiBanner = w.active
+                ? `<div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px; font-size:11px; color:#cbd5e1; text-align:center;">
+                    &#129504; <strong style="color:#34d399;">AI Auto-Calibrazione Attiva</strong> (${w.samples} gare apprese)<br>
+                    Gol Casa: <strong>x${w.home_goal_mult}</strong> &bull; Trasf: <strong>x${w.away_goal_mult}</strong> &bull; Soglia Over: <strong>${Math.round(w.over25_thresh*100)}%</strong> &bull; Bonus Casa NBA: <strong>+${w.basket_home_adv}</strong>
+                   </div>`
+                : `<div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:12px; font-size:11px; color:#94a3b8; text-align:center;">
+                    &#129504; <strong>AI in fase di apprendimento:</strong> ${w.samples}/15 partite concluse raccolte prima di attivare l'auto-correzione.
+                   </div>`;
+
             const sumBox = document.getElementById('verify-summary-box');
-            sumBox.innerHTML = `
+            sumBox.innerHTML = aiBanner + `
                 <div class="summary-card">
                     <div class="summary-num">${verifyStats.acc_1x2}%</div>
                     <div class="summary-lbl">Esito 1X2</div>
