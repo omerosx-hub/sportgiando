@@ -1,121 +1,290 @@
 <!DOCTYPE html>
-<html lang="it" class="dark">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#080c14">
+    <meta name="theme-color" content="#070b14">
     <title>Sport Giando</title>
-    <script src="https://tailwindcss.com"></script>
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-            background-color: #080c14;
+            background-color: #070b14;
             color: #f8fafc;
+            padding: calc(16px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)) 16px;
             -webkit-tap-highlight-color: transparent;
-            padding-top: env(safe-area-inset-top);
-            padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
         }
-        .ios-header {
-            background: rgba(8, 12, 20, 0.90);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        /* Titolo e 3 pillole info orizzontali */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin-bottom: 14px;
+        }
+        .header h1 span { color: #34d399; }
+        .info-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
         .info-pill {
             background-color: #111827;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 14px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #cbd5e1;
+        }
+        .info-pill.highlight { color: #34d399; }
+
+        /* Campo Cerca Squadra grande */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 14px;
+        }
+        .search-input {
+            width: 100%;
+            height: 52px;
+            background-color: #111827;
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 0 44px 0 44px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            outline: none;
+        }
+        .search-input:focus { border-color: #34d399; }
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+        }
+        .clear-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1f2937;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            font-size: 14px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Filtri in riga: Campionati a sinistra, Date a destra */
+        .filters-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .filter-select {
+            flex: 1;
+            width: 50%;
+            height: 52px;
+            background-color: #111827;
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 0 34px 0 14px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            -webkit-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+        }
+
+        /* Pulsante Stampa PDF */
+        .print-btn {
+            width: 100%;
+            height: 46px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #04100b;
+            border: none;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 26px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .print-btn:active { transform: scale(0.98); }
+
+        /* Griglia Partite con ampio stacco tra i box */
+        .matches-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
         .match-box {
             background-color: #111827;
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 28px;
-            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
-            transition: transform 0.15s ease;
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 26px;
+            padding: 22px 20px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
         }
-        .match-box:active {
-            transform: scale(0.985);
+        .match-box.top-pick {
+            background-color: #161d2e;
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
         }
-        .top-pick-box {
-            background-color: #151c2c;
-            border: 1.5px solid rgba(251, 191, 36, 0.45);
+        .row-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 16px;
         }
-        select {
-            -webkit-appearance: none;
-            appearance: none;
-            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-            background-repeat: no-repeat;
-            background-position: right 0.85rem center;
-            background-size: 1em;
+        .top-badge { color: #fbbf24; }
+        .row-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .team-name {
+            width: 38%;
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+        .team-name.away { text-align: right; }
+        .score-val {
+            width: 24%;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: #34d399;
+        }
+        .row-xg {
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .row-probs {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .c-1 { color: #34d399; }
+        .c-x { color: #94a3b8; }
+        .c-2 { color: #38bdf8; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 12px;
+            font-size: 13px;
+        }
+        .stat-right { text-align: right; }
+        .stat-label {
+            display: block;
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+        .stat-val {
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        /* Stile dedicato alla Stampa / Salvataggio PDF */
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; padding: 10px; }
+            .search-wrap, .filters-row, .print-btn, .clear-btn { display: none !important; }
+            .header h1 { color: #000000 !important; }
+            .header h1 span { color: #059669 !important; }
+            .info-pill { background: #f1f5f9 !important; color: #000000 !important; border: 1px solid #cbd5e1 !important; }
+            .matches-list { gap: 14px !important; }
+            .match-box {
+                background: #ffffff !important;
+                border: 1.5px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+                padding: 14px 16px !important;
+            }
+            .team-name, .stat-val { color: #000000 !important; }
+            .score-val, .c-1 { color: #059669 !important; }
+            .c-2 { color: #0284c7 !important; }
+            .row-top, .row-xg, .stat-label { color: #475569 !important; }
         }
     </style>
 </head>
-<body class="min-h-screen antialiased">
-
-    <header class="ios-header sticky top-0 z-30 px-5 pt-4 pb-4">
-        <div class="max-w-5xl mx-auto">
-            
-            <!-- Titolo Centrato -->
-            <div class="text-center mb-3.5">
-                <h1 class="text-2xl font-black tracking-tight text-white">
-                    ⚽ Sport <span class="text-emerald-400">Giando</span>
-                </h1>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>? Sport <span>Giando</span></h1>
+            <div class="info-row">
+                <div class="info-pill">?? Storico 3 Anni</div>
+                <div id="match-counter" class="info-pill highlight">?? -- gare</div>
+                <div id="last-update" class="info-pill">?? --:--</div>
             </div>
+        </header>
 
-            <!-- 3 Box Orizzontali Centrati (Storico, Gare, Aggiornamento) -->
-            <div class="flex justify-center items-center gap-2.5 mb-4">
-                <div class="info-pill px-3 py-1.5 text-[11px] font-semibold text-slate-300 text-center">
-                    📊 Storico 3 Anni
-                </div>
-                <div id="match-counter" class="info-pill px-3 py-1.5 text-[11px] font-bold text-emerald-400 text-center">
-                    -- gare
-                </div>
-                <div id="last-update" class="info-pill px-3 py-1.5 text-[11px] font-semibold text-slate-400 text-center">
-                    Agg: --:--
-                </div>
-            </div>
-
-            <!-- Barra di Ricerca -->
-            <div class="relative mb-3.5">
-                <span class="absolute inset-y-0 left-4 flex items-center text-slate-400 text-sm">🔍</span>
-                <input type="text" id="search-input" oninput="applyFilters()" placeholder="Cerca squadra..."
-                    class="w-full bg-[#111827] text-white placeholder-slate-500 text-[16px] sm:text-sm rounded-2xl pl-11 pr-10 py-3 border border-white/10 focus:outline-none focus:border-emerald-400/60">
-                <button id="clear-search" onclick="clearSearch()" class="hidden absolute inset-y-0 right-4 flex items-center text-slate-400 text-sm font-bold">✕</button>
-            </div>
-
-            <!-- Filtri: Campionati a Sinistra, Date a Destra -->
-            <div class="grid grid-cols-2 gap-3">
-                <div>
-                    <select id="league-select" onchange="applyFilters()"
-                        class="w-full bg-[#111827] text-white text-xs font-bold rounded-2xl pl-3.5 pr-8 py-3 border border-white/10 focus:outline-none focus:border-emerald-400/60">
-                        <option value="ALL">🏆 Tutti i campionati</option>
-                        <option value="TOP">🔥 Solo Top Pick</option>
-                        <option value="Serie A">🇮🇹 Serie A</option>
-                        <option value="Serie B">🇮🇹 Serie B</option>
-                        <option value="Premier League">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</option>
-                        <option value="Championship">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Championship</option>
-                        <option value="Bundesliga">🇩🇪 Bundesliga</option>
-                        <option value="2. Bundesliga">🇩🇪 2. Bundesliga</option>
-                        <option value="NBA">🏀 NBA</option>
-                        <option value="WNBA">🏀 WNBA</option>
-                    </select>
-                </div>
-
-                <div>
-                    <select id="date-select" onchange="applyFilters()"
-                        class="w-full bg-[#111827] text-white text-xs font-bold rounded-2xl pl-3.5 pr-8 py-3 border border-white/10 focus:outline-none focus:border-emerald-400/60">
-                        <option value="ALL">📅 Tutte le date</option>
-                    </select>
-                </div>
-            </div>
+        <div class="search-wrap">
+            <span class="search-icon">??</span>
+            <input type="text" id="search-input" class="search-input" oninput="applyFilters()" placeholder="Cerca squadra...">
+            <button id="clear-search" class="clear-btn" onclick="clearSearch()">?</button>
         </div>
-    </header>
 
-    <!-- Griglia Partite con ampio spazio tra un box e l'altro (gap-7 = 28px) -->
-    <main class="max-w-5xl mx-auto px-5 mt-5">
-        <div id="matches-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
-    </main>
+        <div class="filters-row">
+            <select id="league-select" class="filter-select" onchange="applyFilters()">
+                <option value="ALL">?? Campionati</option>
+                <option value="TOP">?? Solo Top Pick</option>
+                <option value="Serie A">???? Serie A</option>
+                <option value="Serie B">???? Serie B</option>
+                <option value="Premier League">?????????????? Premier League</option>
+                <option value="Championship">?????????????? Championship</option>
+                <option value="Bundesliga">???? Bundesliga</option>
+                <option value="2. Bundesliga">???? 2. Bundesliga</option>
+                <option value="NBA">?? NBA</option>
+                <option value="WNBA">?? WNBA</option>
+            </select>
+
+            <select id="date-select" class="filter-select" onchange="applyFilters()">
+                <option value="ALL">?? Tutte le date</option>
+            </select>
+        </div>
+
+        <button class="print-btn" onclick="window.print()">
+            ?? Stampa / Salva PDF Risultati Filtrati
+        </button>
+
+        <main id="matches-grid" class="matches-list"></main>
+    </div>
+
     <script>
         let allMatches = [];
 
@@ -128,15 +297,15 @@
                 const res = await fetch('data/pronostici.json?t=' + new Date().getTime());
                 const data = await res.json();
                 const shortDate = data.last_update ? data.last_update.slice(0, 5) + ' ' + data.last_update.slice(11) : '--';
-                document.getElementById('last-update').innerText = `🕒 ${shortDate}`;
+                document.getElementById('last-update').innerText = `?? ${shortDate}`;
                 allMatches = data.matches || [];
                 buildDateSelect();
                 applyFilters();
             } catch (e) {
                 document.getElementById('matches-grid').innerHTML = `
-                    <div class="col-span-full text-center py-16 text-slate-400 match-box p-8">
-                        <p class="text-base font-bold text-white mb-2">Nessun dato disponibile</p>
-                        <p class="text-xs">Avvia la GitHub Action per generare i pronostici.</p>
+                    <div class="match-box" style="text-align:center;">
+                        <p style="font-weight:800; margin-bottom:6px;">Nessun dato disponibile</p>
+                        <p style="font-size:13px; color:#94a3b8;">Avvia la GitHub Action per generare i pronostici.</p>
                     </div>`;
             }
         }
@@ -151,7 +320,7 @@
             tom.setDate(tom.getDate() + 1);
             const tomStr = String(tom.getDate()).padStart(2, '0') + '/' + String(tom.getMonth() + 1).padStart(2, '0');
 
-            let html = `<option value="ALL">📅 Tutte le date</option>`;
+            let html = `<option value="ALL">?? Tutte le date</option>`;
             uniqueDates.forEach(d => {
                 let label = d;
                 if (d === todayStr) label = `Oggi (${d})`;
@@ -165,13 +334,12 @@
             document.getElementById('search-input').value = '';
             applyFilters();
         }
-
         function applyFilters() {
             const query = document.getElementById('search-input').value.toLowerCase().trim();
             const selectedLeague = document.getElementById('league-select').value;
             const selectedDate = document.getElementById('date-select').value;
 
-            document.getElementById('clear-search').classList.toggle('hidden', query === '');
+            document.getElementById('clear-search').style.display = query === '' ? 'none' : 'block';
 
             const filtered = allMatches.filter(m => {
                 const matchLeague = selectedLeague === 'ALL' ? true : (selectedLeague === 'TOP' ? isTopPick(m) : m.league === selectedLeague);
@@ -180,16 +348,17 @@
                 return matchLeague && matchDate && matchQuery;
             });
 
-            document.getElementById('match-counter').innerText = `🎯 ${filtered.length} ${filtered.length === 1 ? 'gara' : 'gare'}`;
+            document.getElementById('match-counter').innerText = `?? ${filtered.length} ${filtered.length === 1 ? 'gara' : 'gare'}`;
             renderMatches(filtered);
         }
-                function renderMatches(matches) {
+
+        function renderMatches(matches) {
             const grid = document.getElementById('matches-grid');
             if (matches.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full text-center py-14 text-slate-400 match-box p-8">
-                        <p class="text-sm font-bold text-slate-200">Nessuna partita trovata</p>
-                        <p class="text-xs mt-1.5 text-slate-400">Prova a cambiare campionato o data.</p>
+                    <div class="match-box" style="text-align:center;">
+                        <p style="font-weight:800; margin-bottom:6px;">Nessuna partita trovata</p>
+                        <p style="font-size:13px; color:#94a3b8;">Prova a cambiare campionato o data.</p>
                     </div>`;
                 return;
             }
@@ -197,63 +366,47 @@
             grid.innerHTML = matches.map(m => {
                 const isBasket = m.sport === 'Basket';
                 const top = isTopPick(m);
-                const sportIcon = isBasket ? '🏀' : '⚽';
+                const sportIcon = isBasket ? '??' : '?';
 
                 return `
-                <article class="match-box ${top ? 'top-pick-box' : ''} p-6 flex flex-col justify-between space-y-5">
-                    
-                    <div class="flex justify-between items-center text-xs">
-                        <span class="font-bold text-slate-400">
-                            ${sportIcon} ${m.league} ${top ? '• <span class="text-amber-400">🔥 TOP</span>' : ''}
-                        </span>
-                        <span class="font-semibold text-slate-400">
-                            ${m.time}
-                        </span>
+                <article class="match-box ${top ? 'top-pick' : ''}">
+                    <div class="row-top">
+                        <span>${sportIcon} ${m.league} ${top ? '� <span class="top-badge">?? TOP</span>' : ''}</span>
+                        <span>${m.time}</span>
                     </div>
 
-                    <div class="flex items-center justify-between gap-3 py-1">
-                        <div class="w-[37%] font-extrabold text-base text-white leading-snug">
-                            ${m.home}
-                        </div>
-                        <div class="w-[26%] text-center">
-                            <span class="font-black text-2xl text-emerald-400 tracking-tight">
-                                ${m.predicted_score}
-                            </span>
-                        </div>
-                        <div class="w-[37%] font-extrabold text-base text-white text-right leading-snug">
-                            ${m.away}
-                        </div>
+                    <div class="row-teams">
+                        <div class="team-name">${m.home}</div>
+                        <div class="score-val">${m.predicted_score}</div>
+                        <div class="team-name away">${m.away}</div>
                     </div>
 
-                    <div class="text-center text-xs text-slate-400 font-medium">
-                        ${m.expected_goals}
+                    <div class="row-xg">${m.expected_goals}</div>
+
+                    <div class="row-probs">
+                        <span>1: <span class="c-1">${m.probs['1']}%</span></span>
+                        ${!isBasket ? `<span>X: <span class="c-x">${m.probs['X']}%</span></span>` : ''}
+                        <span>2: <span class="c-2">${m.probs['2']}%</span></span>
                     </div>
 
-                    <div class="flex justify-between items-center text-xs font-bold pt-1">
-                        <span class="text-slate-200">1: <span class="text-emerald-400">${m.probs['1']}%</span></span>
-                        ${!isBasket ? `<span class="text-slate-200">X: <span class="text-slate-400">${m.probs['X']}%</span></span>` : ''}
-                        <span class="text-slate-200">2: <span class="text-sky-400">${m.probs['2']}%</span></span>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-y-4 gap-x-3 text-xs text-slate-300 pt-1">
+                    <div class="stats-grid">
                         <div>
-                            <span class="text-slate-500 block text-[11px] mb-0.5">${isBasket ? 'Totale Atteso' : 'Gol Over/Under'}</span>
-                            <span class="font-bold">${m.over25 || '-'}</span>
+                            <span class="stat-label">${isBasket ? 'Totale Atteso' : 'Gol Over/Under'}</span>
+                            <span class="stat-val">${m.over25 || '-'}</span>
                         </div>
-                        <div class="text-right">
-                            <span class="text-slate-500 block text-[11px] mb-0.5">${isBasket ? 'Differenza Punti' : 'Gol / NoGol'}</span>
-                            <span class="font-bold">${m.btts || '-'}</span>
+                        <div class="stat-right">
+                            <span class="stat-label">${isBasket ? 'Differenza Punti' : 'Gol / NoGol'}</span>
+                            <span class="stat-val">${m.btts || '-'}</span>
                         </div>
                         <div>
-                            <span class="text-slate-500 block text-[11px] mb-0.5">${isBasket ? 'Medie Punti' : 'Corner Attesi'}</span>
-                            <span class="font-bold">${m.corners}</span>
+                            <span class="stat-label">${isBasket ? 'Medie Punti' : 'Corner Attesi'}</span>
+                            <span class="stat-val">${m.corners}</span>
                         </div>
-                        <div class="text-right">
-                            <span class="text-slate-500 block text-[11px] mb-0.5">${isBasket ? 'Linea Spread' : 'Cartellini'}</span>
-                            <span class="font-bold">${m.cards}</span>
+                        <div class="stat-right">
+                            <span class="stat-label">${isBasket ? 'Linea Spread' : 'Cartellini'}</span>
+                            <span class="stat-val">${m.cards}</span>
                         </div>
                     </div>
-
                 </article>`;
             }).join('');
         }
