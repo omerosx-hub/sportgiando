@@ -470,6 +470,10 @@
                 alert("Nessuna partita filtrata da salvare!");
                 return;
             }
+            if (!window.jspdf) {
+                alert("Libreria PDF in caricamento, riprova tra un secondo.");
+                return;
+            }
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
             let y = 18;
