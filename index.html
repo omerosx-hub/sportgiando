@@ -44,6 +44,19 @@
             cursor: pointer;
         }
         .tab-btn.active { background-color: #34d399; color: #04100b; border-color: #34d399; }
+        .subtabs-row { display: flex; gap: 8px; margin-bottom: 14px; }
+        .subtab-btn {
+            flex: 1;
+            height: 42px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            background-color: #0b1120;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+        .subtab-btn.active { background-color: #38bdf8; color: #04100b; border-color: #38bdf8; }
         .search-wrap { position: relative; margin-bottom: 14px; }
         .search-input {
             width: 100%;
@@ -110,6 +123,23 @@
             gap: 8px;
         }
         .print-btn:active { transform: scale(0.98); }
+        .add-slip-btn {
+            width: 100%;
+            height: 40px;
+            margin-top: 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            background-color: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            cursor: pointer;
+        }
+        .add-slip-btn.added {
+            border-color: rgba(52, 211, 153, 0.55);
+            background-color: rgba(52, 211, 153, 0.18);
+            color: #34d399;
+        }
         .verify-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
         .summary-card {
             background-color: #111827;
@@ -245,6 +275,7 @@
         let verifiedRecords = new Array();
         let verifyStats = { total: 0, acc_1x2: 0, acc_over: 0, acc_btts: 0, recent_7d_total: 0, recent_7d_acc: 0 };
         let activeTab = 'pred';
+        let slipMode = 'AI';
         let slipCount = 4;
         let slipMinOdd = 1.35;
         let slipOnlyToday = false;
@@ -252,8 +283,63 @@
         let verifyLeagueFilter = 'ALL';
         let userStake = Number(localStorage.getItem('sg_stake')) || 10;
         let excludedSlipIds = new Set();
-        let currentSlipPicks = new Array();
+        let currentAiPicks = new Array();
+        let mySlipItems = new Array();
 
+        try {
+            const savedSlip = JSON.parse(localStorage.getItem('sg_my_slip'));
+            if (Array.isArray(savedSlip)) mySlipItems = savedSlip;
+        } catch (e) {}
+
+        function saveMySlip() {
+            localStorage.setItem('sg_my_slip', JSON.stringify(mySlipItems));
+            updateSlipTabLabel();
+        }
+
+        function updateSlipTabLabel() {
+            const btn = document.getElementById('tab-slip');
+            if (btn) {
+                btn.innerHTML = mySlipItems.length > 0
+                    ? `&#127915; Schedina (${mySlipItems.length})`
+                    : `&#127915; Schedina`;
+            }
+        }
+
+        function isInMySlip(eid) {
+            return mySlipItems.some(x => String(x.event_id) === String(eid));
+        }
+
+        function toggleMySlip(eid, fromAi) {
+            const idStr = String(eid);
+            const idx = mySlipItems.findIndex(x => String(x.event_id) === idStr);
+            if (idx >= 0) {
+                mySlipItems.splice(idx, 1);
+            } else {
+                const sourceList = fromAi ? currentAiPicks : allMatches;
+                const m = sourceList.find(x => String(x.event_id) === idStr) || allMatches.find(x => String(x.event_id) === idStr);
+                if (!m) return;
+                const pick = (fromAi && m.chosen_pick) ? m.chosen_pick : (m.safe_pick || (m.slip_options && m.slip_options.at(0)));
+                if (!pick) return;
+                mySlipItems.push({
+                    event_id: idStr,
+                    sport: m.sport,
+                    league: m.league,
+                    time: m.time,
+                    home: m.home,
+                    away: m.away,
+                    pick: pick
+                });
+            }
+            saveMySlip();
+            if (activeTab === 'pred') renderMatches(currentFiltered);
+            else if (activeTab === 'slip') renderSlipBuilder();
+        }
+
+        function clearMySlip() {
+            mySlipItems = new Array();
+            saveMySlip();
+            renderSlipBuilder();
+        }
         function isTopPick(m) {
             return Math.max(m.probs['1'], m.probs['2']) >= 64;
         }
@@ -264,6 +350,7 @@
         }
 
         async function loadData() {
+            updateSlipTabLabel();
             try {
                 const t = new Date().getTime();
                 const res = await fetch('data/pronostici.json?t=' + t);
@@ -293,13 +380,9 @@
             document.getElementById('controls-area').style.display = tab === 'pred' ? 'block' : 'none';
             document.getElementById('verify-summary-box').style.display = tab === 'ver' ? 'grid' : 'none';
 
-            if (tab === 'pred') {
-                applyFilters();
-            } else if (tab === 'slip') {
-                renderSlipBuilder();
-            } else {
-                renderVerified();
-            }
+            if (tab === 'pred') applyFilters();
+            else if (tab === 'slip') renderSlipBuilder();
+            else renderVerified();
         }
 
         function buildDateSelect() {
@@ -359,13 +442,16 @@
                 const sportIcon = isBasket ? '&#127936;' : '&#9917;';
                 const b = m.bookie_odds || { "1": 0, "X": 0, "2": 0 };
                 const f = m.fair_odds || { "1": 0, "X": 0, "2": 0 };
-                const hasBookie = b["1"] > 1;
+                const hasBookie = b['1'] > 1;
 
-                const q1Text = hasBookie ? `Book: ${b["1"]} (AI: ${f["1"]})` : `Quota AI: ${f["1"]}`;
-                const qxText = hasBookie ? `Book: ${b["X"]} (AI: ${f["X"]})` : `Quota AI: ${f["X"]}`;
-                const q2Text = hasBookie ? `Book: ${b["2"]} (AI: ${f["2"]})` : `Quota AI: ${f["2"]}`;
+                const q1Text = hasBookie ? `Book: ${b['1']} (AI: ${f['1']})` : `Quota AI: ${f['1']}`;
+                const qxText = hasBookie ? `Book: ${b['X']} (AI: ${f['X']})` : `Quota AI: ${f['X']}`;
+                const q2Text = hasBookie ? `Book: ${b['2']} (AI: ${f['2']})` : `Quota AI: ${f['2']}`;
                 const corShort = m.corners.split(' ').at(0);
                 const cardShort = m.cards.split(' ').at(0);
+                const inSlip = isInMySlip(m.event_id);
+                const safePick = m.safe_pick || (m.slip_options && m.slip_options.at(0));
+                const pickHint = safePick ? ` (${safePick.market} @${safePick.odd})` : '';
 
                 return `
                 <article class="match-box ${top ? 'top-pick' : ''}">
@@ -412,10 +498,13 @@
                             <span class="stat-val">${isBasket ? m.cards : corShort + ' cor &bull; ' + cardShort + ' cart'}</span>
                         </div>
                     </div>
+                    <button class="add-slip-btn ${inSlip ? 'added' : ''}" onclick="toggleMySlip('${m.event_id}', false)">
+                        ${inSlip ? '&#9989; In Mia Schedina' : '&#10133; Aggiungi a schedina' + pickHint}
+                    </button>
                 </article>`;
             }).join('');
         }
-function updateStake(val) {
+        function updateStake(val) {
             const num = Math.max(1, Number(val) || 10);
             userStake = num;
             localStorage.setItem('sg_stake', String(num));
@@ -433,20 +522,24 @@ function updateStake(val) {
         }
 
         function copySlipToWhatsApp() {
-            if (!currentSlipPicks || currentSlipPicks.length === 0) {
+            const itemsToCopy = slipMode === 'AI'
+                ? currentAiPicks.map(m => ({ home: m.home, away: m.away, league: m.league, time: m.time, pick: m.chosen_pick }))
+                : mySlipItems;
+
+            if (!itemsToCopy || itemsToCopy.length === 0) {
                 alert("Nessuna partita nella schedina da copiare!");
                 return;
             }
             let totalOdd = 1.0;
             let lines = new Array();
-            lines.push("⚽ *SPORT GIANDO - Schedina Statistica*");
+            const titleLabel = slipMode === 'AI' ? "Schedina A.I." : "Mia Schedina";
+            lines.push(`⚽ *SPORT GIANDO - ${titleLabel}*`);
             lines.push("");
 
-            currentSlipPicks.forEach((m, idx) => {
-                const pick = m.chosen_pick;
-                totalOdd *= pick.odd;
-                lines.push(`${idx + 1}. *${m.home} - ${m.away}* (${m.league} • ${m.time})`);
-                lines.push(`   👉 Esito: *${pick.market}* (Prob. ${pick.prob}% • @${pick.odd})`);
+            itemsToCopy.forEach((item, idx) => {
+                totalOdd *= item.pick.odd;
+                lines.push(`${idx + 1}. *${item.home} - ${item.away}* (${item.league} • ${item.time})`);
+                lines.push(`   👉 Esito: *${item.pick.market}* (Prob. ${item.pick.prob}% • @${item.pick.odd})`);
             });
 
             const potentialWin = (userStake * totalOdd).toFixed(2);
@@ -469,10 +562,73 @@ function updateStake(val) {
                 alert("Schedina copiata! Incollala su WhatsApp o Telegram.");
             }
         }
-
         function renderSlipBuilder() {
             const grid = document.getElementById('matches-grid');
             const todayStr = getTodayStr();
+
+            const subTabsHtml = `
+                <div class="subtabs-row" style="margin-bottom:0;">
+                    <button class="subtab-btn ${slipMode === 'AI' ? 'active' : ''}" onclick="slipMode = 'AI'; renderSlipBuilder();">
+                        &#129302; Schedina A.I.
+                    </button>
+                    <button class="subtab-btn ${slipMode === 'MY' ? 'active' : ''}" onclick="slipMode = 'MY'; renderSlipBuilder();">
+                        &#128221; Mia Schedina (${mySlipItems.length})
+                    </button>
+                </div>
+            `;
+
+            if (slipMode === 'MY') {
+                let totalOdd = 1.0;
+                mySlipItems.forEach(item => { totalOdd *= item.pick.odd; });
+                const activeStake = mySlipItems.length > 0 ? userStake : 0;
+                const potentialWin = (activeStake * totalOdd).toFixed(2);
+
+                document.getElementById('match-counter').innerHTML = `&#128221; Quota Tot: ${totalOdd.toFixed(2)}`;
+
+                const myHeaderHtml = `
+                    <div class="match-box" style="margin-bottom:4px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                            <span style="font-weight:800; font-size:16px;">&#128221; Mia Schedina (${mySlipItems.length} gare)</span>
+                            <span style="font-weight:900; font-size:18px; color:#34d399;">Tot: ${totalOdd.toFixed(2)}</span>
+                        </div>
+
+                        <div class="kelly-box">
+                            <div>
+                                <span style="color:#94a3b8; font-weight:700;">Puntata (&euro;): </span>
+                                <input type="number" min="1" step="1" class="bankroll-input" value="${userStake}" onchange="updateStake(this.value)">
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="color:#94a3b8; font-size:11px;">Vincita Potenziale</div>
+                                <div style="color:#34d399; font-weight:900; font-size:17px;">${potentialWin}&euro;</div>
+                            </div>
+                        </div>
+
+                        <button class="print-btn" style="margin-bottom:0;" onclick="copySlipToWhatsApp()">
+                            &#128203; Copia Mia Schedina per WhatsApp
+                        </button>
+                        ${mySlipItems.length > 0 ? `<div style="text-align:center; margin-top:10px;"><button onclick="clearMySlip()" style="background:none; border:none; color:#f87171; font-size:12px; text-decoration:underline; cursor:pointer;">Svuota Mia Schedina</button></div>` : ''}
+                    </div>
+                `;
+
+                const myCardsHtml = mySlipItems.map(item => `
+                    <article class="match-box hit-box">
+                        <div class="row-top">
+                            <span>${item.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${item.league} &bull; ${item.time}</span>
+                            <button class="exclude-btn" onclick="toggleMySlip('${item.event_id}', false)">&#10005; Rimuovi</button>
+                        </div>
+                        <div class="row-teams" style="margin-bottom:6px;">
+                            <div style="font-weight:800; font-size:16px;">${item.home} - ${item.away}</div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                            <span style="font-weight:800; color:#fbbf24; font-size:15px;">Esito: ${item.pick.market} (${item.pick.prob}%)</span>
+                            <span style="font-weight:900; color:#34d399; font-size:16px;">@${item.pick.odd}</span>
+                        </div>
+                    </article>
+                `).join('');
+
+                grid.innerHTML = subTabsHtml + myHeaderHtml + (myCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800; margin-bottom:6px;">La tua schedina &egrave; vuota</p><p style="font-size:13px; color:#94a3b8;">Premi <strong>+ Aggiungi a schedina</strong> nelle card dei Pronostici oppure dentro <strong>Schedina A.I.</strong></p></div>`);
+                return;
+            }
 
             const pool = new Array();
             allMatches.forEach(m => {
@@ -491,17 +647,14 @@ function updateStake(val) {
             });
 
             pool.sort((a, b) => b.chosen_pick.prob - a.chosen_pick.prob);
-            currentSlipPicks = pool.slice(0, slipCount);
+            currentAiPicks = pool.slice(0, slipCount);
 
             let totalOdd = 1.0;
-            currentSlipPicks.forEach(p => {
-                totalOdd *= p.chosen_pick.odd;
-            });
-
-            const activeStake = currentSlipPicks.length > 0 ? userStake : 0;
+            currentAiPicks.forEach(p => { totalOdd *= p.chosen_pick.odd; });
+            const activeStake = currentAiPicks.length > 0 ? userStake : 0;
             const potentialWin = (activeStake * totalOdd).toFixed(2);
 
-            document.getElementById('match-counter').innerHTML = `&#127915; Quota Tot: ${totalOdd.toFixed(2)}`;
+            document.getElementById('match-counter').innerHTML = `&#129302; Quota Tot: ${totalOdd.toFixed(2)}`;
 
             const counts = Array.of(2, 3, 4, 5, 6, 7, 8);
             const optionsList = counts
@@ -513,10 +666,10 @@ function updateStake(val) {
                 .map(q => `<option value="${q}" ${q === slipMinOdd ? 'selected' : ''}>Min @${q.toFixed(2)}</option>`)
                 .join('');
 
-            const selectorHtml = `
+            const aiHeaderHtml = `
                 <div class="match-box" style="margin-bottom:4px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                        <span style="font-weight:800; font-size:16px;">&#127915; Schedina Esiti Secchi</span>
+                        <span style="font-weight:800; font-size:16px;">&#129302; Schedina A.I.</span>
                         <span style="font-weight:900; font-size:18px; color:#34d399;">Tot: ${totalOdd.toFixed(2)}</span>
                     </div>
 
@@ -553,30 +706,38 @@ function updateStake(val) {
                     </div>
 
                     <button class="print-btn" style="margin-bottom:0;" onclick="copySlipToWhatsApp()">
-                        &#128203; Copia Schedina per WhatsApp
+                        &#128203; Copia Schedina A.I. per WhatsApp
                     </button>
-                    ${excludedSlipIds.size > 0 ? `<div style="text-align:center; margin-top:10px;"><button onclick="resetSlipExclusions()" style="background:none; border:none; color:#94a3b8; font-size:12px; text-decoration:underline;">Ripristina ${excludedSlipIds.size} gare escluse</button></div>` : ''}
+                    ${excludedSlipIds.size > 0 ? `<div style="text-align:center; margin-top:10px;"><button onclick="resetSlipExclusions()" style="background:none; border:none; color:#94a3b8; font-size:12px; text-decoration:underline; cursor:pointer;">Ripristina ${excludedSlipIds.size} gare escluse</button></div>` : ''}
                 </div>
             `;
 
-            const cardsHtml = currentSlipPicks.map(m => `
+            const aiCardsHtml = currentAiPicks.map(m => {
+                const inMy = isInMySlip(m.event_id);
+                return `
                 <article class="match-box hit-box">
                     <div class="row-top">
                         <span>${m.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${m.league} &bull; ${m.time}</span>
-                        <button class="exclude-btn" onclick="excludeFromSlip('${m.event_id}')">&#10005; Cambia</button>
-                    </div>
-                    <div class="row-teams" style="margin-bottom:6px;">
-                        <div style="font-weight:800; font-size:16px;">${m.home} - ${m.away}</div>
-                    </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-                        <span style="font-weight:800; color:#fbbf24; font-size:15px;">Esito: ${m.chosen_pick.market} (${m.chosen_pick.prob}%)</span>
-                        <span style="font-weight:900; color:#34d399; font-size:16px;">@${m.chosen_pick.odd}</span>
-                    </div>
-                </article>
-            `).join('');
+✕ Cambia
 
-            grid.innerHTML = selectorHtml + (cardsHtml || `<div class="match-box" style="text-align:center;">Nessuna partita supera la quota minima @${slipMinOdd.toFixed(2)} con i filtri attuali.</div>`);
-        }
+
+${m.home} - ${m.away}
+
+
+Esito: ${m.chosen_pick.market} (${m.chosen_pick.prob}%)
+@${m.chosen_pick.odd}
+
+
+${inMy ? '✅ In Mia Schedina' : '➕ Aggiungi a Mia Schedina'}
+
+`;
+}).join('');
+grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || <div class="match-box" style="text-align:center;">Nessuna partita supera la quota minima @${slipMinOdd.toFixed(2)} con i filtri attuali.</div>);
+}
+---
+
+### Blocco 11 di 12
+```html
         function renderVerified() {
             const filteredVerified = verifyLeagueFilter === 'ALL'
                 ? verifiedRecords
@@ -707,8 +868,8 @@ function updateStake(val) {
                 cmds.push("0.02 0.58 0.41 rg BT /F2 11 Tf 440 " + (y - 19) + " Td (Previsto: " + clean(m.predicted_score) + ") Tj ET");
 
                 const details = m.sport === "Basket"
-                    ? "1: " + m.probs["1"] + "% | 2: " + m.probs["2"] + "% | " + m.over25 + " | " + m.cards
-                    : "1: " + m.probs["1"] + "%  X: " + m.probs["X"] + "%  2: " + m.probs["2"] + "% | " + m.over25 + " | " + m.btts + " | " + (m.multigol || "");
+                    ? "1: " + m.probs['1'] + "% | 2: " + m.probs['2'] + "% | " + m.over25 + " | " + m.cards
+                    : "1: " + m.probs['1'] + "%  X: " + m.probs['X'] + "%  2: " + m.probs['2'] + "% | " + m.over25 + " | " + m.btts + " | " + (m.multigol || "");
 
                 cmds.push("0.25 0.30 0.35 rg BT /F1 8 Tf 50 " + (y - 35) + " Td (" + clean(details) + ") Tj ET");
                 y -= 64;
@@ -755,5 +916,4 @@ function updateStake(val) {
     </script>
 </body>
 </html>
-
-        
+		
