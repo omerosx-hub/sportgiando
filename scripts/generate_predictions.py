@@ -129,6 +129,11 @@ def clean_key(name):
 
 def fetch_market_odds(sport_key):
     odds_list = list()
+    if not sport_key:
+        return odds_list
+    if not ODDS_API_KEY:
+        print("ATTENZIONE: ODDS_API_KEY e' vuota!")
+        return odds_list
     if not ODDS_API_KEY or not sport_key:
         return odds_list
     host = ".".join(["api", "the-odds-api", "com"])
