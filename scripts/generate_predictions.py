@@ -121,16 +121,24 @@ TEAM_MAPPING = {
 
 def normalize_team(name):
     return TEAM_MAPPING.get(name, name)
+def clean_key(name):
+    n = normalize_team(name).lower()
+    for word in ["fc ", " fc", "cf ", " cf", "ac ", " as ", "us ", "ssc ", "calcio", "united", "city"]:
+        n = n.replace(word, " ")
+    return " ".join(n.split())
+
 def fetch_market_odds(sport_key):
-    odds_map = dict()
+    odds_list = list()
     if not ODDS_API_KEY or not sport_key:
-        return odds_map
+        return odds_list
     host = ".".join(["api", "the-odds-api", "com"])
     url = f"https://{host}/v4/sports/{sport_key}/odds/?apiKey={ODDS_API_KEY}&regions=eu&markets=h2h&oddsFormat=decimal"
     try:
-        data = requests.get(url, timeout=10).json()
+        res = requests.get(url, timeout=10)
+        data = res.json()
         if not isinstance(data, list):
-            return odds_map
+            print(f"Risposta Odds API {sport_key}: {data}")
+            return odds_list
         for ev in data:
             h_team = ev.get("home_team", "")
             a_team = ev.get("away_team", "")
@@ -146,11 +154,23 @@ def fetch_market_odds(sport_key):
                 if out["name"] == h_team: o1 = float(out["price"])
                 elif out["name"] == a_team: o2 = float(out["price"])
                 elif out["name"].lower() == "draw": ox = float(out["price"])
-            key = f"{normalize_team(h_team).lower()}_{normalize_team(a_team).lower()}"
-            odds_map[key] = {"1": o1, "X": ox, "2": o2}
+            odds_list.append({
+                "h": clean_key(h_team),
+                "a": clean_key(a_team),
+                "odds": {"1": o1, "X": ox, "2": o2}
+            })
+        print(f"Quote scaricate per {sport_key}: {len(odds_list)} gare")
     except Exception as e:
-        print(f"Info quote {sport_key}: {e}")
-    return odds_map
+        print(f"Errore quote {sport_key}: {e}")
+    return odds_list
+
+def match_bookie_odds(home_name, away_name, odds_list):
+    h_clean = clean_key(home_name)
+    a_clean = clean_key(away_name)
+    for item in odds_list:
+        if (h_clean in item["h"] or item["h"] in h_clean) and (a_clean in item["a"] or item["a"] in a_clean):
+            return item["odds"]
+    return {"1": 0, "X": 0, "2": 0}
 
 def load_ai_weights():
     default_w = {"active": False, "samples": 0, "over25_thresh": 0.50, "leagues": dict()}
@@ -287,12 +307,15 @@ def get_football_predictions(now_dt, ai_w):
                 p_card_u45 = float(poisson.cdf(4, exp_cards))
                 p_card_o45 = 1.0 - p_card_u45
 
-                m_key = f"{home.lower()}_{away.lower()}"
-                bookie = market_odds.get(m_key, {"1": 0, "X": 0, "2": 0})
+                bookie = match_bookie_odds(home, away, market_odds)
                 fair_1 = round(1 / p1, 2) if p1 > 0.05 else 99.0
                 fair_x = round(1 / px, 2) if px > 0.05 else 99.0
                 fair_2 = round(1 / p2, 2) if p2 > 0.05 else 99.0
-                is_value = bool((bookie["1"] > fair_1 and p1 >= 0.40) or (bookie["2"] > fair_2 and p2 >= 0.40))
+                is_value = bool(
+                    (bookie["1"] >= fair_1 * 0.96 and p1 >= 0.32) or
+                    (bookie["X"] >= fair_x * 0.96 and px >= 0.30) or
+                    (bookie["2"] >= fair_2 * 0.96 and p2 >= 0.32)
+                )
 
                 mg_best = f"MG 1-3 ({round(p_mg13*100)}%)" if p_mg13 >= p_mg24 else f"MG 2-4 ({round(p_mg24*100)}%)"
                 over_label = 'Over 2.5' if p_o25 >= ai_w["over25_thresh"] else 'Under 2.5'
@@ -416,11 +439,10 @@ def get_basketball_predictions(now_dt, ai_w):
                 p_over_pts = round(100 / (1 + np.exp(-0.18 * ou_diff)))
                 ou_label = f"Over {ref_line} ({p_over_pts}%)" if p_over_pts >= 50 else f"Under {ref_line} ({100 - p_over_pts}%)"
 
-                m_key = f"{home_name.lower()}_{away_name.lower()}"
-                bookie = market_odds.get(m_key, {"1": 0, "X": 0, "2": 0})
+                bookie = match_bookie_odds(home_name, away_name, market_odds)
                 fair_1 = round(100 / max(prob_1, 5), 2)
                 fair_2 = round(100 / max(prob_2, 5), 2)
-                is_value = bool((bookie["1"] > fair_1 and prob_1 >= 55) or (bookie["2"] > fair_2 and prob_2 >= 55))
+                is_value = bool((bookie["1"] >= fair_1 * 0.96 and prob_1 >= 52) or (bookie["2"] >= fair_2 * 0.96 and prob_2 >= 52))
 
                 q_1 = bookie["1"] if bookie["1"] > 1 else fair_1
                 q_2 = bookie["2"] if bookie["2"] > 1 else fair_2
@@ -567,7 +589,6 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
     win_over = sum(1 for r in soccer_list if r.get("hit_over"))
     win_btts = sum(1 for r in soccer_list if r.get("hit_btts"))
 
-    # Calcolo trend ultimi 7 giorni
     cutoff_7d = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
     recent_7d = [r for r in verified_list if r.get("sort_key", "") >= cutoff_7d]
     win_7d = sum(1 for r in recent_7d if r.get("hit_1x2"))
