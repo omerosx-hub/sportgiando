@@ -33,35 +33,33 @@ TEAM_MAPPING = {
     "Sudtirol": "Sudtirol", "FC Südtirol": "Sudtirol", "Salernitana": "Salernitana",
     "Frosinone": "Frosinone", "Cesena": "Cesena", "Mantova": "Mantova",
     "Juve Stabia": "Juve Stabia", "Carrarese": "Carrarese", "Cittadella": "Cittadella",
-    "US Avellino": "Avellino",
-    "Manchester United": "Man United", "Manchester City": "Man City",
-    "Newcastle United": "Newcastle", "Tottenham Hotspur": "Tottenham",
-    "Arsenal": "Arsenal", "Liverpool": "Liverpool", "Chelsea": "Chelsea",
-    "Aston Villa": "Aston Villa", "West Ham United": "West Ham",
-    "Brighton & Hove Albion": "Brighton", "Wolverhampton Wanderers": "Wolves",
-    "Crystal Palace": "Crystal Palace", "Fulham": "Fulham",
-    "Brentford": "Brentford", "Everton": "Everton",
+    "US Avellino": "Avellino", "Manchester United": "Man United",
+    "Manchester City": "Man City", "Newcastle United": "Newcastle",
+    "Tottenham Hotspur": "Tottenham", "Arsenal": "Arsenal",
+    "Liverpool": "Liverpool", "Chelsea": "Chelsea", "Aston Villa": "Aston Villa",
+    "West Ham United": "West Ham", "Brighton & Hove Albion": "Brighton",
+    "Wolverhampton Wanderers": "Wolves", "Crystal Palace": "Crystal Palace",
+    "Fulham": "Fulham", "Brentford": "Brentford", "Everton": "Everton",
     "Nottingham Forest": "Nott'm Forest", "AFC Bournemouth": "Bournemouth",
     "Leicester City": "Leicester", "Southampton": "Southampton",
-    "Ipswich Town": "Ipswich", "Leeds United": "Leeds",
-    "Burnley": "Burnley", "Sunderland": "Sunderland",
-    "Sheffield United": "Sheffield United", "Sheffield Wednesday": "Sheffield Weds",
-    "West Bromwich Albion": "West Brom", "Middlesbrough": "Middlesbrough",
-    "Norwich City": "Norwich", "Coventry City": "Coventry",
-    "Hull City": "Hull", "Stoke City": "Stoke", "Watford": "Watford",
-    "Bristol City": "Bristol City", "Preston North End": "Preston",
-    "Cardiff City": "Cardiff", "Swansea City": "Swansea",
-    "Blackburn Rovers": "Blackburn", "Millwall": "Millwall",
-    "Queens Park Rangers": "QPR", "Plymouth Argyle": "Plymouth",
-    "Luton Town": "Luton", "Derby County": "Derby",
-    "Portsmouth": "Portsmouth", "Oxford United": "Oxford",
-    "Birmingham City": "Birmingham", "Charlton Athletic": "Charlton",
-    "Bayern Munich": "Bayern Munich", "Borussia Dortmund": "Dortmund",
-    "RB Leipzig": "RB Leipzig", "Bayer Leverkusen": "Leverkusen",
-    "Eintracht Frankfurt": "Ein Frankfurt", "VfB Stuttgart": "Stuttgart",
-    "Borussia Mönchengladbach": "M'gladbach", "VfL Wolfsburg": "Wolfsburg",
-    "SC Freiburg": "Freiburg", "TSG Hoffenheim": "Hoffenheim",
-    "Mainz": "Mainz", "FC Augsburg": "Augsburg",
+    "Ipswich Town": "Ipswich", "Leeds United": "Leeds", "Burnley": "Burnley",
+    "Sunderland": "Sunderland", "Sheffield United": "Sheffield United",
+    "Sheffield Wednesday": "Sheffield Weds", "West Bromwich Albion": "West Brom",
+    "Middlesbrough": "Middlesbrough", "Norwich City": "Norwich",
+    "Coventry City": "Coventry", "Hull City": "Hull", "Stoke City": "Stoke",
+    "Watford": "Watford", "Bristol City": "Bristol City",
+    "Preston North End": "Preston", "Cardiff City": "Cardiff",
+    "Swansea City": "Swansea", "Blackburn Rovers": "Blackburn",
+    "Millwall": "Millwall", "Queens Park Rangers": "QPR",
+    "Plymouth Argyle": "Plymouth", "Luton Town": "Luton",
+    "Derby County": "Derby", "Portsmouth": "Portsmouth",
+    "Oxford United": "Oxford", "Birmingham City": "Birmingham",
+    "Charlton Athletic": "Charlton", "Bayern Munich": "Bayern Munich",
+    "Borussia Dortmund": "Dortmund", "RB Leipzig": "RB Leipzig",
+    "Bayer Leverkusen": "Leverkusen", "Eintracht Frankfurt": "Ein Frankfurt",
+    "VfB Stuttgart": "Stuttgart", "Borussia Mönchengladbach": "M'gladbach",
+    "VfL Wolfsburg": "Wolfsburg", "SC Freiburg": "Freiburg",
+    "TSG Hoffenheim": "Hoffenheim", "Mainz": "Mainz", "FC Augsburg": "Augsburg",
     "Werder Bremen": "Werder Bremen", "1. FC Union Berlin": "Union Berlin",
     "VfL Bochum": "Bochum", "FC St. Pauli": "St Pauli", "St. Pauli": "St Pauli",
     "Holstein Kiel": "Holstein Kiel", "1. FC Heidenheim": "Heidenheim",
@@ -73,17 +71,16 @@ TEAM_MAPPING = {
     "1. FC Nürnberg": "Nurnberg", "1. FC Kaiserslautern": "Kaiserslautern",
     "1. FC Magdeburg": "Magdeburg", "SpVgg Greuther Fürth": "Greuther Furth",
     "SV Elversberg": "Elversberg", "SV Darmstadt 98": "Darmstadt",
-    "Eintracht Braunschweig": "Braunschweig", "TSV Eintracht Braunschweig": "Braunschweig",
-    "SSV Ulm 1846": "Ulm", "Preussen Münster": "Preussen Munster",
-    "Jahn Regensburg": "Regensburg", "Dynamo Dresden": "Dresden",
-    "Arminia Bielefeld": "Bielefeld"
+    "Eintracht Braunschweig": "Braunschweig",
+    "TSV Eintracht Braunschweig": "Braunschweig", "SSV Ulm 1846": "Ulm",
+    "Preussen Münster": "Preussen Munster", "Jahn Regensburg": "Regensburg",
+    "Dynamo Dresden": "Dresden", "Arminia Bielefeld": "Bielefeld"
 }
 
 def normalize_team(name):
     return TEAM_MAPPING.get(name, name)
-
 def fetch_market_odds(sport_key):
-    odds_map = {}
+    odds_map = dict()
     if not ODDS_API_KEY or not sport_key:
         return odds_map
     host = ".".join(["api", "the-odds-api", "com"])
@@ -95,10 +92,13 @@ def fetch_market_odds(sport_key):
         for ev in data:
             h_team = ev.get("home_team", "")
             a_team = ev.get("away_team", "")
-            bms = ev.get("bookmakers",)
+            bms = ev.get("bookmakers", list())
             if not bms:
                 continue
-            outcomes = bms[0].get("markets", [{}])[0].get("outcomes",)
+            mkts = bms[0].get("markets", list())
+            if not mkts:
+                continue
+            outcomes = mkts[0].get("outcomes", list())
             o1, ox, o2 = 0.0, 0.0, 0.0
             for out in outcomes:
                 if out["name"] == h_team: o1 = float(out["price"])
@@ -111,7 +111,10 @@ def fetch_market_odds(sport_key):
     return odds_map
 
 def load_ai_weights():
-    default_w = {"active": False, "samples": 0, "home_goal_mult": 1.0, "away_goal_mult": 1.0, "over25_thresh": 0.50, "basket_home_adv": 1.5}
+    default_w = {
+        "active": False, "samples": 0, "home_goal_mult": 1.0,
+        "away_goal_mult": 1.0, "over25_thresh": 0.50, "basket_home_adv": 1.5
+    }
     if os.path.exists("data/ai_weights.json"):
         try:
             with open("data/ai_weights.json", "r", encoding="utf-8") as f:
@@ -123,7 +126,7 @@ def load_ai_weights():
 def load_historical_football(code):
     seasons = ["2627", "2526", "2425"]
     weights = [0.50, 0.30, 0.20]
-    dfs =
+    dfs = list()
     host = ".".join(["www", "football-data", "co", "uk"])
     for idx, s in enumerate(seasons):
         url = f"https://{host}/mmz4281/{s}/{code}.csv"
@@ -147,7 +150,7 @@ def apply_recent_form_boost(games_df):
         w[current_indices[-5:]] = 0.75
     return w
 def get_football_predictions(now_dt, ai_w):
-    results =
+    results = list()
     api_host = ".".join(["site", "api", "espn", "com"])
     base_url = f"https://{api_host}/apis/site/v2/sports/soccer"
     seen_ids = set()
@@ -165,7 +168,7 @@ def get_football_predictions(now_dt, ai_w):
             day_str = (now_dt + timedelta(days=i)).strftime("%Y%m%d")
             url = f"{base_url}/{slug}/scoreboard?dates={day_str}"
             try:
-                events = requests.get(url, headers=HEADERS, timeout=10).json().get("events",)
+                events = requests.get(url, headers=HEADERS, timeout=10).json().get("events", list())
             except:
                 continue
 
@@ -177,7 +180,7 @@ def get_football_predictions(now_dt, ai_w):
                 if ev.get("status", {}).get("type", {}).get("state", "pre") != "pre":
                     continue
 
-                comp = ev["competitions"]
+                comp = ev["competitions"][0]
                 competitors = comp["competitors"]
                 home_c = next(c for c in competitors if c["homeAway"] == "home")
                 away_c = next(c for c in competitors if c["homeAway"] == "away")
@@ -196,8 +199,13 @@ def get_football_predictions(now_dt, ai_w):
                 h_w = apply_recent_form_boost(h_games)
                 a_w = apply_recent_form_boost(a_games)
 
-                exp_hg = (np.average(h_games['FTHG'], weights=h_w) / avg_hg) * (np.average(a_games['FTAG'], weights=a_w) / avg_ag) * avg_hg * ai_w["home_goal_mult"]
-                exp_ag = (np.average(a_games['FTAG'], weights=a_w) / avg_ag) * (np.average(h_games['FTHG'], weights=h_w) / avg_hg) * avg_ag * ai_w["away_goal_mult"]
+                h_att = np.average(h_games['FTHG'], weights=h_w) / avg_hg
+                h_def = np.average(h_games['FTAG'], weights=h_w) / avg_ag
+                a_att = np.average(a_games['FTAG'], weights=a_w) / avg_ag
+                a_def = np.average(a_games['FTHG'], weights=a_w) / avg_hg
+
+                exp_hg = h_att * a_def * avg_hg * ai_w["home_goal_mult"]
+                exp_ag = a_att * h_def * avg_ag * ai_w["away_goal_mult"]
 
                 p1, px, p2, p_over25, p_over15, p_btts = 0, 0, 0, 0, 0, 0
                 for g1 in range(8):
@@ -210,7 +218,8 @@ def get_football_predictions(now_dt, ai_w):
                         if (g1 + g2) > 1.5: p_over15 += p
                         if g1 > 0 and g2 > 0: p_btts += p
 
-                exp_corners = (np.average(h_games['HC'] + h_games['AC'], weights=h_w) + np.average(a_games['HC'] + a_games['AC'], weights=a_w)) / 2
+                exp_corners = (np.average(h_games['HC'] + h_games['AC'], weights=h_w) +
+                               np.average(a_games['HC'] + a_games['AC'], weights=a_w)) / 2
                 h_cards = h_games['HY'] + h_games['AY'] + (h_games['HR'] + h_games['AR']) * 2
                 a_cards = a_games['HY'] + a_games['AY'] + (a_games['HR'] + a_games['AR']) * 2
                 exp_cards = (np.average(h_cards, weights=h_w) + np.average(a_cards, weights=a_w)) / 2
@@ -220,7 +229,6 @@ def get_football_predictions(now_dt, ai_w):
                 fair_1 = round(1 / p1, 2) if p1 > 0.05 else 99.0
                 fair_x = round(1 / px, 2) if px > 0.05 else 99.0
                 fair_2 = round(1 / p2, 2) if p2 > 0.05 else 99.0
-
                 is_value = (bookie["1"] > fair_1 and p1 >= 0.40) or (bookie["2"] > fair_2 and p2 >= 0.40)
 
                 safe_candidates = [
@@ -237,23 +245,17 @@ def get_football_predictions(now_dt, ai_w):
                 over_label = 'Over 2.5' if p_over25 >= ai_w["over25_thresh"] else 'Under 2.5'
 
                 results.append({
-                    "event_id": str(ev["id"]),
-                    "sport_slug": "soccer",
-                    "league_slug": slug,
-                    "sport": "Calcio",
-                    "league": info["name"],
+                    "event_id": str(ev["id"]), "sport_slug": "soccer", "league_slug": slug,
+                    "sport": "Calcio", "league": info["name"],
                     "sort_key": match_dt.strftime("%Y-%m-%d %H:%M"),
                     "time": match_dt.strftime("%d/%m %H:%M"),
-                    "home": raw_home,
-                    "away": raw_away,
-                    "raw_xg_h": round(exp_hg, 3),
-                    "raw_xg_a": round(exp_ag, 3),
+                    "home": raw_home, "away": raw_away,
+                    "raw_xg_h": round(exp_hg, 3), "raw_xg_a": round(exp_ag, 3),
                     "predicted_score": f"{round(exp_hg)} - {round(exp_ag)}",
                     "expected_goals": f"xG Attesi: {exp_hg:.2f} - {exp_ag:.2f}",
                     "probs": {"1": round(p1 * 100), "X": round(px * 100), "2": round(p2 * 100)},
                     "fair_odds": {"1": fair_1, "X": fair_x, "2": fair_2},
-                    "bookie_odds": bookie,
-                    "is_value": is_value,
+                    "bookie_odds": bookie, "is_value": is_value,
                     "safe_pick": {"market": best_safe[0], "prob": best_safe[1], "odd": best_safe[2]},
                     "over25": f"{round(p_over25 * 100)}% ({over_label})",
                     "btts": f"{round(p_btts * 100)}% ({'Gol' if p_btts >= 0.5 else 'NoGol'})",
@@ -261,25 +263,24 @@ def get_football_predictions(now_dt, ai_w):
                     "cards": f"{exp_cards:.1f} ({'Over 4.5' if exp_cards > 4.5 else 'Under 4.5'})"
                 })
     return results
-
 def load_3yr_basketball_stats(api_host, slug):
     seasons = [2027, 2026, 2025] if slug == "nba" else [2026, 2025, 2024]
     weights = [0.50, 0.30, 0.20]
-    raw_stats = {}
+    raw_stats = dict()
     for idx, yr in enumerate(seasons):
         url = f"https://{api_host}/apis/v2/sports/basketball/{slug}/standings?season={yr}"
         try:
             st_data = requests.get(url, headers=HEADERS, timeout=10).json()
-            for child in st_data.get("children",):
-                for entry in child.get("standings", {}).get("entries",):
+            for child in st_data.get("children", list()):
+                for entry in child.get("standings", {}).get("entries", list()):
                     t_name = entry["team"]["displayName"]
-                    s_map = {s["name"]: float(s["value"]) for s in entry.get("stats",) if "value" in s}
+                    s_map = {s["name"]: float(s["value"]) for s in entry.get("stats", list()) if "value" in s}
                     if "avgPointsFor" in s_map and "avgPointsAgainst" in s_map:
-                        raw_stats.setdefault(t_name,).append((s_map["avgPointsFor"], s_map["avgPointsAgainst"], weights[idx]))
+                        raw_stats.setdefault(t_name, list()).append((s_map["avgPointsFor"], s_map["avgPointsAgainst"], weights[idx]))
         except:
             continue
 
-    weighted_stats = {}
+    weighted_stats = dict()
     for t_name, records in raw_stats.items():
         weighted_stats[t_name] = {
             "ppg": np.average([r[0] for r in records], weights=[r[2] for r in records]),
@@ -288,11 +289,8 @@ def load_3yr_basketball_stats(api_host, slug):
     return weighted_stats
 
 def get_basketball_predictions(now_dt, ai_w):
-    results =
-    leagues = [
-        ("NBA", "nba", "basketball_nba"),
-        ("WNBA", "wnba", "basketball_wnba")
-    ]
+    results = list()
+    leagues = [("NBA", "nba", "basketball_nba"), ("WNBA", "wnba", "basketball_wnba")]
     api_host = ".".join(["site", "api", "espn", "com"])
     base_url = f"https://{api_host}/apis/site/v2/sports/basketball"
     seen_ids = set()
@@ -306,7 +304,7 @@ def get_basketball_predictions(now_dt, ai_w):
             day_str = (now_dt + timedelta(days=i)).strftime("%Y%m%d")
             sb_url = f"{base_url}/{slug}/scoreboard?dates={day_str}"
             try:
-                events = requests.get(sb_url, headers=HEADERS, timeout=10).json().get("events",)
+                events = requests.get(sb_url, headers=HEADERS, timeout=10).json().get("events", list())
             except:
                 continue
 
@@ -318,7 +316,7 @@ def get_basketball_predictions(now_dt, ai_w):
                 if ev.get("status", {}).get("type", {}).get("state", "pre") != "pre":
                     continue
 
-                comp = ev["competitions"]
+                comp = ev["competitions"][0]
                 competitors = comp["competitors"]
                 home_c = next(c for c in competitors if c["homeAway"] == "home")
                 away_c = next(c for c in competitors if c["homeAway"] == "away")
@@ -347,31 +345,26 @@ def get_basketball_predictions(now_dt, ai_w):
 
                 best_team = home_name if prob_1 >= prob_2 else away_name
                 best_prob = max(prob_1, prob_2)
-				best_odd = (bookie["1"] if prob_1 >= prob_2 else bookie["2"]) or (fair_1 if prob_1 >= prob_2 else fair_2)
-results.append({
-"event_id": str(ev["id"]),
-"sport_slug": "basketball",
-"league_slug": slug,
-"sport": "Basket",
-"league": league_name,
-"sort_key": match_dt.strftime("%Y-%m-%d %H:%M"),
-"time": match_dt.strftime("%d/%m %H:%M"),
-"home": home_name,
-"away": away_name,
-"predicted_score": f"{round(exp_home)} - {round(exp_away)}",
-"expected_goals": f"Totale Punti: {tot_pts:.1f}",
-"probs": {"1": prob_1, "X": 0, "2": prob_2},
-"fair_odds": {"1": fair_1, "X": 0, "2": fair_2},
-"bookie_odds": bookie,
-"is_value": is_value,
-"safe_pick": {"market": f"Vincente {best_team}", "prob": best_prob, "odd": best_odd},
-"over25": f"Linea O/U: {tot_pts:.1f}",
-"btts": f"Scarto: {abs(diff):.1f} pt",
-"corners": f"Offesa: {h_st['ppg']:.1f} / {a_st['ppg']:.1f}",
-"cards": f"Handicap: {home_c['team']['abbreviation']} {-diff:+.1f}"
-})
-return results
-```python
+                best_odd = (bookie["1"] if prob_1 >= prob_2 else bookie["2"]) or (fair_1 if prob_1 >= prob_2 else fair_2)
+
+                results.append({
+                    "event_id": str(ev["id"]), "sport_slug": "basketball", "league_slug": slug,
+                    "sport": "Basket", "league": league_name,
+                    "sort_key": match_dt.strftime("%Y-%m-%d %H:%M"),
+                    "time": match_dt.strftime("%d/%m %H:%M"),
+                    "home": home_name, "away": away_name,
+                    "predicted_score": f"{round(exp_home)} - {round(exp_away)}",
+                    "expected_goals": f"Totale Punti: {tot_pts:.1f}",
+                    "probs": {"1": prob_1, "X": 0, "2": prob_2},
+                    "fair_odds": {"1": fair_1, "X": 0, "2": fair_2},
+                    "bookie_odds": bookie, "is_value": is_value,
+                    "safe_pick": {"market": f"Vincente {best_team}", "prob": best_prob, "odd": best_odd},
+                    "over25": f"Linea O/U: {tot_pts:.1f}",
+                    "btts": f"Scarto: {abs(diff):.1f} pt",
+                    "corners": f"Offesa: {h_st['ppg']:.1f} / {a_st['ppg']:.1f}",
+                    "cards": f"Handicap: {home_c['team']['abbreviation']} {-diff:+.1f}"
+                })
+    return results
 def recalibrate_ai_weights(verified_list, current_w):
     total_samples = len(verified_list)
     current_w["samples"] = total_samples
@@ -411,13 +404,13 @@ def recalibrate_ai_weights(verified_list, current_w):
 
 def update_and_verify_history(now_dt, new_predictions, ai_w):
     history_file = "data/storico_verifiche.json"
-    archive = {}
+    archive = dict()
     for path in [history_file, "data/pronostici.json"]:
         if os.path.exists(path):
             try:
                 with open(path, "r", encoding="utf-8") as f:
                     data = json.load(f)
-                    items = data.get("records",) if path == history_file else data.get("matches",)
+                    items = data.get("records", list()) if path == history_file else data.get("matches", list())
                     for item in items:
                         eid = item.get("event_id")
                         if eid and eid not in archive:
@@ -435,24 +428,25 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
         ("soccer", "ita.1"), ("soccer", "ita.2"), ("soccer", "eng.1"), ("soccer", "eng.2"),
         ("soccer", "ger.1"), ("soccer", "ger.2"), ("basketball", "nba"), ("basketball", "wnba")
     ]
-    completed_scores = {}
+    completed_scores = dict()
     for sport_slug, league_slug in leagues_to_check:
         for d in range(5):
             day_str = (now_dt - timedelta(days=d)).strftime("%Y%m%d")
             url = f"https://{api_host}/apis/site/v2/sports/{sport_slug}/{league_slug}/scoreboard?dates={day_str}"
             try:
-                events = requests.get(url, headers=HEADERS, timeout=8).json().get("events",)
+                events = requests.get(url, headers=HEADERS, timeout=8).json().get("events", list())
                 for ev in events:
                     st = ev.get("status", {}).get("type", {})
                     if st.get("completed") or st.get("state") == "post":
-                        comp = ev["competitions"]["competitors"]
-                        h_c = next(c for c in comp if c["homeAway"] == "home")
-                        a_c = next(c for c in comp if c["homeAway"] == "away")
+                        comp = ev["competitions"][0]
+                        competitors = comp["competitors"]
+                        h_c = next(c for c in competitors if c["homeAway"] == "home")
+                        a_c = next(c for c in competitors if c["homeAway"] == "away")
                         completed_scores[str(ev["id"])] = (int(h_c["score"]), int(a_c["score"]))
             except:
                 continue
 
-    verified_list =
+    verified_list = list()
     for eid, rec in archive.items():
         if eid in completed_scores and rec.get("status") != "finished":
             hg, ag = completed_scores[eid]
