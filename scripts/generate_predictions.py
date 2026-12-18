@@ -11,12 +11,18 @@ ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "")
 
 FOOTBALL_LEAGUES = {
     "ita.1": {"name": "Serie A", "code": "I1", "odds_key": "soccer_italy_serie_a"},
-    "ita.2": {"name": "Serie B", "code": "I2", "odds_key": "soccer_italy_serie_b"},
+    "ita.2": {"name": "Serie B", "code": "I2", "odds_key": ""},
     "eng.1": {"name": "Premier League", "code": "E0", "odds_key": "soccer_epl"},
-    "eng.2": {"name": "Championship", "code": "E1", "odds_key": "soccer_efl_champ"},
+    "eng.2": {"name": "Championship", "code": "E1", "odds_key": ""},
     "ger.1": {"name": "Bundesliga", "code": "D1", "odds_key": "soccer_germany_bundesliga"},
-    "ger.2": {"name": "2. Bundesliga", "code": "D2", "odds_key": "soccer_germany_bundesliga2"}
+    "ger.2": {"name": "2. Bundesliga", "code": "D2", "odds_key": ""},
+    "esp.1": {"name": "La Liga", "code": "SP1", "odds_key": "soccer_spain_la_liga"},
+    "esp.2": {"name": "La Liga 2", "code": "SP2", "odds_key": ""},
+    "fra.1": {"name": "Ligue 1", "code": "F1", "odds_key": "soccer_france_ligue_one"},
+    "fra.2": {"name": "Ligue 2", "code": "F2", "odds_key": ""},
+    "ned.1": {"name": "Eredivisie", "code": "N1", "odds_key": "soccer_netherlands_eredivisie"}
 }
+
 
 TEAM_MAPPING = {
     "AC Milan": "Milan", "Internazionale": "Inter", "Inter Milan": "Inter",
@@ -74,7 +80,44 @@ TEAM_MAPPING = {
     "Eintracht Braunschweig": "Braunschweig",
     "TSV Eintracht Braunschweig": "Braunschweig", "SSV Ulm 1846": "Ulm",
     "Preussen Münster": "Preussen Munster", "Jahn Regensburg": "Regensburg",
-    "Dynamo Dresden": "Dresden", "Arminia Bielefeld": "Bielefeld"
+    "Dynamo Dresden": "Dresden", "Arminia Bielefeld": "Bielefeld",
+    "Real Madrid": "Real Madrid", "FC Barcelona": "Barcelona", "Barcelona": "Barcelona",
+    "Atletico Madrid": "Ath Madrid", "Atlético Madrid": "Ath Madrid",
+    "Athletic Club": "Ath Bilbao", "Athletic Bilbao": "Ath Bilbao",
+    "Real Sociedad": "Sociedad", "Real Betis": "Betis", "Villarreal": "Villarreal",
+    "Valencia": "Valencia", "Sevilla": "Sevilla", "Girona": "Girona",
+    "Celta Vigo": "Celta", "RC Celta": "Celta", "Osasuna": "Osasuna",
+    "Getafe": "Getafe", "Rayo Vallecano": "Vallecano", "RCD Mallorca": "Mallorca",
+    "Mallorca": "Mallorca", "Deportivo Alaves": "Alaves", "Alavés": "Alaves",
+    "UD Las Palmas": "Las Palmas", "Las Palmas": "Las Palmas",
+    "Espanyol": "Espanol", "RCD Espanyol": "Espanol",
+    "Real Valladolid": "Valladolid", "Leganes": "Leganes", "CD Leganés": "Leganes",
+    "Levante": "Levante", "Elche": "Elche", "Real Oviedo": "Oviedo",
+    "Sporting Gijon": "Sp Gijon", "Real Zaragoza": "Zaragoza",
+    "Racing Santander": "Santander", "Eibar": "Eibar", "Granada": "Granada",
+    "Almeria": "Almeria", "Cadiz": "Cadiz", "Tenerife": "Tenerife",
+    "Paris Saint-Germain": "Paris SG", "PSG": "Paris SG",
+    "Olympique Marseille": "Marseille", "Marseille": "Marseille",
+    "AS Monaco": "Monaco", "Monaco": "Monaco", "Lyon": "Lyon",
+    "Olympique Lyonnais": "Lyon", "Lille": "Lille", "LOSC Lille": "Lille",
+    "OGC Nice": "Nice", "Nice": "Nice", "RC Lens": "Lens", "Lens": "Lens",
+    "Stade Rennais": "Rennes", "Rennes": "Rennes", "Strasbourg": "Strasbourg",
+    "RC Strasbourg": "Strasbourg", "Nantes": "Nantes", "FC Nantes": "Nantes",
+    "Toulouse": "Toulouse", "Montpellier": "Montpellier",
+    "Stade Brestois 29": "Brest", "Brest": "Brest",
+    "Stade de Reims": "Reims", "Reims": "Reims",
+    "AJ Auxerre": "Auxerre", "Auxerre": "Auxerre",
+    "Angers": "Angers", "Saint-Etienne": "St Etienne", "AS Saint-Étienne": "St Etienne",
+    "Le Havre": "Le Havre", "FC Lorient": "Lorient", "FC Metz": "Metz",
+    "Paris FC": "Paris FC", "Ajax": "Ajax", "AFC Ajax": "Ajax",
+    "PSV Eindhoven": "PSV Eindhoven", "PSV": "PSV Eindhoven",
+    "Feyenoord": "Feyenoord", "AZ Alkmaar": "AZ Alkmaar", "FC Twente": "Twente",
+    "FC Utrecht": "Utrecht", "SC Heerenveen": "Heerenveen",
+    "FC Groningen": "Groningen", "NEC Nijmegen": "Nijmegen",
+    "Sparta Rotterdam": "Sparta Rotterdam", "Go Ahead Eagles": "Go Ahead Eagles",
+    "Fortuna Sittard": "For Sittard", "PEC Zwolle": "Zwolle",
+    "Heracles Almelo": "Heracles", "Willem II": "Willem II",
+    "RKC Waalwijk": "Waalwijk", "Almere City": "Almere City", "NAC Breda": "NAC Breda"
 }
 
 def normalize_team(name):
@@ -461,8 +504,13 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
 
     api_host = ".".join(["site", "api", "espn", "com"])
     leagues_to_check = [
-        ("soccer", "ita.1"), ("soccer", "ita.2"), ("soccer", "eng.1"), ("soccer", "eng.2"),
-        ("soccer", "ger.1"), ("soccer", "ger.2"), ("basketball", "nba"), ("basketball", "wnba")
+        ("soccer", "ita.1"), ("soccer", "ita.2"),
+        ("soccer", "eng.1"), ("soccer", "eng.2"),
+        ("soccer", "ger.1"), ("soccer", "ger.2"),
+        ("soccer", "esp.1"), ("soccer", "esp.2"),
+        ("soccer", "fra.1"), ("soccer", "fra.2"),
+        ("soccer", "ned.1"),
+        ("basketball", "nba"), ("basketball", "wnba")
     ]
     completed_scores = dict()
     for sport_slug, league_slug in leagues_to_check:
