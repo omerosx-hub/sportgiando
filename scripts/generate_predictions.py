@@ -490,7 +490,7 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
 
     all_records = verified_list + [r for r in archive.values() if r.get("status") != "finished"]
     with open(history_file, "w", encoding="utf-8") as f:
-        json.dump({"stats": stats, "records": all_records}, f, indent=4, ensure_ascii=False)
+        json.dump({"stats": stats, "records": all_records}, f, indent=4, ensure_ascii=False, default=bool)
 
 def main():
     now = datetime.now()
@@ -507,8 +507,9 @@ def main():
         "matches": all_predictions
     }
     with open("data/pronostici.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=4, ensure_ascii=False)
+        json.dump(output, f, indent=4, ensure_ascii=False, default=bool)
     print(f"Completato! Salvate {len(all_predictions)} partite con quote e AI weights.")
 
 if __name__ == "__main__":
     main()
+
