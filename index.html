@@ -215,64 +215,64 @@
 <body>
     <div class="container">
         <header class="header">
-            <h1>&#9917; Sport <span>Giando</span></h1>
+            <h1>⚽ Sport <span>Giando</span></h1>
             <div class="info-row">
-                <div class="info-pill">&#128202; Storico 3 Anni</div>
-                <div id="match-counter" class="info-pill highlight">&#127919; -- gare</div>
-                <div id="last-update" class="info-pill">&#128339; --:--</div>
+                <div class="info-pill">📊 Storico 3 Anni</div>
+                <div id="match-counter" class="info-pill highlight">🎯 -- gare</div>
+                <div id="last-update" class="info-pill">🕒 --:--</div>
             </div>
         </header>
 
         <div class="tabs-row">
-            <button id="tab-pred" class="tab-btn active" onclick="switchTab('pred')">&#128302; Pronostici</button>
-            <button id="tab-slip" class="tab-btn" onclick="switchTab('slip')">&#127915; Schedina</button>
-            <button id="tab-ver" class="tab-btn" onclick="switchTab('ver')">&#9989; Verifica</button>
+            <button id="tab-pred" class="tab-btn active" onclick="switchTab('pred')">🔮 Pronostici</button>
+            <button id="tab-slip" class="tab-btn" onclick="switchTab('slip')">🎫 Schedina</button>
+            <button id="tab-ver" class="tab-btn" onclick="switchTab('ver')">✅ Verifica</button>
         </div>
-
         <div id="controls-area">
             <div class="search-wrap">
-                <span class="search-icon">&#128269;</span>
+                <span class="search-icon">🔍</span>
                 <input type="text" id="search-input" class="search-input" oninput="applyFilters()" placeholder="Cerca squadra...">
-                <button id="clear-search" class="clear-btn" onclick="clearSearch()">&#10005;</button>
+                <button id="clear-search" class="clear-btn" onclick="clearSearch()">✕</button>
             </div>
 
             <div class="filters-row">
                 <select id="league-select" class="filter-select" onchange="applyFilters()">
-                    <option value="ALL">&#127942; Campionati</option>
-                    <option value="TOP">&#128293; Solo Top Pick</option>
-                    <option value="VALUE">&#128142; Solo Quote Value</option>
-                    <option value="Serie A">&#127470;&#127481; Serie A</option>
-                    <option value="Serie B">&#127470;&#127481; Serie B</option>
-                    <option value="Premier League">&#127988;&#917607;&#917602;&#917605;&#917614;&#917607;&#917631; Premier League</option>
-                    <option value="Championship">&#127988;&#917607;&#917602;&#917605;&#917614;&#917607;&#917631; Championship</option>
-                    <option value="Bundesliga">&#127465;&#127466; Bundesliga</option>
-                    <option value="2. Bundesliga">&#127465;&#127466; 2. Bundesliga</option>
-                    <option value="La Liga">&#127466;&#127480; La Liga</option>
-                    <option value="La Liga 2">&#127466;&#127480; La Liga 2</option>
-                    <option value="Ligue 1">&#127467;&#127479; Ligue 1</option>
-                    <option value="Ligue 2">&#127467;&#127479; Ligue 2</option>
-                    <option value="Eredivisie">&#127475;&#127473; Eredivisie</option>
-                    <option value="NBA">&#127936; NBA</option>
-                    <option value="WNBA">&#127936; WNBA</option>
+                    <option value="ALL">🏆 Campionati</option>
+                    <option value="TOP">🔥 Solo Top Pick</option>
+                    <option value="VALUE">💎 Solo Quote Value</option>
+                    <option value="Serie A">🇮🇹 Serie A</option>
+                    <option value="Serie B">🇮🇹 Serie B</option>
+                    <option value="Premier League">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</option>
+                    <option value="Championship">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Championship</option>
+                    <option value="Bundesliga">🇩🇪 Bundesliga</option>
+                    <option value="2. Bundesliga">🇩🇪 2. Bundesliga</option>
+                    <option value="La Liga">🇪🇸 La Liga</option>
+                    <option value="La Liga 2">🇪🇸 La Liga 2</option>
+                    <option value="Ligue 1">🇫🇷 Ligue 1</option>
+                    <option value="Ligue 2">🇫🇷 Ligue 2</option>
+                    <option value="Eredivisie">🇳🇱 Eredivisie</option>
+                    <option value="NBA">🏀 NBA</option>
+                    <option value="WNBA">🏀 WNBA</option>
                 </select>
 
                 <select id="date-select" class="filter-select" onchange="applyFilters()">
-                    <option value="ALL">&#128197; Tutte le date</option>
+                    <option value="ALL">📅 Tutte le date</option>
                 </select>
             </div>
 
             <button class="print-btn" onclick="downloadPDF()">
-                &#128196; Salva PDF Risultati Filtrati
+                📄 Salva PDF Risultati Filtrati
             </button>
         </div>
 
         <div id="verify-summary-box" class="verify-summary" style="display:none;"></div>
         <main id="matches-grid" class="matches-list"></main>
     </div>
+
     <script>
-        let allMatches = new Array();
-        let currentFiltered = new Array();
-        let verifiedRecords = new Array();
+        let allMatches = [];
+        let currentFiltered = [];
+        let verifiedRecords = [];
         let verifyStats = { total: 0, acc_1x2: 0, acc_over: 0, acc_btts: 0, recent_7d_total: 0, recent_7d_acc: 0 };
         let activeTab = 'pred';
         let slipMode = 'AI';
@@ -283,8 +283,8 @@
         let verifyLeagueFilter = 'ALL';
         let userStake = Number(localStorage.getItem('sg_stake')) || 10;
         let excludedSlipIds = new Set();
-        let currentAiPicks = new Array();
-        let mySlipItems = new Array();
+        let currentAiPicks = [];
+        let mySlipItems = [];
 
         try {
             const savedSlip = JSON.parse(localStorage.getItem('sg_my_slip'));
@@ -299,9 +299,7 @@
         function updateSlipTabLabel() {
             const btn = document.getElementById('tab-slip');
             if (btn) {
-                btn.innerHTML = mySlipItems.length > 0
-                    ? `&#127915; Schedina (${mySlipItems.length})`
-                    : `&#127915; Schedina`;
+                btn.textContent = mySlipItems.length > 0 ? `🎫 Schedina (${mySlipItems.length})` : '🎫 Schedina';
             }
         }
 
@@ -318,17 +316,9 @@
                 const sourceList = fromAi ? currentAiPicks : allMatches;
                 const m = sourceList.find(x => String(x.event_id) === idStr) || allMatches.find(x => String(x.event_id) === idStr);
                 if (!m) return;
-                const pick = (fromAi && m.chosen_pick) ? m.chosen_pick : (m.safe_pick || (m.slip_options && m.slip_options.at(0)));
+                const pick = (fromAi && m.chosen_pick) ? m.chosen_pick : (m.safe_pick || (m.slip_options && m.slip_options[0]));
                 if (!pick) return;
-                mySlipItems.push({
-                    event_id: idStr,
-                    sport: m.sport,
-                    league: m.league,
-                    time: m.time,
-                    home: m.home,
-                    away: m.away,
-                    pick: pick
-                });
+                mySlipItems.push({ event_id: idStr, sport: m.sport, league: m.league, time: m.time, home: m.home, away: m.away, pick: pick });
             }
             saveMySlip();
             if (activeTab === 'pred') renderMatches(currentFiltered);
@@ -336,7 +326,7 @@
         }
 
         function clearMySlip() {
-            mySlipItems = new Array();
+            mySlipItems = [];
             saveMySlip();
             renderSlipBuilder();
         }
@@ -352,12 +342,11 @@
         async function loadData() {
             updateSlipTabLabel();
             try {
-                const t = new Date().getTime();
-                const res = await fetch('data/pronostici.json?t=' + t);
+                const res = await fetch('data/pronostici.json?t=' + Date.now());
                 const data = await res.json();
                 const shortDate = data.last_update ? data.last_update.slice(0, 5) + ' ' + data.last_update.slice(11) : '--';
-                document.getElementById('last-update').innerHTML = `&#128339; ${shortDate}`;
-                allMatches = data.matches || new Array();
+                document.getElementById('last-update').textContent = '🕒 ' + shortDate;
+                allMatches = data.matches || [];
                 buildDateSelect();
                 applyFilters();
             } catch (e) {
@@ -365,10 +354,10 @@
             }
 
             try {
-                const resV = await fetch('data/storico_verifiche.json?t=' + new Date().getTime());
+                const resV = await fetch('data/storico_verifiche.json?t=' + Date.now());
                 const dataV = await resV.json();
                 verifyStats = dataV.stats || verifyStats;
-                verifiedRecords = (dataV.records || new Array()).filter(r => r.status === 'finished');
+                verifiedRecords = (dataV.records || []).filter(r => r.status === 'finished');
             } catch (e) {}
         }
 
@@ -387,13 +376,13 @@
 
         function buildDateSelect() {
             const select = document.getElementById('date-select');
-            const uniqueDates = Array.from(new Set(allMatches.map(m => m.time.split(' ').at(0))));
+            const uniqueDates = Array.from(new Set(allMatches.map(m => m.time.split(' ')[0])));
             const todayStr = getTodayStr();
             const tom = new Date();
             tom.setDate(tom.getDate() + 1);
             const tomStr = String(tom.getDate()).padStart(2, '0') + '/' + String(tom.getMonth() + 1).padStart(2, '0');
 
-            let html = `<option value="ALL">&#128197; Tutte le date</option>`;
+            let html = `<option value="ALL">📅 Tutte le date</option>`;
             uniqueDates.forEach(d => {
                 let label = d;
                 if (d === todayStr) label = `Oggi (${d})`;
@@ -425,7 +414,7 @@
                 return matchLeague && matchDate && matchQuery;
             });
 
-            document.getElementById('match-counter').innerHTML = `&#127919; ${currentFiltered.length} ${currentFiltered.length === 1 ? 'gara' : 'gare'}`;
+            document.getElementById('match-counter').textContent = `🎯 ${currentFiltered.length} ${currentFiltered.length === 1 ? 'gara' : 'gare'}`;
             renderMatches(currentFiltered);
         }
 
@@ -439,7 +428,7 @@
             grid.innerHTML = matches.map(m => {
                 const isBasket = m.sport === 'Basket';
                 const top = isTopPick(m);
-                const sportIcon = isBasket ? '&#127936;' : '&#9917;';
+                const sportIcon = isBasket ? '🏀' : '⚽';
                 const b = m.bookie_odds || { "1": 0, "X": 0, "2": 0 };
                 const f = m.fair_odds || { "1": 0, "X": 0, "2": 0 };
                 const hasBookie = b['1'] > 1;
@@ -447,16 +436,16 @@
                 const q1Text = hasBookie ? `Book: ${b['1']} (AI: ${f['1']})` : `Quota AI: ${f['1']}`;
                 const qxText = hasBookie ? `Book: ${b['X']} (AI: ${f['X']})` : `Quota AI: ${f['X']}`;
                 const q2Text = hasBookie ? `Book: ${b['2']} (AI: ${f['2']})` : `Quota AI: ${f['2']}`;
-                const corShort = m.corners.split(' ').at(0);
-                const cardShort = m.cards.split(' ').at(0);
+                const corShort = m.corners.split(' ')[0];
+                const cardShort = m.cards.split(' ')[0];
                 const inSlip = isInMySlip(m.event_id);
-                const safePick = m.safe_pick || (m.slip_options && m.slip_options.at(0));
+                const safePick = m.safe_pick || (m.slip_options && m.slip_options[0]);
                 const pickHint = safePick ? ` (${safePick.market} @${safePick.odd})` : '';
 
                 return `
                 <article class="match-box ${top ? 'top-pick' : ''}">
                     <div class="row-top">
-                        <span>${sportIcon} ${m.league} ${top ? '&bull; <span class="top-badge">&#128293; TOP</span>' : ''} ${m.is_value ? '&bull; <span style="color:#38bdf8;">&#128142; VALUE</span>' : ''}</span>
+                        <span>${sportIcon} ${m.league} ${top ? '• <span class="top-badge">🔥 TOP</span>' : ''} ${m.is_value ? '• <span style="color:#38bdf8;">💎 VALUE</span>' : ''}</span>
                         <span>${m.time}</span>
                     </div>
                     <div class="row-teams">
@@ -494,12 +483,12 @@
                             <span class="stat-val">${isBasket ? m.corners : (m.multigol || '-')}</span>
                         </div>
                         <div class="stat-right">
-                            <span class="stat-label">${isBasket ? 'Linea Spread' : 'Corner &amp; Cartellini'}</span>
-                            <span class="stat-val">${isBasket ? m.cards : corShort + ' cor &bull; ' + cardShort + ' cart'}</span>
+                            <span class="stat-label">${isBasket ? 'Linea Spread' : 'Corner & Cartellini'}</span>
+                            <span class="stat-val">${isBasket ? m.cards : corShort + ' cor • ' + cardShort + ' cart'}</span>
                         </div>
                     </div>
                     <button class="add-slip-btn ${inSlip ? 'added' : ''}" onclick="toggleMySlip('${m.event_id}', false)">
-                        ${inSlip ? '&#9989; In Mia Schedina' : '&#10133; Aggiungi a schedina' + pickHint}
+                        ${inSlip ? '✅ In Mia Schedina' : '➕ Aggiungi a schedina' + pickHint}
                     </button>
                 </article>`;
             }).join('');
@@ -531,7 +520,7 @@
                 return;
             }
             let totalOdd = 1.0;
-            let lines = new Array();
+            const lines = [];
             const titleLabel = slipMode === 'AI' ? "Schedina A.I." : "Mia Schedina";
             lines.push(`⚽ *SPORT GIANDO - ${titleLabel}*`);
             lines.push("");
@@ -569,10 +558,10 @@
             const subTabsHtml = `
                 <div class="subtabs-row" style="margin-bottom:0;">
                     <button class="subtab-btn ${slipMode === 'AI' ? 'active' : ''}" onclick="slipMode = 'AI'; renderSlipBuilder();">
-                        &#129302; Schedina A.I.
+                        🤖 Schedina A.I.
                     </button>
                     <button class="subtab-btn ${slipMode === 'MY' ? 'active' : ''}" onclick="slipMode = 'MY'; renderSlipBuilder();">
-                        &#128221; Mia Schedina (${mySlipItems.length})
+                        📝 Mia Schedina (${mySlipItems.length})
                     </button>
                 </div>
             `;
@@ -583,28 +572,26 @@
                 const activeStake = mySlipItems.length > 0 ? userStake : 0;
                 const potentialWin = (activeStake * totalOdd).toFixed(2);
 
-                document.getElementById('match-counter').innerHTML = `&#128221; Quota Tot: ${totalOdd.toFixed(2)}`;
+                document.getElementById('match-counter').textContent = `📝 Quota Tot: ${totalOdd.toFixed(2)}`;
 
                 const myHeaderHtml = `
                     <div class="match-box" style="margin-bottom:4px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                            <span style="font-weight:800; font-size:16px;">&#128221; Mia Schedina (${mySlipItems.length} gare)</span>
+                            <span style="font-weight:800; font-size:16px;">📝 Mia Schedina (${mySlipItems.length} gare)</span>
                             <span style="font-weight:900; font-size:18px; color:#34d399;">Tot: ${totalOdd.toFixed(2)}</span>
                         </div>
-
                         <div class="kelly-box">
                             <div>
-                                <span style="color:#94a3b8; font-weight:700;">Puntata (&euro;): </span>
+                                <span style="color:#94a3b8; font-weight:700;">Puntata (€): </span>
                                 <input type="number" min="1" step="1" class="bankroll-input" value="${userStake}" onchange="updateStake(this.value)">
                             </div>
                             <div style="text-align:right;">
                                 <div style="color:#94a3b8; font-size:11px;">Vincita Potenziale</div>
-                                <div style="color:#34d399; font-weight:900; font-size:17px;">${potentialWin}&euro;</div>
+                                <div style="color:#34d399; font-weight:900; font-size:17px;">${potentialWin}€</div>
                             </div>
                         </div>
-
                         <button class="print-btn" style="margin-bottom:0;" onclick="copySlipToWhatsApp()">
-                            &#128203; Copia Mia Schedina per WhatsApp
+                            📋 Copia Mia Schedina per WhatsApp
                         </button>
                         ${mySlipItems.length > 0 ? `<div style="text-align:center; margin-top:10px;"><button onclick="clearMySlip()" style="background:none; border:none; color:#f87171; font-size:12px; text-decoration:underline; cursor:pointer;">Svuota Mia Schedina</button></div>` : ''}
                     </div>
@@ -613,8 +600,8 @@
                 const myCardsHtml = mySlipItems.map(item => `
                     <article class="match-box hit-box">
                         <div class="row-top">
-                            <span>${item.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${item.league} &bull; ${item.time}</span>
-                            <button class="exclude-btn" onclick="toggleMySlip('${item.event_id}', false)">&#10005; Rimuovi</button>
+                            <span>${item.sport === 'Basket' ? '🏀' : '⚽'} ${item.league} • ${item.time}</span>
+                            <button class="exclude-btn" onclick="toggleMySlip('${item.event_id}', false)">X Rimuovi</button>
                         </div>
                         <div class="row-teams" style="margin-bottom:6px;">
                             <div style="font-weight:800; font-size:16px;">${item.home} - ${item.away}</div>
@@ -626,10 +613,9 @@
                     </article>
                 `).join('');
 
-                grid.innerHTML = subTabsHtml + myHeaderHtml + (myCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800; margin-bottom:6px;">La tua schedina &egrave; vuota</p><p style="font-size:13px; color:#94a3b8;">Premi <strong>+ Aggiungi a schedina</strong> nelle card dei Pronostici oppure dentro <strong>Schedina A.I.</strong></p></div>`);
+                grid.innerHTML = subTabsHtml + myHeaderHtml + (myCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800; margin-bottom:6px;">La tua schedina è vuota</p><p style="font-size:13px; color:#94a3b8;">Premi <strong>➕ Aggiungi a schedina</strong> nelle card dei Pronostici oppure dentro <strong>Schedina A.I.</strong></p></div>`);
                 return;
             }
-
             const pool = new Array();
             allMatches.forEach(m => {
                 if (excludedSlipIds.has(String(m.event_id))) return;
@@ -654,37 +640,33 @@
             const activeStake = currentAiPicks.length > 0 ? userStake : 0;
             const potentialWin = (activeStake * totalOdd).toFixed(2);
 
-            document.getElementById('match-counter').innerHTML = `&#129302; Quota Tot: ${totalOdd.toFixed(2)}`;
+            document.getElementById('match-counter').textContent = `🤖 Quota Tot: ${totalOdd.toFixed(2)}`;
 
-            const counts = Array.of(2, 3, 4, 5, 6, 7, 8);
-            const optionsList = counts
+            const optionsList = Array.of(2, 3, 4, 5, 6, 7, 8)
                 .map(n => `<option value="${n}" ${n === slipCount ? 'selected' : ''}>${n} gare</option>`)
                 .join('');
 
-            const minOdds = Array.of(1.25, 1.35, 1.45, 1.55, 1.70, 1.85);
-            const minOddList = minOdds
+            const minOddList = Array.of(1.25, 1.35, 1.45, 1.55, 1.70, 1.85)
                 .map(q => `<option value="${q}" ${q === slipMinOdd ? 'selected' : ''}>Min @${q.toFixed(2)}</option>`)
                 .join('');
 
             const aiHeaderHtml = `
                 <div class="match-box" style="margin-bottom:4px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                        <span style="font-weight:800; font-size:16px;">&#129302; Schedina A.I.</span>
+                        <span style="font-weight:800; font-size:16px;">🤖 Schedina A.I.</span>
                         <span style="font-weight:900; font-size:18px; color:#34d399;">Tot: ${totalOdd.toFixed(2)}</span>
                     </div>
-
                     <div style="display:flex; gap:10px; margin-bottom:12px;">
                         <select onchange="slipOnlyToday = (this.value === 'TODAY'); renderSlipBuilder();" class="filter-select" style="height:44px; font-size:13px;">
-                            <option value="ALL" ${!slipOnlyToday ? 'selected' : ''}>&#128197; Settimana</option>
-                            <option value="TODAY" ${slipOnlyToday ? 'selected' : ''}>&#9200; Solo Oggi (${todayStr})</option>
+                            <option value="ALL" ${!slipOnlyToday ? 'selected' : ''}>📅 Settimana</option>
+                            <option value="TODAY" ${slipOnlyToday ? 'selected' : ''}>⏰ Solo Oggi (${todayStr})</option>
                         </select>
                         <select onchange="slipSport = this.value; renderSlipBuilder();" class="filter-select" style="height:44px; font-size:13px;">
-                            <option value="ALL" ${slipSport === 'ALL' ? 'selected' : ''}>&#127942; Tutti sport</option>
-                            <option value="Calcio" ${slipSport === 'Calcio' ? 'selected' : ''}>&#9917; Solo Calcio</option>
-                            <option value="Basket" ${slipSport === 'Basket' ? 'selected' : ''}>&#127936; Solo Basket</option>
+                            <option value="ALL" ${slipSport === 'ALL' ? 'selected' : ''}>🏆 Tutti sport</option>
+                            <option value="Calcio" ${slipSport === 'Calcio' ? 'selected' : ''}>⚽ Solo Calcio</option>
+                            <option value="Basket" ${slipSport === 'Basket' ? 'selected' : ''}>🏀 Solo Basket</option>
                         </select>
                     </div>
-
                     <div style="display:flex; gap:10px; margin-bottom:12px;">
                         <select onchange="slipCount = Number(this.value); renderSlipBuilder();" class="filter-select" style="height:44px; font-size:13px;">
                             ${optionsList}
@@ -693,20 +675,18 @@
                             ${minOddList}
                         </select>
                     </div>
-
                     <div class="kelly-box">
                         <div>
-                            <span style="color:#94a3b8; font-weight:700;">Puntata (&euro;): </span>
+                            <span style="color:#94a3b8; font-weight:700;">Puntata (€): </span>
                             <input type="number" min="1" step="1" class="bankroll-input" value="${userStake}" onchange="updateStake(this.value)">
                         </div>
                         <div style="text-align:right;">
                             <div style="color:#94a3b8; font-size:11px;">Vincita Potenziale</div>
-                            <div style="color:#34d399; font-weight:900; font-size:17px;">${potentialWin}&euro;</div>
+                            <div style="color:#34d399; font-weight:900; font-size:17px;">${potentialWin}€</div>
                         </div>
                     </div>
-
                     <button class="print-btn" style="margin-bottom:0;" onclick="copySlipToWhatsApp()">
-                        &#128203; Copia Schedina A.I. per WhatsApp
+                        📋 Copia Schedina A.I. per WhatsApp
                     </button>
                     ${excludedSlipIds.size > 0 ? `<div style="text-align:center; margin-top:10px;"><button onclick="resetSlipExclusions()" style="background:none; border:none; color:#94a3b8; font-size:12px; text-decoration:underline; cursor:pointer;">Ripristina ${excludedSlipIds.size} gare escluse</button></div>` : ''}
                 </div>
@@ -717,52 +697,49 @@
                 return `
                 <article class="match-box hit-box">
                     <div class="row-top">
-                        <span>${m.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${m.league} &bull; ${m.time}</span>
-✕ Cambia
+                        <span>${m.sport === 'Basket' ? '🏀' : '⚽'} ${m.league} • ${m.time}</span>
+                        <button class="exclude-btn" onclick="excludeFromSlip('${m.event_id}')">X Cambia</button>
+                    </div>
+                    <div class="row-teams" style="margin-bottom:6px;">
+                        <div style="font-weight:800; font-size:16px;">${m.home} - ${m.away}</div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                        <span style="font-weight:800; color:#fbbf24; font-size:15px;">Esito: ${m.chosen_pick.market} (${m.chosen_pick.prob}%)</span>
+                        <span style="font-weight:900; color:#34d399; font-size:16px;">@${m.chosen_pick.odd}</span>
+                    </div>
+                    <button class="add-slip-btn ${inMy ? 'added' : ''}" onclick="toggleMySlip('${m.event_id}', true)">
+                        ${inMy ? '✅ In Mia Schedina' : '➕ Aggiungi a Mia Schedina'}
+                    </button>
+                </article>`;
+            }).join('');
 
-
-${m.home} - ${m.away}
-
-
-Esito: ${m.chosen_pick.market} (${m.chosen_pick.prob}%)
-@${m.chosen_pick.odd}
-
-
-${inMy ? '✅ In Mia Schedina' : '➕ Aggiungi a Mia Schedina'}
-
-`;
-}).join('');
-grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || <div class="match-box" style="text-align:center;">Nessuna partita supera la quota minima @${slipMinOdd.toFixed(2)} con i filtri attuali.</div>);
-}
----
-
-### Blocco 11 di 12
-```html
+            grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || `<div class="match-box" style="text-align:center;">Nessuna partita supera la quota minima @${slipMinOdd.toFixed(2)} con i filtri attuali.</div>`);
+        }
         function renderVerified() {
             const filteredVerified = verifyLeagueFilter === 'ALL'
                 ? verifiedRecords
                 : verifiedRecords.filter(r => r.league === verifyLeagueFilter);
 
-            document.getElementById('match-counter').innerHTML = `&#9989; ${filteredVerified.length} verificate`;
+            document.getElementById('match-counter').textContent = `✅ ${filteredVerified.length} verificate`;
 
             const w = verifyStats.ai_weights || { active: false, samples: 0, leagues: {} };
             const lgMap = w.leagues || {};
             const lgSummary = Object.keys(lgMap)
                 .filter(k => lgMap[k].samples >= 6)
                 .map(k => `${k}: <strong>x${lgMap[k].home_mult}/${lgMap[k].away_mult}</strong>`)
-                .join(' &bull; ');
+                .join(' • ');
 
             const trend7d = verifyStats.recent_7d_total > 0
-                ? ` &bull; Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
+                ? ` • Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
                 : '';
 
             const uniqueVerLeagues = Array.from(new Set(verifiedRecords.map(r => r.league)));
-            const verLeagueOptions = `<option value="ALL">&#127942; Tutti i campionati verificati (${verifiedRecords.length})</option>` +
+            const verLeagueOptions = `<option value="ALL">🏆 Tutti i campionati verificati (${verifiedRecords.length})</option>` +
                 uniqueVerLeagues.map(l => `<option value="${l}" ${l === verifyLeagueFilter ? 'selected' : ''}>${l}</option>`).join('');
 
             const aiBanner = `
                 <div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px; font-size:11px; color:#cbd5e1; text-align:center; line-height:1.5;">
-                    &#129504; <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}<br>
+                    🧠 <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}<br>
                     ${lgSummary || 'Raccolta minima 6 gare per singolo campionato in corso...'}
                 </div>
                 <div style="grid-column: 1 / -1;">
@@ -799,14 +776,14 @@ grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || <div class="match-
 
             grid.innerHTML = filteredVerified.map(m => {
                 const isBasket = m.sport === 'Basket';
-                const sportIcon = isBasket ? '&#127936;' : '&#9917;';
+                const sportIcon = isBasket ? '🏀' : '⚽';
                 const hit1x2 = m.hit_1x2;
 
                 return `
                 <article class="match-box ${hit1x2 ? 'hit-box' : 'miss-box'}">
                     <div class="row-top">
-                        <span>${sportIcon} ${m.league} &bull; ${m.time}</span>
-                        <span>${hit1x2 ? '&#9989; PRESO' : '&#10060; PERSO'}</span>
+                        <span>${sportIcon} ${m.league} • ${m.time}</span>
+                        <span>${hit1x2 ? '✅ PRESO' : '❌ PERSO'}</span>
                     </div>
                     <div class="row-teams">
                         <div class="team-name">${m.home}</div>
@@ -819,12 +796,12 @@ grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || <div class="match-
                     <div class="stats-grid" style="margin-top:14px;">
                         <div>
                             <span class="stat-label">Pronostico Esito (${m.pred_sign})</span>
-                            <span class="stat-val">${hit1x2 ? '&#9989; Corretto' : '&#10060; Errato'}</span>
+                            <span class="stat-val">${hit1x2 ? '✅ Corretto' : '❌ Errato'}</span>
                         </div>
                         ${!isBasket ? `
                         <div class="stat-right">
                             <span class="stat-label">Over/Under &amp; Gol</span>
-                            <span class="stat-val">${m.hit_over ? '&#9989;' : '&#10060;'} O/U &bull; ${m.hit_btts ? '&#9989;' : '&#10060;'} GG</span>
+                            <span class="stat-val">${m.hit_over ? '✅' : '❌'} O/U • ${m.hit_btts ? '✅' : '❌'} GG</span>
                         </div>` : `
                         <div class="stat-right">
                             <span class="stat-label">Totale Previsto</span>
@@ -901,7 +878,7 @@ grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || <div class="match-
             }
             pdf += "trailer\n<< /Size " + offsets.length + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
 
-            const blob = new Blob([pdf], { type: "application/pdf" });
+            const blob = new Blob(Array.of(pdf), { type: "application/pdf" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
@@ -916,4 +893,3 @@ grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || <div class="match-
     </script>
 </body>
 </html>
-		
