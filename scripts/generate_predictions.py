@@ -111,17 +111,26 @@ def fetch_market_odds(sport_key):
     return odds_map
 
 def load_ai_weights():
-    default_w = {
-        "active": False, "samples": 0, "home_goal_mult": 1.0,
-        "away_goal_mult": 1.0, "over25_thresh": 0.50, "basket_home_adv": 1.5
-    }
+    default_w = {"active": False, "samples": 0, "over25_thresh": 0.50, "leagues": dict()}
     if os.path.exists("data/ai_weights.json"):
         try:
             with open("data/ai_weights.json", "r", encoding="utf-8") as f:
-                default_w.update(json.load(f))
+                saved = json.load(f)
+                default_w.update(saved)
+                if "leagues" not in default_w or not isinstance(default_w["leagues"], dict):
+                    default_w["leagues"] = dict()
         except:
             pass
     return default_w
+
+def get_league_params(ai_w, league_name):
+    lg = ai_w.get("leagues", dict()).get(league_name, dict())
+    return {
+        "home_mult": lg.get("home_mult", 1.0),
+        "away_mult": lg.get("away_mult", 1.0),
+        "basket_adv": lg.get("basket_adv", 1.5),
+        "samples": lg.get("samples", 0)
+    }
 
 def load_historical_football(code):
     seasons = ["2627", "2526", "2425"]
@@ -160,6 +169,7 @@ def get_football_predictions(now_dt, ai_w):
         if df.empty:
             continue
 
+        lg_p = get_league_params(ai_w, info["name"])
         market_odds = fetch_market_odds(info["odds_key"])
         avg_hg = np.average(df['FTHG'], weights=df['Weight'])
         avg_ag = np.average(df['FTAG'], weights=df['Weight'])
@@ -204,19 +214,20 @@ def get_football_predictions(now_dt, ai_w):
                 a_att = np.average(a_games['FTAG'], weights=a_w) / avg_ag
                 a_def = np.average(a_games['FTHG'], weights=a_w) / avg_hg
 
-                exp_hg = h_att * a_def * avg_hg * ai_w["home_goal_mult"]
-                exp_ag = a_att * h_def * avg_ag * ai_w["away_goal_mult"]
-
-                p1, px, p2, p_over25, p_over15, p_btts = 0, 0, 0, 0, 0, 0
+                exp_hg = h_att * a_def * avg_hg * lg_p["home_mult"]
+                exp_ag = a_att * h_def * avg_ag * lg_p["away_mult"]
+                p1, px, p2, p_o25, p_btts, p_mg13, p_mg24 = 0, 0, 0, 0, 0, 0, 0
                 for g1 in range(8):
                     for g2 in range(8):
                         p = poisson.pmf(g1, exp_hg) * poisson.pmf(g2, exp_ag)
+                        tot_g = g1 + g2
                         if g1 > g2: p1 += p
                         elif g1 == g2: px += p
                         else: p2 += p
-                        if (g1 + g2) > 2.5: p_over25 += p
-                        if (g1 + g2) > 1.5: p_over15 += p
+                        if tot_g > 2.5: p_o25 += p
                         if g1 > 0 and g2 > 0: p_btts += p
+                        if 1 <= tot_g <= 3: p_mg13 += p
+                        if 2 <= tot_g <= 4: p_mg24 += p
 
                 exp_corners = (np.average(h_games['HC'] + h_games['AC'], weights=h_w) +
                                np.average(a_games['HC'] + a_games['AC'], weights=a_w)) / 2
@@ -224,25 +235,39 @@ def get_football_predictions(now_dt, ai_w):
                 a_cards = a_games['HY'] + a_games['AY'] + (a_games['HR'] + a_games['AR']) * 2
                 exp_cards = (np.average(h_cards, weights=h_w) + np.average(a_cards, weights=a_w)) / 2
 
+                p_cor_u95 = float(poisson.cdf(9, exp_corners))
+                p_cor_o95 = 1.0 - p_cor_u95
+                p_card_u45 = float(poisson.cdf(4, exp_cards))
+                p_card_o45 = 1.0 - p_card_u45
+
                 m_key = f"{home.lower()}_{away.lower()}"
                 bookie = market_odds.get(m_key, {"1": 0, "X": 0, "2": 0})
                 fair_1 = round(1 / p1, 2) if p1 > 0.05 else 99.0
                 fair_x = round(1 / px, 2) if px > 0.05 else 99.0
                 fair_2 = round(1 / p2, 2) if p2 > 0.05 else 99.0
-                is_value = (bookie["1"] > fair_1 and p1 >= 0.40) or (bookie["2"] > fair_2 and p2 >= 0.40)
+                is_value = bool((bookie["1"] > fair_1 and p1 >= 0.40) or (bookie["2"] > fair_2 and p2 >= 0.40))
 
-                safe_candidates = [
-                    ("1X", round((p1 + px) * 100), round(1 / max(p1 + px, 0.1), 2)),
-                    ("X2", round((p2 + px) * 100), round(1 / max(p2 + px, 0.1), 2)),
-                    ("Over 1.5 Gol", round(p_over15 * 100), round(1 / max(p_over15, 0.1), 2))
+                mg_best = f"MG 1-3 ({round(p_mg13*100)}%)" if p_mg13 >= p_mg24 else f"MG 2-4 ({round(p_mg24*100)}%)"
+                over_label = 'Over 2.5' if p_o25 >= ai_w["over25_thresh"] else 'Under 2.5'
+
+                q_1 = bookie["1"] if bookie["1"] > 1 else fair_1
+                q_2 = bookie["2"] if bookie["2"] > 1 else fair_2
+
+                slip_options = [
+                    {"market": "1 Fisso", "prob": round(p1 * 100), "odd": q_1},
+                    {"market": "2 Fisso", "prob": round(p2 * 100), "odd": q_2},
+                    {"market": "Over 2.5 Gol", "prob": round(p_o25 * 100), "odd": round(1 / max(p_o25, 0.1), 2)},
+                    {"market": "Under 2.5 Gol", "prob": round((1 - p_o25) * 100), "odd": round(1 / max(1 - p_o25, 0.1), 2)},
+                    {"market": "Gol (Entrambe)", "prob": round(p_btts * 100), "odd": round(1 / max(p_btts, 0.1), 2)},
+                    {"market": "NoGol", "prob": round((1 - p_btts) * 100), "odd": round(1 / max(1 - p_btts, 0.1), 2)},
+                    {"market": "Multigol 1-3", "prob": round(p_mg13 * 100), "odd": round(1 / max(p_mg13, 0.1), 2)},
+                    {"market": "Multigol 2-4", "prob": round(p_mg24 * 100), "odd": round(1 / max(p_mg24, 0.1), 2)},
+                    {"market": "Over 9.5 Corner", "prob": round(p_cor_o95 * 100), "odd": round(1 / max(p_cor_o95, 0.1), 2)},
+                    {"market": "Under 9.5 Corner", "prob": round(p_cor_u95 * 100), "odd": round(1 / max(p_cor_u95, 0.1), 2)},
+                    {"market": "Over 4.5 Cartellini", "prob": round(p_card_o45 * 100), "odd": round(1 / max(p_card_o45, 0.1), 2)},
+                    {"market": "Under 4.5 Cartellini", "prob": round(p_card_u45 * 100), "odd": round(1 / max(p_card_u45, 0.1), 2)}
                 ]
-                if p1 >= 0.62:
-                    safe_candidates.append(("1 Fisso", round(p1 * 100), bookie["1"] if bookie["1"] > 1 else fair_1))
-                if p2 >= 0.62:
-                    safe_candidates.append(("2 Fisso", round(p2 * 100), bookie["2"] if bookie["2"] > 1 else fair_2))
-
-                best_safe = max(safe_candidates, key=lambda x: x[1])
-                over_label = 'Over 2.5' if p_over25 >= ai_w["over25_thresh"] else 'Under 2.5'
+                best_safe = max(slip_options, key=lambda x: x["prob"])
 
                 results.append({
                     "event_id": str(ev["id"]), "sport_slug": "soccer", "league_slug": slug,
@@ -256,9 +281,10 @@ def get_football_predictions(now_dt, ai_w):
                     "probs": {"1": round(p1 * 100), "X": round(px * 100), "2": round(p2 * 100)},
                     "fair_odds": {"1": fair_1, "X": fair_x, "2": fair_2},
                     "bookie_odds": bookie, "is_value": is_value,
-                    "safe_pick": {"market": best_safe[0], "prob": best_safe[1], "odd": best_safe[2]},
-                    "over25": f"{round(p_over25 * 100)}% ({over_label})",
+                    "safe_pick": best_safe, "slip_options": slip_options,
+                    "over25": f"{round(p_o25 * 100)}% ({over_label})",
                     "btts": f"{round(p_btts * 100)}% ({'Gol' if p_btts >= 0.5 else 'NoGol'})",
+                    "multigol": mg_best,
                     "corners": f"{exp_corners:.1f} ({'Over 9.5' if exp_corners > 9.5 else 'Under 9.5'})",
                     "cards": f"{exp_cards:.1f} ({'Over 4.5' if exp_cards > 4.5 else 'Under 4.5'})"
                 })
@@ -290,13 +316,14 @@ def load_3yr_basketball_stats(api_host, slug):
 
 def get_basketball_predictions(now_dt, ai_w):
     results = list()
-    leagues = [("NBA", "nba", "basketball_nba"), ("WNBA", "wnba", "basketball_wnba")]
+    leagues = [("NBA", "nba", "basketball_nba", 226.5), ("WNBA", "wnba", "basketball_wnba", 164.5)]
     api_host = ".".join(["site", "api", "espn", "com"])
     base_url = f"https://{api_host}/apis/site/v2/sports/basketball"
     seen_ids = set()
 
-    for league_name, slug, odds_key in leagues:
+    for league_name, slug, odds_key, ref_line in leagues:
         default_pts = 113.0 if slug == "nba" else 82.0
+        lg_p = get_league_params(ai_w, league_name)
         team_stats = load_3yr_basketball_stats(api_host, slug)
         market_odds = fetch_market_odds(odds_key)
 
@@ -328,7 +355,7 @@ def get_basketball_predictions(now_dt, ai_w):
                 h_st = team_stats.get(home_name, {"ppg": default_pts, "oppg": default_pts})
                 a_st = team_stats.get(away_name, {"ppg": default_pts, "oppg": default_pts})
 
-                adv = ai_w["basket_home_adv"]
+                adv = lg_p["basket_adv"]
                 exp_home = (h_st["ppg"] + a_st["oppg"]) / 2 + adv
                 exp_away = (a_st["ppg"] + h_st["oppg"]) / 2 - adv
                 diff = exp_home - exp_away
@@ -337,15 +364,25 @@ def get_basketball_predictions(now_dt, ai_w):
                 prob_1 = round(100 / (1 + np.exp(-0.15 * diff)))
                 prob_2 = 100 - prob_1
 
+                ou_diff = tot_pts - ref_line
+                p_over_pts = round(100 / (1 + np.exp(-0.18 * ou_diff)))
+                ou_label = f"Over {ref_line} ({p_over_pts}%)" if p_over_pts >= 50 else f"Under {ref_line} ({100 - p_over_pts}%)"
+
                 m_key = f"{home_name.lower()}_{away_name.lower()}"
                 bookie = market_odds.get(m_key, {"1": 0, "X": 0, "2": 0})
                 fair_1 = round(100 / max(prob_1, 5), 2)
                 fair_2 = round(100 / max(prob_2, 5), 2)
-                is_value = (bookie["1"] > fair_1 and prob_1 >= 55) or (bookie["2"] > fair_2 and prob_2 >= 55)
+                is_value = bool((bookie["1"] > fair_1 and prob_1 >= 55) or (bookie["2"] > fair_2 and prob_2 >= 55))
 
-                best_team = home_name if prob_1 >= prob_2 else away_name
-                best_prob = max(prob_1, prob_2)
-                best_odd = (bookie["1"] if prob_1 >= prob_2 else bookie["2"]) or (fair_1 if prob_1 >= prob_2 else fair_2)
+                q_1 = bookie["1"] if bookie["1"] > 1 else fair_1
+                q_2 = bookie["2"] if bookie["2"] > 1 else fair_2
+                slip_options = [
+                    {"market": f"Vincente {home_name}", "prob": prob_1, "odd": q_1},
+                    {"market": f"Vincente {away_name}", "prob": prob_2, "odd": q_2},
+                    {"market": f"Over {ref_line} Punti", "prob": p_over_pts, "odd": round(100 / max(p_over_pts, 10), 2)},
+                    {"market": f"Under {ref_line} Punti", "prob": 100 - p_over_pts, "odd": round(100 / max(100 - p_over_pts, 10), 2)}
+                ]
+                best_safe = max(slip_options, key=lambda x: x["prob"])
 
                 results.append({
                     "event_id": str(ev["id"]), "sport_slug": "basketball", "league_slug": slug,
@@ -358,9 +395,10 @@ def get_basketball_predictions(now_dt, ai_w):
                     "probs": {"1": prob_1, "X": 0, "2": prob_2},
                     "fair_odds": {"1": fair_1, "X": 0, "2": fair_2},
                     "bookie_odds": bookie, "is_value": is_value,
-                    "safe_pick": {"market": f"Vincente {best_team}", "prob": best_prob, "odd": best_odd},
-                    "over25": f"Linea O/U: {tot_pts:.1f}",
+                    "safe_pick": best_safe, "slip_options": slip_options,
+                    "over25": ou_label,
                     "btts": f"Scarto: {abs(diff):.1f} pt",
+                    "multigol": f"Linea O/U {ref_line}",
                     "corners": f"Offesa: {h_st['ppg']:.1f} / {a_st['ppg']:.1f}",
                     "cards": f"Handicap: {home_c['team']['abbreviation']} {-diff:+.1f}"
                 })
@@ -368,40 +406,38 @@ def get_basketball_predictions(now_dt, ai_w):
 def recalibrate_ai_weights(verified_list, current_w):
     total_samples = len(verified_list)
     current_w["samples"] = total_samples
-    if total_samples < 15:
-        current_w["active"] = False
-        return current_w
+    current_w["active"] = bool(total_samples >= 10)
+    leagues_dict = current_w.get("leagues", dict())
 
-    current_w["active"] = True
-    soccer_with_xg = [r for r in verified_list if r.get("sport") == "Calcio" and "raw_xg_h" in r and "actual_hg" in r]
-    if len(soccer_with_xg) >= 10:
-        pred_h = np.mean([r["raw_xg_h"] for r in soccer_with_xg])
-        real_h = np.mean([r["actual_hg"] for r in soccer_with_xg])
-        pred_a = np.mean([r["raw_xg_a"] for r in soccer_with_xg])
-        real_a = np.mean([r["actual_ag"] for r in soccer_with_xg])
-        if pred_h > 0:
-            current_w["home_goal_mult"] = round(float(np.clip(current_w["home_goal_mult"] * (1 + 0.15 * ((real_h / pred_h) - 1)), 0.82, 1.18)), 3)
-        if pred_a > 0:
-            current_w["away_goal_mult"] = round(float(np.clip(current_w["away_goal_mult"] * (1 + 0.15 * ((real_a / pred_a) - 1)), 0.82, 1.18)), 3)
+    all_league_names = set(r.get("league") for r in verified_list if r.get("league"))
+    for lg_name in all_league_names:
+        lg_records = [r for r in verified_list if r.get("league") == lg_name]
+        lg_entry = leagues_dict.get(lg_name, {"home_mult": 1.0, "away_mult": 1.0, "basket_adv": 1.5, "samples": 0})
+        lg_entry["samples"] = len(lg_records)
 
-    soccer_all = [r for r in verified_list if r.get("sport") == "Calcio" and r.get("hit_over") is not None]
-    if len(soccer_all) >= 10:
-        over_preds = [r for r in soccer_all if "Over 2.5" in r.get("over25", "")]
-        if len(over_preds) >= 5:
-            over_win_rate = sum(1 for r in over_preds if r.get("hit_over")) / len(over_preds)
-            if over_win_rate < 0.48:
-                current_w["over25_thresh"] = round(min(0.58, current_w["over25_thresh"] + 0.01), 2)
-            elif over_win_rate > 0.62:
-                current_w["over25_thresh"] = round(max(0.46, current_w["over25_thresh"] - 0.01), 2)
+        if len(lg_records) >= 6:
+            if lg_records[0].get("sport") == "Calcio":
+                xg_recs = [r for r in lg_records if "raw_xg_h" in r and "actual_hg" in r]
+                if len(xg_recs) >= 6:
+                    pred_h = np.mean([r["raw_xg_h"] for r in xg_recs])
+                    real_h = np.mean([r["actual_hg"] for r in xg_recs])
+                    pred_a = np.mean([r["raw_xg_a"] for r in xg_recs])
+                    real_a = np.mean([r["actual_ag"] for r in xg_recs])
+                    if pred_h > 0:
+                        lg_entry["home_mult"] = round(float(np.clip(lg_entry["home_mult"] * (1 + 0.18 * ((real_h / pred_h) - 1)), 0.80, 1.20)), 3)
+                    if pred_a > 0:
+                        lg_entry["away_mult"] = round(float(np.clip(lg_entry["away_mult"] * (1 + 0.18 * ((real_a / pred_a) - 1)), 0.80, 1.20)), 3)
+            else:
+                b_recs = [r for r in lg_records if "actual_hg" in r]
+                if len(b_recs) >= 6:
+                    avg_margin = np.mean([r["actual_hg"] - r["actual_ag"] for r in b_recs])
+                    target_adv = np.clip(avg_margin / 2.0, 0.5, 3.8)
+                    lg_entry["basket_adv"] = round(float(lg_entry["basket_adv"] + 0.18 * (target_adv - lg_entry["basket_adv"])), 2)
 
-    basket_all = [r for r in verified_list if r.get("sport") == "Basket" and "actual_hg" in r]
-    if len(basket_all) >= 10:
-        avg_margin = np.mean([r["actual_hg"] - r["actual_ag"] for r in basket_all])
-        target_adv = np.clip(avg_margin / 2.0, 0.5, 3.5)
-        current_w["basket_home_adv"] = round(float(current_w["basket_home_adv"] + 0.15 * (target_adv - current_w["basket_home_adv"])), 2)
+        leagues_dict[lg_name] = lg_entry
 
+    current_w["leagues"] = leagues_dict
     return current_w
-
 def update_and_verify_history(now_dt, new_predictions, ai_w):
     history_file = "data/storico_verifiche.json"
     archive = dict()
@@ -457,11 +493,11 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
             actual_sign = "1" if hg > ag else ("2" if ag > hg else "X")
             p = rec["probs"]
             pred_sign = max(p, key=p.get)
-            rec["hit_1x2"] = (actual_sign == pred_sign)
+            rec["hit_1x2"] = bool(actual_sign == pred_sign)
             rec["pred_sign"] = pred_sign
             if rec["sport"] == "Calcio":
-                rec["hit_over"] = (("Over 2.5" in rec.get("over25", "")) == ((hg + ag) > 2.5))
-                rec["hit_btts"] = (("(Gol)" in rec.get("btts", "")) == (hg > 0 and ag > 0))
+                rec["hit_over"] = bool(("Over 2.5" in rec.get("over25", "")) == ((hg + ag) > 2.5))
+                rec["hit_btts"] = bool(("(Gol)" in rec.get("btts", "")) == (hg > 0 and ag > 0))
             else:
                 rec["hit_over"] = None
                 rec["hit_btts"] = None
@@ -472,7 +508,7 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
     verified_list = verified_list[:200]
     updated_w = recalibrate_ai_weights(verified_list, ai_w)
     with open("data/ai_weights.json", "w", encoding="utf-8") as f:
-        json.dump(updated_w, f, indent=4)
+        json.dump(updated_w, f, indent=4, default=bool)
 
     tot_1x2 = len(verified_list)
     win_1x2 = sum(1 for r in verified_list if r.get("hit_1x2"))
@@ -508,7 +544,7 @@ def main():
     }
     with open("data/pronostici.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=4, ensure_ascii=False, default=bool)
-    print(f"Completato! Salvate {len(all_predictions)} partite con quote e AI weights.")
+    print(f"Completato! Salvate {len(all_predictions)} partite.")
 
 if __name__ == "__main__":
     main()

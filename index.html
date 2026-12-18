@@ -18,20 +18,9 @@
         }
         .container { max-width: 900px; margin: 0 auto; }
         .header { text-align: center; margin-bottom: 18px; }
-        .header h1 {
-            font-size: 28px;
-            font-weight: 900;
-            letter-spacing: -0.5px;
-            margin-bottom: 14px;
-        }
+        .header h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 14px; }
         .header h1 span { color: #34d399; }
-        .info-row {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .info-row { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; }
         .info-pill {
             background-color: #111827;
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -54,11 +43,7 @@
             color: #94a3b8;
             cursor: pointer;
         }
-        .tab-btn.active {
-            background-color: #34d399;
-            color: #04100b;
-            border-color: #34d399;
-        }
+        .tab-btn.active { background-color: #34d399; color: #04100b; border-color: #34d399; }
         .search-wrap { position: relative; margin-bottom: 14px; }
         .search-input {
             width: 100%;
@@ -73,13 +58,7 @@
             outline: none;
         }
         .search-input:focus { border-color: #34d399; }
-        .search-icon {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 17px;
-        }
+        .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 17px; }
         .clear-btn {
             position: absolute;
             right: 12px;
@@ -131,12 +110,7 @@
             gap: 8px;
         }
         .print-btn:active { transform: scale(0.98); }
-        .verify-summary {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 24px;
-        }
+        .verify-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
         .summary-card {
             background-color: #111827;
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -154,28 +128,12 @@
             padding: 22px 20px;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
         }
-        .match-box.top-pick {
-            background-color: #161d2e;
-            border: 1.5px solid rgba(251, 191, 36, 0.55);
-        }
+        .match-box.top-pick { background-color: #161d2e; border: 1.5px solid rgba(251, 191, 36, 0.55); }
         .match-box.hit-box { border: 1.5px solid rgba(52, 211, 153, 0.5); }
         .match-box.miss-box { border: 1.5px solid rgba(248, 113, 113, 0.45); }
-        .row-top {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            font-weight: 700;
-            color: #94a3b8;
-            margin-bottom: 16px;
-        }
+        .row-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: #94a3b8; margin-bottom: 16px; }
         .top-badge { color: #fbbf24; }
-        .row-teams {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
+        .row-teams { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
         .team-name { width: 36%; font-size: 17px; font-weight: 800; color: #ffffff; line-height: 1.25; }
         .team-name.away { text-align: right; }
         .score-val { width: 28%; text-align: center; font-size: 23px; font-weight: 900; color: #34d399; }
@@ -189,6 +147,16 @@
         .stat-right { text-align: right; }
         .stat-label { display: block; font-size: 11px; color: #64748b; margin-bottom: 3px; font-weight: 600; }
         .stat-val { font-weight: 700; color: #e2e8f0; }
+        .exclude-btn {
+            background: rgba(248, 113, 113, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            border-radius: 10px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -250,9 +218,20 @@
         let verifiedRecords = new Array();
         let verifyStats = { total: 0, acc_1x2: 0, acc_over: 0, acc_btts: 0 };
         let activeTab = 'pred';
+        let slipCount = 4;
+        let slipMinOdd = 1.35;
+        let slipOnlyToday = false;
+        let slipSport = 'ALL';
+        let excludedSlipIds = new Set();
+        let currentSlipPicks = new Array();
 
         function isTopPick(m) {
             return Math.max(m.probs['1'], m.probs['2']) >= 64;
+        }
+
+        function getTodayStr() {
+            const now = new Date();
+            return String(now.getDate()).padStart(2, '0') + '/' + String(now.getMonth() + 1).padStart(2, '0');
         }
 
         async function loadData() {
@@ -288,7 +267,7 @@
             if (tab === 'pred') {
                 applyFilters();
             } else if (tab === 'slip') {
-                renderSlipBuilder(4);
+                renderSlipBuilder();
             } else {
                 document.getElementById('match-counter').innerHTML = `&#9989; ${verifiedRecords.length} verificate`;
                 renderVerified();
@@ -297,10 +276,9 @@
 
         function buildDateSelect() {
             const select = document.getElementById('date-select');
-            const uniqueDates = [...new Set(allMatches.map(m => m.time.split(' ')[0]))];
-            const now = new Date();
-            const todayStr = String(now.getDate()).padStart(2, '0') + '/' + String(now.getMonth() + 1).padStart(2, '0');
-            const tom = new Date(now);
+            const uniqueDates = Array.from(new Set(allMatches.map(m => m.time.split(' ').at(0))));
+            const todayStr = getTodayStr();
+            const tom = new Date();
             tom.setDate(tom.getDate() + 1);
             const tomStr = String(tom.getDate()).padStart(2, '0') + '/' + String(tom.getMonth() + 1).padStart(2, '0');
 
@@ -358,6 +336,8 @@
                 const q1Text = hasBookie ? `Book: ${b["1"]} (AI: ${f["1"]})` : `Quota AI: ${f["1"]}`;
                 const qxText = hasBookie ? `Book: ${b["X"]} (AI: ${f["X"]})` : `Quota AI: ${f["X"]}`;
                 const q2Text = hasBookie ? `Book: ${b["2"]} (AI: ${f["2"]})` : `Quota AI: ${f["2"]}`;
+                const corShort = m.corners.split(' ').at(0);
+                const cardShort = m.cards.split(' ').at(0);
 
                 return `
                 <article class="match-box ${top ? 'top-pick' : ''}">
@@ -387,7 +367,7 @@
                     </div>
                     <div class="stats-grid">
                         <div>
-                            <span class="stat-label">${isBasket ? 'Totale Atteso' : 'Gol Over/Under'}</span>
+                            <span class="stat-label">${isBasket ? 'Over/Under Punti' : 'Gol Over/Under'}</span>
                             <span class="stat-val">${m.over25 || '-'}</span>
                         </div>
                         <div class="stat-right">
@@ -395,76 +375,169 @@
                             <span class="stat-val">${m.btts || '-'}</span>
                         </div>
                         <div>
-                            <span class="stat-label">${isBasket ? 'Medie Punti' : 'Corner Attesi'}</span>
-                            <span class="stat-val">${m.corners}</span>
+                            <span class="stat-label">${isBasket ? 'Medie Offesa' : 'Multigol Consigliato'}</span>
+                            <span class="stat-val">${isBasket ? m.corners : (m.multigol || '-')}</span>
                         </div>
                         <div class="stat-right">
-                            <span class="stat-label">${isBasket ? 'Linea Spread' : 'Cartellini'}</span>
-                            <span class="stat-val">${m.cards}</span>
+                            <span class="stat-label">${isBasket ? 'Linea Spread' : 'Corner &amp; Cartellini'}</span>
+                            <span class="stat-val">${isBasket ? m.cards : corShort + ' cor &bull; ' + cardShort + ' cart'}</span>
                         </div>
                     </div>
                 </article>`;
             }).join('');
         }
+        function excludeFromSlip(eid) {
+            excludedSlipIds.add(String(eid));
+            renderSlipBuilder();
+        }
 
-        function renderSlipBuilder(count = 4) {
-            const grid = document.getElementById('matches-grid');
-            const sortedSafe = [...allMatches]
-                .filter(m => m.safe_pick && m.safe_pick.prob >= 65)
-                .sort((a, b) => b.safe_pick.prob - a.safe_pick.prob);
+        function resetSlipExclusions() {
+            excludedSlipIds.clear();
+            renderSlipBuilder();
+        }
 
-            const picked = sortedSafe.slice(0, count);
+        function copySlipToWhatsApp() {
+            if (!currentSlipPicks || currentSlipPicks.length === 0) {
+                alert("Nessuna partita nella schedina da copiare!");
+                return;
+            }
             let totalOdd = 1.0;
-            picked.forEach(p => { totalOdd *= (p.safe_pick.odd || 1.25); });
+            let lines = new Array();
+            lines.push("⚽ *SPORT GIANDO - Schedina Statistica*");
+            lines.push("");
+
+            currentSlipPicks.forEach((m, idx) => {
+                const pick = m.chosen_pick;
+                totalOdd *= pick.odd;
+                lines.push(`${idx + 1}. *${m.home} - ${m.away}* (${m.league} • ${m.time})`);
+                lines.push(`   👉 Esito: *${pick.market}* (Prob. ${pick.prob}% • @${pick.odd})`);
+            });
+
+            lines.push("");
+            lines.push(`🔥 *Quota Totale Stimata: ${totalOdd.toFixed(2)}*`);
+
+            const text = lines.join("\n");
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert("Schedina copiata! Incollala su WhatsApp o Telegram.");
+                });
+            } else {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+                alert("Schedina copiata! Incollala su WhatsApp o Telegram.");
+            }
+        }
+
+        function renderSlipBuilder() {
+            const grid = document.getElementById('matches-grid');
+            const todayStr = getTodayStr();
+
+            const pool = new Array();
+            allMatches.forEach(m => {
+                if (excludedSlipIds.has(String(m.event_id))) return;
+                if (slipOnlyToday && !m.time.startsWith(todayStr)) return;
+                if (slipSport !== 'ALL' && m.sport !== slipSport) return;
+
+                const opts = m.slip_options || (m.safe_pick ? Array.of(m.safe_pick) : new Array());
+                const validOpts = opts
+                    .filter(o => o.odd >= slipMinOdd && o.prob >= 52)
+                    .sort((a, b) => b.prob - a.prob);
+
+                if (validOpts.length > 0) {
+                    pool.push(Object.assign({}, m, { chosen_pick: validOpts.at(0) }));
+                }
+            });
+
+            pool.sort((a, b) => b.chosen_pick.prob - a.chosen_pick.prob);
+            currentSlipPicks = pool.slice(0, slipCount);
+
+            let totalOdd = 1.0;
+            currentSlipPicks.forEach(p => { totalOdd *= p.chosen_pick.odd; });
 
             document.getElementById('match-counter').innerHTML = `&#127915; Quota Tot: ${totalOdd.toFixed(2)}`;
 
-            const optionsList = [2, 3, 4, 5, 6, 7, 8]
-                .map(n => `<option value="${n}" ${n === count ? 'selected' : ''}>${n} gare</option>`)
+            const counts = Array.of(2, 3, 4, 5, 6, 7, 8);
+            const optionsList = counts
+                .map(n => `<option value="${n}" ${n === slipCount ? 'selected' : ''}>${n} gare</option>`)
+                .join('');
+
+            const minOdds = Array.of(1.25, 1.35, 1.45, 1.55, 1.70, 1.85);
+            const minOddList = minOdds
+                .map(q => `<option value="${q}" ${q === slipMinOdd ? 'selected' : ''}>Min @${q.toFixed(2)}</option>`)
                 .join('');
 
             const selectorHtml = `
                 <div class="match-box" style="margin-bottom:4px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                        <span style="font-weight:800; font-size:16px;">&#127915; Schedina Statistica Prudente</span>
+                        <span style="font-weight:800; font-size:16px;">&#127915; Schedina Esiti Secchi</span>
                         <span style="font-weight:900; font-size:18px; color:#34d399;">Tot: ${totalOdd.toFixed(2)}</span>
                     </div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-                        <span style="font-size:13px; color:#94a3b8; font-weight:700;">Quante partite inserire?</span>
-                        <select onchange="renderSlipBuilder(Number(this.value))" class="filter-select" style="width:125px; height:42px;">
-                            ${optionsList}
+
+                    <div style="display:flex; gap:10px; margin-bottom:12px;">
+                        <select onchange="slipOnlyToday = (this.value === 'TODAY'); renderSlipBuilder();" class="filter-select" style="height:44px; font-size:13px;">
+                            <option value="ALL" ${!slipOnlyToday ? 'selected' : ''}>&#128197; Settimana</option>
+                            <option value="TODAY" ${slipOnlyToday ? 'selected' : ''}>&#9200; Solo Oggi (${todayStr})</option>
+                        </select>
+                        <select onchange="slipSport = this.value; renderSlipBuilder();" class="filter-select" style="height:44px; font-size:13px;">
+                            <option value="ALL" ${slipSport === 'ALL' ? 'selected' : ''}>&#127942; Tutti sport</option>
+                            <option value="Calcio" ${slipSport === 'Calcio' ? 'selected' : ''}>&#9917; Solo Calcio</option>
+                            <option value="Basket" ${slipSport === 'Basket' ? 'selected' : ''}>&#127936; Solo Basket</option>
                         </select>
                     </div>
+
+                    <div style="display:flex; gap:10px; margin-bottom:14px;">
+                        <select onchange="slipCount = Number(this.value); renderSlipBuilder();" class="filter-select" style="height:44px; font-size:13px;">
+                            ${optionsList}
+                        </select>
+                        <select onchange="slipMinOdd = Number(this.value); renderSlipBuilder();" class="filter-select" style="height:44px; font-size:13px;">
+                            ${minOddList}
+                        </select>
+                    </div>
+
+                    <button class="print-btn" style="margin-bottom:0;" onclick="copySlipToWhatsApp()">
+                        &#128203; Copia Schedina per WhatsApp
+                    </button>
+                    ${excludedSlipIds.size > 0 ? `<div style="text-align:center; margin-top:10px;"><button onclick="resetSlipExclusions()" style="background:none; border:none; color:#94a3b8; font-size:12px; text-decoration:underline;">Ripristina ${excludedSlipIds.size} gare escluse</button></div>` : ''}
                 </div>
             `;
 
-            const cardsHtml = picked.map(m => `
+            const cardsHtml = currentSlipPicks.map(m => `
                 <article class="match-box hit-box">
                     <div class="row-top">
                         <span>${m.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${m.league} &bull; ${m.time}</span>
-                        <span style="color:#34d399;">Prob. ${m.safe_pick.prob}%</span>
+                        <button class="exclude-btn" onclick="excludeFromSlip('${m.event_id}')">&#10005; Cambia</button>
                     </div>
                     <div class="row-teams" style="margin-bottom:6px;">
                         <div style="font-weight:800; font-size:16px;">${m.home} - ${m.away}</div>
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-                        <span style="font-weight:800; color:#fbbf24; font-size:15px;">Esito: ${m.safe_pick.market}</span>
-                        <span style="font-weight:900; color:#34d399; font-size:16px;">Quota: @${m.safe_pick.odd}</span>
+                        <span style="font-weight:800; color:#fbbf24; font-size:15px;">Esito: ${m.chosen_pick.market} (${m.chosen_pick.prob}%)</span>
+                        <span style="font-weight:900; color:#34d399; font-size:16px;">@${m.chosen_pick.odd}</span>
                     </div>
                 </article>
             `).join('');
 
-            grid.innerHTML = selectorHtml + (cardsHtml || `<div class="match-box" style="text-align:center;">Avvia il workflow su GitHub per generare i dati della schedina.</div>`);
+            grid.innerHTML = selectorHtml + (cardsHtml || `<div class="match-box" style="text-align:center;">Nessuna partita supera la quota minima @${slipMinOdd.toFixed(2)} con i filtri attuali. Prova ad abbassare la quota minima!</div>`);
         }
         function renderVerified() {
-            const w = verifyStats.ai_weights || { active: false, samples: 0, home_goal_mult: 1, away_goal_mult: 1, over25_thresh: 0.5, basket_home_adv: 1.5 };
+            const w = verifyStats.ai_weights || { active: false, samples: 0, leagues: {} };
+            const lgMap = w.leagues || {};
+            const lgSummary = Object.keys(lgMap)
+                .filter(k => lgMap[k].samples >= 6)
+                .map(k => `${k}: <strong>x${lgMap[k].home_mult}/${lgMap[k].away_mult}</strong>`)
+                .join(' &bull; ');
+
             const aiBanner = w.active
-                ? `<div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px; font-size:11px; color:#cbd5e1; text-align:center;">
-                    &#129504; <strong style="color:#34d399;">AI Auto-Calibrazione Attiva</strong> (${w.samples} gare apprese)<br>
-                    Gol Casa: <strong>x${w.home_goal_mult}</strong> &bull; Trasf: <strong>x${w.away_goal_mult}</strong> &bull; Soglia Over: <strong>${Math.round(w.over25_thresh*100)}%</strong> &bull; Bonus Casa NBA: <strong>+${w.basket_home_adv}</strong>
+                ? `<div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px; font-size:11px; color:#cbd5e1; text-align:center; line-height:1.5;">
+                    &#129504; <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare totali)<br>
+                    ${lgSummary || 'Raccolta minima 6 gare per singolo campionato in corso...'}
                    </div>`
                 : `<div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:12px; font-size:11px; color:#94a3b8; text-align:center;">
-                    &#129504; <strong>AI in fase di apprendimento:</strong> ${w.samples}/15 partite concluse raccolte prima di attivare l'auto-correzione.
+                    &#129504; <strong>AI in fase di apprendimento:</strong> ${w.samples}/10 partite concluse raccolte prima di attivare la calibrazione per campionato.
                    </div>`;
 
             const sumBox = document.getElementById('verify-summary-box');
@@ -566,7 +639,7 @@
 
                 const details = m.sport === "Basket"
                     ? "1: " + m.probs["1"] + "% | 2: " + m.probs["2"] + "% | " + m.over25 + " | " + m.cards
-                    : "1: " + m.probs["1"] + "%  X: " + m.probs["X"] + "%  2: " + m.probs["2"] + "% | " + m.over25 + " | " + m.btts + " | Corner: " + m.corners + " | Cart: " + m.cards;
+                    : "1: " + m.probs["1"] + "%  X: " + m.probs["X"] + "%  2: " + m.probs["2"] + "% | " + m.over25 + " | " + m.btts + " | " + (m.multigol || "");
 
                 cmds.push("0.25 0.30 0.35 rg BT /F1 8 Tf 50 " + (y - 35) + " Td (" + clean(details) + ") Tj ET");
                 y -= 64;
@@ -594,7 +667,7 @@
             const xrefPos = pdf.length;
             pdf += "xref\n0 " + offsets.length + "\n0000000000 65535 f \n";
             for (let i = 1; i < offsets.length; i++) {
-                pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+                pdf += String(offsets.at(i)).padStart(10, "0") + " 00000 n \n";
             }
             pdf += "trailer\n<< /Size " + offsets.length + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
 
