@@ -1,6 +1,37 @@
 {
     "active": false,
-    "samples": 0,
+    "samples": 6,
     "over25_thresh": 0.5,
-    "leagues": {}
+    "leagues": {
+        "Bundesliga": {
+            "home_mult": 1.0,
+            "away_mult": 1.0,
+            "basket_adv": 1.5,
+            "samples": 1
+        },
+        "Championship": {
+            "home_mult": 1.0,
+            "away_mult": 1.0,
+            "basket_adv": 1.5,
+            "samples": 1
+        },
+        "Serie A": {
+            "home_mult": 1.0,
+            "away_mult": 1.0,
+            "basket_adv": 1.5,
+            "samples": 2
+        },
+        "Serie B": {
+            "home_mult": 1.0,
+            "away_mult": 1.0,
+            "basket_adv": 1.5,
+            "samples": 1
+        },
+        "Eredivisie": {
+            "home_mult": 1.0,
+            "away_mult": 1.0,
+            "basket_adv": 1.5,
+            "samples": 1
+        }
+    }
 }
