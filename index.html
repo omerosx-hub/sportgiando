@@ -432,6 +432,10 @@
             if (document.getElementById('controls-area')) {
                 document.getElementById('controls-area').style.display = tab === 'pred' ? 'block' : 'none';
             }
+            const starContainer = document.querySelector('.star-btn')?.parentElement;
+            if (starContainer) {
+                starContainer.style.display = tab === 'pred' ? 'flex' : 'none';
+            }
             if (document.getElementById('verify-summary-box')) {
                 document.getElementById('verify-summary-box').style.display = tab === 'ver' ? 'grid' : 'none';
             }
@@ -440,8 +444,6 @@
             else if (tab === 'slip') renderSlipBuilder();
             else renderVerified();
         }
-
-
 
         function buildDateSelect() {
             const select = document.getElementById('date-select');
@@ -477,7 +479,7 @@
             btn.style.background = '#fbbf24';
             btn.style.color = '#0f172a';
             btn.style.fontWeight = '800';
-            applyFilters();
+            if (activeTab === 'pred') applyFilters();
         }
 
         function applyFilters() {
