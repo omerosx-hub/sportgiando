@@ -432,6 +432,25 @@
                 const resS = await fetch('data/standings.json?t=' + Date.now());
                 if (resS.ok) {
                     standingsMap = await resS.json();
+                    if (typeof currentTab === 'undefined' || currentTab === 'matches') {
+                        applyFilters();
+                    }
+                }
+            } catch (e) {}
+        }
+
+
+            try {
+                const resV = await fetch('data/storico_verifiche.json?t=' + Date.now());
+                const dataV = await resV.json();
+                verifyStats = dataV.stats || verifyStats;
+                verifiedRecords = (dataV.records || []).filter(r => r.status === 'finished');
+            } catch (e) {}
+
+            try {
+                const resS = await fetch('data/standings.json?t=' + Date.now());
+                if (resS.ok) {
+                    standingsMap = await resS.json();
                 }
             } catch (e) {}
         }
