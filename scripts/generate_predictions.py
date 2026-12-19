@@ -832,12 +832,12 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
 def update_standings_file():
     standings_data = {}
     season_codes = ["2627", "2526"]
+    base = "https://football-data.co.uk"
     for espn_id, info in FOOTBALL_LEAGUES.items():
         league_name = info["name"]
         code = info["code"]
         df = None
         for sc in season_codes:
-            base = "https://football-data.co.uk"
             url = f"{base}/mmz4281/{sc}/{code}.csv"
             try:
                 temp = pd.read_csv(url)
@@ -860,7 +860,10 @@ def update_standings_file():
 
             for t in (h, a):
                 if t not in stats:
-                    stats[t] = {"team": t, "played": 0, "win": 0, "draw": 0, "loss": 0, "gf": 0, "ga": 0, "pts": 0}
+                    stats[t] = {
+                        "team": t, "played": 0, "win": 0, "draw": 0, "loss": 0,
+                        "gf": 0, "ga": 0, "pts": 0, "form": []
+                    }
 
             stats[h]["played"] += 1
             stats[a]["played"] += 1
@@ -872,20 +875,27 @@ def update_standings_file():
             if hg > ag:
                 stats[h]["win"] += 1
                 stats[h]["pts"] += 3
+                stats[h]["form"].append("V")
                 stats[a]["loss"] += 1
+                stats[a]["form"].append("P")
             elif hg < ag:
                 stats[a]["win"] += 1
                 stats[a]["pts"] += 3
+                stats[a]["form"].append("V")
                 stats[h]["loss"] += 1
+                stats[h]["form"].append("P")
             else:
                 stats[h]["draw"] += 1
                 stats[a]["draw"] += 1
                 stats[h]["pts"] += 1
                 stats[a]["pts"] += 1
+                stats[h]["form"].append("N")
+                stats[a]["form"].append("N")
 
         table = []
         for s in stats.values():
             s["gd"] = s["gf"] - s["ga"]
+            s["form"] = s["form"][-5:]
             table.append(s)
 
         table.sort(key=lambda x: (-x["pts"], -x["gd"], -x["gf"], x["team"]))
@@ -897,7 +907,8 @@ def update_standings_file():
     os.makedirs("data", exist_ok=True)
     with open("data/standings.json", "w", encoding="utf-8") as f:
         json.dump(standings_data, f, ensure_ascii=False, indent=2)
-    print(f"Classifiche salvate per {len(standings_data)} campionati.")
+    print(f"Classifiche e forma salvate per {len(standings_data)} campionati.")
+
 
 def main():
     now = datetime.now()

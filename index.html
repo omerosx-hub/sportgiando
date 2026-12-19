@@ -616,6 +616,27 @@
             if (na.length >= 4 && nb.length >= 4 && (na.includes(nb) || nb.includes(na))) return true;
             return false;
         }
+		
+        function getTeamFormHtml(league, teamName, compact = false) {
+            const rows = standingsMap[league];
+            if (!rows || !Array.isArray(rows)) return '';
+            const found = rows.find(r => isSameTeamName(r.team, teamName));
+            if (!found || !Array.isArray(found.form) || found.form.length === 0) return '';
+
+            const size = compact ? '15px' : '17px';
+            const fontSize = compact ? '9px' : '10px';
+            const badges = found.form.map(res => {
+                let bg = 'rgba(148,163,184,0.22)';
+                let color = '#cbd5e1';
+                if (res === 'V') { bg = 'rgba(52,211,153,0.22)'; color = '#34d399'; }
+                else if (res === 'P') { bg = 'rgba(248,113,113,0.22)'; color = '#f87171'; }
+                else if (res === 'N') { bg = 'rgba(251,191,36,0.22)'; color = '#fbbf24'; }
+                return `<span style="display:inline-flex; align-items:center; justify-content:center; width:${size}; height:${size}; border-radius:4px; background:${bg}; color:${color}; font-size:${fontSize}; font-weight:900;">${res}</span>`;
+            }).join('');
+
+            return `<span style="display:inline-flex; gap:2px; vertical-align:middle;">${badges}</span>`;
+        }
+		
 
         function openStandingsModal(league, homeTeam, awayTeam) {
             const rows = standingsMap[league];
@@ -682,6 +703,8 @@
             const grid = document.getElementById('matches-grid');
             if (matches.length === 0) {
                 grid.innerHTML = `<div class="match-box" style="text-align:center;"><p style="font-weight:800;">Nessuna partita trovata</p></div>`;
+			const homeFormHtml = !isBasket ? getTeamFormHtml(m.league, m.home, false) : '';
+			const awayFormHtml = !isBasket ? getTeamFormHtml(m.league, m.away, false) : '';
                 return;
             }
 
@@ -722,6 +745,13 @@
                         <div class="score-val">${m.predicted_score}</div>
                         <div class="team-name away">${m.away}</div>
                     </div>
+					${(homeFormHtml || awayFormHtml) ? `
+					<div style="display:flex; justify-content:space-between; align-items:center; margin:-4px 0 10px; padding:0 2px;">
+					<div>${homeFormHtml}</div>
+					<span style="font-size:10px; color:#64748b; font-weight:700; text-transform:uppercase;">Ultime 5</span>
+					<div>${awayFormHtml}</div>
+					</div>` : ''}
+
                     <div class="row-xg">${m.expected_goals}</div>
                     <div class="row-top3">${m.top_scores ? 'Top Esatti: ' + m.top_scores : ''}</div>
                     <div class="row-probs">
