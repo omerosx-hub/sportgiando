@@ -436,65 +436,7 @@
             } catch (e) {}
         }
 
-        function openStandingsModal(league, homeTeam, awayTeam) {
-            const rows = standingsMap[league];
-            const existing = document.getElementById('standings-modal');
-            if (existing) existing.remove();
 
-            let bodyHtml = '';
-            if (!rows || rows.length === 0) {
-                bodyHtml = `<p style="text-align:center; color:#94a3b8; padding:20px 0;">Classifica non ancora disponibile per <strong>${league}</strong>.<br><span style="font-size:12px;">Verr&agrave; aggiornata al prossimo run di GitHub Actions.</span></p>`;
-            } else {
-                const trs = rows.map(r => {
-                    const isMatchTeam = (r.team === homeTeam || r.team === awayTeam);
-                    const rowBg = isMatchTeam ? 'rgba(251,191,36,0.18)' : 'transparent';
-                    const nameColor = isMatchTeam ? '#fbbf24' : '#f8fafc';
-                    const gdSign = r.gd > 0 ? '+' : '';
-                    return `
-                        <tr style="background:${rowBg}; border-bottom:1px solid rgba(255,255,255,0.06);">
-                            <td style="padding:8px 6px; font-weight:800; color:#94a3b8;">${r.pos}</td>
-                            <td style="padding:8px 6px; font-weight:${isMatchTeam ? '900' : '700'}; color:${nameColor}; text-align:left;">${r.team}</td>
-                            <td style="padding:8px 6px; color:#cbd5e1;">${r.played}</td>
-                            <td style="padding:8px 6px; color:#94a3b8;">${r.win}-${r.draw}-${r.loss}</td>
-                            <td style="padding:8px 6px; color:${r.gd >= 0 ? '#34d399' : '#f87171'};">${gdSign}${r.gd}</td>
-                            <td style="padding:8px 6px; font-weight:900; color:#38bdf8;">${r.pts}</td>
-                        </tr>`;
-                }).join('');
-
-                bodyHtml = `
-                    <div style="overflow-x:auto; max-height:62vh;">
-                        <table style="width:100%; border-collapse:collapse; font-size:12px; text-align:center;">
-                            <thead>
-                                <tr style="color:#94a3b8; font-size:11px; border-bottom:1px solid rgba(255,255,255,0.15);">
-                                    <th style="padding:6px;">#</th>
-                                    <th style="padding:6px; text-align:left;">Squadra</th>
-                                    <th style="padding:6px;">PG</th>
-                                    <th style="padding:6px;">V-N-P</th>
-                                    <th style="padding:6px;">DR</th>
-                                    <th style="padding:6px;">PT</th>
-                                </tr>
-                            </thead>
-                            <tbody>${trs}</tbody>
-                        </table>
-                    </div>`;
-            }
-
-            const modalHtml = `
-                <div id="standings-modal" onclick="if(event.target.id==='standings-modal') this.remove();" style="position:fixed; inset:0; background:rgba(2,6,23,0.82); backdrop-filter:blur(4px); z-index:9999; display:flex; align-items:center; justify-content:center; padding:14px;">
-                    <div style="background:#0f172a; border:1.5px solid rgba(56,189,248,0.45); border-radius:20px; width:100%; max-width:460px; padding:16px; box-shadow:0 20px 50px rgba(0,0,0,0.6);">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                            <div>
-                                <span style="font-size:11px; color:#38bdf8; font-weight:800; text-transform:uppercase;">&#128202; Classifica</span>
-                                <h3 style="margin:2px 0 0; font-size:17px; font-weight:900; color:#ffffff;">${league}</h3>
-                            </div>
-                            <button onclick="document.getElementById('standings-modal').remove();" style="background:rgba(248,113,113,0.15); border:1px solid rgba(248,113,113,0.4); color:#f87171; border-radius:10px; padding:6px 10px; font-weight:800; cursor:pointer;">&#10006;</button>
-                        </div>
-                        ${bodyHtml}
-                    </div>
-                </div>`;
-            document.body.insertAdjacentHTML('beforeend', modalHtml);
-        }
-		
 
         function switchTab(tab) {
             activeTab = tab;
@@ -613,6 +555,68 @@
             renderMatches(currentFiltered);
         }
 
+        const STANDINGS_ALIASES = {
+            "ath madrid": "atletico madrid",
+            "ath bilbao": "athletic club",
+            "betis": "real betis",
+            "sociedad": "real sociedad",
+            "celta": "celta vigo",
+            "vallecano": "rayo vallecano",
+            "alaves": "deportivo alaves",
+            "espanol": "espanyol",
+            "sp gijon": "sporting gijon",
+            "santander": "racing santander",
+            "nott m forest": "nottingham forest",
+            "man united": "manchester united",
+            "man city": "manchester city",
+            "wolves": "wolverhampton wanderers",
+            "sheffield weds": "sheffield wednesday",
+            "qpr": "queens park rangers",
+            "ein frankfurt": "eintracht frankfurt",
+            "m gladbach": "borussia monchengladbach",
+            "fc koln": "cologne",
+            "fortuna dusseldorf": "fortuna dusseldorf",
+            "greuther furth": "greuther furth",
+            "paris sg": "paris saint germain",
+            "st etienne": "saint etienne",
+            "for sittard": "fortuna sittard",
+            "az alkmaar": "az",
+            "psv eindhoven": "psv"
+        };
+
+        function normalizeForMatch(name) {
+            let clean = String(name || '')
+                .toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/['’.-]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            if (STANDINGS_ALIASES[clean]) {
+                clean = STANDINGS_ALIASES[clean];
+            }
+
+            return clean
+                .replace(/\b(fc|ac|as|us|ssc|sc|cf|cd|rcd|rc|ogc|afc|vfl|vfb|tsg|sv|fsv|bsc|1|calcio|athletic|sporting|club|deportivo|real|stade|olympique|inter)\b/g, ' ')
+                .replace(/[^a-z0-9]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function isSameTeamName(a, b) {
+            if (!a || !b) return false;
+            const rawA = String(a).trim().toLowerCase();
+            const rawB = String(b).trim().toLowerCase();
+            if (rawA === rawB) return true;
+
+            const na = normalizeForMatch(a);
+            const nb = normalizeForMatch(b);
+            if (!na || !nb) return false;
+            if (na === nb) return true;
+            if (na.length >= 4 && nb.length >= 4 && (na.includes(nb) || nb.includes(na))) return true;
+            return false;
+        }
+
         function openStandingsModal(league, homeTeam, awayTeam) {
             const rows = standingsMap[league];
             const existing = document.getElementById('standings-modal');
@@ -623,7 +627,7 @@
                 bodyHtml = `<p style="text-align:center; color:#94a3b8; padding:20px 0;">Classifica non ancora disponibile per <strong>${league}</strong>.<br><span style="font-size:12px;">Verr&agrave; aggiornata al prossimo run di GitHub Actions.</span></p>`;
             } else {
                 const trs = rows.map(r => {
-                    const isMatchTeam = (r.team === homeTeam || r.team === awayTeam);
+                    const isMatchTeam = isSameTeamName(r.team, homeTeam) || isSameTeamName(r.team, awayTeam);
                     const rowBg = isMatchTeam ? 'rgba(251,191,36,0.18)' : 'transparent';
                     const nameColor = isMatchTeam ? '#fbbf24' : '#f8fafc';
                     const gdSign = r.gd > 0 ? '+' : '';
@@ -671,6 +675,7 @@
                 </div>`;
             document.body.insertAdjacentHTML('beforeend', modalHtml);
         }
+
 
 
         function renderMatches(matches) {
@@ -751,13 +756,11 @@
                             <span class="stat-val">${isBasket ? m.cards : corShort + ' cor &bull; ' + cardShort + ' cart'}</span>
                         </div>
                     </div>
-                    <button class="add-slip-btn ${inSlip ? 'added' : ''}" onclick="toggleMySlip('${m.event_id}', true)">
+                    <button class="add-slip-btn ${inSlip ? 'added' : ''}" onclick="toggleMySlip('${m.event_id}', false)">
                         ${inSlip ? '&#9989; In Mia Schedina' : '&#10133; Aggiungi a schedina' + pickHint}
                     </button>
-                    ${!isBasket ? `<button onclick="openStandingsModal('${m.league.replace(/'/g, "\\'")}', '${m.home.replace(/'/g, "\\'")}', '${m.away.replace(/'/g, "\\'")}')" style="width:100%; margin-top:8px; height:36px; border-radius:11px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.38); color:#38bdf8; font-size:12px; font-weight:800; cursor:pointer;">&#128202; Vedi Classifica ${m.league}</button>` : ''}
                 </article>`;
             }).join('');
-
         }
         function updateStake(val) {
             const num = Math.max(1, Number(val) || 10);
