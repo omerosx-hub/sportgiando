@@ -258,6 +258,7 @@
                 <div id="last-update" class="info-pill">&#128338; --:--</div>
                 <button class="info-pill guide-pill" onclick="openGuide()">&#10067; Guida</button>
             </div>
+			
 
      </header>
 
@@ -311,11 +312,19 @@
                     <option value="ALL">📅 Tutte le date</option>
                 </select>
             </div>
-
+			
             <button class="print-btn" onclick="downloadPDF()">
                 📄 Salva PDF Risultati Filtrati
             </button>
         </div>
+		
+		<div id="star-filters" style="display:flex; gap:6px; overflow-x:auto; padding:8px 0 4px 0;">
+			<button class="star-btn" onclick="setStarFilter('ALL', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:#fbbf24; color:#0f172a; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">Tutte &#9733;</button>
+			<button class="star-btn" onclick="setStarFilter('5', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">5 &#9733;</button>
+			<button class="star-btn" onclick="setStarFilter('4', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">4+ &#9733;</button>
+			<button class="star-btn" onclick="setStarFilter('3', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">3+ &#9733;</button>
+			<button class="star-btn" onclick="setStarFilter('LOW', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">1-2 &#9733;</button>
+		</div>
 
         <div id="verify-summary-box" class="verify-summary" style="display:none;"></div>
         <main id="matches-grid" class="matches-list"></main>
@@ -456,6 +465,21 @@
             document.getElementById('search-input').value = '';
             applyFilters();
         }
+        let selectedStars = 'ALL';
+
+        function setStarFilter(val, btn) {
+            selectedStars = val;
+            document.querySelectorAll('.star-btn').forEach(b => {
+                b.style.background = 'rgba(255,255,255,0.06)';
+                b.style.color = '#f8fafc';
+                b.style.fontWeight = '700';
+            });
+            btn.style.background = '#fbbf24';
+            btn.style.color = '#0f172a';
+            btn.style.fontWeight = '800';
+            applyFilters();
+        }
+
         function applyFilters() {
             const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
             const sportEl = document.getElementById('sport-select');
@@ -482,6 +506,38 @@
                     }
                 });
             }
+
+            const currentLeague = leagueSelect ? leagueSelect.value : 'ALL';
+            const clearBtn = document.getElementById('clear-search');
+            if (clearBtn) clearBtn.style.display = query === '' ? 'none' : 'block';
+
+            currentFiltered = allMatches.filter(m => {
+                const matchSport = selectedSport === 'ALL' ? true : (m.sport === selectedSport);
+
+                let matchLeague = true;
+                if (currentLeague === 'TOP') matchLeague = isTopPick(m);
+                else if (currentLeague === 'VALUE') matchLeague = Boolean(m.is_value);
+                else if (currentLeague !== 'ALL') matchLeague = (m.league === currentLeague);
+
+                const stars = Number(m.confidence) || 1;
+                let matchStars = true;
+                if (selectedStars === '5') matchStars = (stars === 5);
+                else if (selectedStars === '4') matchStars = (stars >= 4);
+                else if (selectedStars === '3') matchStars = (stars >= 3);
+                else if (selectedStars === 'LOW') matchStars = (stars <= 2);
+
+                const matchDate = selectedDate === 'ALL' ? true : m.time.startsWith(selectedDate);
+                const matchQuery = query === '' ? true : (m.home.toLowerCase().includes(query) || m.away.toLowerCase().includes(query));
+                return matchSport && matchLeague && matchStars && matchDate && matchQuery;
+            });
+
+            const counterEl = document.getElementById('match-counter');
+            if (counterEl) {
+                counterEl.innerHTML = `&#127919; ${currentFiltered.length} ${currentFiltered.length === 1 ? 'gara' : 'gare'}`;
+            }
+            renderMatches(currentFiltered);
+        }
+
 
             const currentLeague = leagueSelect ? leagueSelect.value : 'ALL';
             const clearBtn = document.getElementById('clear-search');
