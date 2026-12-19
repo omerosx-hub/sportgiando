@@ -276,11 +276,12 @@
             <button id="tab-slip" class="tab-btn" onclick="switchTab('slip')">🎫 Schedina</button>
             <button id="tab-ver" class="tab-btn" onclick="switchTab('ver')">✅ Verifica</button>
         </div>
-        <div id="controls-area">
-            <div class="search-wrap">
-                <span class="search-icon">🔍</span>
-                <input type="text" id="search-input" class="search-input" oninput="applyFilters()" placeholder="Cerca squadra...">
-                <button id="clear-search" class="clear-btn" onclick="clearSearch()">✕</button>
+            <div style="margin-bottom: 12px;">
+                <select id="sport-select" class="filter-select" style="width: 100%;" onchange="applyFilters()">
+                    <option value="ALL">&#127942; Tutti sport</option>
+                    <option value="Calcio">&#9917; Solo Calcio</option>
+                    <option value="Basket">&#127936; Solo Basket</option>
+                </select>
             </div>
 
             <div class="filters-row">
@@ -444,14 +445,37 @@
             document.getElementById('search-input').value = '';
             applyFilters();
         }
-        function applyFilters() {
+                function applyFilters() {
             const query = document.getElementById('search-input').value.toLowerCase().trim();
-            const selectedLeague = document.getElementById('league-select').value;
+            const selectedSport = document.getElementById('sport-select').value;
+            const leagueSelect = document.getElementById('league-select');
+            const selectedLeague = leagueSelect.value;
+			
+if (selectedSport === 'Basket' && !['ALL', 'TOP', 'VALUE', 'NBA', 'WNBA'].includes(selectedLeague)) {
+    leagueSelect.value = 'ALL';
+} else if (selectedSport === 'Calcio' && ['NBA', 'WNBA'].includes(selectedLeague)) {
+    leagueSelect.value = 'ALL';
+}			
             const selectedDate = document.getElementById('date-select').value;
+
+            // Nasconde/mostra i campionati non pertinenti se � scelto Solo Calcio o Solo Basket
+            Array.from(leagueSelect.options).forEach(opt => {
+                if (['ALL', 'TOP', 'VALUE'].includes(opt.value)) {
+                    opt.hidden = false;
+                } else if (selectedSport === 'Basket') {
+                    opt.hidden = !['NBA', 'WNBA'].includes(opt.value);
+                } else if (selectedSport === 'Calcio') {
+                    opt.hidden = ['NBA', 'WNBA'].includes(opt.value);
+                } else {
+                    opt.hidden = false;
+                }
+            });
 
             document.getElementById('clear-search').style.display = query === '' ? 'none' : 'block';
 
             currentFiltered = allMatches.filter(m => {
+                const matchSport = selectedSport === 'ALL' ? true : (m.sport === selectedSport);
+
                 let matchLeague = true;
                 if (selectedLeague === 'TOP') matchLeague = isTopPick(m);
                 else if (selectedLeague === 'VALUE') matchLeague = Boolean(m.is_value);
@@ -459,12 +483,13 @@
 
                 const matchDate = selectedDate === 'ALL' ? true : m.time.startsWith(selectedDate);
                 const matchQuery = query === '' ? true : (m.home.toLowerCase().includes(query) || m.away.toLowerCase().includes(query));
-                return matchLeague && matchDate && matchQuery;
+                return matchSport && matchLeague && matchDate && matchQuery;
             });
 
-            document.getElementById('match-counter').textContent = `🎯 ${currentFiltered.length} ${currentFiltered.length === 1 ? 'gara' : 'gare'}`;
+            document.getElementById('match-counter').innerHTML = `&#127919; ${currentFiltered.length} ${currentFiltered.length === 1 ? 'gara' : 'gare'}`;
             renderMatches(currentFiltered);
         }
+
 
         function renderMatches(matches) {
             const grid = document.getElementById('matches-grid');
