@@ -246,15 +246,19 @@
 </head>
 <body>
     <div class="container">
-        <header class="header">
-            <h1>⚽ Sport <span>Giando</span></h1>
-            <div class="info-row">
-                <div class="info-pill">&#128202; Storico 3 Anni</div>
-                <div id="match-counter" class="info-pill highlight">?? -- gare</div>
-                <div id="last-update" class="info-pill">?? --:--</div>
-                <button class="info-pill guide-pill" onclick="openGuide()">? Guida</button>
-            </div>
-        </header>
+     <header class="header">
+         <h1 style="display:flex; align-items:center; justify-content:center; gap:10px;">
+             <img src="giando.png" alt="Giando" style="width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:center 15%; border:2px solid #34d399; background:#ffffff; box-shadow:0 2px 10px rgba(52,211,153,0.4);">
+             <span>&#9917; Sport <span style="color:#34d399;">Giando</span></span>
+         </h1>
+         <div class="info-row">
+             <div class="info-pill">&#128202; Storico 3 Anni</div>
+             <div id="match-counter" class="info-pill highlight">&#127919; -- gare</div>
+             <div id="last-update" class="info-pill">&#128338; --:--</div>
+             <button class="info-pill guide-pill" onclick="openGuide()">&#10067; Guida</button>
+         </div>
+     </header>
+
 
         <div id="guide-modal" class="guide-modal" onclick="if(event.target === this) closeGuide()">
             <div class="guide-box">
