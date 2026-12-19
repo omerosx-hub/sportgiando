@@ -278,9 +278,12 @@
         </div>
 
         <div id="controls-area">
-            <div class="search-wrapper">
-                <input type="text" id="search-input" class="search-box" placeholder="&#128269; Cerca squadra (es. Inter, Lakers, Real)..." oninput="applyFilters()">
-                <button id="clear-search" class="clear-btn" onclick="clearSearch()" style="display:none;">&#10006;</button>
+            <div style="margin-bottom: 12px;">
+                <select id="sport-select" class="filter-select" style="width: 100%;" onchange="applyFilters()">
+                    <option value="ALL">&#127942; Tutti sport</option>
+                    <option value="Calcio">&#9917; Solo Calcio</option>
+                    <option value="Basket">&#127936; Solo Basket</option>
+                </select>
             </div>
 
             <div style="margin-bottom: 12px;">
@@ -424,6 +427,7 @@
             document.getElementById('tab-slip')?.classList.toggle('active', tab === 'slip');
             document.getElementById('tab-ver')?.classList.toggle('active', tab === 'ver');
 
+            const ctrl = document.getElementById('controls-area');
             const ctrl = document.getElementById('controls-area');
             if (ctrl) ctrl.style.display = tab === 'pred' ? 'block' : 'none';
 
