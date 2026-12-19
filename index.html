@@ -407,7 +407,7 @@
 
         let standingsMap = {};
 
-         async function loadData() {
+        async function loadData() {
             updateSlipTabLabel();
             try {
                 const res = await fetch('data/pronostici.json?t=' + Date.now());
@@ -432,7 +432,7 @@
                 const resS = await fetch('data/standings.json?t=' + Date.now());
                 if (resS.ok) {
                     standingsMap = await resS.json();
-                    if (typeof currentTab === 'undefined' || currentTab === 'matches') {
+                    if (activeTab === 'pred') {
                         applyFilters();
                     }
                 }
