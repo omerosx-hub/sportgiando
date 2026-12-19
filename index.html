@@ -571,7 +571,7 @@
                 const confStr = String(rawConf);
                 const starMatches = confStr.split('\u2605').length - 1;
                 const parsedConf = starMatches > 0 ? starMatches : (parseInt(confStr.replace(/[^0-9]/g, ''), 10) || 1);
-                const starsCount = Math.min(5, Math.max(1, parsedConf));
+                const starsCount = getMatchStars(m);
                 const filledStars = `<span style="color:#fbbf24;">${'&#9733;'.repeat(starsCount)}</span>`;
                 const emptyStars = `<span style="color:rgba(255,255,255,0.22);">${'&#9733;'.repeat(5 - starsCount)}</span>`;
                 const starsHtml = `<span style="font-size:11px; letter-spacing:0.5px;">${filledStars}${emptyStars}</span>`;
@@ -717,6 +717,20 @@
             }
         }
 		
+        function getMatchStars(m) {
+            const p1 = Number(m.probs?.['1']) || 0;
+            const p2 = Number(m.probs?.['2']) || 0;
+            const safeProb = Number(m.safe_pick?.prob) || 0;
+            const bestProb = Math.max(p1, p2, safeProb);
+
+            if (bestProb >= 75) return 5;
+            if (bestProb >= 68) return 4;
+            if (bestProb >= 60) return 3;
+            if (bestProb >= 53) return 2;
+            return 1;
+        }
+
+
         function renderSlipBuilder() {
             const grid = document.getElementById('matches-grid');
             const todayStr = getTodayStr();
@@ -810,11 +824,10 @@
                 const rawConf = m.confidence || m.stars || m.rating || 1;
                 const confStr = String(rawConf);
                 const starMatches = confStr.split('\u2605').length - 1;
-                const confVal = starMatches > 0
-                    ? starMatches
-                    : (parseInt(confStr.replace(/[^0-9]/g, ''), 10) || 1);
+                const confVal = getMatchStars(m);
                 if (confVal < minStars) return;
                 if (onlyVal && !m.is_value) return;
+				
 
 
                 const opts = m.slip_options || (m.safe_pick ? [m.safe_pick] : []);
@@ -922,7 +935,7 @@
                 const confStr = String(rawConf);
                 const starMatches = confStr.split('\u2605').length - 1;
                 const parsedConf = starMatches > 0 ? starMatches : (parseInt(confStr.replace(/[^0-9]/g, ''), 10) || 1);
-                const starsCount = Math.min(5, Math.max(1, parsedConf));
+                const starsCount = getMatchStars(m);
                 const filledStars = `<span style="color:#fbbf24;">${'&#9733;'.repeat(starsCount)}</span>`;
                 const emptyStars = `<span style="color:rgba(255,255,255,0.22);">${'&#9733;'.repeat(5 - starsCount)}</span>`;
                 const starsHtml = `<span style="font-size:11px; letter-spacing:0.5px;">${filledStars}${emptyStars}</span>`;
