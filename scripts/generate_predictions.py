@@ -237,6 +237,42 @@ def apply_recent_form_boost(games_df):
     if len(current_indices) > 0:
         w[current_indices[-6:]] *= 1.35
     return w
+def get_h2h_factor(df, home, away):
+    h2h = df[((df['HomeTeam'] == home) & (df['AwayTeam'] == away)) |
+             ((df['HomeTeam'] == away) & (df['AwayTeam'] == home))]
+    if len(h2h) < 2:
+        return 1.0, 1.0
+    last_h2h = h2h.tail(5)
+    h_goals, a_goals = list(), list()
+    for _, r in last_h2h.iterrows():
+        if r['HomeTeam'] == home:
+            h_goals.append(r['FTHG'])
+            a_goals.append(r['FTAG'])
+        else:
+            h_goals.append(r['FTAG'])
+            a_goals.append(r['FTHG'])
+    avg_h_all = max(df['FTHG'].mean(), 0.5)
+    avg_a_all = max(df['FTAG'].mean(), 0.5)
+    f_h = np.clip(0.85 + 0.15 * (np.mean(h_goals) / avg_h_all), 0.88, 1.15)
+    f_a = np.clip(0.85 + 0.15 * (np.mean(a_goals) / avg_a_all), 0.88, 1.15)
+    return float(f_h), float(f_a)
+
+def get_fatigue_multiplier(df, team, match_dt):
+    if 'Date' not in df.columns:
+        return 1.0
+    t_games = df[(df['HomeTeam'] == team) | (df['AwayTeam'] == team)].copy()
+    if t_games.empty:
+        return 1.0
+    dates = pd.to_datetime(t_games['Date'], dayfirst=True, errors='coerce').dropna()
+    past_dates = dates[dates < match_dt]
+    if past_dates.empty:
+        return 1.0
+    rest_days = (match_dt - past_dates.max()).days
+    if rest_days <= 2:
+        return 0.92
+    elif rest_days == 3:
+        return 0.96
+    return 1.0
 def dixon_coles_tau(g1, g2, lam, mu, rho=-0.11):
     if g1 == 0 and g2 == 0:
         return max(0.0, 1.0 - lam * mu * rho)
@@ -324,8 +360,13 @@ def get_football_predictions(now_dt, ai_w):
                 else:
                     h_att, h_def, a_att, a_def = h_att_g, h_def_g, a_att_g, a_def_g
 
-                exp_hg = float(np.clip(h_att * a_def * avg_hg * lg_p["home_mult"], 0.25, 4.5))
-                exp_ag = float(np.clip(a_att * h_def * avg_ag * lg_p["away_mult"], 0.25, 4.5))
+                h2h_h, h2h_a = get_h2h_factor(df, home, away)
+                fat_h = get_fatigue_multiplier(df, home, match_dt)
+                fat_a = get_fatigue_multiplier(df, away, match_dt)
+
+                exp_hg = float(np.clip(h_att * a_def * avg_hg * lg_p["home_mult"] * h2h_h * fat_h, 0.25, 4.5))
+                exp_ag = float(np.clip(a_att * h_def * avg_ag * lg_p["away_mult"] * h2h_a * fat_a, 0.25, 4.5))
+
 
                 # Matrice Poisson + correzione Dixon-Coles
                 matrix = np.zeros((8, 8))
@@ -405,6 +446,12 @@ def get_football_predictions(now_dt, ai_w):
 
                 best_safe = max(slip_options, key=pick_score)
 
+                sorted_opts = sorted(slip_options, key=pick_score, reverse=True)
+                gap = sorted_opts[0]["prob"] - sorted_opts[1]["prob"]
+                sample_bonus = 1 if (len(h_games) >= 15 and len(a_games) >= 15) else 0
+                raw_stars = 1 + (1 if best_safe["prob"] >= 62 else 0) + (1 if best_safe["prob"] >= 72 else 0) + (1 if gap >= 7 else 0) + sample_bonus
+                confidence_stars = int(np.clip(raw_stars, 1, 5))
+
                 results.append({
                     "event_id": str(ev["id"]), "sport_slug": "soccer", "league_slug": slug,
                     "sport": "Calcio", "league": info["name"],
@@ -419,6 +466,7 @@ def get_football_predictions(now_dt, ai_w):
                     "fair_odds": {"1": fair_1, "X": fair_x, "2": fair_2},
                     "bookie_odds": bookie, "is_value": is_value,
                     "safe_pick": best_safe, "slip_options": slip_options,
+                    "confidence": confidence_stars,
 					"over25": f"{round(p_o25 * 100)}% ({over_label})",
 					"btts": f"{round(p_btts * 100)}% ({'Gol' if p_btts >= 0.5 else 'NoGol'})",
 					"multigol": mg_best,
@@ -446,9 +494,11 @@ def load_3yr_basketball_stats(api_host, slug, now_dt):
 
     # Forma recente delle ultime partite concluse (ultimi 10 giorni)
     recent_pts = dict()
+    last_played = dict()
     sb_base = f"https://{api_host}/apis/site/v2/sports/basketball/{slug}/scoreboard"
     for d in range(1, 11):
-        day_str = (now_dt - timedelta(days=d)).strftime("%Y%m%d")
+        day_dt = now_dt - timedelta(days=d)
+        day_str = day_dt.strftime("%Y%m%d")
         try:
             evs = requests.get(f"{sb_base}?dates={day_str}", headers=HEADERS, timeout=8).json().get("events", list())
             for ev in evs:
@@ -457,11 +507,15 @@ def load_3yr_basketball_stats(api_host, slug, now_dt):
                     comps = ev["competitions"][0]["competitors"]
                     h_c = next(c for c in comps if c["homeAway"] == "home")
                     a_c = next(c for c in comps if c["homeAway"] == "away")
+                    hn, an = h_c["team"]["displayName"], a_c["team"]["displayName"]
                     hs, as_ = float(h_c["score"]), float(a_c["score"])
-                    recent_pts.setdefault(h_c["team"]["displayName"], list()).append((hs, as_))
-                    recent_pts.setdefault(a_c["team"]["displayName"], list()).append((as_, hs))
+                    recent_pts.setdefault(hn, list()).append((hs, as_))
+                    recent_pts.setdefault(an, list()).append((as_, hs))
+                    if hn not in last_played: last_played[hn] = day_dt
+                    if an not in last_played: last_played[an] = day_dt
         except:
             continue
+
 
     weighted_stats = dict()
     for t_name, records in raw_stats.items():
@@ -475,7 +529,7 @@ def load_3yr_basketball_stats(api_host, slug, now_dt):
             final_oppg = 0.65 * base_oppg + 0.35 * rec_oppg
         else:
             final_ppg, final_oppg = base_ppg, base_oppg
-        weighted_stats[t_name] = {"ppg": final_ppg, "oppg": final_oppg}
+        weighted_stats[t_name] = {"ppg": final_ppg, "oppg": final_oppg, "last_dt": last_played.get(t_name)}
     return weighted_stats
 
 def get_basketball_predictions(now_dt, ai_w):
@@ -519,6 +573,13 @@ def get_basketball_predictions(now_dt, ai_w):
                 h_st = team_stats.get(home_name, {"ppg": default_pts, "oppg": default_pts})
                 a_st = team_stats.get(away_name, {"ppg": default_pts, "oppg": default_pts})
 
+                b2b_h = -3.5 if (h_st.get("last_dt") and (match_dt - h_st["last_dt"]).days <= 1) else 0.0
+                b2b_a = -3.5 if (a_st.get("last_dt") and (match_dt - a_st["last_dt"]).days <= 1) else 0.0
+
+                adv = lg_p["basket_adv"]
+                exp_home = (h_st["ppg"] + a_st["oppg"]) / 2 + adv + b2b_h
+                exp_away = (a_st["ppg"] + h_st["oppg"]) / 2 - adv + b2b_a
+
                 adv = lg_p["basket_adv"]
                 exp_home = (h_st["ppg"] + a_st["oppg"]) / 2 + adv
                 exp_away = (a_st["ppg"] + h_st["oppg"]) / 2 - adv
@@ -549,6 +610,8 @@ def get_basketball_predictions(now_dt, ai_w):
                     {"market": f"Under {ref_line} Punti", "prob": 100 - p_over_pts, "odd": round(100 / max(100 - p_over_pts, 10), 2)}
                 ]
                 best_safe = max(slip_options, key=lambda x: x["prob"])
+				
+                b_stars = int(np.clip(2 + (1 if best_safe["prob"] >= 62 else 0) + (1 if best_safe["prob"] >= 72 else 0) + (1 if abs(diff) >= 6.5 else 0), 1, 5))
 
                 results.append({
                     "event_id": str(ev["id"]), "sport_slug": "basketball", "league_slug": slug,
@@ -563,6 +626,7 @@ def get_basketball_predictions(now_dt, ai_w):
                     "fair_odds": {"1": fair_1, "X": 0, "2": fair_2},
                     "bookie_odds": bookie, "is_value": is_value,
                     "safe_pick": best_safe, "slip_options": slip_options,
+                    "confidence": b_stars,
                     "over25": ou_label,
                     "btts": f"Scarto: {abs(diff):.1f} pt",
                     "multigol": f"Linea O/U {ref_line}",
