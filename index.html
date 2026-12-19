@@ -407,7 +407,7 @@
 
         let standingsMap = {};
 
-        async function loadData() {
+         async function loadData() {
             updateSlipTabLabel();
             try {
                 const res = await fetch('data/pronostici.json?t=' + Date.now());
@@ -439,21 +439,6 @@
             } catch (e) {}
         }
 
-
-            try {
-                const resV = await fetch('data/storico_verifiche.json?t=' + Date.now());
-                const dataV = await resV.json();
-                verifyStats = dataV.stats || verifyStats;
-                verifiedRecords = (dataV.records || []).filter(r => r.status === 'finished');
-            } catch (e) {}
-
-            try {
-                const resS = await fetch('data/standings.json?t=' + Date.now());
-                if (resS.ok) {
-                    standingsMap = await resS.json();
-                }
-            } catch (e) {}
-        }
 
 
 
