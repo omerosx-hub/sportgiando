@@ -36,7 +36,7 @@
         "NBA": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "basket_adv": 0.7,
+            "basket_adv": 0.66,
             "samples": 12
         },
         "Premier League": {
