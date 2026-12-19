@@ -567,10 +567,15 @@
                 const safePick = m.safe_pick || (m.slip_options && m.slip_options[0]);
                 const pickHint = safePick ? ` (${safePick.market} @${safePick.odd})` : '';
 
-				const starsCount = Math.min(5, Math.max(1, Number(m.confidence) || 1));
-				const filledStars = `<span style="color:#fbbf24;">${'&#9733;'.repeat(starsCount)}</span>`;
-				const emptyStars = `<span style="color:rgba(255,255,255,0.22);">${'&#9733;'.repeat(5 - starsCount)}</span>`;
-				const starsHtml = `<span style="font-size:11px; letter-spacing:0.5px;">${filledStars}${emptyStars}</span>`;
+                const rawConf = m.confidence || m.stars || m.rating || 1;
+                const confStr = String(rawConf);
+                const starMatches = confStr.split('\u2605').length - 1;
+                const parsedConf = starMatches > 0 ? starMatches : (parseInt(confStr.replace(/[^0-9]/g, ''), 10) || 1);
+                const starsCount = Math.min(5, Math.max(1, parsedConf));
+                const filledStars = `<span style="color:#fbbf24;">${'&#9733;'.repeat(starsCount)}</span>`;
+                const emptyStars = `<span style="color:rgba(255,255,255,0.22);">${'&#9733;'.repeat(5 - starsCount)}</span>`;
+                const starsHtml = `<span style="font-size:11px; letter-spacing:0.5px;">${filledStars}${emptyStars}</span>`;
+
 
                 return `
                 <article class="match-box ${top ? 'top-pick' : ''}">
@@ -802,9 +807,15 @@
                 if (slipOnlyToday && !m.time.startsWith(todayStr)) return;
                 if (slipSport !== 'ALL' && m.sport !== slipSport) return;
 
-                const confVal = Number(m.confidence) || 1;
+                const rawConf = m.confidence || m.stars || m.rating || 1;
+                const confStr = String(rawConf);
+                const starMatches = confStr.split('\u2605').length - 1;
+                const confVal = starMatches > 0
+                    ? starMatches
+                    : (parseInt(confStr.replace(/[^0-9]/g, ''), 10) || 1);
                 if (confVal < minStars) return;
                 if (onlyVal && !m.is_value) return;
+
 
                 const opts = m.slip_options || (m.safe_pick ? [m.safe_pick] : []);
                 const validOpts = opts
@@ -912,7 +923,7 @@
                 return `
                 <article class="match-box top-pick">
                     <div class="row-top">
-                        <span>${m.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${m.league} &bull; <span style="color:#fbbf24;">${starsLabel}</span> ${m.is_value ? '&bull; <span style="color:#38bdf8;">&#128142;</span>' : ''} &bull; ${m.time}</span>
+                        <span>${m.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${m.league} &bull; ${starsHtml} ${m.is_value ? '&bull; <span style="color:#38bdf8;">&#128142;</span>' : ''} &bull; ${m.time}</span>
                         <button class="exclude-btn" onclick="excludeFromSlip('${m.event_id}')">&#10006; Escludi</button>
                     </div>
                     <div class="row-teams" style="margin-bottom:6px;">
