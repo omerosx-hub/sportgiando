@@ -533,7 +533,7 @@
                 const safePick = m.safe_pick || (m.slip_options && m.slip_options[0]);
                 const pickHint = safePick ? ` (${safePick.market} @${safePick.odd})` : '';
 
-                const starsCount = m.confidence || 3;
+                const starsCount = Number(m.confidence) || 1;
                 const starsHtml = `<span style="color:#fbbf24; font-size:11px; letter-spacing:0.5px;">${'&#9733;'.repeat(starsCount)}${'&#9734;'.repeat(5 - starsCount)}</span>`;
 
                 return `
