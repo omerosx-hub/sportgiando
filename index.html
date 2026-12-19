@@ -533,8 +533,10 @@
                 const safePick = m.safe_pick || (m.slip_options && m.slip_options[0]);
                 const pickHint = safePick ? ` (${safePick.market} @${safePick.odd})` : '';
 
-                const starsCount = Number(m.confidence) || 1;
-                const starsHtml = `<span style="color:#fbbf24; font-size:11px; letter-spacing:0.5px;">${'&#9733;'.repeat(starsCount)}${'&#9734;'.repeat(5 - starsCount)}</span>`;
+				const starsCount = Math.min(5, Math.max(1, Number(m.confidence) || 1));
+				const filledStars = `<span style="color:#fbbf24;">${'&#9733;'.repeat(starsCount)}</span>`;
+				const emptyStars = `<span style="color:rgba(255,255,255,0.22);">${'&#9733;'.repeat(5 - starsCount)}</span>`;
+				const starsHtml = `<span style="font-size:11px; letter-spacing:0.5px;">${filledStars}${emptyStars}</span>`;
 
                 return `
                 <article class="match-box ${top ? 'top-pick' : ''}">
