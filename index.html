@@ -538,25 +538,6 @@
             renderMatches(currentFiltered);
         }
 
-
-
-            const currentLeague = leagueSelect ? leagueSelect.value : 'ALL';
-            const clearBtn = document.getElementById('clear-search');
-            if (clearBtn) clearBtn.style.display = query === '' ? 'none' : 'block';
-
-            currentFiltered = allMatches.filter(m => {
-                const matchSport = selectedSport === 'ALL' ? true : (m.sport === selectedSport);
-
-                let matchLeague = true;
-                if (currentLeague === 'TOP') matchLeague = isTopPick(m);
-                else if (currentLeague === 'VALUE') matchLeague = Boolean(m.is_value);
-                else if (currentLeague !== 'ALL') matchLeague = (m.league === currentLeague);
-
-                const matchDate = selectedDate === 'ALL' ? true : m.time.startsWith(selectedDate);
-                const matchQuery = query === '' ? true : (m.home.toLowerCase().includes(query) || m.away.toLowerCase().includes(query));
-                return matchSport && matchLeague && matchDate && matchQuery;
-            });
-
             const counterEl = document.getElementById('match-counter');
             if (counterEl) {
                 counterEl.innerHTML = `&#127919; ${currentFiltered.length} ${currentFiltered.length === 1 ? 'gara' : 'gare'}`;
