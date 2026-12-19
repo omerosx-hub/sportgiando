@@ -1,6 +1,6 @@
 {
     "active": true,
-    "samples": 18,
+    "samples": 26,
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
@@ -13,7 +13,7 @@
             "home_mult": 1.0,
             "away_mult": 1.0,
             "basket_adv": 1.5,
-            "samples": 1
+            "samples": 5
         },
         "Serie A": {
             "home_mult": 1.0,
@@ -36,8 +36,20 @@
         "NBA": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "basket_adv": 0.87,
+            "basket_adv": 0.8,
             "samples": 12
+        },
+        "Premier League": {
+            "home_mult": 1.0,
+            "away_mult": 1.0,
+            "basket_adv": 1.5,
+            "samples": 1
+        },
+        "2. Bundesliga": {
+            "home_mult": 1.0,
+            "away_mult": 1.0,
+            "basket_adv": 1.5,
+            "samples": 3
         }
     },
     "market_bonus": {}
