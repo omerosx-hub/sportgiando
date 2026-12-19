@@ -538,15 +538,6 @@
             renderMatches(currentFiltered);
         }
 
-            const counterEl = document.getElementById('match-counter');
-            if (counterEl) {
-                counterEl.innerHTML = `&#127919; ${currentFiltered.length} ${currentFiltered.length === 1 ? 'gara' : 'gare'}`;
-            }
-            renderMatches(currentFiltered);
-        }
-
-
-
         function renderMatches(matches) {
             const grid = document.getElementById('matches-grid');
             if (matches.length === 0) {
@@ -561,7 +552,6 @@
                 const b = m.bookie_odds || { "1": 0, "X": 0, "2": 0 };
                 const f = m.fair_odds || { "1": 0, "X": 0, "2": 0 };
                 const hasBookie = b['1'] > 1;
-
                 const q1Text = hasBookie ? `Book: ${b['1']} (AI: ${f['1']})` : `Quota AI: ${f['1']}`;
                 const qxText = hasBookie ? `Book: ${b['X']} (AI: ${f['X']})` : `Quota AI: ${f['X']}`;
                 const q2Text = hasBookie ? `Book: ${b['2']} (AI: ${f['2']})` : `Quota AI: ${f['2']}`;
