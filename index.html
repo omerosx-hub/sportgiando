@@ -341,6 +341,8 @@
         let slipMinOdd = 1.35;
         let slipOnlyToday = false;
         let slipSport = 'ALL';
+        let slipMinStars = 1;
+        let slipOnlyValue = false;
         let verifyLeagueFilter = 'ALL';
 	    let verifySportFilter = 'Calcio';
         let userStake = Number(localStorage.getItem('sg_stake')) || 10;
@@ -677,6 +679,37 @@
                 alert("Schedina copiata! Incollala su WhatsApp o Telegram.");
             }
         }
+		
+        function copyAllAiToMySlip() {
+            currentAiPicks.forEach(m => {
+                if (!isInMySlip(m.event_id) && m.chosen_pick) {
+                    mySlipItems.push({
+                        event_id: String(m.event_id),
+                        sport: m.sport,
+                        league: m.league,
+                        time: m.time,
+                        home: m.home,
+                        away: m.away,
+                        pick: m.chosen_pick
+                    });
+                }
+            });
+            saveMySlip();
+            slipMode = 'MY';
+            renderSlipBuilder();
+        }
+
+        function changeMySlipPick(eid, idx) {
+            const idStr = String(eid);
+            const item = mySlipItems.find(x => String(x.event_id) === idStr);
+            const match = allMatches.find(x => String(x.event_id) === idStr);
+            if (item && match && match.slip_options && match.slip_options[idx]) {
+                item.pick = match.slip_options[idx];
+                saveMySlip();
+                renderSlipBuilder();
+            }
+        }
+		
         function renderSlipBuilder() {
             const grid = document.getElementById('matches-grid');
             const todayStr = getTodayStr();
@@ -684,27 +717,35 @@
             const subTabsHtml = `
                 <div class="subtabs-row" style="margin-bottom:0;">
                     <button class="subtab-btn ${slipMode === 'AI' ? 'active' : ''}" onclick="slipMode = 'AI'; renderSlipBuilder();">
-                        &#129302; Schedina A.I.
+                        ?? Schedina A.I.
                     </button>
                     <button class="subtab-btn ${slipMode === 'MY' ? 'active' : ''}" onclick="slipMode = 'MY'; renderSlipBuilder();">
-                        &#128221; Mia Schedina (${mySlipItems.length})
+                        ?? Mia Schedina (${mySlipItems.length})
                     </button>
                 </div>
             `;
 
             if (slipMode === 'MY') {
                 let totalOdd = 1.0;
-                mySlipItems.forEach(item => { totalOdd *= item.pick.odd; });
+                let combProb = mySlipItems.length > 0 ? 1.0 : 0;
+                mySlipItems.forEach(item => {
+                    totalOdd *= item.pick.odd;
+                    combProb *= (item.pick.prob / 100);
+                });
                 const activeStake = mySlipItems.length > 0 ? userStake : 0;
                 const potentialWin = (activeStake * totalOdd).toFixed(2);
+                const combProbPct = mySlipItems.length > 0 ? Math.max(1, Math.round(combProb * 100)) : 0;
 
-                document.getElementById('match-counter').innerHTML = `&#128221; Quota Tot: ${totalOdd.toFixed(2)}`;
+                document.getElementById('match-counter').innerHTML = `?? Quota Tot: ${totalOdd.toFixed(2)}`;
 
                 const myHeaderHtml = `
-                    <div class="match-box" style="margin-bottom:4px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                            <span style="font-weight:800; font-size:16px;">&#128221; Mia Schedina (${mySlipItems.length} gare)</span>
-                            <span style="font-weight:900; font-size:18px; color:#34d399;">Tot: ${totalOdd.toFixed(2)}</span>
+                    <div class="match-box" style="margin-bottom:4px; border:1.5px solid rgba(52,211,153,0.35);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <div>
+                                <span style="font-weight:800; font-size:16px; display:block;">?? Mia Schedina (${mySlipItems.length} gare)</span>
+                                ${mySlipItems.length > 0 ? `<span style="font-size:11px; color:#94a3b8;">Probabilità stimata combinata: <strong style="color:#fbbf24;">${combProbPct}%</strong></span>` : ''}
+                            </div>
+                            <span style="font-weight:900; font-size:20px; color:#34d399;">@${totalOdd.toFixed(2)}</span>
                         </div>
                         <div class="kelly-box">
                             <div>
@@ -713,33 +754,42 @@
                             </div>
                             <div style="text-align:right;">
                                 <div style="color:#94a3b8; font-size:11px;">Vincita Potenziale</div>
-                                <div style="color:#34d399; font-weight:900; font-size:17px;">${potentialWin}&euro;</div>
+                                <div style="color:#34d399; font-weight:900; font-size:18px;">${potentialWin}&euro;</div>
                             </div>
                         </div>
                         <button class="print-btn" style="margin-bottom:0;" onclick="copySlipToWhatsApp()">
-                            &#128203; Copia Mia Schedina per WhatsApp
+                            ?? Copia Mia Schedina per WhatsApp
                         </button>
                         ${mySlipItems.length > 0 ? `<div style="text-align:center; margin-top:10px;"><button onclick="clearMySlip()" style="background:none; border:none; color:#f87171; font-size:12px; text-decoration:underline; cursor:pointer;">Svuota Mia Schedina</button></div>` : ''}
                     </div>
                 `;
 
-                const myCardsHtml = mySlipItems.map(item => `
+                const myCardsHtml = mySlipItems.map(item => {
+                    const sourceMatch = allMatches.find(x => String(x.event_id) === String(item.event_id));
+                    const opts = sourceMatch?.slip_options || [];
+                    const marketSelector = opts.length > 1 ? `
+                        <select onchange="changeMySlipPick('${item.event_id}', Number(this.value))" class="filter-select" style="width:100%; height:38px; font-size:13px; margin-top:8px; background:rgba(15,23,42,0.85);">
+                            ${opts.map((o, i) => `<option value="${i}" ${o.market === item.pick.market ? 'selected' : ''}>${o.market} (${o.prob}% &bull; @${o.odd})</option>`).join('')}
+                        </select>` : '';
+
+                    return `
                     <article class="match-box hit-box">
                         <div class="row-top">
-                            <span>${item.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${item.league} &bull; ${item.time}</span>
-                            <button class="exclude-btn" onclick="toggleMySlip('${item.event_id}', false)">X Rimuovi</button>
+                            <span>${item.sport === 'Basket' ? '??' : '?'} ${item.league} &bull; ${item.time}</span>
+                            <button class="exclude-btn" onclick="toggleMySlip('${item.event_id}', false)">? Rimuovi</button>
                         </div>
                         <div class="row-teams" style="margin-bottom:6px;">
                             <div style="font-weight:800; font-size:16px;">${item.home} - ${item.away}</div>
                         </div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-                            <span style="font-weight:800; color:#fbbf24; font-size:15px;">Esito: ${item.pick.market} (${item.pick.prob}%)</span>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                            <span style="font-weight:800; color:#fbbf24; font-size:14px;">?? ${item.pick.market} (${item.pick.prob}%)</span>
                             <span style="font-weight:900; color:#34d399; font-size:16px;">@${item.pick.odd}</span>
                         </div>
-                    </article>
-                `).join('');
+                        ${marketSelector}
+                    </article>`;
+                }).join('');
 
-                grid.innerHTML = subTabsHtml + myHeaderHtml + (myCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800; margin-bottom:6px;">La tua schedina &egrave; vuota</p><p style="font-size:13px; color:#94a3b8;">Premi <strong>&#10133; Aggiungi a schedina</strong> nelle card dei Pronostici oppure dentro <strong>Schedina A.I.</strong></p></div>`);
+                grid.innerHTML = subTabsHtml + myHeaderHtml + (myCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800; margin-bottom:6px;">La tua schedina &egrave; vuota</p><p style="font-size:13px; color:#94a3b8;">Premi <strong>? Aggiungi a schedina</strong> nelle card dei Pronostici oppure trasferisci tutta la <strong>Schedina A.I.</strong></p></div>`);
                 return;
             }
             const pool = [];
@@ -747,6 +797,8 @@
                 if (excludedSlipIds.has(String(m.event_id))) return;
                 if (slipOnlyToday && !m.time.startsWith(todayStr)) return;
                 if (slipSport !== 'ALL' && m.sport !== slipSport) return;
+                if ((Number(m.confidence) || 1) < slipMinStars) return;
+                if (slipOnlyValue && !m.is_value) return;
 
                 const opts = m.slip_options || (m.safe_pick ? [m.safe_pick] : []);
                 const validOpts = opts
@@ -762,11 +814,21 @@
             currentAiPicks = pool.slice(0, slipCount);
 
             let totalOdd = 1.0;
-            currentAiPicks.forEach(p => { totalOdd *= p.chosen_pick.odd; });
+            let combProb = currentAiPicks.length > 0 ? 1.0 : 0;
+            currentAiPicks.forEach(p => {
+                totalOdd *= p.chosen_pick.odd;
+                combProb *= (p.chosen_pick.prob / 100);
+            });
             const activeStake = currentAiPicks.length > 0 ? userStake : 0;
             const potentialWin = (activeStake * totalOdd).toFixed(2);
+            const combProbPct = currentAiPicks.length > 0 ? Math.max(1, Math.round(combProb * 100)) : 0;
 
-            document.getElementById('match-counter').innerHTML = `&#129302; Quota Tot: ${totalOdd.toFixed(2)}`;
+            let riskLabel = '?? Rischio Basso';
+            let riskColor = '#34d399';
+            if (totalOdd >= 8) { riskLabel = '?? Rischio Alto'; riskColor = '#f87171'; }
+            else if (totalOdd >= 3.5) { riskLabel = '?? Rischio Medio'; riskColor = '#fbbf24'; }
+
+            document.getElementById('match-counter').innerHTML = `?? Quota Tot: ${totalOdd.toFixed(2)}`;
 
             const optionsList = [2, 3, 4, 5, 6, 7, 8]
                 .map(n => `<option value="${n}" ${n === slipCount ? 'selected' : ''}>${n} gare</option>`)
@@ -777,29 +839,44 @@
                 .join('');
 
             const aiHeaderHtml = `
-                <div class="match-box" style="margin-bottom:4px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                        <span style="font-weight:800; font-size:16px;">&#129302; Schedina A.I.</span>
-                        <span style="font-weight:900; font-size:18px; color:#34d399;">Tot: ${totalOdd.toFixed(2)}</span>
+                <div class="match-box" style="margin-bottom:4px; border:1.5px solid rgba(251,191,36,0.35);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <div>
+                            <span style="font-weight:800; font-size:16px; display:block;">?? Schedina A.I.</span>
+                            <span style="font-size:11px; color:${riskColor}; font-weight:800;">${riskLabel}</span>
+                            <span style="font-size:11px; color:#94a3b8;"> &bull; Prob. ${combProbPct}%</span>
+                        </div>
+                        <span style="font-weight:900; font-size:20px; color:#34d399;">@${totalOdd.toFixed(2)}</span>
                     </div>
-                    <div style="display:flex; gap:10px; margin-bottom:12px;">
-                        <select onchange="slipOnlyToday = (this.value === 'TODAY'); renderSlipBuilder();" class="filter-select" style="height:44px; font-size:13px;">
-                            <option value="ALL" ${!slipOnlyToday ? 'selected' : ''}>&#128197; Settimana</option>
-                            <option value="TODAY" ${slipOnlyToday ? 'selected' : ''}>&#9200; Solo Oggi (${todayStr})</option>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+                        <select onchange="slipOnlyToday = (this.value === 'TODAY'); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
+                            <option value="ALL" ${!slipOnlyToday ? 'selected' : ''}>?? Settimana</option>
+                            <option value="TODAY" ${slipOnlyToday ? 'selected' : ''}>? Solo Oggi (${todayStr})</option>
                         </select>
-                        <select onchange="slipSport = this.value; renderSlipBuilder();" class="filter-select" style="height:44px; font-size:13px;">
-                            <option value="ALL" ${slipSport === 'ALL' ? 'selected' : ''}>&#127942; Tutti sport</option>
-                            <option value="Calcio" ${slipSport === 'Calcio' ? 'selected' : ''}>&#9917; Solo Calcio</option>
-                            <option value="Basket" ${slipSport === 'Basket' ? 'selected' : ''}>&#127936; Solo Basket</option>
+                        <select onchange="slipSport = this.value; renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
+                            <option value="ALL" ${slipSport === 'ALL' ? 'selected' : ''}>?? Tutti sport</option>
+                            <option value="Calcio" ${slipSport === 'Calcio' ? 'selected' : ''}>? Solo Calcio</option>
+                            <option value="Basket" ${slipSport === 'Basket' ? 'selected' : ''}>?? Solo Basket</option>
                         </select>
                     </div>
-                    <div style="display:flex; gap:10px; margin-bottom:12px;">
-                        <select onchange="slipCount = Number(this.value); renderSlipBuilder();" class="filter-select" style="height:44px; font-size:13px;">
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+                        <select onchange="slipCount = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
                             ${optionsList}
                         </select>
-                        <select onchange="slipMinOdd = Number(this.value); renderSlipBuilder();" class="filter-select" style="height:44px; font-size:13px;">
+                        <select onchange="slipMinOdd = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
                             ${minOddList}
                         </select>
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px;">
+                        <select onchange="slipMinStars = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
+                            <option value="1" ${slipMinStars === 1 ? 'selected' : ''}>? Tutte le stelle</option>
+                            <option value="3" ${slipMinStars === 3 ? 'selected' : ''}>??? 3? e oltre</option>
+                            <option value="4" ${slipMinStars === 4 ? 'selected' : ''}>???? Solo 4?+</option>
+                            <option value="5" ${slipMinStars === 5 ? 'selected' : ''}>????? Solo 5?</option>
+                        </select>
+                        <button onclick="slipOnlyValue = !slipOnlyValue; renderSlipBuilder();" style="height:42px; border-radius:12px; font-size:13px; font-weight:800; cursor:pointer; border:1.5px solid ${slipOnlyValue ? '#38bdf8' : 'rgba(255,255,255,0.12)'}; background:${slipOnlyValue ? 'rgba(56,189,248,0.18)' : 'rgba(255,255,255,0.05)'}; color:${slipOnlyValue ? '#38bdf8' : '#e2e8f0'};">
+                            ?? Solo Value: ${slipOnlyValue ? 'ON' : 'OFF'}
+                        </button>
                     </div>
                     <div class="kelly-box">
                         <div>
@@ -808,23 +885,30 @@
                         </div>
                         <div style="text-align:right;">
                             <div style="color:#94a3b8; font-size:11px;">Vincita Potenziale</div>
-                            <div style="color:#34d399; font-weight:900; font-size:17px;">${potentialWin}&euro;</div>
+                            <div style="color:#34d399; font-weight:900; font-size:18px;">${potentialWin}&euro;</div>
                         </div>
                     </div>
-                    <button class="print-btn" style="margin-bottom:0;" onclick="copySlipToWhatsApp()">
-                        &#128203; Copia Schedina per WhatsApp
-                    </button>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
+                        <button class="print-btn" style="margin-bottom:0; font-size:13px;" onclick="copySlipToWhatsApp()">
+                            ?? Copia WhatsApp
+                        </button>
+                        <button onclick="copyAllAiToMySlip()" style="height:44px; border-radius:14px; background:rgba(251,191,36,0.16); border:1.5px solid rgba(251,191,36,0.5); color:#fbbf24; font-weight:800; font-size:13px; cursor:pointer;">
+                            ?? Modifica in Mia
+                        </button>
+                    </div>
                     ${excludedSlipIds.size > 0 ? `<div style="text-align:center; margin-top:10px;"><button onclick="resetSlipExclusions()" style="background:none; border:none; color:#38bdf8; font-size:12px; text-decoration:underline; cursor:pointer;">Ripristina ${excludedSlipIds.size} gare escluse</button></div>` : ''}
                 </div>
             `;
 
             const aiCardsHtml = currentAiPicks.map(m => {
                 const inSlip = isInMySlip(m.event_id);
+                const starsCount = Math.min(5, Math.max(1, Number(m.confidence) || 1));
+                const starsLabel = '?'.repeat(starsCount);
                 return `
                 <article class="match-box top-pick">
                     <div class="row-top">
-                        <span>${m.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${m.league} &bull; ${m.time}</span>
-                        <button class="exclude-btn" onclick="excludeFromSlip('${m.event_id}')">&#10006; Escludi</button>
+                        <span>${m.sport === 'Basket' ? '??' : '?'} ${m.league} &bull; <span style="color:#fbbf24;">${starsLabel}</span> ${m.is_value ? '&bull; <span style="color:#38bdf8;">??</span>' : ''} &bull; ${m.time}</span>
+                        <button class="exclude-btn" onclick="excludeFromSlip('${m.event_id}')">? Escludi</button>
                     </div>
                     <div class="row-teams" style="margin-bottom:6px;">
                         <div style="font-weight:800; font-size:16px;">${m.home} - ${m.away}</div>
@@ -834,12 +918,12 @@
                         <span style="font-weight:900; color:#34d399; font-size:16px;">@${m.chosen_pick.odd}</span>
                     </div>
                     <button class="add-slip-btn ${inSlip ? 'added' : ''}" onclick="toggleMySlip('${m.event_id}', true)">
-                        ${inSlip ? '&#9989; In Mia Schedina' : '&#10133; Salva in Mia Schedina'}
+                        ${inSlip ? '? In Mia Schedina' : '? Salva in Mia Schedina'}
                     </button>
                 </article>`;
             }).join('');
 
-            grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800;">Nessuna gara soddisfa i filtri scelti</p><p style="font-size:13px; color:#94a3b8; margin-top:4px;">Prova ad abbassare la quota minima o togliere Solo Oggi.</p></div>`);
+            grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800;">Nessuna gara soddisfa i filtri scelti</p><p style="font-size:13px; color:#94a3b8; margin-top:4px;">Prova ad abbassare le stelle minime, disattivare Solo Value o abbassare la quota.</p></div>`);
         }
 
 		
@@ -870,6 +954,7 @@
             }
             return null;
         }
+
         function renderVerified() {
             const bySport = verifySportFilter === 'ALL'
                 ? verifiedRecords
@@ -879,11 +964,11 @@
                 ? bySport
                 : bySport.filter(r => r.league === verifyLeagueFilter);
 
-            document.getElementById('match-counter').innerHTML = `&#9989; ${filteredVerified.length} verificate`;
+            document.getElementById('match-counter').innerHTML = `? ${filteredVerified.length} verificate`;
 
-            // Calcolo rendimento separato per Calcio e Basket
             let calcChecked = 0, calcHits = 0;
             let baskChecked = 0, baskHits = 0;
+            let roiBets = 0, roiHits = 0, roiProfitUnits = 0, roiOddSum = 0;
 
             verifiedRecords.forEach(m => {
                 const res = evaluateSafePick(m);
@@ -896,6 +981,28 @@
                     if (res === true) calcHits++;
                 }
             });
+
+            filteredVerified.forEach(m => {
+                const res = evaluateSafePick(m);
+                const odd = Number(m.safe_pick?.odd) || 0;
+                if (res === null || odd <= 1) return;
+                roiBets++;
+                roiOddSum += odd;
+                if (res === true) {
+                    roiHits++;
+                    roiProfitUnits += (odd - 1);
+                } else {
+                    roiProfitUnits -= 1;
+                }
+            });
+
+            const roiPct = roiBets > 0 ? ((roiProfitUnits / roiBets) * 100).toFixed(1) : '0.0';
+            const roiSign = roiProfitUnits >= 0 ? '+' : '';
+            const roiColor = roiProfitUnits >= 0 ? '#34d399' : '#f87171';
+            const roiBg = roiProfitUnits >= 0 ? 'rgba(52,211,153,0.12)' : 'rgba(248,113,113,0.12)';
+            const roiBorder = roiProfitUnits >= 0 ? 'rgba(52,211,153,0.45)' : 'rgba(248,113,113,0.45)';
+            const euroNet = (roiProfitUnits * userStake).toFixed(2);
+            const avgOdd = roiBets > 0 ? (roiOddSum / roiBets).toFixed(2) : '--';
 
             const calcAcc = calcChecked > 0 ? Math.round((calcHits / calcChecked) * 100) + '%' : '--';
             const baskAcc = baskChecked > 0 ? Math.round((baskHits / baskChecked) * 100) + '%' : '--';
@@ -916,25 +1023,35 @@
                 verifyLeagueFilter = 'ALL';
             }
 
-            const verLeagueOptions = `<option value="ALL">&#127942; Tutti i campionati (${bySport.length})</option>` +
+            const verLeagueOptions = `<option value="ALL">?? Tutti i campionati (${bySport.length})</option>` +
                 uniqueVerLeagues.map(l => `<option value="${l}" ${l === verifyLeagueFilter ? 'selected' : ''}>${l}</option>`).join('');
 
             const aiBanner = `
                 <div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px; font-size:11px; color:#cbd5e1; text-align:center; line-height:1.5;">
-                    &#129504; <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}<br>
+                    ?? <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}<br>
                     ${lgSummary || 'Raccolta minima 6 gare per singolo campionato in corso...'}
+                </div>
+                <div style="grid-column: 1 / -1; background:${roiBg}; border:1.5px solid ${roiBorder}; border-radius:16px; padding:13px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                    <div>
+                        <span style="display:block; font-size:10px; color:${roiColor}; font-weight:800; text-transform:uppercase; letter-spacing:0.4px;">?? Bilancio &amp; ROI Singole (${roiBets} giocate)</span>
+                        <span style="font-size:12px; color:#e2e8f0; font-weight:700;">Netto: <strong style="color:${roiColor};">${roiSign}${roiProfitUnits.toFixed(2)}u</strong> (${roiSign}${euroNet}€ su ${userStake}€) &bull; Quota media @${avgOdd}</span>
+                    </div>
+                    <div style="text-align:right;">
+                        <span style="display:block; font-size:21px; font-weight:900; color:${roiColor}; line-height:1;">${roiSign}${roiPct}%</span>
+                        <span style="font-size:10px; color:#94a3b8; font-weight:700;">ROI</span>
+                    </div>
                 </div>
                 <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
                     <div style="background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
                         <div>
-                            <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">&#9917; Schedina Calcio</span>
+                            <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">? Schedina Calcio</span>
                             <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${calcHits}/${calcChecked} prese</span>
                         </div>
                         <div style="font-size:20px; font-weight:900; color:#34d399;">${calcAcc}</div>
                     </div>
                     <div style="background:rgba(251,191,36,0.12); border:1.5px solid rgba(251,191,36,0.45); border-radius:16px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
                         <div>
-                            <span style="display:block; font-size:10px; color:#fbbf24; font-weight:800; text-transform:uppercase;">&#127936; Schedina Basket</span>
+                            <span style="display:block; font-size:10px; color:#fbbf24; font-weight:800; text-transform:uppercase;">?? Schedina Basket</span>
                             <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${baskHits}/${baskChecked} prese</span>
                         </div>
                         <div style="font-size:20px; font-weight:900; color:#fbbf24;">${baskAcc}</div>
@@ -942,14 +1059,15 @@
                 </div>
                 <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
                     <select onchange="verifySportFilter = this.value; verifyLeagueFilter = 'ALL'; renderVerified();" class="filter-select" style="width:100%; height:44px; font-size:13px;">
-                        <option value="Calcio" ${verifySportFilter === 'Calcio' ? 'selected' : ''}>&#9917; Solo Calcio</option>
-                        <option value="Basket" ${verifySportFilter === 'Basket' ? 'selected' : ''}>&#127936; Solo Basket</option>
-                        <option value="ALL" ${verifySportFilter === 'ALL' ? 'selected' : ''}>&#127942; Tutti sport</option>
+                        <option value="Calcio" ${verifySportFilter === 'Calcio' ? 'selected' : ''}>? Solo Calcio</option>
+                        <option value="Basket" ${verifySportFilter === 'Basket' ? 'selected' : ''}>?? Solo Basket</option>
+                        <option value="ALL" ${verifySportFilter === 'ALL' ? 'selected' : ''}>?? Tutti sport</option>
                     </select>
                     <select onchange="verifyLeagueFilter = this.value; renderVerified();" class="filter-select" style="width:100%; height:44px; font-size:13px;">
                         ${verLeagueOptions}
                     </select>
                 </div>`;
+
             const sumBox = document.getElementById('verify-summary-box');
             sumBox.innerHTML = aiBanner + `
                 <div class="summary-card">
@@ -965,7 +1083,6 @@
                     <div class="summary-lbl">Gol / NoGol</div>
                 </div>
             `;
-
             const grid = document.getElementById('matches-grid');
             if (filteredVerified.length === 0) {
                 grid.innerHTML = `
@@ -978,7 +1095,7 @@
 
             grid.innerHTML = filteredVerified.map(m => {
                 const isBasket = m.sport === 'Basket';
-                const sportIcon = isBasket ? '&#127936;' : '&#9917;';
+                const sportIcon = isBasket ? '??' : '?';
                 const hit1x2 = m.hit_1x2;
 
                 const pick = m.safe_pick;
@@ -988,21 +1105,21 @@
                 let pickBg = 'rgba(251, 191, 36, 0.12)';
 
                 if (pickHit === true) {
-                    pickBadge = '<span style="color:#34d399; font-weight:900;">&#9989; PRESA</span>';
+                    pickBadge = '<span style="color:#34d399; font-weight:900;">? PRESA</span>';
                     pickBorder = 'rgba(52, 211, 153, 0.6)';
                     pickBg = 'rgba(52, 211, 153, 0.14)';
                 } else if (pickHit === false) {
-                    pickBadge = '<span style="color:#f87171; font-weight:900;">&#10060; PERSA</span>';
+                    pickBadge = '<span style="color:#f87171; font-weight:900;">? PERSA</span>';
                     pickBorder = 'rgba(248, 113, 113, 0.55)';
                     pickBg = 'rgba(248, 113, 113, 0.12)';
                 } else {
-                    pickBadge = '<span style="color:#fbbf24; font-weight:800;">&#127919; CONSIGLIATA</span>';
+                    pickBadge = '<span style="color:#fbbf24; font-weight:800;">?? CONSIGLIATA</span>';
                 }
 
                 const slipHighlightHtml = pick ? `
                     <div style="margin-top:14px; padding:11px 14px; border-radius:14px; background:${pickBg}; border:1.5px solid ${pickBorder}; display:flex; justify-content:space-between; align-items:center; gap:8px;">
                         <div>
-                            <span style="display:block; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:#fbbf24; font-weight:800;">&#127915; Giocata Consigliata Schedina</span>
+                            <span style="display:block; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:#fbbf24; font-weight:800;">?? Giocata Consigliata Schedina</span>
                             <span style="font-size:14px; font-weight:900; color:#ffffff;">${pick.market} <span style="color:#cbd5e1; font-weight:700; font-size:12px;">(${pick.prob}% &bull; @${pick.odd})</span></span>
                         </div>
                         <div style="text-align:right; font-size:12px; white-space:nowrap;">
@@ -1014,7 +1131,7 @@
                 <article class="match-box ${hit1x2 ? 'hit-box' : 'miss-box'}">
                     <div class="row-top">
                         <span>${sportIcon} ${m.league} &bull; ${m.time}</span>
-                        <span>${hit1x2 ? '&#9989; PRESO' : '&#10060; PERSO'}</span>
+                        <span>${hit1x2 ? '? PRESO' : '? PERSO'}</span>
                     </div>
                     <div class="row-teams">
                         <div class="team-name">${m.home}</div>
@@ -1028,12 +1145,12 @@
                     <div class="stats-grid" style="margin-top:14px;">
                         <div>
                             <span class="stat-label">Pronostico Esito (${m.pred_sign})</span>
-                            <span class="stat-val">${hit1x2 ? '&#9989; Corretto' : '&#10060; Errato'}</span>
+                            <span class="stat-val">${hit1x2 ? '? Corretto' : '? Errato'}</span>
                         </div>
                         ${!isBasket ? `
                         <div class="stat-right">
                             <span class="stat-label">Over/Under &amp; Gol</span>
-                            <span class="stat-val">${m.hit_over ? '&#9989;' : '&#10060;'} O/U &bull; ${m.hit_btts ? '&#9989;' : '&#10060;'} GG</span>
+                            <span class="stat-val">${m.hit_over ? '?' : '?'} O/U &bull; ${m.hit_btts ? '?' : '?'} GG</span>
                         </div>` : `
                         <div class="stat-right">
                             <span class="stat-label">Totale Previsto</span>
@@ -1043,7 +1160,7 @@
                 </article>`;
             }).join('');
         }
-
+		
 		
         async function downloadPDF() {
             if (!currentFiltered || currentFiltered.length === 0) {
