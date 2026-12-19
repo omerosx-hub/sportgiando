@@ -419,17 +419,18 @@
             document.getElementById('tab-slip')?.classList.toggle('active', tab === 'slip');
             document.getElementById('tab-ver')?.classList.toggle('active', tab === 'ver');
 
-            const ctrl = document.getElementById('controls-area');
-            const ctrl = document.getElementById('controls-area');
-            if (ctrl) ctrl.style.display = tab === 'pred' ? 'block' : 'none';
-
-            const sumBox = document.getElementById('verify-summary-box');
-            if (sumBox) sumBox.style.display = tab === 'ver' ? 'grid' : 'none';
+            if (document.getElementById('controls-area')) {
+                document.getElementById('controls-area').style.display = tab === 'pred' ? 'block' : 'none';
+            }
+            if (document.getElementById('verify-summary-box')) {
+                document.getElementById('verify-summary-box').style.display = tab === 'ver' ? 'grid' : 'none';
+            }
 
             if (tab === 'pred') applyFilters();
             else if (tab === 'slip') renderSlipBuilder();
             else renderVerified();
         }
+
 
 
         function buildDateSelect() {
