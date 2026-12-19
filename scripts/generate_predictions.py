@@ -448,9 +448,16 @@ def get_football_predictions(now_dt, ai_w):
 
                 sorted_opts = sorted(slip_options, key=pick_score, reverse=True)
                 gap = sorted_opts[0]["prob"] - sorted_opts[1]["prob"]
-                sample_bonus = 1 if (len(h_games) >= 15 and len(a_games) >= 15) else 0
-                raw_stars = 1 + (1 if best_safe["prob"] >= 62 else 0) + (1 if best_safe["prob"] >= 72 else 0) + (1 if gap >= 7 else 0) + sample_bonus
+                p_top = best_safe["prob"]
+                raw_stars = (
+                    1
+                    + (1 if p_top >= 60 else 0)
+                    + (1 if p_top >= 68 else 0)
+                    + (1 if p_top >= 76 else 0)
+                    + (1 if (gap >= 10 and p_top >= 65) else 0)
+                )
                 confidence_stars = int(np.clip(raw_stars, 1, 5))
+
 
                 results.append({
                     "event_id": str(ev["id"]), "sport_slug": "soccer", "league_slug": slug,
@@ -611,7 +618,15 @@ def get_basketball_predictions(now_dt, ai_w):
                 ]
                 best_safe = max(slip_options, key=lambda x: x["prob"])
 				
-                b_stars = int(np.clip(2 + (1 if best_safe["prob"] >= 62 else 0) + (1 if best_safe["prob"] >= 72 else 0) + (1 if abs(diff) >= 6.5 else 0), 1, 5))
+                p_b = best_safe["prob"]
+                b_stars = int(np.clip(
+                    1
+                    + (1 if p_b >= 60 else 0)
+                    + (1 if p_b >= 68 else 0)
+                    + (1 if p_b >= 76 else 0)
+                    + (1 if (abs(diff) >= 8.5 and p_b >= 66) else 0),
+                    1, 5
+                ))
 
                 results.append({
                     "event_id": str(ev["id"]), "sport_slug": "basketball", "league_slug": slug,
