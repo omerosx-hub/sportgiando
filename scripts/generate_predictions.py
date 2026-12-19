@@ -162,6 +162,7 @@ def fetch_market_odds(sport_key):
     except Exception as e:
         print(f"Errore quote {sport_key}: {e}")
     return odds_list
+	
 
 def match_bookie_odds(home_name, away_name, odds_list):
     h_clean = clean_key(home_name)
@@ -828,6 +829,75 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
     with open(history_file, "w", encoding="utf-8") as f:
         json.dump({"stats": stats, "records": all_records}, f, indent=4, ensure_ascii=False, default=bool)
 
+def update_standings_file():
+    standings_data = {}
+    season_codes = ["2627", "2526"]
+    for espn_id, info in FOOTBALL_LEAGUES.items():
+        league_name = info["name"]
+        code = info["code"]
+        df = None
+        for sc in season_codes:
+            url = f"https://football-data.co.uk{sc}/{code}.csv"
+            try:
+                temp = pd.read_csv(url)
+                if not temp.empty and {"HomeTeam", "AwayTeam", "FTHG", "FTAG"}.issubset(temp.columns):
+                    df = temp.dropna(subset=["FTHG", "FTAG"])
+                    if len(df) > 0:
+                        break
+            except Exception:
+                continue
+
+        if df is None or df.empty:
+            continue
+
+        stats = {}
+        for _, row in df.iterrows():
+            h = normalize_team(str(row["HomeTeam"]).strip())
+            a = normalize_team(str(row["AwayTeam"]).strip())
+            hg = int(row["FTHG"])
+            ag = int(row["FTAG"])
+
+            for t in (h, a):
+                if t not in stats:
+                    stats[t] = {"team": t, "played": 0, "win": 0, "draw": 0, "loss": 0, "gf": 0, "ga": 0, "pts": 0}
+
+            stats[h]["played"] += 1
+            stats[a]["played"] += 1
+            stats[h]["gf"] += hg
+            stats[h]["ga"] += ag
+            stats[a]["gf"] += ag
+            stats[a]["ga"] += hg
+
+            if hg > ag:
+                stats[h]["win"] += 1
+                stats[h]["pts"] += 3
+                stats[a]["loss"] += 1
+            elif hg < ag:
+                stats[a]["win"] += 1
+                stats[a]["pts"] += 3
+                stats[h]["loss"] += 1
+            else:
+                stats[h]["draw"] += 1
+                stats[a]["draw"] += 1
+                stats[h]["pts"] += 1
+                stats[a]["pts"] += 1
+
+        table = []
+        for s in stats.values():
+            s["gd"] = s["gf"] - s["ga"]
+            table.append(s)
+
+        table.sort(key=lambda x: (-x["pts"], -x["gd"], -x["gf"], x["team"]))
+        for idx, item in enumerate(table, start=1):
+            item["pos"] = idx
+
+        standings_data[league_name] = table
+
+    os.makedirs("data", exist_ok=True)
+    with open("data/standings.json", "w", encoding="utf-8") as f:
+        json.dump(standings_data, f, ensure_ascii=False, indent=2)
+    print(f"Classifiche salvate per {len(standings_data)} campionati.")
+
 def main():
     now = datetime.now()
     ai_w = load_ai_weights()
@@ -836,6 +906,7 @@ def main():
 
     os.makedirs("data", exist_ok=True)
     update_and_verify_history(now, all_predictions, ai_w)
+    update_standings_file()
 
     output = {
         "last_update": now.strftime("%d/%m/%Y %H:%M"),
@@ -848,3 +919,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
