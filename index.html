@@ -703,8 +703,6 @@
             const grid = document.getElementById('matches-grid');
             if (matches.length === 0) {
                 grid.innerHTML = `<div class="match-box" style="text-align:center;"><p style="font-weight:800;">Nessuna partita trovata</p></div>`;
-			const homeFormHtml = !isBasket ? getTeamFormHtml(m.league, m.home, false) : '';
-			const awayFormHtml = !isBasket ? getTeamFormHtml(m.league, m.away, false) : '';
                 return;
             }
 
@@ -733,8 +731,10 @@
                 const emptyStars = `<span style="color:rgba(255,255,255,0.22);">${'&#9733;'.repeat(5 - starsCount)}</span>`;
                 const starsHtml = `<span style="font-size:11px; letter-spacing:0.5px;">${filledStars}${emptyStars}</span>`;
 
-
-                return `
+			    const homeFormHtml = !isBasket ? getTeamFormHtml(m.league, m.home, false) : '';
+			    const awayFormHtml = !isBasket ? getTeamFormHtml(m.league, m.away, false) : '';
+                
+				return `
                 <article class="match-box ${top ? 'top-pick' : ''}">
                     <div class="row-top">
                         <span>${sportIcon} ${m.league} ${top ? '&bull; <span class="top-badge">&#128293; TOP</span>' : ''} ${m.is_value ? '&bull; <span style="color:#38bdf8;">&#128142; VALUE</span>' : ''}</span>
