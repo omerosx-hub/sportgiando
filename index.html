@@ -445,50 +445,57 @@
             document.getElementById('search-input').value = '';
             applyFilters();
         }
-                function applyFilters() {
-            const query = document.getElementById('search-input').value.toLowerCase().trim();
-            const selectedSport = document.getElementById('sport-select').value;
+        function applyFilters() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const sportEl = document.getElementById('sport-select');
+            const selectedSport = sportEl ? sportEl.value : 'ALL';
             const leagueSelect = document.getElementById('league-select');
-            const selectedLeague = leagueSelect.value;
-			
-if (selectedSport === 'Basket' && !['ALL', 'TOP', 'VALUE', 'NBA', 'WNBA'].includes(selectedLeague)) {
-    leagueSelect.value = 'ALL';
-} else if (selectedSport === 'Calcio' && ['NBA', 'WNBA'].includes(selectedLeague)) {
-    leagueSelect.value = 'ALL';
-}			
-            const selectedDate = document.getElementById('date-select').value;
+            const selectedDate = document.getElementById('date-select')?.value || 'ALL';
 
-            // Nasconde/mostra i campionati non pertinenti se è scelto Solo Calcio o Solo Basket
-            Array.from(leagueSelect.options).forEach(opt => {
-                if (['ALL', 'TOP', 'VALUE'].includes(opt.value)) {
-                    opt.hidden = false;
-                } else if (selectedSport === 'Basket') {
-                    opt.hidden = !['NBA', 'WNBA'].includes(opt.value);
-                } else if (selectedSport === 'Calcio') {
-                    opt.hidden = ['NBA', 'WNBA'].includes(opt.value);
-                } else {
-                    opt.hidden = false;
+            if (leagueSelect) {
+                if (selectedSport === 'Basket' && !['ALL', 'TOP', 'VALUE', 'NBA', 'WNBA'].includes(leagueSelect.value)) {
+                    leagueSelect.value = 'ALL';
+                } else if (selectedSport === 'Calcio' && ['NBA', 'WNBA'].includes(leagueSelect.value)) {
+                    leagueSelect.value = 'ALL';
                 }
-            });
 
-            document.getElementById('clear-search').style.display = query === '' ? 'none' : 'block';
+                Array.from(leagueSelect.options).forEach(opt => {
+                    if (['ALL', 'TOP', 'VALUE'].includes(opt.value)) {
+                        opt.hidden = false;
+                    } else if (selectedSport === 'Basket') {
+                        opt.hidden = !['NBA', 'WNBA'].includes(opt.value);
+                    } else if (selectedSport === 'Calcio') {
+                        opt.hidden = ['NBA', 'WNBA'].includes(opt.value);
+                    } else {
+                        opt.hidden = false;
+                    }
+                });
+            }
+
+            const currentLeague = leagueSelect ? leagueSelect.value : 'ALL';
+            const clearBtn = document.getElementById('clear-search');
+            if (clearBtn) clearBtn.style.display = query === '' ? 'none' : 'block';
 
             currentFiltered = allMatches.filter(m => {
                 const matchSport = selectedSport === 'ALL' ? true : (m.sport === selectedSport);
 
                 let matchLeague = true;
-                if (selectedLeague === 'TOP') matchLeague = isTopPick(m);
-                else if (selectedLeague === 'VALUE') matchLeague = Boolean(m.is_value);
-                else if (selectedLeague !== 'ALL') matchLeague = (m.league === selectedLeague);
+                if (currentLeague === 'TOP') matchLeague = isTopPick(m);
+                else if (currentLeague === 'VALUE') matchLeague = Boolean(m.is_value);
+                else if (currentLeague !== 'ALL') matchLeague = (m.league === currentLeague);
 
                 const matchDate = selectedDate === 'ALL' ? true : m.time.startsWith(selectedDate);
                 const matchQuery = query === '' ? true : (m.home.toLowerCase().includes(query) || m.away.toLowerCase().includes(query));
                 return matchSport && matchLeague && matchDate && matchQuery;
             });
 
-            document.getElementById('match-counter').innerHTML = `&#127919; ${currentFiltered.length} ${currentFiltered.length === 1 ? 'gara' : 'gare'}`;
+            const counterEl = document.getElementById('match-counter');
+            if (counterEl) {
+                counterEl.innerHTML = `&#127919; ${currentFiltered.length} ${currentFiltered.length === 1 ? 'gara' : 'gare'}`;
+            }
             renderMatches(currentFiltered);
         }
+
 
 
         function renderMatches(matches) {
