@@ -1,6 +1,6 @@
 {
-    "active": false,
-    "samples": 6,
+    "active": true,
+    "samples": 18,
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
@@ -32,6 +32,12 @@
             "away_mult": 1.0,
             "basket_adv": 1.5,
             "samples": 1
+        },
+        "NBA": {
+            "home_mult": 1.0,
+            "away_mult": 1.0,
+            "basket_adv": 1.32,
+            "samples": 12
         }
     }
 }
