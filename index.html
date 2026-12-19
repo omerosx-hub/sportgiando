@@ -844,21 +844,32 @@
             currentAiPicks = pool.slice(0, slipCount);
 
             let totalOdd = 1.0;
-            let combProb = currentAiPicks.length > 0 ? 1.0 : 0;
-            currentAiPicks.forEach(p => {
-                totalOdd *= p.chosen_pick.odd;
-                combProb *= (p.chosen_pick.prob / 100);
-            });
+            let combProb = 1.0;
+            if (currentAiPicks.length > 0) {
+                currentAiPicks.forEach(p => {
+                    const oddVal = parseFloat(String(p.chosen_pick.odd).replace(',', '.')) || 1.0;
+                    const probVal = parseFloat(String(p.chosen_pick.prob).replace(',', '.')) || 50;
+                    totalOdd *= oddVal;
+                    combProb *= (probVal / 100);
+                });
+            } else {
+                totalOdd = 0;
+                combProb = 0;
+            }
+
             const activeStake = currentAiPicks.length > 0 ? userStake : 0;
             const potentialWin = (activeStake * totalOdd).toFixed(2);
             const combProbPct = currentAiPicks.length > 0 ? Math.max(1, Math.round(combProb * 100)) : 0;
+            const totalOddLabel = currentAiPicks.length > 0 ? `@${totalOdd.toFixed(2)}` : '@--';
 
             let riskLabel = '&#128994; Rischio Basso';
             let riskColor = '#34d399';
-            if (totalOdd >= 8) { riskLabel = '&#128308; Rischio Alto'; riskColor = '#f87171'; }
+            if (currentAiPicks.length === 0) { riskLabel = '&#9898; Nessuna gara'; riskColor = '#94a3b8'; }
+            else if (totalOdd >= 8) { riskLabel = '&#128308; Rischio Alto'; riskColor = '#f87171'; }
             else if (totalOdd >= 3.5) { riskLabel = '&#128993; Rischio Medio'; riskColor = '#fbbf24'; }
 
-            document.getElementById('match-counter').innerHTML = `&#129302; Quota Tot: ${totalOdd.toFixed(2)}`;
+            document.getElementById('match-counter').innerHTML = `&#129302; Quota Tot: ${totalOdd > 0 ? totalOdd.toFixed(2) : '--'}`;
+
             const optionsList = [2, 3, 4, 5, 6, 7, 8]
                 .map(n => `<option value="${n}" ${n === slipCount ? 'selected' : ''}>${n} gare</option>`)
                 .join('');
@@ -875,7 +886,7 @@
                             <span style="font-size:11px; color:${riskColor}; font-weight:800;">${riskLabel}</span>
                             <span style="font-size:11px; color:#94a3b8;"> &bull; Prob. ${combProbPct}%</span>
                         </div>
-                        <span style="font-weight:900; font-size:20px; color:#34d399;">@${totalOdd.toFixed(2)}</span>
+                        <span style="font-weight:900; font-size:20px; color:#34d399;">${totalOddLabel}</span>
                     </div>
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
                         <select onchange="slipOnlyToday = (this.value === 'TODAY'); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
