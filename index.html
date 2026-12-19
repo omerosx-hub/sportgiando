@@ -588,7 +588,7 @@
             let clean = String(name || '')
                 .toLowerCase()
                 .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .replace(/['’.-]/g, ' ')
+                .replace(/['.-]/g, ' ')
                 .replace(/\s+/g, ' ')
                 .trim();
 
@@ -712,6 +712,7 @@
 
 
                 return `
+                 ${!isBasket ? `<button onclick="openStandingsModal('${m.league.replace(/'/g, "\\'")}', '${m.home.replace(/'/g, "\\'")}', '${m.away.replace(/'/g, "\\'")}')" style="width:100%; margin-top:8px; height:36px; border-radius:11px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.38); color:#38bdf8; font-size:12px; font-weight:800; cursor:pointer;">&#128202; Vedi Classifica ${m.league}</button>` : ''}
                 <article class="match-box ${top ? 'top-pick' : ''}">
                     <div class="row-top">
                         <span>${sportIcon} ${m.league} ${top ? '&bull; <span class="top-badge">&#128293; TOP</span>' : ''} ${m.is_value ? '&bull; <span style="color:#38bdf8;">&#128142; VALUE</span>' : ''}</span>
