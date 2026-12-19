@@ -917,6 +917,15 @@
             `;
 
             const aiCardsHtml = currentAiPicks.map(m => {
+                const inSlip = isInMySlip(m.event_id);
+                const rawConf = m.confidence || m.stars || m.rating || 1;
+                const confStr = String(rawConf);
+                const starMatches = confStr.split('\u2605').length - 1;
+                const parsedConf = starMatches > 0 ? starMatches : (parseInt(confStr.replace(/[^0-9]/g, ''), 10) || 1);
+                const starsCount = Math.min(5, Math.max(1, parsedConf));
+                const filledStars = `<span style="color:#fbbf24;">${'&#9733;'.repeat(starsCount)}</span>`;
+                const emptyStars = `<span style="color:rgba(255,255,255,0.22);">${'&#9733;'.repeat(5 - starsCount)}</span>`;
+                const starsHtml = `<span style="font-size:11px; letter-spacing:0.5px;">${filledStars}${emptyStars}</span>`;
 
                 return `
                 <article class="match-box top-pick">
@@ -937,9 +946,9 @@
                 </article>`;
             }).join('');
 
-
             grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800;">Nessuna gara soddisfa i filtri scelti</p><p style="font-size:13px; color:#94a3b8; margin-top:4px;">Prova ad abbassare le stelle minime, disattivare Solo Value o abbassare la quota.</p></div>`);
         }
+
 		
         function evaluateSafePick(m) {
             if (!m.safe_pick || !m.safe_pick.market) return null;
