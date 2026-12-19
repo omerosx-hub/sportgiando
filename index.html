@@ -251,12 +251,14 @@
              <img src="giando.png" alt="Giando" style="width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:center 15%; border:2px solid #34d399; background:#ffffff; box-shadow:0 2px 10px rgba(52,211,153,0.4);">
              <span>&#9917; Sport <span style="color:#34d399;">Giando</span></span>
          </h1>
-         <div class="info-row">
-             <div class="info-pill">&#128202; Storico 3 Anni</div>
-             <div id="match-counter" class="info-pill highlight">&#127919; -- gare</div>
-             <div id="last-update" class="info-pill">&#128338; --:--</div>
-             <button class="info-pill guide-pill" onclick="openGuide()">&#10067; Guida</button>
-         </div>
+            <div class="info-row">
+                <div class="info-pill">&#128202; Storico 3 Anni</div>
+                <div id="match-counter" class="info-pill highlight">&#127919; -- gare</div>
+                <div id="online-counter" class="info-pill highlight"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 6px #34d399;margin-right:6px;vertical-align:middle;"></span>1 online</div>
+                <div id="last-update" class="info-pill">&#128338; --:--</div>
+                <button class="info-pill guide-pill" onclick="openGuide()">&#10067; Guida</button>
+            </div>
+
      </header>
 
 
@@ -1043,5 +1045,47 @@
         }
 		
     </script>
+	
+    <script type="module">
+        const el = document.getElementById('online-counter');
+
+        function setOnline(n) {
+            if (!el) return;
+            el.innerHTML = `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 6px #34d399;margin-right:6px;vertical-align:middle;"></span>${n} online`;
+        }
+
+        try {
+            const scheme = window.location.protocol + '//';
+            const cdn = scheme + ['www', 'gstatic', 'com'].join('.') + '/firebasejs/10.12.2/';
+            const dbHost = scheme + ['sport-giando-default-rtdb', 'europe-west1', 'firebasedatabase', 'app'].join('.');
+
+            const { initializeApp } = await import(cdn + 'firebase-app.js');
+            const { getDatabase, ref, push, onValue, onDisconnect, serverTimestamp } = await import(cdn + 'firebase-database.js');
+
+            const app = initializeApp({ databaseURL: dbHost });
+            const db = getDatabase(app);
+            const presenceListRef = ref(db, 'online_users');
+            const connectedRef = ref(db, '.info/connected');
+
+            onValue(connectedRef, (snap) => {
+                if (snap.val() === true) {
+                    const userRef = push(presenceListRef, {
+                        joined: serverTimestamp()
+                    });
+                    onDisconnect(userRef).remove();
+                }
+            });
+
+            onValue(presenceListRef, (snap) => {
+                const count = snap.exists() ? Object.keys(snap.val()).length : 1;
+                setOnline(count);
+            });
+        } catch (e) {
+            console.error("Errore Firebase:", e);
+        }
+    </script>
+
+
+	
 </body>
 </html>
