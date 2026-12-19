@@ -790,7 +790,7 @@
                 ? verifiedRecords
                 : verifiedRecords.filter(r => r.league === verifyLeagueFilter);
 
-            document.getElementById('match-counter').textContent = `? ${filteredVerified.length} verificate`;
+            document.getElementById('match-counter').innerHTML = `&#9989; ${filteredVerified.length} verificate`;
 
             let slipChecked = 0;
             let slipHits = 0;
@@ -806,24 +806,24 @@
             const lgSummary = Object.keys(lgMap)
                 .filter(k => lgMap[k].samples >= 6)
                 .map(k => `${k}: <strong>x${lgMap[k].home_mult}/${lgMap[k].away_mult}</strong>`)
-                .join(' • ');
+                .join(' &bull; ');
 
             const trend7d = verifyStats.recent_7d_total > 0
-                ? ` • Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
+                ? ` &bull; Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
                 : '';
 
             const uniqueVerLeagues = Array.from(new Set(verifiedRecords.map(r => r.league)));
-            const verLeagueOptions = `<option value="ALL">?? Tutti i campionati verificati (${verifiedRecords.length})</option>` +
+            const verLeagueOptions = `<option value="ALL">&#127942; Tutti i campionati verificati (${verifiedRecords.length})</option>` +
                 uniqueVerLeagues.map(l => `<option value="${l}" ${l === verifyLeagueFilter ? 'selected' : ''}>${l}</option>`).join('');
 
             const aiBanner = `
                 <div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px; font-size:11px; color:#cbd5e1; text-align:center; line-height:1.5;">
-                    ?? <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}<br>
+                    &#129504; <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}<br>
                     ${lgSummary || 'Raccolta minima 6 gare per singolo campionato in corso...'}
                 </div>
                 <div style="grid-column: 1 / -1; background:rgba(251,191,36,0.12); border:1.5px solid rgba(251,191,36,0.5); border-radius:16px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
                     <div>
-                        <span style="display:block; font-size:11px; color:#fbbf24; font-weight:800; text-transform:uppercase;">?? Rendimento Consigli Schedina</span>
+                        <span style="display:block; font-size:11px; color:#fbbf24; font-weight:800; text-transform:uppercase;">&#127915; Rendimento Consigli Schedina</span>
                         <span style="font-size:12px; color:#e2e8f0; font-weight:700;">${slipHits} prese su ${slipChecked} verificabili</span>
                     </div>
                     <div style="font-size:22px; font-weight:900; color:#fbbf24;">
@@ -864,7 +864,7 @@
 
             grid.innerHTML = filteredVerified.map(m => {
                 const isBasket = m.sport === 'Basket';
-                const sportIcon = isBasket ? '??' : '?';
+                const sportIcon = isBasket ? '&#127936;' : '&#9917;';
                 const hit1x2 = m.hit_1x2;
 
                 const pick = m.safe_pick;
@@ -874,22 +874,22 @@
                 let pickBg = 'rgba(251, 191, 36, 0.12)';
 
                 if (pickHit === true) {
-                    pickBadge = '<span style="color:#34d399; font-weight:900;">? PRESA</span>';
+                    pickBadge = '<span style="color:#34d399; font-weight:900;">&#9989; PRESA</span>';
                     pickBorder = 'rgba(52, 211, 153, 0.6)';
                     pickBg = 'rgba(52, 211, 153, 0.14)';
                 } else if (pickHit === false) {
-                    pickBadge = '<span style="color:#f87171; font-weight:900;">? PERSA</span>';
+                    pickBadge = '<span style="color:#f87171; font-weight:900;">&#10060; PERSA</span>';
                     pickBorder = 'rgba(248, 113, 113, 0.55)';
                     pickBg = 'rgba(248, 113, 113, 0.12)';
                 } else {
-                    pickBadge = '<span style="color:#fbbf24; font-weight:800;">?? CONSIGLIATA</span>';
+                    pickBadge = '<span style="color:#fbbf24; font-weight:800;">&#127919; CONSIGLIATA</span>';
                 }
 
                 const slipHighlightHtml = pick ? `
                     <div style="margin-top:14px; padding:11px 14px; border-radius:14px; background:${pickBg}; border:1.5px solid ${pickBorder}; display:flex; justify-content:space-between; align-items:center; gap:8px;">
                         <div>
-                            <span style="display:block; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:#fbbf24; font-weight:800;">?? Giocata Consigliata Schedina</span>
-                            <span style="font-size:14px; font-weight:900; color:#ffffff;">${pick.market} <span style="color:#cbd5e1; font-weight:700; font-size:12px;">(${pick.prob}% • @${pick.odd})</span></span>
+                            <span style="display:block; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:#fbbf24; font-weight:800;">&#127915; Giocata Consigliata Schedina</span>
+                            <span style="font-size:14px; font-weight:900; color:#ffffff;">${pick.market} <span style="color:#cbd5e1; font-weight:700; font-size:12px;">(${pick.prob}% &bull; @${pick.odd})</span></span>
                         </div>
                         <div style="text-align:right; font-size:12px; white-space:nowrap;">
                             ${pickBadge}
@@ -899,8 +899,8 @@
                 return `
                 <article class="match-box ${hit1x2 ? 'hit-box' : 'miss-box'}">
                     <div class="row-top">
-                        <span>${sportIcon} ${m.league} • ${m.time}</span>
-                        <span>${hit1x2 ? '? PRESO' : '? PERSO'}</span>
+                        <span>${sportIcon} ${m.league} &bull; ${m.time}</span>
+                        <span>${hit1x2 ? '&#9989; PRESO' : '&#10060; PERSO'}</span>
                     </div>
                     <div class="row-teams">
                         <div class="team-name">${m.home}</div>
@@ -914,12 +914,12 @@
                     <div class="stats-grid" style="margin-top:14px;">
                         <div>
                             <span class="stat-label">Pronostico Esito (${m.pred_sign})</span>
-                            <span class="stat-val">${hit1x2 ? '? Corretto' : '? Errato'}</span>
+                            <span class="stat-val">${hit1x2 ? '&#9989; Corretto' : '&#10060; Errato'}</span>
                         </div>
                         ${!isBasket ? `
                         <div class="stat-right">
                             <span class="stat-label">Over/Under &amp; Gol</span>
-                            <span class="stat-val">${m.hit_over ? '?' : '?'} O/U • ${m.hit_btts ? '?' : '?'} GG</span>
+                            <span class="stat-val">${m.hit_over ? '&#9989;' : '&#10060;'} O/U &bull; ${m.hit_btts ? '&#9989;' : '&#10060;'} GG</span>
                         </div>` : `
                         <div class="stat-right">
                             <span class="stat-label">Totale Previsto</span>
