@@ -423,9 +423,10 @@ def get_football_predictions(now_dt, ai_w):
 					"btts": f"{round(p_btts * 100)}% ({'Gol' if p_btts >= 0.5 else 'NoGol'})",
 					"multigol": mg_best,
 					"corners": f"{exp_corners:.1f} ({'Over 9.5' if exp_corners > 9.5 else 'Under 9.5'})",
-					"cards": f"{exp_cards:.1f} ({'Over 4.5' if exp_cards > 4.5 else 'Under 4.5'})"
-				})
-return results
+                    "cards": f"{exp_cards:.1f} ({'Over 4.5' if exp_cards > 4.5 else 'Under 4.5'})"
+                })
+    return results
+
 def load_3yr_basketball_stats(api_host, slug, now_dt):
     seasons = [2027, 2026, 2025] if slug == "nba" else [2026, 2025, 2024]
     weights = [0.55, 0.30, 0.15]
