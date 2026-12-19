@@ -979,83 +979,93 @@
                 </article>`;
             }).join('');
         }
-        function downloadPDF() {
+        async function downloadPDF() {
             if (!currentFiltered || currentFiltered.length === 0) {
                 alert("Nessuna partita filtrata da salvare!");
                 return;
             }
-            const clean = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\x20-\x7E]/g, "").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
 
-            const pages = new Array();
-            let cmds = new Array();
-            let y = 795;
+            // Carica jsPDF al volo se non è ancora presente
+            if (!window.jspdf) {
+                await new Promise((resolve, reject) => {
+                    const s = document.createElement('script');
+                    s.src = 'https://cloudflare.com';
+                    s.onload = resolve;
+                    s.onerror = reject;
+                    document.body.appendChild(s);
+                });
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+            const clean = (s) => String(s || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^\x20-\x7E]/g, "");
+
+            let y = 18;
 
             const addHeader = () => {
-                cmds.push("0.06 0.72 0.50 rg BT /F2 18 Tf 40 " + y + " Td (SPORT GIANDO - Pronostici) Tj ET");
-                y -= 18;
-                cmds.push("0.4 0.4 0.4 rg BT /F1 10 Tf 40 " + y + " Td (Gare filtrate: " + currentFiltered.length + " | Data: " + clean(new Date().toLocaleDateString("it-IT")) + ") Tj ET");
-                y -= 24;
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(16);
+                doc.setTextColor(16, 185, 129);
+                doc.text("SPORT GIANDO - Pronostici", 14, y);
+                y += 6;
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(9);
+                doc.setTextColor(100, 116, 139);
+                doc.text(`Gare filtrate: ${currentFiltered.length}  |  Data: ${clean(new Date().toLocaleDateString("it-IT"))}`, 14, y);
+                y += 8;
             };
 
             addHeader();
 
             currentFiltered.forEach((m) => {
-                if (y < 90) {
-                    pages.push(cmds.join("\n"));
-                    cmds = new Array();
-                    y = 795;
+                if (y > 270) {
+                    doc.addPage();
+                    y = 18;
                     addHeader();
                 }
 
-                cmds.push("0.96 0.97 0.98 rg 0.82 0.85 0.88 RG 0.8 w 40 " + (y - 46) + " 515 54 re B");
-                cmds.push("0.4 0.45 0.5 rg BT /F2 8 Tf 50 " + (y - 4) + " Td (" + clean(m.league.toUpperCase() + "  |  " + m.time) + ") Tj ET");
-                cmds.push("0.06 0.09 0.16 rg BT /F2 11 Tf 50 " + (y - 19) + " Td (" + clean(m.home + "  vs  " + m.away) + ") Tj ET");
-                cmds.push("0.02 0.58 0.41 rg BT /F2 11 Tf 440 " + (y - 19) + " Td (Previsto: " + clean(m.predicted_score) + ") Tj ET");
+                // Riquadro partita
+                doc.setFillColor(248, 250, 252);
+                doc.setDrawColor(203, 213, 225);
+                doc.roundedRect(14, y - 4, 182, 20, 2, 2, 'FD');
 
+                // Campionato e orario
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8);
+                doc.setTextColor(100, 116, 139);
+                doc.text(clean(`${m.league.toUpperCase()}  |  ${m.time}`), 17, y + 1);
+
+                // Squadre
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(10.5);
+                doc.setTextColor(15, 23, 42);
+                doc.text(clean(`${m.home}  vs  ${m.away}`), 17, y + 7);
+
+                // Risultato previsto a destra
+                doc.setTextColor(5, 150, 105);
+                doc.text(clean(`Previsto: ${m.predicted_score}`), 152, y + 7);
+
+                // Dettagli pronostico
                 const details = m.sport === "Basket"
-                    ? "1: " + m.probs['1'] + "% | 2: " + m.probs['2'] + "% | " + m.over25 + " | " + m.cards
-                    : "1: " + m.probs['1'] + "%  X: " + m.probs['X'] + "%  2: " + m.probs['2'] + "% | " + m.over25 + " | " + m.btts + " | " + (m.multigol || "");
+                    ? `1: ${m.probs['1']}% | 2: ${m.probs['2']}% | ${m.over25} | ${m.cards}`
+                    : `1: ${m.probs['1']}%  X: ${m.probs['X']}%  2: ${m.probs['2']}% | ${m.over25} | ${m.btts} | ${m.multigol || ""}`;
 
-                cmds.push("0.25 0.30 0.35 rg BT /F1 8 Tf 50 " + (y - 35) + " Td (" + clean(details) + ") Tj ET");
-                y -= 64;
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8);
+                doc.setTextColor(71, 85, 105);
+                doc.text(clean(details), 17, y + 13);
+
+                y += 23;
             });
 
-            pages.push(cmds.join("\n"));
-
-            let pdf = "%PDF-1.4\n";
-            const offsets = new Array(0);
-            const addObj = (str) => { offsets.push(pdf.length); pdf += (offsets.length - 1) + " 0 obj\n" + str + "\nendobj\n"; };
-
-            const pageIds = pages.map((_, i) => 5 + i * 2);
-            addObj("<< /Type /Catalog /Pages 2 0 R >>");
-            addObj("<< /Type /Pages /Kids [" + pageIds.map(id => id + " 0 R").join(" ") + "] /Count " + pages.length + " >>");
-            addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
-            addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
-
-            pages.forEach((content, i) => {
-                const pId = 5 + i * 2;
-                const cId = pId + 1;
-                addObj("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents " + cId + " 0 R >>");
-                addObj("<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream");
-            });
-
-            const xrefPos = pdf.length;
-            pdf += "xref\n0 " + offsets.length + "\n0000000000 65535 f \n";
-            for (let i = 1; i < offsets.length; i++) {
-                pdf += String(offsets.at(i)).padStart(10, "0") + " 00000 n \n";
-            }
-            pdf += "trailer\n<< /Size " + offsets.length + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
-
-            const blob = new Blob(Array.of(pdf), { type: "application/pdf" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "Sport_Giando_Pronostici.pdf";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            doc.save("Sport_Giando_Pronostici.pdf");
         }
+
 
         loadData();
         async function openGuide() {
