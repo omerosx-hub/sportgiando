@@ -653,14 +653,16 @@
                     const rowBg = isMatchTeam ? 'rgba(251,191,36,0.18)' : 'transparent';
                     const nameColor = isMatchTeam ? '#fbbf24' : '#f8fafc';
                     const gdSign = r.gd > 0 ? '+' : '';
+                    const formBadges = getTeamFormHtml(league, r.team, true);
                     return `
                         <tr style="background:${rowBg}; border-bottom:1px solid rgba(255,255,255,0.06);">
-                            <td style="padding:8px 6px; font-weight:800; color:#94a3b8;">${r.pos}</td>
-                            <td style="padding:8px 6px; font-weight:${isMatchTeam ? '900' : '700'}; color:${nameColor}; text-align:left;">${r.team}</td>
-                            <td style="padding:8px 6px; color:#cbd5e1;">${r.played}</td>
-                            <td style="padding:8px 6px; color:#94a3b8;">${r.win}-${r.draw}-${r.loss}</td>
-                            <td style="padding:8px 6px; color:${r.gd >= 0 ? '#34d399' : '#f87171'};">${gdSign}${r.gd}</td>
-                            <td style="padding:8px 6px; font-weight:900; color:#38bdf8;">${r.pts}</td>
+                            <td style="padding:8px 4px; font-weight:800; color:#94a3b8;">${r.pos}</td>
+                            <td style="padding:8px 4px; font-weight:${isMatchTeam ? '900' : '700'}; color:${nameColor}; text-align:left; white-space:nowrap;">${r.team}</td>
+                            <td style="padding:8px 4px; color:#cbd5e1;">${r.played}</td>
+                            <td style="padding:8px 4px; color:#94a3b8; white-space:nowrap;">${r.win}-${r.draw}-${r.loss}</td>
+                            <td style="padding:8px 4px; color:${r.gd >= 0 ? '#34d399' : '#f87171'};">${gdSign}${r.gd}</td>
+                            <td style="padding:8px 4px; font-weight:900; color:#38bdf8;">${r.pts}</td>
+                            <td style="padding:8px 4px; white-space:nowrap;">${formBadges}</td>
                         </tr>`;
                 }).join('');
 
@@ -669,18 +671,35 @@
                         <table style="width:100%; border-collapse:collapse; font-size:12px; text-align:center;">
                             <thead>
                                 <tr style="color:#94a3b8; font-size:11px; border-bottom:1px solid rgba(255,255,255,0.15);">
-                                    <th style="padding:6px;">#</th>
-                                    <th style="padding:6px; text-align:left;">Squadra</th>
-                                    <th style="padding:6px;">PG</th>
-                                    <th style="padding:6px;">V-N-P</th>
-                                    <th style="padding:6px;">DR</th>
-                                    <th style="padding:6px;">PT</th>
+                                    <th style="padding:6px 4px;">#</th>
+                                    <th style="padding:6px 4px; text-align:left;">Squadra</th>
+                                    <th style="padding:6px 4px;">PG</th>
+                                    <th style="padding:6px 4px;">V-N-P</th>
+                                    <th style="padding:6px 4px;">DR</th>
+                                    <th style="padding:6px 4px;">PT</th>
+                                    <th style="padding:6px 4px;">Forma</th>
                                 </tr>
                             </thead>
                             <tbody>${trs}</tbody>
                         </table>
                     </div>`;
             }
+
+            const modalHtml = `
+                <div id="standings-modal" onclick="if(event.target.id==='standings-modal') this.remove();" style="position:fixed; inset:0; background:rgba(2,6,23,0.82); backdrop-filter:blur(4px); z-index:9999; display:flex; align-items:center; justify-content:center; padding:14px;">
+                    <div style="background:#0f172a; border:1.5px solid rgba(56,189,248,0.45); border-radius:20px; width:100%; max-width:520px; padding:16px; box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <div>
+                                <span style="font-size:11px; color:#38bdf8; font-weight:800; text-transform:uppercase;">&#128202; Classifica</span>
+                                <h3 style="margin:2px 0 0; font-size:17px; font-weight:900; color:#ffffff;">${league}</h3>
+                            </div>
+                            <button onclick="document.getElementById('standings-modal').remove();" style="background:rgba(248,113,113,0.15); border:1px solid rgba(248,113,113,0.4); color:#f87171; border-radius:10px; padding:6px 10px; font-weight:800; cursor:pointer;">&#10006;</button>
+                        </div>
+                        ${bodyHtml}
+                    </div>
+                </div>`;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+        }
 
             const modalHtml = `
                 <div id="standings-modal" onclick="if(event.target.id==='standings-modal') this.remove();" style="position:fixed; inset:0; background:rgba(2,6,23,0.82); backdrop-filter:blur(4px); z-index:9999; display:flex; align-items:center; justify-content:center; padding:14px;">
