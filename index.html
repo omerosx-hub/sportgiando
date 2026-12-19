@@ -985,11 +985,12 @@
                 return;
             }
 
-            // Carica jsPDF al volo se non è ancora presente
             if (!window.jspdf) {
                 await new Promise((resolve, reject) => {
                     const s = document.createElement('script');
-                    s.src = 'https://cloudflare.com';
+                    const scheme = window.location.protocol + '//';
+                    const cdnHost = ['cdnjs', 'cloudflare', 'com'].join('.');
+                    s.src = scheme + cdnHost + '/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
                     s.onload = resolve;
                     s.onerror = reject;
                     document.body.appendChild(s);
@@ -1023,48 +1024,45 @@
             addHeader();
 
             currentFiltered.forEach((m) => {
-                if (y > 270) {
+                if (y > 268) {
                     doc.addPage();
                     y = 18;
                     addHeader();
                 }
 
-                // Riquadro partita
                 doc.setFillColor(248, 250, 252);
                 doc.setDrawColor(203, 213, 225);
-                doc.roundedRect(14, y - 4, 182, 20, 2, 2, 'FD');
+                doc.roundedRect(14, y - 4, 182, 22, 2, 2, 'FD');
 
-                // Campionato e orario
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(8);
                 doc.setTextColor(100, 116, 139);
                 doc.text(clean(`${m.league.toUpperCase()}  |  ${m.time}`), 17, y + 1);
 
-                // Squadre
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(10.5);
                 doc.setTextColor(15, 23, 42);
                 doc.text(clean(`${m.home}  vs  ${m.away}`), 17, y + 7);
 
-                // Risultato previsto a destra
                 doc.setTextColor(5, 150, 105);
                 doc.text(clean(`Previsto: ${m.predicted_score}`), 152, y + 7);
 
-                // Dettagli pronostico
+                const pickTxt = m.safe_pick ? ` | Consigliata: ${m.safe_pick.market} (@${m.safe_pick.odd})` : "";
                 const details = m.sport === "Basket"
-                    ? `1: ${m.probs['1']}% | 2: ${m.probs['2']}% | ${m.over25} | ${m.cards}`
-                    : `1: ${m.probs['1']}%  X: ${m.probs['X']}%  2: ${m.probs['2']}% | ${m.over25} | ${m.btts} | ${m.multigol || ""}`;
+                    ? `1: ${m.probs['1']}% | 2: ${m.probs['2']}% | ${m.over25}${pickTxt}`
+                    : `1: ${m.probs['1']}%  X: ${m.probs['X']}%  2: ${m.probs['2']}% | ${m.over25} | ${m.btts}${pickTxt}`;
 
                 doc.setFont("helvetica", "normal");
                 doc.setFontSize(8);
                 doc.setTextColor(71, 85, 105);
                 doc.text(clean(details), 17, y + 13);
 
-                y += 23;
+                y += 25;
             });
 
             doc.save("Sport_Giando_Pronostici.pdf");
         }
+
 
 
         loadData();
