@@ -1,1057 +1,7 @@
 {
-    "last_update": "19/12/2026 14:52",
+    "last_update": "19/12/2026 15:29",
     "date_range": "19/12 - 26/12",
     "matches": [
-        {
-            "event_id": "401878740",
-            "sport_slug": "soccer",
-            "league_slug": "eng.1",
-            "sport": "Calcio",
-            "league": "Premier League",
-            "sort_key": "2026-12-19 15:00",
-            "time": "19/12 15:00",
-            "home": "AFC Bournemouth",
-            "away": "Coventry City",
-            "raw_xg_h": 1.993,
-            "raw_xg_a": 0.491,
-            "predicted_score": "2 - 0",
-            "top_scores": "2-0 (17%) • 1-0 (16%) • 3-0 (11%)",
-            "expected_goals": "xG Attesi: 1.99 - 0.49",
-            "probs": {
-                "1": 72,
-                "X": 21,
-                "2": 7
-            },
-            "fair_odds": {
-                "1": 1.38,
-                "X": 4.87,
-                "2": 13.92
-            },
-            "bookie_odds": {
-                "1": 1.42,
-                "X": 4.9,
-                "2": 7.4
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "1 Fisso",
-                "prob": 72,
-                "odd": 1.42
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 72,
-                    "odd": 1.42
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 7,
-                    "odd": 7.4
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 45,
-                    "odd": 2.21
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 55,
-                    "odd": 1.82
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 34,
-                    "odd": 2.9
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 66,
-                    "odd": 1.53
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 67,
-                    "odd": 1.49
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 61,
-                    "odd": 1.63
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 44,
-                    "odd": 2.27
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 56,
-                    "odd": 1.78
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 26,
-                    "odd": 3.79
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 74,
-                    "odd": 1.36
-                }
-            ],
-            "confidence": 5,
-            "over25": "45% (Under 2.5)",
-            "btts": "34% (NoGol)",
-            "multigol": "MG 1-3 (67%)",
-            "corners": "9.2 (Under 9.5)",
-            "cards": "3.4 (Under 4.5)"
-        },
-        {
-            "event_id": "401879201",
-            "sport_slug": "soccer",
-            "league_slug": "eng.1",
-            "sport": "Calcio",
-            "league": "Premier League",
-            "sort_key": "2026-12-19 15:00",
-            "time": "19/12 15:00",
-            "home": "Leeds United",
-            "away": "Fulham",
-            "raw_xg_h": 1.138,
-            "raw_xg_a": 0.634,
-            "predicted_score": "1 - 1",
-            "top_scores": "0-0 (18%) • 1-0 (18%) • 1-1 (14%)",
-            "expected_goals": "xG Attesi: 1.14 - 0.63",
-            "probs": {
-                "1": 47,
-                "X": 34,
-                "2": 19
-            },
-            "fair_odds": {
-                "1": 2.15,
-                "X": 2.91,
-                "2": 5.23
-            },
-            "bookie_odds": {
-                "1": 1.91,
-                "X": 3.4,
-                "2": 4.47
-            },
-            "is_value": true,
-            "safe_pick": {
-                "market": "Under 2.5 Gol",
-                "prob": 74,
-                "odd": 1.35
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 47,
-                    "odd": 1.91
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 19,
-                    "odd": 4.47
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 26,
-                    "odd": 3.82
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 74,
-                    "odd": 1.35
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 33,
-                    "odd": 3.01
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 67,
-                    "odd": 1.5
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 71,
-                    "odd": 1.4
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 51,
-                    "odd": 1.97
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 52,
-                    "odd": 1.94
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 48,
-                    "odd": 2.07
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 27,
-                    "odd": 3.69
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 73,
-                    "odd": 1.37
-                }
-            ],
-            "confidence": 2,
-            "over25": "26% (Under 2.5)",
-            "btts": "33% (NoGol)",
-            "multigol": "MG 1-3 (71%)",
-            "corners": "9.8 (Over 9.5)",
-            "cards": "3.5 (Under 4.5)"
-        },
-        {
-            "event_id": "401879199",
-            "sport_slug": "soccer",
-            "league_slug": "eng.1",
-            "sport": "Calcio",
-            "league": "Premier League",
-            "sort_key": "2026-12-19 15:00",
-            "time": "19/12 15:00",
-            "home": "Manchester City",
-            "away": "Hull City",
-            "raw_xg_h": 1.92,
-            "raw_xg_a": 1.161,
-            "predicted_score": "2 - 1",
-            "top_scores": "1-1 (11%) • 2-1 (10%) • 2-0 (8%)",
-            "expected_goals": "xG Attesi: 1.92 - 1.16",
-            "probs": {
-                "1": 54,
-                "X": 24,
-                "2": 22
-            },
-            "fair_odds": {
-                "1": 1.86,
-                "X": 4.09,
-                "2": 4.61
-            },
-            "bookie_odds": {
-                "1": 1.2,
-                "X": 7.0,
-                "2": 12.0
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "Over 9.5 Corner",
-                "prob": 70,
-                "odd": 1.44
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 54,
-                    "odd": 1.2
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 22,
-                    "odd": 12.0
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 59,
-                    "odd": 1.68
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 41,
-                    "odd": 2.47
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 60,
-                    "odd": 1.67
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 40,
-                    "odd": 2.48
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 57,
-                    "odd": 1.75
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 63,
-                    "odd": 1.6
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 70,
-                    "odd": 1.44
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 30,
-                    "odd": 3.3
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 40,
-                    "odd": 2.48
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 60,
-                    "odd": 1.68
-                }
-            ],
-            "confidence": 2,
-            "over25": "59% (Over 2.5)",
-            "btts": "60% (Gol)",
-            "multigol": "MG 2-4 (63%)",
-            "corners": "11.4 (Over 9.5)",
-            "cards": "4.2 (Under 4.5)"
-        },
-        {
-            "event_id": "401880086",
-            "sport_slug": "soccer",
-            "league_slug": "eng.2",
-            "sport": "Calcio",
-            "league": "Championship",
-            "sort_key": "2026-12-19 15:00",
-            "time": "19/12 15:00",
-            "home": "Burnley",
-            "away": "Stoke City",
-            "raw_xg_h": 1.092,
-            "raw_xg_a": 0.936,
-            "predicted_score": "1 - 1",
-            "top_scores": "1-1 (15%) • 0-0 (15%) • 1-0 (13%)",
-            "expected_goals": "xG Attesi: 1.09 - 0.94",
-            "probs": {
-                "1": 37,
-                "X": 33,
-                "2": 29
-            },
-            "fair_odds": {
-                "1": 2.68,
-                "X": 2.99,
-                "2": 3.42
-            },
-            "bookie_odds": {
-                "1": 0,
-                "X": 0,
-                "2": 0
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "Multigol 1-3",
-                "prob": 71,
-                "odd": 1.42
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 37,
-                    "odd": 2.68
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 29,
-                    "odd": 3.42
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 33,
-                    "odd": 3.02
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 67,
-                    "odd": 1.49
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 42,
-                    "odd": 2.39
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 58,
-                    "odd": 1.72
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 71,
-                    "odd": 1.42
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 56,
-                    "odd": 1.78
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 59,
-                    "odd": 1.7
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 41,
-                    "odd": 2.43
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 42,
-                    "odd": 2.36
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 58,
-                    "odd": 1.73
-                }
-            ],
-            "confidence": 1,
-            "over25": "33% (Under 2.5)",
-            "btts": "42% (NoGol)",
-            "multigol": "MG 1-3 (71%)",
-            "corners": "10.4 (Over 9.5)",
-            "cards": "4.3 (Under 4.5)"
-        },
-        {
-            "event_id": "401880084",
-            "sport_slug": "soccer",
-            "league_slug": "eng.2",
-            "sport": "Calcio",
-            "league": "Championship",
-            "sort_key": "2026-12-19 15:00",
-            "time": "19/12 15:00",
-            "home": "Middlesbrough",
-            "away": "Portsmouth",
-            "raw_xg_h": 1.348,
-            "raw_xg_a": 0.712,
-            "predicted_score": "1 - 1",
-            "top_scores": "1-0 (16%) • 0-0 (14%) • 1-1 (14%)",
-            "expected_goals": "xG Attesi: 1.35 - 0.71",
-            "probs": {
-                "1": 51,
-                "X": 31,
-                "2": 18
-            },
-            "fair_odds": {
-                "1": 1.97,
-                "X": 3.23,
-                "2": 5.44
-            },
-            "bookie_odds": {
-                "1": 0,
-                "X": 0,
-                "2": 0
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "Multigol 1-3",
-                "prob": 71,
-                "odd": 1.42
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 51,
-                    "odd": 1.97
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 18,
-                    "odd": 5.44
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 34,
-                    "odd": 2.95
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 66,
-                    "odd": 1.51
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 39,
-                    "odd": 2.56
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 61,
-                    "odd": 1.64
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 71,
-                    "odd": 1.42
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 57,
-                    "odd": 1.77
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 56,
-                    "odd": 1.79
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 44,
-                    "odd": 2.27
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 33,
-                    "odd": 3.03
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 67,
-                    "odd": 1.49
-                }
-            ],
-            "confidence": 2,
-            "over25": "34% (Under 2.5)",
-            "btts": "39% (NoGol)",
-            "multigol": "MG 1-3 (71%)",
-            "corners": "10.1 (Over 9.5)",
-            "cards": "3.8 (Under 4.5)"
-        },
-        {
-            "event_id": "401880082",
-            "sport_slug": "soccer",
-            "league_slug": "eng.2",
-            "sport": "Calcio",
-            "league": "Championship",
-            "sort_key": "2026-12-19 15:00",
-            "time": "19/12 15:00",
-            "home": "Norwich City",
-            "away": "Wolverhampton Wanderers",
-            "raw_xg_h": 1.043,
-            "raw_xg_a": 1.383,
-            "predicted_score": "1 - 1",
-            "top_scores": "1-1 (14%) • 0-1 (11%) • 0-0 (10%)",
-            "expected_goals": "xG Attesi: 1.04 - 1.38",
-            "probs": {
-                "1": 27,
-                "X": 30,
-                "2": 43
-            },
-            "fair_odds": {
-                "1": 3.71,
-                "X": 3.36,
-                "2": 2.31
-            },
-            "bookie_odds": {
-                "1": 0,
-                "X": 0,
-                "2": 0
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "Multigol 1-3",
-                "prob": 67,
-                "odd": 1.49
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 27,
-                    "odd": 3.71
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 43,
-                    "odd": 2.31
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 44,
-                    "odd": 2.29
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 56,
-                    "odd": 1.78
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 50,
-                    "odd": 2.0
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 50,
-                    "odd": 2.0
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 67,
-                    "odd": 1.49
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 61,
-                    "odd": 1.63
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 47,
-                    "odd": 2.11
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 53,
-                    "odd": 1.9
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 30,
-                    "odd": 3.28
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 70,
-                    "odd": 1.44
-                }
-            ],
-            "confidence": 1,
-            "over25": "44% (Under 2.5)",
-            "btts": "50% (NoGol)",
-            "multigol": "MG 1-3 (67%)",
-            "corners": "9.5 (Under 9.5)",
-            "cards": "3.7 (Under 4.5)"
-        },
-        {
-            "event_id": "401880081",
-            "sport_slug": "soccer",
-            "league_slug": "eng.2",
-            "sport": "Calcio",
-            "league": "Championship",
-            "sort_key": "2026-12-19 15:00",
-            "time": "19/12 15:00",
-            "home": "Southampton",
-            "away": "Blackburn Rovers",
-            "raw_xg_h": 2.178,
-            "raw_xg_a": 0.667,
-            "predicted_score": "2 - 1",
-            "top_scores": "2-0 (14%) • 1-0 (12%) • 3-0 (10%)",
-            "expected_goals": "xG Attesi: 2.18 - 0.67",
-            "probs": {
-                "1": 71,
-                "X": 20,
-                "2": 9
-            },
-            "fair_odds": {
-                "1": 1.41,
-                "X": 5.06,
-                "2": 11.01
-            },
-            "bookie_odds": {
-                "1": 0,
-                "X": 0,
-                "2": 0
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "1 Fisso",
-                "prob": 71,
-                "odd": 1.41
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 71,
-                    "odd": 1.41
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 9,
-                    "odd": 11.01
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 54,
-                    "odd": 1.85
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 46,
-                    "odd": 2.18
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 44,
-                    "odd": 2.27
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 56,
-                    "odd": 1.79
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 62,
-                    "odd": 1.62
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 63,
-                    "odd": 1.59
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 60,
-                    "odd": 1.67
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 40,
-                    "odd": 2.49
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 47,
-                    "odd": 2.11
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 53,
-                    "odd": 1.9
-                }
-            ],
-            "confidence": 5,
-            "over25": "54% (Over 2.5)",
-            "btts": "44% (NoGol)",
-            "multigol": "MG 2-4 (63%)",
-            "corners": "10.5 (Over 9.5)",
-            "cards": "4.5 (Over 4.5)"
-        },
-        {
-            "event_id": "401880077",
-            "sport_slug": "soccer",
-            "league_slug": "eng.2",
-            "sport": "Calcio",
-            "league": "Championship",
-            "sort_key": "2026-12-19 15:00",
-            "time": "19/12 15:00",
-            "home": "Wrexham",
-            "away": "Queens Park Rangers",
-            "raw_xg_h": 1.575,
-            "raw_xg_a": 1.008,
-            "predicted_score": "2 - 1",
-            "top_scores": "1-1 (13%) • 1-0 (11%) • 2-1 (9%)",
-            "expected_goals": "xG Attesi: 1.57 - 1.01",
-            "probs": {
-                "1": 49,
-                "X": 28,
-                "2": 23
-            },
-            "fair_odds": {
-                "1": 2.03,
-                "X": 3.59,
-                "2": 4.36
-            },
-            "bookie_odds": {
-                "1": 0,
-                "X": 0,
-                "2": 0
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "Under 4.5 Cartellini",
-                "prob": 70,
-                "odd": 1.43
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 49,
-                    "odd": 2.03
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 23,
-                    "odd": 4.36
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 48,
-                    "odd": 2.1
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 52,
-                    "odd": 1.91
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 52,
-                    "odd": 1.94
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 48,
-                    "odd": 2.07
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 65,
-                    "odd": 1.54
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 62,
-                    "odd": 1.61
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 47,
-                    "odd": 2.15
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 53,
-                    "odd": 1.87
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 30,
-                    "odd": 3.31
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 70,
-                    "odd": 1.43
-                }
-            ],
-            "confidence": 2,
-            "over25": "48% (Under 2.5)",
-            "btts": "52% (Gol)",
-            "multigol": "MG 1-3 (65%)",
-            "corners": "9.4 (Under 9.5)",
-            "cards": "3.6 (Under 4.5)"
-        },
-        {
-            "event_id": "401882757",
-            "sport_slug": "soccer",
-            "league_slug": "esp.1",
-            "sport": "Calcio",
-            "league": "La Liga",
-            "sort_key": "2026-12-19 15:15",
-            "time": "19/12 15:15",
-            "home": "Valencia",
-            "away": "Espanyol",
-            "raw_xg_h": 0.932,
-            "raw_xg_a": 1.48,
-            "predicted_score": "1 - 1",
-            "top_scores": "1-1 (14%) • 0-1 (12%) • 0-0 (10%)",
-            "expected_goals": "xG Attesi: 0.93 - 1.48",
-            "probs": {
-                "1": 22,
-                "X": 29,
-                "2": 49
-            },
-            "fair_odds": {
-                "1": 4.46,
-                "X": 3.45,
-                "2": 2.06
-            },
-            "bookie_odds": {
-                "1": 2.25,
-                "X": 3.3,
-                "2": 3.55
-            },
-            "is_value": true,
-            "safe_pick": {
-                "market": "Over 4.5 Cartellini",
-                "prob": 72,
-                "odd": 1.39
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 22,
-                    "odd": 2.25
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 49,
-                    "odd": 3.55
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 43,
-                    "odd": 2.31
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 57,
-                    "odd": 1.77
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 48,
-                    "odd": 2.08
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 52,
-                    "odd": 1.93
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 67,
-                    "odd": 1.49
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 61,
-                    "odd": 1.64
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 54,
-                    "odd": 1.86
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 46,
-                    "odd": 2.16
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 72,
-                    "odd": 1.39
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 28,
-                    "odd": 3.54
-                }
-            ],
-            "confidence": 2,
-            "over25": "43% (Under 2.5)",
-            "btts": "48% (NoGol)",
-            "multigol": "MG 1-3 (67%)",
-            "corners": "10.0 (Over 9.5)",
-            "cards": "6.0 (Over 4.5)"
-        },
-        {
-            "event_id": "401883083",
-            "sport_slug": "soccer",
-            "league_slug": "esp.2",
-            "sport": "Calcio",
-            "league": "La Liga 2",
-            "sort_key": "2026-12-19 15:15",
-            "time": "19/12 15:15",
-            "home": "Ceuta",
-            "away": "Eibar",
-            "raw_xg_h": 0.92,
-            "raw_xg_a": 1.401,
-            "predicted_score": "1 - 1",
-            "top_scores": "1-1 (14%) • 0-1 (12%) • 0-0 (11%)",
-            "expected_goals": "xG Attesi: 0.92 - 1.40",
-            "probs": {
-                "1": 23,
-                "X": 30,
-                "2": 47
-            },
-            "fair_odds": {
-                "1": 4.29,
-                "X": 3.34,
-                "2": 2.14
-            },
-            "bookie_odds": {
-                "1": 0,
-                "X": 0,
-                "2": 0
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "Multigol 1-3",
-                "prob": 68,
-                "odd": 1.46
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 23,
-                    "odd": 4.29
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 47,
-                    "odd": 2.14
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 41,
-                    "odd": 2.44
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 59,
-                    "odd": 1.69
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 47,
-                    "odd": 2.14
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 53,
-                    "odd": 1.88
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 68,
-                    "odd": 1.46
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 60,
-                    "odd": 1.66
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 50,
-                    "odd": 2.0
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 50,
-                    "odd": 2.0
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 71,
-                    "odd": 1.41
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 29,
-                    "odd": 3.43
-                }
-            ],
-            "confidence": 2,
-            "over25": "41% (Under 2.5)",
-            "btts": "47% (NoGol)",
-            "multigol": "MG 1-3 (68%)",
-            "corners": "9.7 (Over 9.5)",
-            "cards": "6.0 (Over 4.5)"
-        },
         {
             "event_id": "401875511",
             "sport_slug": "soccer",
@@ -1078,8 +28,8 @@
                 "2": 1.32
             },
             "bookie_odds": {
-                "1": 3.5,
-                "X": 3.6,
+                "1": 3.6,
+                "X": 3.4,
                 "2": 1.91
             },
             "is_value": true,
@@ -1092,7 +42,7 @@
                 {
                     "market": "1 Fisso",
                     "prob": 7,
-                    "odd": 3.5
+                    "odd": 3.6
                 },
                 {
                     "market": "2 Fisso",
@@ -1288,9 +238,9 @@
                 "2": 3.36
             },
             "bookie_odds": {
-                "1": 2.7,
-                "X": 3.6,
-                "2": 2.65
+                "1": 2.65,
+                "X": 3.5,
+                "2": 2.7
             },
             "is_value": true,
             "safe_pick": {
@@ -1302,12 +252,12 @@
                 {
                     "market": "1 Fisso",
                     "prob": 44,
-                    "odd": 2.7
+                    "odd": 2.65
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 30,
-                    "odd": 2.65
+                    "odd": 2.7
                 },
                 {
                     "market": "Over 2.5 Gol",
@@ -1394,8 +344,8 @@
             },
             "bookie_odds": {
                 "1": 1.93,
-                "X": 3.92,
-                "2": 3.95
+                "X": 3.95,
+                "2": 3.89
             },
             "is_value": true,
             "safe_pick": {
@@ -1412,7 +362,7 @@
                 {
                     "market": "2 Fisso",
                     "prob": 20,
-                    "odd": 3.95
+                    "odd": 3.89
                 },
                 {
                     "market": "Over 2.5 Gol",
@@ -1499,7 +449,7 @@
             },
             "bookie_odds": {
                 "1": 1.77,
-                "X": 4.3,
+                "X": 4.2,
                 "2": 3.2
             },
             "is_value": false,
@@ -1813,9 +763,9 @@
                 "2": 2.21
             },
             "bookie_odds": {
-                "1": 2.58,
-                "X": 3.42,
-                "2": 2.58
+                "1": 2.59,
+                "X": 3.36,
+                "2": 2.59
             },
             "is_value": true,
             "safe_pick": {
@@ -1827,12 +777,12 @@
                 {
                     "market": "1 Fisso",
                     "prob": 29,
-                    "odd": 2.58
+                    "odd": 2.59
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 45,
-                    "odd": 2.58
+                    "odd": 2.59
                 },
                 {
                     "market": "Over 2.5 Gol",
@@ -2338,9 +1288,9 @@
                 "2": 2.25
             },
             "bookie_odds": {
-                "1": 3.05,
+                "1": 2.95,
                 "X": 3.75,
-                "2": 2.3
+                "2": 2.38
             },
             "is_value": false,
             "safe_pick": {
@@ -2352,12 +1302,12 @@
                 {
                     "market": "1 Fisso",
                     "prob": 31,
-                    "odd": 3.05
+                    "odd": 2.95
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 44,
-                    "odd": 2.3
+                    "odd": 2.38
                 },
                 {
                     "market": "Over 2.5 Gol",
@@ -2431,14 +1381,14 @@
             "top_scores": "Margine atteso: +3.4 pt",
             "expected_goals": "Totale Punti: 219.9",
             "probs": {
-                "1": 63,
+                "1": 62,
                 "X": 0,
-                "2": 37
+                "2": 38
             },
             "fair_odds": {
-                "1": 1.59,
+                "1": 1.61,
                 "X": 0,
-                "2": 2.7
+                "2": 2.63
             },
             "bookie_odds": {
                 "1": 2.4,
@@ -2454,12 +1404,12 @@
             "slip_options": [
                 {
                     "market": "Vincente Charlotte Hornets",
-                    "prob": 63,
+                    "prob": 62,
                     "odd": 2.4
                 },
                 {
                     "market": "Vincente Portland Trail Blazers",
-                    "prob": 37,
+                    "prob": 38,
                     "odd": 1.5
                 },
                 {
@@ -2491,7 +1441,7 @@
             "home": "Atlanta Hawks",
             "away": "Orlando Magic",
             "predicted_score": "113 - 113",
-            "top_scores": "Margine atteso: +0.6 pt",
+            "top_scores": "Margine atteso: +0.5 pt",
             "expected_goals": "Totale Punti: 226.2",
             "probs": {
                 "1": 52,
@@ -2538,10 +1488,10 @@
             ],
             "confidence": 1,
             "over25": "Under 226.5 (51%)",
-            "btts": "Scarto: 0.6 pt",
+            "btts": "Scarto: 0.5 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 116.2 / 111.4",
-            "cards": "Handicap: ATL -0.6"
+            "cards": "Handicap: ATL -0.5"
         },
         {
             "event_id": "401910147",
@@ -2554,17 +1504,17 @@
             "home": "Dallas Mavericks",
             "away": "Chicago Bulls",
             "predicted_score": "116 - 113",
-            "top_scores": "Margine atteso: +2.9 pt",
+            "top_scores": "Margine atteso: +2.8 pt",
             "expected_goals": "Totale Punti: 229.6",
             "probs": {
-                "1": 61,
+                "1": 60,
                 "X": 0,
-                "2": 39
+                "2": 40
             },
             "fair_odds": {
-                "1": 1.64,
+                "1": 1.67,
                 "X": 0,
-                "2": 2.56
+                "2": 2.5
             },
             "bookie_odds": {
                 "1": 1.43,
@@ -2580,12 +1530,12 @@
             "slip_options": [
                 {
                     "market": "Vincente Dallas Mavericks",
-                    "prob": 61,
+                    "prob": 60,
                     "odd": 1.43
                 },
                 {
                     "market": "Vincente Chicago Bulls",
-                    "prob": 39,
+                    "prob": 40,
                     "odd": 2.8
                 },
                 {
@@ -2601,10 +1551,10 @@
             ],
             "confidence": 2,
             "over25": "Over 226.5 (64%)",
-            "btts": "Scarto: 2.9 pt",
+            "btts": "Scarto: 2.8 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 115.9 / 116.1",
-            "cards": "Handicap: DAL -2.9"
+            "cards": "Handicap: DAL -2.8"
         },
         {
             "event_id": "401910148",
@@ -2617,7 +1567,7 @@
             "home": "Denver Nuggets",
             "away": "Los Angeles Lakers",
             "predicted_score": "117 - 118",
-            "top_scores": "Margine atteso: -0.8 pt",
+            "top_scores": "Margine atteso: -0.9 pt",
             "expected_goals": "Totale Punti: 235.2",
             "probs": {
                 "1": 47,
@@ -2664,10 +1614,10 @@
             ],
             "confidence": 1,
             "over25": "Over 226.5 (83%)",
-            "btts": "Scarto: 0.8 pt",
+            "btts": "Scarto: 0.9 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 119.6 / 118.0",
-            "cards": "Handicap: DEN +0.8"
+            "cards": "Handicap: DEN +0.9"
         },
         {
             "event_id": "401874836",
@@ -4270,26 +3220,26 @@
                 "2": 12.08
             },
             "bookie_odds": {
-                "1": 1.4,
-                "X": 5.76,
-                "2": 6.7
+                "1": 1.41,
+                "X": 5.68,
+                "2": 6.71
             },
             "is_value": false,
             "safe_pick": {
                 "market": "1 Fisso",
                 "prob": 74,
-                "odd": 1.4
+                "odd": 1.41
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
                     "prob": 74,
-                    "odd": 1.4
+                    "odd": 1.41
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 8,
-                    "odd": 6.7
+                    "odd": 6.71
                 },
                 {
                     "market": "Over 2.5 Gol",
@@ -5094,8 +4044,8 @@
             "time": "20/12 20:00",
             "home": "Brooklyn Nets",
             "away": "Washington Wizards",
-            "predicted_score": "113 - 110",
-            "top_scores": "Margine atteso: +2.9 pt",
+            "predicted_score": "113 - 111",
+            "top_scores": "Margine atteso: +2.8 pt",
             "expected_goals": "Totale Punti: 223.9",
             "probs": {
                 "1": 61,
@@ -5142,10 +4092,10 @@
             ],
             "confidence": 2,
             "over25": "Under 226.5 (61%)",
-            "btts": "Scarto: 2.9 pt",
+            "btts": "Scarto: 2.8 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 108.9 / 108.0",
-            "cards": "Handicap: BKN -2.9"
+            "cards": "Handicap: BKN -2.8"
         },
         {
             "event_id": "401910150",
@@ -5158,7 +4108,7 @@
             "home": "Toronto Raptors",
             "away": "Houston Rockets",
             "predicted_score": "112 - 114",
-            "top_scores": "Margine atteso: -2.7 pt",
+            "top_scores": "Margine atteso: -2.8 pt",
             "expected_goals": "Totale Punti: 225.8",
             "probs": {
                 "1": 40,
@@ -5205,10 +4155,10 @@
             ],
             "confidence": 2,
             "over25": "Under 226.5 (53%)",
-            "btts": "Scarto: 2.7 pt",
+            "btts": "Scarto: 2.8 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 111.5 / 117.5",
-            "cards": "Handicap: TOR +2.7"
+            "cards": "Handicap: TOR +2.8"
         },
         {
             "event_id": "401910151",
@@ -5221,7 +4171,7 @@
             "home": "Memphis Grizzlies",
             "away": "Phoenix Suns",
             "predicted_score": "117 - 114",
-            "top_scores": "Margine atteso: +3.0 pt",
+            "top_scores": "Margine atteso: +2.9 pt",
             "expected_goals": "Totale Punti: 231.3",
             "probs": {
                 "1": 61,
@@ -5268,10 +4218,10 @@
             ],
             "confidence": 2,
             "over25": "Over 226.5 (70%)",
-            "btts": "Scarto: 3.0 pt",
+            "btts": "Scarto: 2.9 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 118.3 / 114.5",
-            "cards": "Handicap: MEM -3.0"
+            "cards": "Handicap: MEM -2.9"
         },
         {
             "event_id": "401910152",
@@ -5284,7 +4234,7 @@
             "home": "Cleveland Cavaliers",
             "away": "Utah Jazz",
             "predicted_score": "120 - 115",
-            "top_scores": "Margine atteso: +4.7 pt",
+            "top_scores": "Margine atteso: +4.6 pt",
             "expected_goals": "Totale Punti: 235.2",
             "probs": {
                 "1": 67,
@@ -5331,10 +4281,10 @@
             ],
             "confidence": 3,
             "over25": "Over 226.5 (83%)",
-            "btts": "Scarto: 4.7 pt",
+            "btts": "Scarto: 4.6 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 114.6 / 114.2",
-            "cards": "Handicap: CLE -4.7"
+            "cards": "Handicap: CLE -4.6"
         },
         {
             "event_id": "401910153",
@@ -5409,18 +4359,18 @@
             "time": "21/12 00:00",
             "home": "Atlanta Hawks",
             "away": "Oklahoma City Thunder",
-            "predicted_score": "114 - 115",
-            "top_scores": "Margine atteso: -1.4 pt",
+            "predicted_score": "113 - 115",
+            "top_scores": "Margine atteso: -1.5 pt",
             "expected_goals": "Totale Punti: 228.4",
             "probs": {
-                "1": 45,
+                "1": 44,
                 "X": 0,
-                "2": 55
+                "2": 56
             },
             "fair_odds": {
-                "1": 2.22,
+                "1": 2.27,
                 "X": 0,
-                "2": 1.82
+                "2": 1.79
             },
             "bookie_odds": {
                 "1": 0,
@@ -5436,13 +4386,13 @@
             "slip_options": [
                 {
                     "market": "Vincente Atlanta Hawks",
-                    "prob": 45,
-                    "odd": 2.22
+                    "prob": 44,
+                    "odd": 2.27
                 },
                 {
                     "market": "Vincente Oklahoma City Thunder",
-                    "prob": 55,
-                    "odd": 1.82
+                    "prob": 56,
+                    "odd": 1.79
                 },
                 {
                     "market": "Over 226.5 Punti",
@@ -5455,12 +4405,12 @@
                     "odd": 2.44
                 }
             ],
-            "confidence": 1,
+            "confidence": 2,
             "over25": "Over 226.5 (59%)",
-            "btts": "Scarto: 1.4 pt",
+            "btts": "Scarto: 1.5 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 116.2 / 115.7",
-            "cards": "Handicap: ATL +1.4"
+            "cards": "Handicap: ATL +1.5"
         },
         {
             "event_id": "401910155",
@@ -5473,17 +4423,17 @@
             "home": "New Orleans Pelicans",
             "away": "San Antonio Spurs",
             "predicted_score": "111 - 115",
-            "top_scores": "Margine atteso: -3.7 pt",
+            "top_scores": "Margine atteso: -3.8 pt",
             "expected_goals": "Totale Punti: 226.2",
             "probs": {
-                "1": 37,
+                "1": 36,
                 "X": 0,
-                "2": 63
+                "2": 64
             },
             "fair_odds": {
-                "1": 2.7,
+                "1": 2.78,
                 "X": 0,
-                "2": 1.59
+                "2": 1.56
             },
             "bookie_odds": {
                 "1": 0,
@@ -5493,19 +4443,19 @@
             "is_value": false,
             "safe_pick": {
                 "market": "Vincente San Antonio Spurs",
-                "prob": 63,
-                "odd": 1.59
+                "prob": 64,
+                "odd": 1.56
             },
             "slip_options": [
                 {
                     "market": "Vincente New Orleans Pelicans",
-                    "prob": 37,
-                    "odd": 2.7
+                    "prob": 36,
+                    "odd": 2.78
                 },
                 {
                     "market": "Vincente San Antonio Spurs",
-                    "prob": 63,
-                    "odd": 1.59
+                    "prob": 64,
+                    "odd": 1.56
                 },
                 {
                     "market": "Over 226.5 Punti",
@@ -5518,12 +4468,12 @@
                     "odd": 1.96
                 }
             ],
-            "confidence": 2,
+            "confidence": 3,
             "over25": "Under 226.5 (51%)",
-            "btts": "Scarto: 3.7 pt",
+            "btts": "Scarto: 3.8 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 113.7 / 112.9",
-            "cards": "Handicap: NO +3.7"
+            "cards": "Handicap: NO +3.8"
         },
         {
             "event_id": "401910156",
@@ -5535,18 +4485,18 @@
             "time": "21/12 01:00",
             "home": "Boston Celtics",
             "away": "Detroit Pistons",
-            "predicted_score": "114 - 108",
-            "top_scores": "Margine atteso: +5.3 pt",
+            "predicted_score": "114 - 109",
+            "top_scores": "Margine atteso: +5.2 pt",
             "expected_goals": "Totale Punti: 222.2",
             "probs": {
-                "1": 69,
+                "1": 68,
                 "X": 0,
-                "2": 31
+                "2": 32
             },
             "fair_odds": {
-                "1": 1.45,
+                "1": 1.47,
                 "X": 0,
-                "2": 3.23
+                "2": 3.12
             },
             "bookie_odds": {
                 "1": 0,
@@ -5556,19 +4506,19 @@
             "is_value": false,
             "safe_pick": {
                 "market": "Vincente Boston Celtics",
-                "prob": 69,
-                "odd": 1.45
+                "prob": 68,
+                "odd": 1.47
             },
             "slip_options": [
                 {
                     "market": "Vincente Boston Celtics",
-                    "prob": 69,
-                    "odd": 1.45
+                    "prob": 68,
+                    "odd": 1.47
                 },
                 {
                     "market": "Vincente Detroit Pistons",
-                    "prob": 31,
-                    "odd": 3.23
+                    "prob": 32,
+                    "odd": 3.12
                 },
                 {
                     "market": "Over 226.5 Punti",
@@ -5583,10 +4533,10 @@
             ],
             "confidence": 3,
             "over25": "Under 226.5 (68%)",
-            "btts": "Scarto: 5.3 pt",
+            "btts": "Scarto: 5.2 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 116.8 / 112.4",
-            "cards": "Handicap: BOS -5.3"
+            "cards": "Handicap: BOS -5.2"
         },
         {
             "event_id": "401910157",
@@ -5599,7 +4549,7 @@
             "home": "Milwaukee Bucks",
             "away": "Golden State Warriors",
             "predicted_score": "114 - 118",
-            "top_scores": "Margine atteso: -3.7 pt",
+            "top_scores": "Margine atteso: -3.8 pt",
             "expected_goals": "Totale Punti: 231.8",
             "probs": {
                 "1": 36,
@@ -5646,10 +4596,10 @@
             ],
             "confidence": 3,
             "over25": "Over 226.5 (72%)",
-            "btts": "Scarto: 3.7 pt",
+            "btts": "Scarto: 3.8 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 110.7 / 116.2",
-            "cards": "Handicap: MIL +3.7"
+            "cards": "Handicap: MIL +3.8"
         },
         {
             "event_id": "401910158",
@@ -5662,7 +4612,7 @@
             "home": "LA Clippers",
             "away": "Indiana Pacers",
             "predicted_score": "111 - 113",
-            "top_scores": "Margine atteso: -2.3 pt",
+            "top_scores": "Margine atteso: -2.4 pt",
             "expected_goals": "Totale Punti: 224.3",
             "probs": {
                 "1": 41,
@@ -5709,10 +4659,10 @@
             ],
             "confidence": 2,
             "over25": "Under 226.5 (60%)",
-            "btts": "Scarto: 2.3 pt",
+            "btts": "Scarto: 2.4 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 107.9 / 113.8",
-            "cards": "Handicap: LAC +2.3"
+            "cards": "Handicap: LAC +2.4"
         },
         {
             "event_id": "401879202",
@@ -5935,7 +4885,7 @@
             "home": "Charlotte Hornets",
             "away": "Philadelphia 76ers",
             "predicted_score": "112 - 107",
-            "top_scores": "Margine atteso: +5.3 pt",
+            "top_scores": "Margine atteso: +5.2 pt",
             "expected_goals": "Totale Punti: 218.8",
             "probs": {
                 "1": 69,
@@ -5982,10 +4932,10 @@
             ],
             "confidence": 3,
             "over25": "Under 226.5 (80%)",
-            "btts": "Scarto: 5.3 pt",
+            "btts": "Scarto: 5.2 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 107.7 / 108.5",
-            "cards": "Handicap: CHA -5.3"
+            "cards": "Handicap: CHA -5.2"
         },
         {
             "event_id": "401910160",
@@ -5998,7 +4948,7 @@
             "home": "Cleveland Cavaliers",
             "away": "New York Knicks",
             "predicted_score": "112 - 114",
-            "top_scores": "Margine atteso: -1.7 pt",
+            "top_scores": "Margine atteso: -1.8 pt",
             "expected_goals": "Totale Punti: 225.7",
             "probs": {
                 "1": 43,
@@ -6045,10 +4995,10 @@
             ],
             "confidence": 2,
             "over25": "Under 226.5 (54%)",
-            "btts": "Scarto: 1.7 pt",
+            "btts": "Scarto: 1.8 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 114.6 / 111.2",
-            "cards": "Handicap: CLE +1.7"
+            "cards": "Handicap: CLE +1.8"
         },
         {
             "event_id": "401910161",
@@ -6061,7 +5011,7 @@
             "home": "Orlando Magic",
             "away": "Sacramento Kings",
             "predicted_score": "115 - 109",
-            "top_scores": "Margine atteso: +5.9 pt",
+            "top_scores": "Margine atteso: +5.8 pt",
             "expected_goals": "Totale Punti: 223.6",
             "probs": {
                 "1": 71,
@@ -6108,10 +5058,10 @@
             ],
             "confidence": 3,
             "over25": "Under 226.5 (63%)",
-            "btts": "Scarto: 5.9 pt",
+            "btts": "Scarto: 5.8 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 111.4 / 109.9",
-            "cards": "Handicap: ORL -5.9"
+            "cards": "Handicap: ORL -5.8"
         },
         {
             "event_id": "401910162",
@@ -6124,7 +5074,7 @@
             "home": "Brooklyn Nets",
             "away": "Portland Trail Blazers",
             "predicted_score": "112 - 112",
-            "top_scores": "Margine atteso: +0.1 pt",
+            "top_scores": "Margine atteso: +0.0 pt",
             "expected_goals": "Totale Punti: 224.5",
             "probs": {
                 "1": 50,
@@ -6171,10 +5121,10 @@
             ],
             "confidence": 1,
             "over25": "Under 226.5 (59%)",
-            "btts": "Scarto: 0.1 pt",
+            "btts": "Scarto: 0.0 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 108.9 / 111.4",
-            "cards": "Handicap: BKN -0.1"
+            "cards": "Handicap: BKN -0.0"
         },
         {
             "event_id": "401910163",
@@ -6250,17 +5200,17 @@
             "home": "Minnesota Timberwolves",
             "away": "Phoenix Suns",
             "predicted_score": "116 - 113",
-            "top_scores": "Margine atteso: +3.2 pt",
+            "top_scores": "Margine atteso: +3.1 pt",
             "expected_goals": "Totale Punti: 229.7",
             "probs": {
-                "1": 62,
+                "1": 61,
                 "X": 0,
-                "2": 38
+                "2": 39
             },
             "fair_odds": {
-                "1": 1.61,
+                "1": 1.64,
                 "X": 0,
-                "2": 2.63
+                "2": 2.56
             },
             "bookie_odds": {
                 "1": 0,
@@ -6276,13 +5226,13 @@
             "slip_options": [
                 {
                     "market": "Vincente Minnesota Timberwolves",
-                    "prob": 62,
-                    "odd": 1.61
+                    "prob": 61,
+                    "odd": 1.64
                 },
                 {
                     "market": "Vincente Phoenix Suns",
-                    "prob": 38,
-                    "odd": 2.63
+                    "prob": 39,
+                    "odd": 2.56
                 },
                 {
                     "market": "Over 226.5 Punti",
@@ -6297,10 +5247,10 @@
             ],
             "confidence": 2,
             "over25": "Over 226.5 (64%)",
-            "btts": "Scarto: 3.2 pt",
+            "btts": "Scarto: 3.1 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 116.9 / 114.5",
-            "cards": "Handicap: MIN -3.2"
+            "cards": "Handicap: MIN -3.1"
         },
         {
             "event_id": "401910165",
@@ -6313,17 +5263,17 @@
             "home": "New Orleans Pelicans",
             "away": "Memphis Grizzlies",
             "predicted_score": "115 - 118",
-            "top_scores": "Margine atteso: -2.5 pt",
+            "top_scores": "Margine atteso: -2.6 pt",
             "expected_goals": "Totale Punti: 232.8",
             "probs": {
-                "1": 41,
+                "1": 40,
                 "X": 0,
-                "2": 59
+                "2": 60
             },
             "fair_odds": {
-                "1": 2.44,
+                "1": 2.5,
                 "X": 0,
-                "2": 1.69
+                "2": 1.67
             },
             "bookie_odds": {
                 "1": 0,
@@ -6339,13 +5289,13 @@
             "slip_options": [
                 {
                     "market": "Vincente New Orleans Pelicans",
-                    "prob": 41,
-                    "odd": 2.44
+                    "prob": 40,
+                    "odd": 2.5
                 },
                 {
                     "market": "Vincente Memphis Grizzlies",
-                    "prob": 59,
-                    "odd": 1.69
+                    "prob": 60,
+                    "odd": 1.67
                 },
                 {
                     "market": "Over 226.5 Punti",
@@ -6360,10 +5310,10 @@
             ],
             "confidence": 2,
             "over25": "Over 226.5 (76%)",
-            "btts": "Scarto: 2.5 pt",
+            "btts": "Scarto: 2.6 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 113.7 / 118.3",
-            "cards": "Handicap: NO +2.5"
+            "cards": "Handicap: NO +2.6"
         },
         {
             "event_id": "401910166",
@@ -6375,7 +5325,7 @@
             "time": "22/12 01:00",
             "home": "San Antonio Spurs",
             "away": "Milwaukee Bucks",
-            "predicted_score": "118 - 108",
+            "predicted_score": "117 - 108",
             "top_scores": "Margine atteso: +9.1 pt",
             "expected_goals": "Totale Punti: 225.9",
             "probs": {
@@ -6439,7 +5389,7 @@
             "home": "Los Angeles Lakers",
             "away": "Indiana Pacers",
             "predicted_score": "116 - 113",
-            "top_scores": "Margine atteso: +3.2 pt",
+            "top_scores": "Margine atteso: +3.1 pt",
             "expected_goals": "Totale Punti: 229.0",
             "probs": {
                 "1": 62,
@@ -6486,10 +5436,10 @@
             ],
             "confidence": 2,
             "over25": "Over 226.5 (61%)",
-            "btts": "Scarto: 3.2 pt",
+            "btts": "Scarto: 3.1 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 118.0 / 113.8",
-            "cards": "Handicap: LAL -3.2"
+            "cards": "Handicap: LAL -3.1"
         },
         {
             "event_id": "401910168",
@@ -6505,14 +5455,14 @@
             "top_scores": "Margine atteso: -2.0 pt",
             "expected_goals": "Totale Punti: 230.5",
             "probs": {
-                "1": 43,
+                "1": 42,
                 "X": 0,
-                "2": 57
+                "2": 58
             },
             "fair_odds": {
-                "1": 2.33,
+                "1": 2.38,
                 "X": 0,
-                "2": 1.75
+                "2": 1.72
             },
             "bookie_odds": {
                 "1": 0,
@@ -6528,13 +5478,13 @@
             "slip_options": [
                 {
                     "market": "Vincente LA Clippers",
-                    "prob": 43,
-                    "odd": 2.33
+                    "prob": 42,
+                    "odd": 2.38
                 },
                 {
                     "market": "Vincente Denver Nuggets",
-                    "prob": 57,
-                    "odd": 1.75
+                    "prob": 58,
+                    "odd": 1.72
                 },
                 {
                     "market": "Over 226.5 Punti",
@@ -6565,7 +5515,7 @@
             "home": "Washington Wizards",
             "away": "Toronto Raptors",
             "predicted_score": "111 - 113",
-            "top_scores": "Margine atteso: -2.4 pt",
+            "top_scores": "Margine atteso: -2.5 pt",
             "expected_goals": "Totale Punti: 224.2",
             "probs": {
                 "1": 41,
@@ -6612,10 +5562,10 @@
             ],
             "confidence": 2,
             "over25": "Under 226.5 (60%)",
-            "btts": "Scarto: 2.4 pt",
+            "btts": "Scarto: 2.5 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 108.0 / 111.5",
-            "cards": "Handicap: WSH +2.4"
+            "cards": "Handicap: WSH +2.5"
         },
         {
             "event_id": "401910170",
@@ -6691,7 +5641,7 @@
             "home": "Golden State Warriors",
             "away": "Dallas Mavericks",
             "predicted_score": "115 - 115",
-            "top_scores": "Margine atteso: -0.4 pt",
+            "top_scores": "Margine atteso: -0.5 pt",
             "expected_goals": "Totale Punti: 230.1",
             "probs": {
                 "1": 48,
@@ -6738,10 +5688,10 @@
             ],
             "confidence": 1,
             "over25": "Over 226.5 (65%)",
-            "btts": "Scarto: 0.4 pt",
+            "btts": "Scarto: 0.5 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 116.2 / 115.9",
-            "cards": "Handicap: GS +0.4"
+            "cards": "Handicap: GS +0.5"
         },
         {
             "event_id": "401910172",
@@ -6754,17 +5704,17 @@
             "home": "Atlanta Hawks",
             "away": "Detroit Pistons",
             "predicted_score": "113 - 113",
-            "top_scores": "Margine atteso: +0.2 pt",
+            "top_scores": "Margine atteso: +0.1 pt",
             "expected_goals": "Totale Punti: 226.7",
             "probs": {
-                "1": 51,
+                "1": 50,
                 "X": 0,
-                "2": 49
+                "2": 50
             },
             "fair_odds": {
-                "1": 1.96,
+                "1": 2.0,
                 "X": 0,
-                "2": 2.04
+                "2": 2.0
             },
             "bookie_odds": {
                 "1": 0,
@@ -6773,20 +5723,20 @@
             },
             "is_value": false,
             "safe_pick": {
-                "market": "Vincente Atlanta Hawks",
+                "market": "Over 226.5 Punti",
                 "prob": 51,
                 "odd": 1.96
             },
             "slip_options": [
                 {
                     "market": "Vincente Atlanta Hawks",
-                    "prob": 51,
-                    "odd": 1.96
+                    "prob": 50,
+                    "odd": 2.0
                 },
                 {
                     "market": "Vincente Detroit Pistons",
-                    "prob": 49,
-                    "odd": 2.04
+                    "prob": 50,
+                    "odd": 2.0
                 },
                 {
                     "market": "Over 226.5 Punti",
@@ -6801,10 +5751,10 @@
             ],
             "confidence": 1,
             "over25": "Over 226.5 (51%)",
-            "btts": "Scarto: 0.2 pt",
+            "btts": "Scarto: 0.1 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 116.2 / 112.4",
-            "cards": "Handicap: ATL -0.2"
+            "cards": "Handicap: ATL -0.1"
         },
         {
             "event_id": "401910173",
@@ -6817,7 +5767,7 @@
             "home": "Orlando Magic",
             "away": "Charlotte Hornets",
             "predicted_score": "110 - 108",
-            "top_scores": "Margine atteso: +2.0 pt",
+            "top_scores": "Margine atteso: +1.9 pt",
             "expected_goals": "Totale Punti: 217.3",
             "probs": {
                 "1": 57,
@@ -6864,10 +5814,10 @@
             ],
             "confidence": 2,
             "over25": "Under 226.5 (84%)",
-            "btts": "Scarto: 2.0 pt",
+            "btts": "Scarto: 1.9 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 111.4 / 107.7",
-            "cards": "Handicap: ORL -2.0"
+            "cards": "Handicap: ORL -1.9"
         },
         {
             "event_id": "401910174",
@@ -6879,7 +5829,7 @@
             "time": "24/12 00:00",
             "home": "Washington Wizards",
             "away": "Cleveland Cavaliers",
-            "predicted_score": "114 - 115",
+            "predicted_score": "113 - 115",
             "top_scores": "Margine atteso: -1.4 pt",
             "expected_goals": "Totale Punti: 228.4",
             "probs": {
@@ -7195,7 +6145,7 @@
             "home": "Philadelphia 76ers",
             "away": "Houston Rockets",
             "predicted_score": "110 - 116",
-            "top_scores": "Margine atteso: -5.5 pt",
+            "top_scores": "Margine atteso: -5.6 pt",
             "expected_goals": "Totale Punti: 225.7",
             "probs": {
                 "1": 30,
@@ -7242,10 +6192,10 @@
             ],
             "confidence": 3,
             "over25": "Under 226.5 (54%)",
-            "btts": "Scarto: 5.5 pt",
+            "btts": "Scarto: 5.6 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 108.5 / 117.5",
-            "cards": "Handicap: PHI +5.5"
+            "cards": "Handicap: PHI +5.6"
         },
         {
             "event_id": "401910180",
@@ -7258,7 +6208,7 @@
             "home": "Memphis Grizzlies",
             "away": "Toronto Raptors",
             "predicted_score": "116 - 113",
-            "top_scores": "Margine atteso: +3.4 pt",
+            "top_scores": "Margine atteso: +3.3 pt",
             "expected_goals": "Totale Punti: 228.7",
             "probs": {
                 "1": 62,
@@ -7305,10 +6255,10 @@
             ],
             "confidence": 2,
             "over25": "Over 226.5 (60%)",
-            "btts": "Scarto: 3.4 pt",
+            "btts": "Scarto: 3.3 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 118.3 / 111.5",
-            "cards": "Handicap: MEM -3.4"
+            "cards": "Handicap: MEM -3.3"
         },
         {
             "event_id": "401910181",
@@ -7447,7 +6397,7 @@
             "home": "Phoenix Suns",
             "away": "Indiana Pacers",
             "predicted_score": "114 - 114",
-            "top_scores": "Margine atteso: +0.8 pt",
+            "top_scores": "Margine atteso: +0.7 pt",
             "expected_goals": "Totale Punti: 227.8",
             "probs": {
                 "1": 53,
@@ -7494,10 +6444,10 @@
             ],
             "confidence": 1,
             "over25": "Over 226.5 (56%)",
-            "btts": "Scarto: 0.8 pt",
+            "btts": "Scarto: 0.7 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 114.5 / 113.8",
-            "cards": "Handicap: PHX -0.8"
+            "cards": "Handicap: PHX -0.7"
         },
         {
             "event_id": "401910184",
@@ -7510,7 +6460,7 @@
             "home": "Los Angeles Lakers",
             "away": "Denver Nuggets",
             "predicted_score": "119 - 116",
-            "top_scores": "Margine atteso: +3.6 pt",
+            "top_scores": "Margine atteso: +3.5 pt",
             "expected_goals": "Totale Punti: 235.2",
             "probs": {
                 "1": 63,
@@ -7557,10 +6507,10 @@
             ],
             "confidence": 2,
             "over25": "Over 226.5 (83%)",
-            "btts": "Scarto: 3.6 pt",
+            "btts": "Scarto: 3.5 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 118.0 / 119.6",
-            "cards": "Handicap: LAL -3.6"
+            "cards": "Handicap: LAL -3.5"
         },
         {
             "event_id": "401910185",
@@ -7573,7 +6523,7 @@
             "home": "Sacramento Kings",
             "away": "Dallas Mavericks",
             "predicted_score": "112 - 116",
-            "top_scores": "Margine atteso: -3.9 pt",
+            "top_scores": "Margine atteso: -4.0 pt",
             "expected_goals": "Totale Punti: 227.3",
             "probs": {
                 "1": 36,
@@ -7620,10 +6570,10 @@
             ],
             "confidence": 3,
             "over25": "Over 226.5 (53%)",
-            "btts": "Scarto: 3.9 pt",
+            "btts": "Scarto: 4.0 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 109.9 / 115.9",
-            "cards": "Handicap: SAC +3.9"
+            "cards": "Handicap: SAC +4.0"
         },
         {
             "event_id": "401910186",
@@ -7636,7 +6586,7 @@
             "home": "LA Clippers",
             "away": "Golden State Warriors",
             "predicted_score": "113 - 115",
-            "top_scores": "Margine atteso: -1.9 pt",
+            "top_scores": "Margine atteso: -2.0 pt",
             "expected_goals": "Totale Punti: 227.2",
             "probs": {
                 "1": 43,
@@ -7683,10 +6633,10 @@
             ],
             "confidence": 2,
             "over25": "Over 226.5 (53%)",
-            "btts": "Scarto: 1.9 pt",
+            "btts": "Scarto: 2.0 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 107.9 / 116.2",
-            "cards": "Handicap: LAC +1.9"
+            "cards": "Handicap: LAC +2.0"
         },
         {
             "event_id": "401909097",
@@ -7699,7 +6649,7 @@
             "home": "New York Knicks",
             "away": "San Antonio Spurs",
             "predicted_score": "110 - 110",
-            "top_scores": "Margine atteso: +0.3 pt",
+            "top_scores": "Margine atteso: +0.2 pt",
             "expected_goals": "Totale Punti: 219.7",
             "probs": {
                 "1": 51,
@@ -7746,10 +6696,10 @@
             ],
             "confidence": 1,
             "over25": "Under 226.5 (77%)",
-            "btts": "Scarto: 0.3 pt",
+            "btts": "Scarto: 0.2 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 111.2 / 112.9",
-            "cards": "Handicap: NY -0.3"
+            "cards": "Handicap: NY -0.2"
         },
         {
             "event_id": "401909098",
@@ -7762,7 +6712,7 @@
             "home": "Boston Celtics",
             "away": "Miami Heat",
             "predicted_score": "115 - 111",
-            "top_scores": "Margine atteso: +3.8 pt",
+            "top_scores": "Margine atteso: +3.7 pt",
             "expected_goals": "Totale Punti: 226.5",
             "probs": {
                 "1": 64,
@@ -7809,10 +6759,10 @@
             ],
             "confidence": 3,
             "over25": "Over 226.5 (50%)",
-            "btts": "Scarto: 3.8 pt",
+            "btts": "Scarto: 3.7 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 116.8 / 118.1",
-            "cards": "Handicap: BOS -3.8"
+            "cards": "Handicap: BOS -3.7"
         },
         {
             "event_id": "401909099",
@@ -7888,7 +6838,7 @@
             "home": "Minnesota Timberwolves",
             "away": "Oklahoma City Thunder",
             "predicted_score": "114 - 114",
-            "top_scores": "Margine atteso: -0.0 pt",
+            "top_scores": "Margine atteso: -0.1 pt",
             "expected_goals": "Totale Punti: 227.7",
             "probs": {
                 "1": 50,
@@ -7935,10 +6885,10 @@
             ],
             "confidence": 1,
             "over25": "Over 226.5 (56%)",
-            "btts": "Scarto: 0.0 pt",
+            "btts": "Scarto: 0.1 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 116.9 / 115.7",
-            "cards": "Handicap: MIN +0.0"
+            "cards": "Handicap: MIN +0.1"
         },
         {
             "event_id": "401909101",
@@ -9799,17 +8749,17 @@
             "home": "Washington Wizards",
             "away": "Portland Trail Blazers",
             "predicted_score": "112 - 113",
-            "top_scores": "Margine atteso: -1.4 pt",
+            "top_scores": "Margine atteso: -1.5 pt",
             "expected_goals": "Totale Punti: 225.1",
             "probs": {
-                "1": 45,
+                "1": 44,
                 "X": 0,
-                "2": 55
+                "2": 56
             },
             "fair_odds": {
-                "1": 2.22,
+                "1": 2.27,
                 "X": 0,
-                "2": 1.82
+                "2": 1.79
             },
             "bookie_odds": {
                 "1": 0,
@@ -9818,20 +8768,20 @@
             },
             "is_value": false,
             "safe_pick": {
-                "market": "Under 226.5 Punti",
+                "market": "Vincente Portland Trail Blazers",
                 "prob": 56,
                 "odd": 1.79
             },
             "slip_options": [
                 {
                     "market": "Vincente Washington Wizards",
-                    "prob": 45,
-                    "odd": 2.22
+                    "prob": 44,
+                    "odd": 2.27
                 },
                 {
                     "market": "Vincente Portland Trail Blazers",
-                    "prob": 55,
-                    "odd": 1.82
+                    "prob": 56,
+                    "odd": 1.79
                 },
                 {
                     "market": "Over 226.5 Punti",
@@ -9844,12 +8794,12 @@
                     "odd": 1.79
                 }
             ],
-            "confidence": 1,
+            "confidence": 2,
             "over25": "Under 226.5 (56%)",
-            "btts": "Scarto: 1.4 pt",
+            "btts": "Scarto: 1.5 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 108.0 / 111.4",
-            "cards": "Handicap: WSH +1.4"
+            "cards": "Handicap: WSH +1.5"
         },
         {
             "event_id": "401878732",
@@ -10030,17 +8980,17 @@
             "home": "Utah Jazz",
             "away": "Indiana Pacers",
             "predicted_score": "114 - 118",
-            "top_scores": "Margine atteso: -3.9 pt",
+            "top_scores": "Margine atteso: -4.0 pt",
             "expected_goals": "Totale Punti: 232.3",
             "probs": {
-                "1": 36,
+                "1": 35,
                 "X": 0,
-                "2": 64
+                "2": 65
             },
             "fair_odds": {
-                "1": 2.78,
+                "1": 2.86,
                 "X": 0,
-                "2": 1.56
+                "2": 1.54
             },
             "bookie_odds": {
                 "1": 0,
@@ -10056,13 +9006,13 @@
             "slip_options": [
                 {
                     "market": "Vincente Utah Jazz",
-                    "prob": 36,
-                    "odd": 2.78
+                    "prob": 35,
+                    "odd": 2.86
                 },
                 {
                     "market": "Vincente Indiana Pacers",
-                    "prob": 64,
-                    "odd": 1.56
+                    "prob": 65,
+                    "odd": 1.54
                 },
                 {
                     "market": "Over 226.5 Punti",
@@ -10077,10 +9027,10 @@
             ],
             "confidence": 3,
             "over25": "Over 226.5 (74%)",
-            "btts": "Scarto: 3.9 pt",
+            "btts": "Scarto: 4.0 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 114.2 / 113.8",
-            "cards": "Handicap: UTAH +3.9"
+            "cards": "Handicap: UTAH +4.0"
         },
         {
             "event_id": "401910190",
@@ -10156,7 +9106,7 @@
             "home": "Orlando Magic",
             "away": "Toronto Raptors",
             "predicted_score": "113 - 110",
-            "top_scores": "Margine atteso: +3.0 pt",
+            "top_scores": "Margine atteso: +2.9 pt",
             "expected_goals": "Totale Punti: 222.2",
             "probs": {
                 "1": 61,
@@ -10203,10 +9153,10 @@
             ],
             "confidence": 2,
             "over25": "Under 226.5 (68%)",
-            "btts": "Scarto: 3.0 pt",
+            "btts": "Scarto: 2.9 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 111.4 / 111.5",
-            "cards": "Handicap: ORL -3.0"
+            "cards": "Handicap: ORL -2.9"
         },
         {
             "event_id": "401910192",
@@ -10219,7 +9169,7 @@
             "home": "Chicago Bulls",
             "away": "Detroit Pistons",
             "predicted_score": "113 - 113",
-            "top_scores": "Margine atteso: +0.3 pt",
+            "top_scores": "Margine atteso: +0.2 pt",
             "expected_goals": "Totale Punti: 226.5",
             "probs": {
                 "1": 51,
@@ -10266,10 +9216,10 @@
             ],
             "confidence": 1,
             "over25": "Over 226.5 (50%)",
-            "btts": "Scarto: 0.3 pt",
+            "btts": "Scarto: 0.2 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 116.1 / 112.4",
-            "cards": "Handicap: CHI -0.3"
+            "cards": "Handicap: CHI -0.2"
         },
         {
             "event_id": "401910193",
@@ -10282,7 +9232,7 @@
             "home": "Dallas Mavericks",
             "away": "Phoenix Suns",
             "predicted_score": "116 - 113",
-            "top_scores": "Margine atteso: +3.4 pt",
+            "top_scores": "Margine atteso: +3.3 pt",
             "expected_goals": "Totale Punti: 228.5",
             "probs": {
                 "1": 62,
@@ -10329,10 +9279,10 @@
             ],
             "confidence": 2,
             "over25": "Over 226.5 (59%)",
-            "btts": "Scarto: 3.4 pt",
+            "btts": "Scarto: 3.3 pt",
             "multigol": "Linea O/U 226.5",
             "corners": "Offesa: 115.9 / 114.5",
-            "cards": "Handicap: DAL -3.4"
+            "cards": "Handicap: DAL -3.3"
         },
         {
             "event_id": "401910194",
@@ -10348,14 +9298,14 @@
             "top_scores": "Margine atteso: -3.4 pt",
             "expected_goals": "Totale Punti: 227.8",
             "probs": {
-                "1": 38,
+                "1": 37,
                 "X": 0,
-                "2": 62
+                "2": 63
             },
             "fair_odds": {
-                "1": 2.63,
+                "1": 2.7,
                 "X": 0,
-                "2": 1.61
+                "2": 1.59
             },
             "bookie_odds": {
                 "1": 0,
@@ -10365,19 +9315,19 @@
             "is_value": false,
             "safe_pick": {
                 "market": "Vincente Memphis Grizzlies",
-                "prob": 62,
-                "odd": 1.61
+                "prob": 63,
+                "odd": 1.59
             },
             "slip_options": [
                 {
                     "market": "Vincente LA Clippers",
-                    "prob": 38,
-                    "odd": 2.63
+                    "prob": 37,
+                    "odd": 2.7
                 },
                 {
                     "market": "Vincente Memphis Grizzlies",
-                    "prob": 62,
-                    "odd": 1.61
+                    "prob": 63,
+                    "odd": 1.59
                 },
                 {
                     "market": "Over 226.5 Punti",
