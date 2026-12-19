@@ -837,7 +837,8 @@ def update_standings_file():
         code = info["code"]
         df = None
         for sc in season_codes:
-            url = f"https://football-data.co.uk{sc}/{code}.csv"
+            base = "https://football-data.co.uk"
+            url = f"{base}/mmz4281/{sc}/{code}.csv"
             try:
                 temp = pd.read_csv(url)
                 if not temp.empty and {"HomeTeam", "AwayTeam", "FTHG", "FTAG"}.issubset(temp.columns):
