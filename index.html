@@ -519,7 +519,7 @@
             grid.innerHTML = matches.map(m => {
                 const isBasket = m.sport === 'Basket';
                 const top = isTopPick(m);
-                const sportIcon = isBasket ? '🏀' : '⚽';
+                const sportIcon = isBasket ? '&#127936;' : '&#9917;';
                 const b = m.bookie_odds || { "1": 0, "X": 0, "2": 0 };
                 const f = m.fair_odds || { "1": 0, "X": 0, "2": 0 };
                 const hasBookie = b['1'] > 1;
@@ -533,11 +533,14 @@
                 const safePick = m.safe_pick || (m.slip_options && m.slip_options[0]);
                 const pickHint = safePick ? ` (${safePick.market} @${safePick.odd})` : '';
 
+                const starsCount = m.confidence || 3;
+                const starsHtml = `<span style="color:#fbbf24; font-size:11px; letter-spacing:0.5px;">${'&#9733;'.repeat(starsCount)}${'&#9734;'.repeat(5 - starsCount)}</span>`;
+
                 return `
                 <article class="match-box ${top ? 'top-pick' : ''}">
                     <div class="row-top">
-                        <span>${sportIcon} ${m.league} ${top ? '• <span class="top-badge">🔥 TOP</span>' : ''} ${m.is_value ? '• <span style="color:#38bdf8;">💎 VALUE</span>' : ''}</span>
-                        <span>${m.time}</span>
+                        <span>${sportIcon} ${m.league} ${top ? '&bull; <span class="top-badge">&#128293; TOP</span>' : ''} ${m.is_value ? '&bull; <span style="color:#38bdf8;">&#128142; VALUE</span>' : ''}</span>
+                        <span>${starsHtml} &bull; ${m.time}</span>
                     </div>
                     <div class="row-teams">
                         <div class="team-name">${m.home}</div>
@@ -575,11 +578,11 @@
                         </div>
                         <div class="stat-right">
                             <span class="stat-label">${isBasket ? 'Linea Spread' : 'Corner & Cartellini'}</span>
-                            <span class="stat-val">${isBasket ? m.cards : corShort + ' cor • ' + cardShort + ' cart'}</span>
+                            <span class="stat-val">${isBasket ? m.cards : corShort + ' cor &bull; ' + cardShort + ' cart'}</span>
                         </div>
                     </div>
                     <button class="add-slip-btn ${inSlip ? 'added' : ''}" onclick="toggleMySlip('${m.event_id}', false)">
-                        ${inSlip ? '✅ In Mia Schedina' : '➕ Aggiungi a schedina' + pickHint}
+                        ${inSlip ? '&#9989; In Mia Schedina' : '&#10133; Aggiungi a schedina' + pickHint}
                     </button>
                 </article>`;
             }).join('');
