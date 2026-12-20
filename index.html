@@ -1046,7 +1046,7 @@
                 .join('');
 
             const aiHeaderHtml = `
-<div class="match-box" style="margin-bottom:4px; border:1.5px solid rgba(251,191,36,0.35);">
+			<div class="match-box" style="margin-bottom:4px; border:1.5px solid rgba(251,191,36,0.35);">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                         <div>
                             <span style="font-weight:800; font-size:16px; display:block;">&#129302; Schedina A.I.</span>
@@ -1060,33 +1060,35 @@
                             <option value="ALL" ${!slipOnlyToday ? 'selected' : ''}>&#128197; Settimana</option>
                             <option value="TODAY" ${slipOnlyToday ? 'selected' : ''}>&#9200; Solo Oggi (${todayStr})</option>
                         </select>
-                        <div style="height:42px; background:rgba(255,255,255,0.05); border:1.5px solid rgba(255,255,255,0.12); border-radius:12px; padding:0 10px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
-                            <span style="color:#94a3b8; font-weight:700; font-size:12px; white-space:nowrap;">Puntata (&euro;):</span>
-                            <input type="number" min="1" step="1" class="bankroll-input" style="width:65px; height:30px; text-align:right; font-weight:800;" value="${userStake}" onchange="updateStake(this.value)">
-                        </div>
-                    </div>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
                         <select onchange="slipCount = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
                             ${optionsList}
                         </select>
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
                         <select onchange="slipMinOdd = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
                             ${minOddList}
                         </select>
-                    </div>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px;">
                         <select onchange="window.slipMinStars = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
                             <option value="1" ${minStars === 1 ? 'selected' : ''}>&#11088; Tutte le stelle</option>
                             <option value="3" ${minStars === 3 ? 'selected' : ''}>&#11088;&#11088;&#11088; 3&#9733; e oltre</option>
                             <option value="4" ${minStars === 4 ? 'selected' : ''}>&#11088;&#11088;&#11088;&#11088; Solo 4&#9733;+</option>
                             <option value="5" ${minStars === 5 ? 'selected' : ''}>&#11088;&#11088;&#11088;&#11088;&#11088; Solo 5&#9733;</option>
                         </select>
-                        <button onclick="window.slipOnlyValue = !window.slipOnlyValue; renderSlipBuilder();" style="height:42px; border-radius:12px; font-size:13px; font-weight:800; cursor:pointer; border:1.5px solid ${onlyVal ? '#38bdf8' : 'rgba(255,255,255,0.12)'}; background:${onlyVal ? 'rgba(56,189,248,0.18)' : 'rgba(255,255,255,0.05)'}; color:${onlyVal ? '#38bdf8' : '#e2e8f0'};">
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <button onclick="window.slipOnlyValue = !window.slipOnlyValue; renderSlipBuilder();" style="width:100%; height:40px; border-radius:12px; font-size:13px; font-weight:800; cursor:pointer; border:1.5px solid ${onlyVal ? '#38bdf8' : 'rgba(255,255,255,0.12)'}; background:${onlyVal ? 'rgba(56,189,248,0.18)' : 'rgba(255,255,255,0.05)'}; color:${onlyVal ? '#38bdf8' : '#e2e8f0'};">
                             &#128142; Solo Value: ${onlyVal ? 'ON' : 'OFF'}
                         </button>
                     </div>
-                    <div class="kelly-box" style="display:flex; justify-content:space-between; align-items:center;">
-                        <span style="color:#94a3b8; font-size:12px; font-weight:700;">Vincita Potenziale (su ${userStake}&euro;)</span>
-                        <span style="color:#34d399; font-weight:900; font-size:19px;">${potentialWin}&euro;</span>
+                    <div class="kelly-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span style="color:#94a3b8; font-weight:700; font-size:13px;">Puntata (&euro;):</span>
+                            <input type="number" min="1" step="1" class="bankroll-input" style="width:70px;" value="${userStake}" onchange="updateStake(this.value)">
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="color:#94a3b8; font-size:11px;">Vincita Potenziale</div>
+                            <div style="color:#34d399; font-weight:900; font-size:18px;">${potentialWin}&euro;</div>
+                        </div>
                     </div>
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
                         <button class="print-btn" style="margin-bottom:0; font-size:13px;" onclick="copySlipToWhatsApp()">
@@ -1099,6 +1101,7 @@
                     ${excludedSlipIds.size > 0 ? `<div style="text-align:center; margin-top:10px;"><button onclick="resetSlipExclusions()" style="background:none; border:none; color:#38bdf8; font-size:12px; text-decoration:underline; cursor:pointer;">Ripristina ${excludedSlipIds.size} gare escluse</button></div>` : ''}
                 </div>
             `;
+
 
             const aiCardsHtml = currentAiPicks.map(m => {
                 const inSlip = isInMySlip(m.event_id);
