@@ -1,69 +1,69 @@
 {
     "stats": {
-        "total": 78,
+        "total": 87,
         "acc_1x2": 59,
-        "acc_over": 53,
-        "acc_btts": 53,
-        "recent_7d_total": 78,
+        "acc_over": 56,
+        "acc_btts": 52,
+        "recent_7d_total": 87,
         "recent_7d_acc": 59,
         "ai_weights": {
             "active": true,
-            "samples": 78,
+            "samples": 87,
             "over25_thresh": 0.5,
             "leagues": {
                 "Bundesliga": {
-                    "home_mult": 0.989,
-                    "away_mult": 0.975,
+                    "home_mult": 0.997,
+                    "away_mult": 1.022,
                     "basket_adv": 1.5,
-                    "samples": 7
+                    "samples": 9
                 },
                 "Championship": {
-                    "home_mult": 1.036,
-                    "away_mult": 1.151,
+                    "home_mult": 1.054,
+                    "away_mult": 1.2,
                     "basket_adv": 1.5,
                     "samples": 10
                 },
                 "Serie A": {
-                    "home_mult": 0.984,
-                    "away_mult": 1.133,
+                    "home_mult": 0.96,
+                    "away_mult": 1.2,
                     "basket_adv": 1.5,
-                    "samples": 8
+                    "samples": 10
                 },
                 "Serie B": {
-                    "home_mult": 1.06,
-                    "away_mult": 0.949,
+                    "home_mult": 1.114,
+                    "away_mult": 0.918,
                     "basket_adv": 1.5,
-                    "samples": 9
+                    "samples": 10
                 },
                 "Eredivisie": {
                     "home_mult": 1.0,
                     "away_mult": 1.0,
                     "basket_adv": 1.5,
-                    "samples": 4
+                    "samples": 5
                 },
                 "NBA": {
                     "home_mult": 1.0,
                     "away_mult": 1.0,
-                    "basket_adv": 0.59,
+                    "basket_adv": 0.57,
                     "samples": 16
                 },
                 "Premier League": {
-                    "home_mult": 1.06,
-                    "away_mult": 1.096,
+                    "home_mult": 1.121,
+                    "away_mult": 1.2,
                     "basket_adv": 1.5,
-                    "samples": 8
+                    "samples": 9
                 },
                 "2. Bundesliga": {
-                    "home_mult": 1.037,
-                    "away_mult": 1.113,
+                    "home_mult": 1.075,
+                    "away_mult": 1.2,
                     "basket_adv": 1.5,
                     "samples": 7
                 },
                 "La Liga": {
-                    "home_mult": 1.0,
-                    "away_mult": 1.0,
+                    "home_mult": 0.989,
+                    "away_mult": 0.973,
                     "basket_adv": 1.5,
-                    "samples": 5
+                    "samples": 7
                 },
                 "La Liga 2": {
                     "home_mult": 1.0,
@@ -73,14 +73,1032 @@
                 }
             },
             "market_bonus": {
-                "Multigol 1-3": 0.0,
-                "Over 2.5 Gol": 1.71,
-                "Multigol 2-4": 1.0,
-                "1 Fisso": -0.43
+                "1 Fisso": 1.5,
+                "Under 2.5 Gol": -3.0,
+                "Multigol 1-3": 0.55,
+                "Multigol 2-4": -0.43,
+                "Over 2.5 Gol": 1.71
             }
         }
     },
     "records": [
+        {
+            "event_id": "401874777",
+            "sport_slug": "soccer",
+            "league_slug": "ita.1",
+            "sport": "Calcio",
+            "league": "Serie A",
+            "sort_key": "2026-12-20 19:45",
+            "time": "20/12 19:45",
+            "home": "Atalanta",
+            "away": "Napoli",
+            "raw_xg_h": 1.494,
+            "raw_xg_a": 1.711,
+            "predicted_score": "1 - 2",
+            "top_scores": "1-1 (12%) • 1-2 (9%) • 2-1 (8%)",
+            "expected_goals": "xG Attesi: 1.49 - 1.71",
+            "probs": {
+                "1": 33,
+                "X": 26,
+                "2": 42
+            },
+            "fair_odds": {
+                "1": 3.07,
+                "X": 3.91,
+                "2": 2.39
+            },
+            "bookie_odds": {
+                "1": 2.49,
+                "X": 3.81,
+                "2": 2.77
+            },
+            "is_value": true,
+            "safe_pick": {
+                "market": "Under 4.5 Cartellini",
+                "prob": 81,
+                "odd": 1.24
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 33,
+                    "odd": 2.49
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 42,
+                    "odd": 2.77
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 62,
+                    "odd": 1.61
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 38,
+                    "odd": 2.64
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 65,
+                    "odd": 1.55
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 35,
+                    "odd": 2.83
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 55,
+                    "odd": 1.82
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 62,
+                    "odd": 1.61
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 53,
+                    "odd": 1.87
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 47,
+                    "odd": 2.14
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 19,
+                    "odd": 5.19
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 81,
+                    "odd": 1.24
+                }
+            ],
+            "confidence": 1,
+            "over25": "62% (Over 2.5)",
+            "btts": "65% (Gol)",
+            "multigol": "MG 2-4 (62%)",
+            "corners": "9.9 (Over 9.5)",
+            "cards": "3.0 (Under 4.5)",
+            "status": "finished",
+            "actual_score": "2 - 2",
+            "actual_hg": 2,
+            "actual_ag": 2,
+            "hit_1x2": false,
+            "pred_sign": "2",
+            "hit_over": true,
+            "hit_btts": true
+        },
+        {
+            "event_id": "401875505",
+            "sport_slug": "soccer",
+            "league_slug": "ned.1",
+            "sport": "Calcio",
+            "league": "Eredivisie",
+            "sort_key": "2026-12-20 19:00",
+            "time": "20/12 19:00",
+            "home": "PSV Eindhoven",
+            "away": "PEC Zwolle",
+            "raw_xg_h": 3.973,
+            "raw_xg_a": 0.827,
+            "predicted_score": "4 - 1",
+            "top_scores": "3-0 (9%) • 4-0 (9%) • 3-1 (7%)",
+            "expected_goals": "xG Attesi: 3.97 - 0.83",
+            "probs": {
+                "1": 89,
+                "X": 8,
+                "2": 3
+            },
+            "fair_odds": {
+                "1": 1.13,
+                "X": 12.93,
+                "2": 99.0
+            },
+            "bookie_odds": {
+                "1": 1.05,
+                "X": 10.0,
+                "2": 15.0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "1 Fisso",
+                "prob": 89,
+                "odd": 1.05
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 89,
+                    "odd": 1.05
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 3,
+                    "odd": 15.0
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 85,
+                    "odd": 1.18
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 15,
+                    "odd": 6.67
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 55,
+                    "odd": 1.8
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 45,
+                    "odd": 2.25
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 30,
+                    "odd": 3.36
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 45,
+                    "odd": 2.2
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 71,
+                    "odd": 1.42
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 29,
+                    "odd": 3.4
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 15,
+                    "odd": 6.81
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 85,
+                    "odd": 1.17
+                }
+            ],
+            "confidence": 5,
+            "over25": "85% (Over 2.5)",
+            "btts": "55% (Gol)",
+            "multigol": "MG 2-4 (45%)",
+            "corners": "11.4 (Over 9.5)",
+            "cards": "2.8 (Under 4.5)",
+            "status": "finished",
+            "actual_score": "1 - 0",
+            "actual_hg": 1,
+            "actual_ag": 0,
+            "hit_1x2": true,
+            "pred_sign": "1",
+            "hit_over": false,
+            "hit_btts": false
+        },
+        {
+            "event_id": "401884693",
+            "sport_slug": "soccer",
+            "league_slug": "ger.1",
+            "sport": "Calcio",
+            "league": "Bundesliga",
+            "sort_key": "2026-12-20 18:30",
+            "time": "20/12 18:30",
+            "home": "Schalke 04",
+            "away": "Borussia Mönchengladbach",
+            "raw_xg_h": 0.367,
+            "raw_xg_a": 0.88,
+            "predicted_score": "0 - 1",
+            "top_scores": "0-0 (30%) • 0-1 (24%) • 0-2 (11%)",
+            "expected_goals": "xG Attesi: 0.37 - 0.88",
+            "probs": {
+                "1": 14,
+                "X": 41,
+                "2": 45
+            },
+            "fair_odds": {
+                "1": 7.27,
+                "X": 2.45,
+                "2": 2.2
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "Under 2.5 Gol",
+                "prob": 87,
+                "odd": 1.15
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 14,
+                    "odd": 7.27
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 45,
+                    "odd": 2.2
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 13,
+                    "odd": 7.65
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 87,
+                    "odd": 1.15
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 19,
+                    "odd": 5.27
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 81,
+                    "odd": 1.23
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 66,
+                    "odd": 1.51
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 36,
+                    "odd": 2.81
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 46,
+                    "odd": 2.17
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 54,
+                    "odd": 1.85
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 27,
+                    "odd": 3.64
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 73,
+                    "odd": 1.38
+                }
+            ],
+            "confidence": 2,
+            "over25": "13% (Under 2.5)",
+            "btts": "19% (NoGol)",
+            "multigol": "MG 1-3 (66%)",
+            "corners": "9.4 (Under 9.5)",
+            "cards": "3.5 (Under 4.5)",
+            "status": "finished",
+            "actual_score": "2 - 1",
+            "actual_hg": 2,
+            "actual_ag": 1,
+            "hit_1x2": false,
+            "pred_sign": "2",
+            "hit_over": false,
+            "hit_btts": false
+        },
+        {
+            "event_id": "401882766",
+            "sport_slug": "soccer",
+            "league_slug": "esp.1",
+            "sport": "Calcio",
+            "league": "La Liga",
+            "sort_key": "2026-12-20 17:30",
+            "time": "20/12 17:30",
+            "home": "Alavés",
+            "away": "Elche",
+            "raw_xg_h": 1.489,
+            "raw_xg_a": 1.161,
+            "predicted_score": "1 - 1",
+            "top_scores": "1-1 (14%) • 1-0 (9%) • 2-1 (9%)",
+            "expected_goals": "xG Attesi: 1.49 - 1.16",
+            "probs": {
+                "1": 43,
+                "X": 28,
+                "2": 28
+            },
+            "fair_odds": {
+                "1": 2.3,
+                "X": 3.52,
+                "2": 3.54
+            },
+            "bookie_odds": {
+                "1": 1.85,
+                "X": 3.7,
+                "2": 4.5
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "Multigol 1-3",
+                "prob": 64,
+                "odd": 1.56
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 43,
+                    "odd": 1.85
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 28,
+                    "odd": 4.5
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 49,
+                    "odd": 2.02
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 51,
+                    "odd": 1.98
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 55,
+                    "odd": 1.83
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 45,
+                    "odd": 2.2
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 64,
+                    "odd": 1.56
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 63,
+                    "odd": 1.6
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 49,
+                    "odd": 2.05
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 51,
+                    "odd": 1.96
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 60,
+                    "odd": 1.66
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 40,
+                    "odd": 2.51
+                }
+            ],
+            "confidence": 1,
+            "over25": "49% (Under 2.5)",
+            "btts": "55% (Gol)",
+            "multigol": "MG 1-3 (64%)",
+            "corners": "9.6 (Over 9.5)",
+            "cards": "5.2 (Over 4.5)",
+            "status": "finished",
+            "actual_score": "2 - 0",
+            "actual_hg": 2,
+            "actual_ag": 0,
+            "hit_1x2": true,
+            "pred_sign": "1",
+            "hit_over": true,
+            "hit_btts": false
+        },
+        {
+            "event_id": "401882761",
+            "sport_slug": "soccer",
+            "league_slug": "esp.1",
+            "sport": "Calcio",
+            "league": "La Liga",
+            "sort_key": "2026-12-20 17:30",
+            "time": "20/12 17:30",
+            "home": "Getafe",
+            "away": "Levante",
+            "raw_xg_h": 0.907,
+            "raw_xg_a": 0.728,
+            "predicted_score": "1 - 1",
+            "top_scores": "0-0 (21%) • 1-0 (16%) • 1-1 (14%)",
+            "expected_goals": "xG Attesi: 0.91 - 0.73",
+            "probs": {
+                "1": 36,
+                "X": 37,
+                "2": 26
+            },
+            "fair_odds": {
+                "1": 2.75,
+                "X": 2.67,
+                "2": 3.82
+            },
+            "bookie_odds": {
+                "1": 2.5,
+                "X": 3.1,
+                "2": 2.95
+            },
+            "is_value": true,
+            "safe_pick": {
+                "market": "Under 2.5 Gol",
+                "prob": 77,
+                "odd": 1.29
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 36,
+                    "odd": 2.5
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 26,
+                    "odd": 2.95
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 23,
+                    "odd": 4.43
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 77,
+                    "odd": 1.29
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 32,
+                    "odd": 3.1
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 68,
+                    "odd": 1.48
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 71,
+                    "odd": 1.41
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 47,
+                    "odd": 2.11
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 44,
+                    "odd": 2.29
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 56,
+                    "odd": 1.77
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 58,
+                    "odd": 1.74
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 42,
+                    "odd": 2.36
+                }
+            ],
+            "confidence": 1,
+            "over25": "23% (Under 2.5)",
+            "btts": "32% (NoGol)",
+            "multigol": "MG 1-3 (71%)",
+            "corners": "9.2 (Under 9.5)",
+            "cards": "5.1 (Over 4.5)",
+            "status": "finished",
+            "actual_score": "1 - 0",
+            "actual_hg": 1,
+            "actual_ag": 0,
+            "hit_1x2": false,
+            "pred_sign": "X",
+            "hit_over": true,
+            "hit_btts": true
+        },
+        {
+            "event_id": "401875045",
+            "sport_slug": "soccer",
+            "league_slug": "ita.1",
+            "sport": "Calcio",
+            "league": "Serie A",
+            "sort_key": "2026-12-20 17:00",
+            "time": "20/12 17:00",
+            "home": "Genoa",
+            "away": "Udinese",
+            "raw_xg_h": 1.452,
+            "raw_xg_a": 1.181,
+            "predicted_score": "1 - 1",
+            "top_scores": "1-1 (14%) • 1-0 (9%) • 2-1 (9%)",
+            "expected_goals": "xG Attesi: 1.45 - 1.18",
+            "probs": {
+                "1": 42,
+                "X": 29,
+                "2": 29
+            },
+            "fair_odds": {
+                "1": 2.38,
+                "X": 3.49,
+                "2": 3.4
+            },
+            "bookie_odds": {
+                "1": 2.3,
+                "X": 3.14,
+                "2": 3.6
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "Multigol 1-3",
+                "prob": 64,
+                "odd": 1.55
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 42,
+                    "odd": 2.3
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 29,
+                    "odd": 3.6
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 49,
+                    "odd": 2.04
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 51,
+                    "odd": 1.96
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 54,
+                    "odd": 1.84
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 46,
+                    "odd": 2.19
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 64,
+                    "odd": 1.55
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 63,
+                    "odd": 1.6
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 46,
+                    "odd": 2.19
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 54,
+                    "odd": 1.84
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 32,
+                    "odd": 3.12
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 68,
+                    "odd": 1.47
+                }
+            ],
+            "confidence": 1,
+            "over25": "49% (Under 2.5)",
+            "btts": "54% (Gol)",
+            "multigol": "MG 1-3 (64%)",
+            "corners": "9.3 (Under 9.5)",
+            "cards": "3.7 (Under 4.5)",
+            "status": "finished",
+            "actual_score": "0 - 2",
+            "actual_hg": 0,
+            "actual_ag": 2,
+            "hit_1x2": false,
+            "pred_sign": "1",
+            "hit_over": true,
+            "hit_btts": false
+        },
+        {
+            "event_id": "401879204",
+            "sport_slug": "soccer",
+            "league_slug": "eng.1",
+            "sport": "Calcio",
+            "league": "Premier League",
+            "sort_key": "2026-12-20 16:30",
+            "time": "20/12 16:30",
+            "home": "Arsenal",
+            "away": "Manchester United",
+            "raw_xg_h": 2.372,
+            "raw_xg_a": 0.695,
+            "predicted_score": "2 - 1",
+            "top_scores": "2-0 (13%) • 3-0 (10%) • 1-0 (10%)",
+            "expected_goals": "xG Attesi: 2.37 - 0.70",
+            "probs": {
+                "1": 74,
+                "X": 18,
+                "2": 8
+            },
+            "fair_odds": {
+                "1": 1.35,
+                "X": 5.59,
+                "2": 12.08
+            },
+            "bookie_odds": {
+                "1": 1.39,
+                "X": 5.41,
+                "2": 7.61
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "1 Fisso",
+                "prob": 74,
+                "odd": 1.39
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 74,
+                    "odd": 1.39
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 8,
+                    "odd": 7.61
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 59,
+                    "odd": 1.69
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 41,
+                    "odd": 2.44
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 46,
+                    "odd": 2.16
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 54,
+                    "odd": 1.86
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 58,
+                    "odd": 1.73
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 62,
+                    "odd": 1.6
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 57,
+                    "odd": 1.77
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 43,
+                    "odd": 2.3
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 39,
+                    "odd": 2.56
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 61,
+                    "odd": 1.64
+                }
+            ],
+            "confidence": 5,
+            "over25": "59% (Over 2.5)",
+            "btts": "46% (NoGol)",
+            "multigol": "MG 2-4 (62%)",
+            "corners": "10.2 (Over 9.5)",
+            "cards": "4.1 (Under 4.5)",
+            "status": "finished",
+            "actual_score": "3 - 2",
+            "actual_hg": 3,
+            "actual_ag": 2,
+            "hit_1x2": true,
+            "pred_sign": "1",
+            "hit_over": true,
+            "hit_btts": false
+        },
+        {
+            "event_id": "401884694",
+            "sport_slug": "soccer",
+            "league_slug": "ger.1",
+            "sport": "Calcio",
+            "league": "Bundesliga",
+            "sort_key": "2026-12-20 16:30",
+            "time": "20/12 16:30",
+            "home": "1. FC Union Berlin",
+            "away": "TSG Hoffenheim",
+            "raw_xg_h": 1.205,
+            "raw_xg_a": 1.574,
+            "predicted_score": "1 - 2",
+            "top_scores": "1-1 (13%) • 1-2 (9%) • 0-1 (8%)",
+            "expected_goals": "xG Attesi: 1.21 - 1.57",
+            "probs": {
+                "1": 28,
+                "X": 28,
+                "2": 45
+            },
+            "fair_odds": {
+                "1": 3.58,
+                "X": 3.64,
+                "2": 2.24
+            },
+            "bookie_odds": {
+                "1": 3.7,
+                "X": 4.35,
+                "2": 1.78
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "Multigol 2-4",
+                "prob": 63,
+                "odd": 1.59
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 28,
+                    "odd": 3.7
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 45,
+                    "odd": 1.78
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 53,
+                    "odd": 1.9
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 47,
+                    "odd": 2.11
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 57,
+                    "odd": 1.76
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 43,
+                    "odd": 2.32
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 62,
+                    "odd": 1.61
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 63,
+                    "odd": 1.59
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 54,
+                    "odd": 1.86
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 46,
+                    "odd": 2.17
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 45,
+                    "odd": 2.25
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 55,
+                    "odd": 1.8
+                }
+            ],
+            "confidence": 2,
+            "over25": "53% (Over 2.5)",
+            "btts": "57% (Gol)",
+            "multigol": "MG 2-4 (63%)",
+            "corners": "10.0 (Over 9.5)",
+            "cards": "4.4 (Under 4.5)",
+            "status": "finished",
+            "actual_score": "1 - 5",
+            "actual_hg": 1,
+            "actual_ag": 5,
+            "hit_1x2": true,
+            "pred_sign": "2",
+            "hit_over": true,
+            "hit_btts": true
+        },
+        {
+            "event_id": "401899480",
+            "sport_slug": "soccer",
+            "league_slug": "ita.2",
+            "sport": "Calcio",
+            "league": "Serie B",
+            "sort_key": "2026-12-20 16:15",
+            "time": "20/12 16:15",
+            "home": "Palermo",
+            "away": "Virtus Entella",
+            "raw_xg_h": 2.278,
+            "raw_xg_a": 0.558,
+            "predicted_score": "2 - 1",
+            "top_scores": "2-0 (15%) • 1-0 (13%) • 3-0 (12%)",
+            "expected_goals": "xG Attesi: 2.28 - 0.56",
+            "probs": {
+                "1": 76,
+                "X": 18,
+                "2": 7
+            },
+            "fair_odds": {
+                "1": 1.32,
+                "X": 5.64,
+                "2": 14.99
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "1 Fisso",
+                "prob": 76,
+                "odd": 1.32
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 76,
+                    "odd": 1.32
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 7,
+                    "odd": 14.99
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 54,
+                    "odd": 1.86
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 46,
+                    "odd": 2.16
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 39,
+                    "odd": 2.55
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 61,
+                    "odd": 1.64
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 62,
+                    "odd": 1.62
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 63,
+                    "odd": 1.6
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 42,
+                    "odd": 2.39
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 58,
+                    "odd": 1.72
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 39,
+                    "odd": 2.59
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 61,
+                    "odd": 1.63
+                }
+            ],
+            "confidence": 5,
+            "over25": "54% (Over 2.5)",
+            "btts": "39% (NoGol)",
+            "multigol": "MG 2-4 (63%)",
+            "corners": "9.0 (Under 9.5)",
+            "cards": "4.1 (Under 4.5)",
+            "status": "finished",
+            "actual_score": "5 - 0",
+            "actual_hg": 5,
+            "actual_ag": 0,
+            "hit_1x2": true,
+            "pred_sign": "1",
+            "hit_over": true,
+            "hit_btts": true
+        },
         {
             "event_id": "401882764",
             "sport_slug": "soccer",
@@ -8206,951 +9224,6 @@
             "hit_btts": true
         },
         {
-            "event_id": "401899480",
-            "sport_slug": "soccer",
-            "league_slug": "ita.2",
-            "sport": "Calcio",
-            "league": "Serie B",
-            "sort_key": "2026-12-20 16:15",
-            "time": "20/12 16:15",
-            "home": "Palermo",
-            "away": "Virtus Entella",
-            "raw_xg_h": 2.278,
-            "raw_xg_a": 0.558,
-            "predicted_score": "2 - 1",
-            "top_scores": "2-0 (15%) • 1-0 (13%) • 3-0 (12%)",
-            "expected_goals": "xG Attesi: 2.28 - 0.56",
-            "probs": {
-                "1": 76,
-                "X": 18,
-                "2": 7
-            },
-            "fair_odds": {
-                "1": 1.32,
-                "X": 5.64,
-                "2": 14.99
-            },
-            "bookie_odds": {
-                "1": 0,
-                "X": 0,
-                "2": 0
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "1 Fisso",
-                "prob": 76,
-                "odd": 1.32
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 76,
-                    "odd": 1.32
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 7,
-                    "odd": 14.99
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 54,
-                    "odd": 1.86
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 46,
-                    "odd": 2.16
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 39,
-                    "odd": 2.55
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 61,
-                    "odd": 1.64
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 62,
-                    "odd": 1.62
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 63,
-                    "odd": 1.6
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 42,
-                    "odd": 2.39
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 58,
-                    "odd": 1.72
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 39,
-                    "odd": 2.59
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 61,
-                    "odd": 1.63
-                }
-            ],
-            "confidence": 5,
-            "over25": "54% (Over 2.5)",
-            "btts": "39% (NoGol)",
-            "multigol": "MG 2-4 (63%)",
-            "corners": "9.0 (Under 9.5)",
-            "cards": "4.1 (Under 4.5)"
-        },
-        {
-            "event_id": "401879204",
-            "sport_slug": "soccer",
-            "league_slug": "eng.1",
-            "sport": "Calcio",
-            "league": "Premier League",
-            "sort_key": "2026-12-20 16:30",
-            "time": "20/12 16:30",
-            "home": "Arsenal",
-            "away": "Manchester United",
-            "raw_xg_h": 2.372,
-            "raw_xg_a": 0.695,
-            "predicted_score": "2 - 1",
-            "top_scores": "2-0 (13%) • 3-0 (10%) • 1-0 (10%)",
-            "expected_goals": "xG Attesi: 2.37 - 0.70",
-            "probs": {
-                "1": 74,
-                "X": 18,
-                "2": 8
-            },
-            "fair_odds": {
-                "1": 1.35,
-                "X": 5.59,
-                "2": 12.08
-            },
-            "bookie_odds": {
-                "1": 1.39,
-                "X": 5.41,
-                "2": 7.61
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "1 Fisso",
-                "prob": 74,
-                "odd": 1.39
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 74,
-                    "odd": 1.39
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 8,
-                    "odd": 7.61
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 59,
-                    "odd": 1.69
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 41,
-                    "odd": 2.44
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 46,
-                    "odd": 2.16
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 54,
-                    "odd": 1.86
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 58,
-                    "odd": 1.73
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 62,
-                    "odd": 1.6
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 57,
-                    "odd": 1.77
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 43,
-                    "odd": 2.3
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 39,
-                    "odd": 2.56
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 61,
-                    "odd": 1.64
-                }
-            ],
-            "confidence": 5,
-            "over25": "59% (Over 2.5)",
-            "btts": "46% (NoGol)",
-            "multigol": "MG 2-4 (62%)",
-            "corners": "10.2 (Over 9.5)",
-            "cards": "4.1 (Under 4.5)"
-        },
-        {
-            "event_id": "401884694",
-            "sport_slug": "soccer",
-            "league_slug": "ger.1",
-            "sport": "Calcio",
-            "league": "Bundesliga",
-            "sort_key": "2026-12-20 16:30",
-            "time": "20/12 16:30",
-            "home": "1. FC Union Berlin",
-            "away": "TSG Hoffenheim",
-            "raw_xg_h": 1.205,
-            "raw_xg_a": 1.574,
-            "predicted_score": "1 - 2",
-            "top_scores": "1-1 (13%) • 1-2 (9%) • 0-1 (8%)",
-            "expected_goals": "xG Attesi: 1.21 - 1.57",
-            "probs": {
-                "1": 28,
-                "X": 28,
-                "2": 45
-            },
-            "fair_odds": {
-                "1": 3.58,
-                "X": 3.64,
-                "2": 2.24
-            },
-            "bookie_odds": {
-                "1": 3.7,
-                "X": 4.35,
-                "2": 1.78
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "Multigol 2-4",
-                "prob": 63,
-                "odd": 1.59
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 28,
-                    "odd": 3.7
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 45,
-                    "odd": 1.78
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 53,
-                    "odd": 1.9
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 47,
-                    "odd": 2.11
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 57,
-                    "odd": 1.76
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 43,
-                    "odd": 2.32
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 62,
-                    "odd": 1.61
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 63,
-                    "odd": 1.59
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 54,
-                    "odd": 1.86
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 46,
-                    "odd": 2.17
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 45,
-                    "odd": 2.25
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 55,
-                    "odd": 1.8
-                }
-            ],
-            "confidence": 2,
-            "over25": "53% (Over 2.5)",
-            "btts": "57% (Gol)",
-            "multigol": "MG 2-4 (63%)",
-            "corners": "10.0 (Over 9.5)",
-            "cards": "4.4 (Under 4.5)"
-        },
-        {
-            "event_id": "401875045",
-            "sport_slug": "soccer",
-            "league_slug": "ita.1",
-            "sport": "Calcio",
-            "league": "Serie A",
-            "sort_key": "2026-12-20 17:00",
-            "time": "20/12 17:00",
-            "home": "Genoa",
-            "away": "Udinese",
-            "raw_xg_h": 1.452,
-            "raw_xg_a": 1.181,
-            "predicted_score": "1 - 1",
-            "top_scores": "1-1 (14%) • 1-0 (9%) • 2-1 (9%)",
-            "expected_goals": "xG Attesi: 1.45 - 1.18",
-            "probs": {
-                "1": 42,
-                "X": 29,
-                "2": 29
-            },
-            "fair_odds": {
-                "1": 2.38,
-                "X": 3.49,
-                "2": 3.4
-            },
-            "bookie_odds": {
-                "1": 2.3,
-                "X": 3.14,
-                "2": 3.6
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "Multigol 1-3",
-                "prob": 64,
-                "odd": 1.55
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 42,
-                    "odd": 2.3
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 29,
-                    "odd": 3.6
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 49,
-                    "odd": 2.04
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 51,
-                    "odd": 1.96
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 54,
-                    "odd": 1.84
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 46,
-                    "odd": 2.19
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 64,
-                    "odd": 1.55
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 63,
-                    "odd": 1.6
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 46,
-                    "odd": 2.19
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 54,
-                    "odd": 1.84
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 32,
-                    "odd": 3.12
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 68,
-                    "odd": 1.47
-                }
-            ],
-            "confidence": 1,
-            "over25": "49% (Under 2.5)",
-            "btts": "54% (Gol)",
-            "multigol": "MG 1-3 (64%)",
-            "corners": "9.3 (Under 9.5)",
-            "cards": "3.7 (Under 4.5)"
-        },
-        {
-            "event_id": "401882766",
-            "sport_slug": "soccer",
-            "league_slug": "esp.1",
-            "sport": "Calcio",
-            "league": "La Liga",
-            "sort_key": "2026-12-20 17:30",
-            "time": "20/12 17:30",
-            "home": "Alavés",
-            "away": "Elche",
-            "raw_xg_h": 1.489,
-            "raw_xg_a": 1.161,
-            "predicted_score": "1 - 1",
-            "top_scores": "1-1 (14%) • 1-0 (9%) • 2-1 (9%)",
-            "expected_goals": "xG Attesi: 1.49 - 1.16",
-            "probs": {
-                "1": 43,
-                "X": 28,
-                "2": 28
-            },
-            "fair_odds": {
-                "1": 2.3,
-                "X": 3.52,
-                "2": 3.54
-            },
-            "bookie_odds": {
-                "1": 1.85,
-                "X": 3.7,
-                "2": 4.5
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "Multigol 1-3",
-                "prob": 64,
-                "odd": 1.56
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 43,
-                    "odd": 1.85
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 28,
-                    "odd": 4.5
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 49,
-                    "odd": 2.02
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 51,
-                    "odd": 1.98
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 55,
-                    "odd": 1.83
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 45,
-                    "odd": 2.2
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 64,
-                    "odd": 1.56
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 63,
-                    "odd": 1.6
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 49,
-                    "odd": 2.05
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 51,
-                    "odd": 1.96
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 60,
-                    "odd": 1.66
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 40,
-                    "odd": 2.51
-                }
-            ],
-            "confidence": 1,
-            "over25": "49% (Under 2.5)",
-            "btts": "55% (Gol)",
-            "multigol": "MG 1-3 (64%)",
-            "corners": "9.6 (Over 9.5)",
-            "cards": "5.2 (Over 4.5)"
-        },
-        {
-            "event_id": "401882761",
-            "sport_slug": "soccer",
-            "league_slug": "esp.1",
-            "sport": "Calcio",
-            "league": "La Liga",
-            "sort_key": "2026-12-20 17:30",
-            "time": "20/12 17:30",
-            "home": "Getafe",
-            "away": "Levante",
-            "raw_xg_h": 0.907,
-            "raw_xg_a": 0.728,
-            "predicted_score": "1 - 1",
-            "top_scores": "0-0 (21%) • 1-0 (16%) • 1-1 (14%)",
-            "expected_goals": "xG Attesi: 0.91 - 0.73",
-            "probs": {
-                "1": 36,
-                "X": 37,
-                "2": 26
-            },
-            "fair_odds": {
-                "1": 2.75,
-                "X": 2.67,
-                "2": 3.82
-            },
-            "bookie_odds": {
-                "1": 2.5,
-                "X": 3.1,
-                "2": 2.95
-            },
-            "is_value": true,
-            "safe_pick": {
-                "market": "Under 2.5 Gol",
-                "prob": 77,
-                "odd": 1.29
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 36,
-                    "odd": 2.5
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 26,
-                    "odd": 2.95
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 23,
-                    "odd": 4.43
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 77,
-                    "odd": 1.29
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 32,
-                    "odd": 3.1
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 68,
-                    "odd": 1.48
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 71,
-                    "odd": 1.41
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 47,
-                    "odd": 2.11
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 44,
-                    "odd": 2.29
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 56,
-                    "odd": 1.77
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 58,
-                    "odd": 1.74
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 42,
-                    "odd": 2.36
-                }
-            ],
-            "confidence": 1,
-            "over25": "23% (Under 2.5)",
-            "btts": "32% (NoGol)",
-            "multigol": "MG 1-3 (71%)",
-            "corners": "9.2 (Under 9.5)",
-            "cards": "5.1 (Over 4.5)"
-        },
-        {
-            "event_id": "401884693",
-            "sport_slug": "soccer",
-            "league_slug": "ger.1",
-            "sport": "Calcio",
-            "league": "Bundesliga",
-            "sort_key": "2026-12-20 18:30",
-            "time": "20/12 18:30",
-            "home": "Schalke 04",
-            "away": "Borussia Mönchengladbach",
-            "raw_xg_h": 0.367,
-            "raw_xg_a": 0.88,
-            "predicted_score": "0 - 1",
-            "top_scores": "0-0 (30%) • 0-1 (24%) • 0-2 (11%)",
-            "expected_goals": "xG Attesi: 0.37 - 0.88",
-            "probs": {
-                "1": 14,
-                "X": 41,
-                "2": 45
-            },
-            "fair_odds": {
-                "1": 7.27,
-                "X": 2.45,
-                "2": 2.2
-            },
-            "bookie_odds": {
-                "1": 0,
-                "X": 0,
-                "2": 0
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "Under 2.5 Gol",
-                "prob": 87,
-                "odd": 1.15
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 14,
-                    "odd": 7.27
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 45,
-                    "odd": 2.2
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 13,
-                    "odd": 7.65
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 87,
-                    "odd": 1.15
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 19,
-                    "odd": 5.27
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 81,
-                    "odd": 1.23
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 66,
-                    "odd": 1.51
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 36,
-                    "odd": 2.81
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 46,
-                    "odd": 2.17
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 54,
-                    "odd": 1.85
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 27,
-                    "odd": 3.64
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 73,
-                    "odd": 1.38
-                }
-            ],
-            "confidence": 2,
-            "over25": "13% (Under 2.5)",
-            "btts": "19% (NoGol)",
-            "multigol": "MG 1-3 (66%)",
-            "corners": "9.4 (Under 9.5)",
-            "cards": "3.5 (Under 4.5)"
-        },
-        {
-            "event_id": "401875505",
-            "sport_slug": "soccer",
-            "league_slug": "ned.1",
-            "sport": "Calcio",
-            "league": "Eredivisie",
-            "sort_key": "2026-12-20 19:00",
-            "time": "20/12 19:00",
-            "home": "PSV Eindhoven",
-            "away": "PEC Zwolle",
-            "raw_xg_h": 3.973,
-            "raw_xg_a": 0.827,
-            "predicted_score": "4 - 1",
-            "top_scores": "3-0 (9%) • 4-0 (9%) • 3-1 (7%)",
-            "expected_goals": "xG Attesi: 3.97 - 0.83",
-            "probs": {
-                "1": 89,
-                "X": 8,
-                "2": 3
-            },
-            "fair_odds": {
-                "1": 1.13,
-                "X": 12.93,
-                "2": 99.0
-            },
-            "bookie_odds": {
-                "1": 1.05,
-                "X": 10.0,
-                "2": 15.0
-            },
-            "is_value": false,
-            "safe_pick": {
-                "market": "1 Fisso",
-                "prob": 89,
-                "odd": 1.05
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 89,
-                    "odd": 1.05
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 3,
-                    "odd": 15.0
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 85,
-                    "odd": 1.18
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 15,
-                    "odd": 6.67
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 55,
-                    "odd": 1.8
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 45,
-                    "odd": 2.25
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 30,
-                    "odd": 3.36
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 45,
-                    "odd": 2.2
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 71,
-                    "odd": 1.42
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 29,
-                    "odd": 3.4
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 15,
-                    "odd": 6.81
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 85,
-                    "odd": 1.17
-                }
-            ],
-            "confidence": 5,
-            "over25": "85% (Over 2.5)",
-            "btts": "55% (Gol)",
-            "multigol": "MG 2-4 (45%)",
-            "corners": "11.4 (Over 9.5)",
-            "cards": "2.8 (Under 4.5)"
-        },
-        {
-            "event_id": "401874777",
-            "sport_slug": "soccer",
-            "league_slug": "ita.1",
-            "sport": "Calcio",
-            "league": "Serie A",
-            "sort_key": "2026-12-20 19:45",
-            "time": "20/12 19:45",
-            "home": "Atalanta",
-            "away": "Napoli",
-            "raw_xg_h": 1.494,
-            "raw_xg_a": 1.711,
-            "predicted_score": "1 - 2",
-            "top_scores": "1-1 (12%) • 1-2 (9%) • 2-1 (8%)",
-            "expected_goals": "xG Attesi: 1.49 - 1.71",
-            "probs": {
-                "1": 33,
-                "X": 26,
-                "2": 42
-            },
-            "fair_odds": {
-                "1": 3.07,
-                "X": 3.91,
-                "2": 2.39
-            },
-            "bookie_odds": {
-                "1": 2.49,
-                "X": 3.81,
-                "2": 2.77
-            },
-            "is_value": true,
-            "safe_pick": {
-                "market": "Under 4.5 Cartellini",
-                "prob": 81,
-                "odd": 1.24
-            },
-            "slip_options": [
-                {
-                    "market": "1 Fisso",
-                    "prob": 33,
-                    "odd": 2.49
-                },
-                {
-                    "market": "2 Fisso",
-                    "prob": 42,
-                    "odd": 2.77
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 62,
-                    "odd": 1.61
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 38,
-                    "odd": 2.64
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 65,
-                    "odd": 1.55
-                },
-                {
-                    "market": "NoGol",
-                    "prob": 35,
-                    "odd": 2.83
-                },
-                {
-                    "market": "Multigol 1-3",
-                    "prob": 55,
-                    "odd": 1.82
-                },
-                {
-                    "market": "Multigol 2-4",
-                    "prob": 62,
-                    "odd": 1.61
-                },
-                {
-                    "market": "Over 9.5 Corner",
-                    "prob": 53,
-                    "odd": 1.87
-                },
-                {
-                    "market": "Under 9.5 Corner",
-                    "prob": 47,
-                    "odd": 2.14
-                },
-                {
-                    "market": "Over 4.5 Cartellini",
-                    "prob": 19,
-                    "odd": 5.19
-                },
-                {
-                    "market": "Under 4.5 Cartellini",
-                    "prob": 81,
-                    "odd": 1.24
-                }
-            ],
-            "confidence": 1,
-            "over25": "62% (Over 2.5)",
-            "btts": "65% (Gol)",
-            "multigol": "MG 2-4 (62%)",
-            "corners": "9.9 (Over 9.5)",
-            "cards": "3.0 (Under 4.5)"
-        },
-        {
             "event_id": "401910149",
             "sport_slug": "basketball",
             "league_slug": "nba",
@@ -9790,20 +9863,20 @@
             "time": "21/12 20:00",
             "home": "Chelsea",
             "away": "Aston Villa",
-            "raw_xg_h": 2.087,
-            "raw_xg_a": 2.049,
+            "raw_xg_h": 2.212,
+            "raw_xg_a": 2.245,
             "predicted_score": "2 - 2",
-            "top_scores": "1-1 (8%) • 2-2 (7%) • 2-1 (7%)",
-            "expected_goals": "xG Attesi: 2.09 - 2.05",
+            "top_scores": "2-2 (7%) • 1-2 (6%) • 1-1 (6%)",
+            "expected_goals": "xG Attesi: 2.21 - 2.25",
             "probs": {
-                "1": 40,
-                "X": 22,
-                "2": 38
+                "1": 39,
+                "X": 21,
+                "2": 40
             },
             "fair_odds": {
-                "1": 2.51,
-                "X": 4.57,
-                "2": 2.61
+                "1": 2.57,
+                "X": 4.79,
+                "2": 2.49
             },
             "bookie_odds": {
                 "1": 2.1,
@@ -9813,49 +9886,49 @@
             "is_value": true,
             "safe_pick": {
                 "market": "Over 2.5 Gol",
-                "prob": 78,
-                "odd": 1.28
+                "prob": 82,
+                "odd": 1.22
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 40,
+                    "prob": 39,
                     "odd": 2.1
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 38,
+                    "prob": 40,
                     "odd": 3.37
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 78,
-                    "odd": 1.28
+                    "prob": 82,
+                    "odd": 1.22
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 22,
-                    "odd": 4.56
+                    "prob": 18,
+                    "odd": 5.58
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 77,
-                    "odd": 1.3
+                    "prob": 80,
+                    "odd": 1.25
                 },
                 {
                     "market": "NoGol",
-                    "prob": 23,
-                    "odd": 4.35
+                    "prob": 20,
+                    "odd": 5.05
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 38,
-                    "odd": 2.6
+                    "prob": 33,
+                    "odd": 3.0
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 53,
-                    "odd": 1.89
+                    "prob": 49,
+                    "odd": 2.06
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -9879,9 +9952,9 @@
                 }
             ],
             "confidence": 1,
-            "over25": "78% (Over 2.5)",
-            "btts": "77% (Gol)",
-            "multigol": "MG 2-4 (53%)",
+            "over25": "82% (Over 2.5)",
+            "btts": "80% (Gol)",
+            "multigol": "MG 2-4 (49%)",
             "corners": "10.1 (Over 9.5)",
             "cards": "5.2 (Over 4.5)"
         },
@@ -9911,26 +9984,26 @@
                 "2": 3.37
             },
             "bookie_odds": {
-                "1": 1.91,
-                "X": 4.01,
-                "2": 3.87
+                "1": 1.92,
+                "X": 3.99,
+                "2": 3.86
             },
             "is_value": false,
             "safe_pick": {
-                "market": "Multigol 1-3",
+                "market": "Multigol 2-4",
                 "prob": 63,
-                "odd": 1.58
+                "odd": 1.59
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
                     "prob": 42,
-                    "odd": 1.91
+                    "odd": 1.92
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 30,
-                    "odd": 3.87
+                    "odd": 3.86
                 },
                 {
                     "market": "Over 2.5 Gol",
@@ -12079,20 +12152,20 @@
             "time": "26/12 12:30",
             "home": "Aston Villa",
             "away": "Leeds United",
-            "raw_xg_h": 1.382,
-            "raw_xg_a": 0.988,
+            "raw_xg_h": 1.464,
+            "raw_xg_a": 1.083,
             "predicted_score": "1 - 1",
-            "top_scores": "1-1 (14%) • 1-0 (12%) • 0-0 (11%)",
-            "expected_goals": "xG Attesi: 1.38 - 0.99",
+            "top_scores": "1-1 (14%) • 1-0 (10%) • 0-0 (9%)",
+            "expected_goals": "xG Attesi: 1.46 - 1.08",
             "probs": {
                 "1": 45,
-                "X": 30,
-                "2": 25
+                "X": 29,
+                "2": 27
             },
             "fair_odds": {
                 "1": 2.25,
-                "X": 3.33,
-                "2": 3.93
+                "X": 3.46,
+                "2": 3.76
             },
             "bookie_odds": {
                 "1": 2.2,
@@ -12102,8 +12175,8 @@
             "is_value": false,
             "safe_pick": {
                 "market": "Multigol 1-3",
-                "prob": 68,
-                "odd": 1.48
+                "prob": 66,
+                "odd": 1.53
             },
             "slip_options": [
                 {
@@ -12113,38 +12186,38 @@
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 25,
+                    "prob": 27,
                     "odd": 2.9
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 42,
-                    "odd": 2.37
+                    "prob": 47,
+                    "odd": 2.14
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 58,
-                    "odd": 1.73
+                    "prob": 53,
+                    "odd": 1.88
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 48,
-                    "odd": 2.07
+                    "prob": 52,
+                    "odd": 1.92
                 },
                 {
                     "market": "NoGol",
-                    "prob": 52,
-                    "odd": 1.94
+                    "prob": 48,
+                    "odd": 2.09
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 68,
-                    "odd": 1.48
+                    "prob": 66,
+                    "odd": 1.53
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 61,
-                    "odd": 1.65
+                    "prob": 62,
+                    "odd": 1.61
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -12168,9 +12241,9 @@
                 }
             ],
             "confidence": 2,
-            "over25": "42% (Under 2.5)",
-            "btts": "48% (NoGol)",
-            "multigol": "MG 1-3 (68%)",
+            "over25": "47% (Under 2.5)",
+            "btts": "52% (Gol)",
+            "multigol": "MG 1-3 (66%)",
             "corners": "9.7 (Over 9.5)",
             "cards": "4.3 (Under 4.5)"
         },
@@ -12184,20 +12257,20 @@
             "time": "26/12 12:30",
             "home": "Sheffield United",
             "away": "Middlesbrough",
-            "raw_xg_h": 1.311,
-            "raw_xg_a": 1.482,
-            "predicted_score": "1 - 1",
+            "raw_xg_h": 1.335,
+            "raw_xg_a": 1.589,
+            "predicted_score": "1 - 2",
             "top_scores": "1-1 (13%) • 1-2 (9%) • 2-1 (8%)",
-            "expected_goals": "xG Attesi: 1.31 - 1.48",
+            "expected_goals": "xG Attesi: 1.33 - 1.59",
             "probs": {
-                "1": 32,
-                "X": 28,
-                "2": 40
+                "1": 31,
+                "X": 27,
+                "2": 42
             },
             "fair_odds": {
-                "1": 3.1,
-                "X": 3.59,
-                "2": 2.5
+                "1": 3.24,
+                "X": 3.71,
+                "2": 2.37
             },
             "bookie_odds": {
                 "1": 0,
@@ -12213,38 +12286,38 @@
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 32,
-                    "odd": 3.1
+                    "prob": 31,
+                    "odd": 3.24
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 40,
-                    "odd": 2.5
-                },
-                {
-                    "market": "Over 2.5 Gol",
-                    "prob": 53,
-                    "odd": 1.89
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 47,
-                    "odd": 2.12
-                },
-                {
-                    "market": "Gol (Entrambe)",
-                    "prob": 58,
-                    "odd": 1.73
-                },
-                {
-                    "market": "NoGol",
                     "prob": 42,
                     "odd": 2.37
                 },
                 {
+                    "market": "Over 2.5 Gol",
+                    "prob": 56,
+                    "odd": 1.79
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 44,
+                    "odd": 2.27
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 60,
+                    "odd": 1.67
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 40,
+                    "odd": 2.49
+                },
+                {
                     "market": "Multigol 1-3",
-                    "prob": 62,
-                    "odd": 1.61
+                    "prob": 60,
+                    "odd": 1.67
                 },
                 {
                     "market": "Multigol 2-4",
@@ -12273,8 +12346,8 @@
                 }
             ],
             "confidence": 1,
-            "over25": "53% (Over 2.5)",
-            "btts": "58% (Gol)",
+            "over25": "56% (Over 2.5)",
+            "btts": "60% (Gol)",
             "multigol": "MG 2-4 (63%)",
             "corners": "10.1 (Over 9.5)",
             "cards": "4.5 (Under 4.5)"
@@ -12289,20 +12362,20 @@
             "time": "26/12 15:00",
             "home": "Everton",
             "away": "Sunderland",
-            "raw_xg_h": 1.576,
-            "raw_xg_a": 1.14,
+            "raw_xg_h": 1.67,
+            "raw_xg_a": 1.25,
             "predicted_score": "2 - 1",
-            "top_scores": "1-1 (13%) • 2-1 (9%) • 1-0 (9%)",
-            "expected_goals": "xG Attesi: 1.58 - 1.14",
+            "top_scores": "1-1 (13%) • 2-1 (9%) • 1-0 (8%)",
+            "expected_goals": "xG Attesi: 1.67 - 1.25",
             "probs": {
                 "1": 46,
-                "X": 28,
-                "2": 26
+                "X": 27,
+                "2": 27
             },
             "fair_odds": {
                 "1": 2.17,
-                "X": 3.62,
-                "2": 3.81
+                "X": 3.76,
+                "2": 3.65
             },
             "bookie_odds": {
                 "1": 1.72,
@@ -12311,9 +12384,9 @@
             },
             "is_value": false,
             "safe_pick": {
-                "market": "Multigol 1-3",
+                "market": "Multigol 2-4",
                 "prob": 63,
-                "odd": 1.58
+                "odd": 1.59
             },
             "slip_options": [
                 {
@@ -12323,33 +12396,33 @@
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 26,
+                    "prob": 27,
                     "odd": 4.3
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 51,
-                    "odd": 1.96
+                    "prob": 56,
+                    "odd": 1.79
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 49,
-                    "odd": 2.04
+                    "prob": 44,
+                    "odd": 2.26
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 55,
-                    "odd": 1.81
+                    "prob": 59,
+                    "odd": 1.69
                 },
                 {
                     "market": "NoGol",
-                    "prob": 45,
-                    "odd": 2.23
+                    "prob": 41,
+                    "odd": 2.45
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 63,
-                    "odd": 1.58
+                    "prob": 60,
+                    "odd": 1.67
                 },
                 {
                     "market": "Multigol 2-4",
@@ -12378,9 +12451,9 @@
                 }
             ],
             "confidence": 2,
-            "over25": "51% (Over 2.5)",
-            "btts": "55% (Gol)",
-            "multigol": "MG 1-3 (63%)",
+            "over25": "56% (Over 2.5)",
+            "btts": "59% (Gol)",
+            "multigol": "MG 2-4 (63%)",
             "corners": "9.8 (Over 9.5)",
             "cards": "4.2 (Under 4.5)"
         },
@@ -12394,72 +12467,72 @@
             "time": "26/12 15:00",
             "home": "Fulham",
             "away": "Brighton & Hove Albion",
-            "raw_xg_h": 1.061,
-            "raw_xg_a": 1.343,
+            "raw_xg_h": 1.125,
+            "raw_xg_a": 1.472,
             "predicted_score": "1 - 1",
-            "top_scores": "1-1 (14%) • 0-1 (11%) • 0-0 (10%)",
-            "expected_goals": "xG Attesi: 1.06 - 1.34",
+            "top_scores": "1-1 (14%) • 0-1 (10%) • 1-2 (9%)",
+            "expected_goals": "xG Attesi: 1.12 - 1.47",
             "probs": {
                 "1": 28,
-                "X": 30,
-                "2": 42
+                "X": 29,
+                "2": 44
             },
             "fair_odds": {
-                "1": 3.55,
-                "X": 3.32,
-                "2": 2.4
+                "1": 3.63,
+                "X": 3.49,
+                "2": 2.29
             },
             "bookie_odds": {
-                "1": 3.43,
-                "X": 3.45,
-                "2": 1.93
+                "1": 3.55,
+                "X": 3.47,
+                "2": 1.89
             },
             "is_value": false,
             "safe_pick": {
                 "market": "Multigol 1-3",
-                "prob": 67,
-                "odd": 1.48
+                "prob": 65,
+                "odd": 1.54
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
                     "prob": 28,
-                    "odd": 3.43
+                    "odd": 3.55
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 42,
-                    "odd": 1.93
+                    "prob": 44,
+                    "odd": 1.89
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 43,
-                    "odd": 2.32
+                    "prob": 48,
+                    "odd": 2.08
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 57,
-                    "odd": 1.76
+                    "prob": 52,
+                    "odd": 1.93
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 50,
-                    "odd": 2.01
+                    "prob": 53,
+                    "odd": 1.87
                 },
                 {
                     "market": "NoGol",
-                    "prob": 50,
-                    "odd": 1.99
+                    "prob": 47,
+                    "odd": 2.15
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 67,
-                    "odd": 1.48
+                    "prob": 65,
+                    "odd": 1.54
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 61,
-                    "odd": 1.64
+                    "prob": 62,
+                    "odd": 1.6
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -12483,9 +12556,9 @@
                 }
             ],
             "confidence": 1,
-            "over25": "43% (Under 2.5)",
-            "btts": "50% (NoGol)",
-            "multigol": "MG 1-3 (67%)",
+            "over25": "48% (Under 2.5)",
+            "btts": "53% (Gol)",
+            "multigol": "MG 1-3 (65%)",
             "corners": "9.7 (Over 9.5)",
             "cards": "4.3 (Under 4.5)"
         },
@@ -12499,20 +12572,20 @@
             "time": "26/12 15:00",
             "home": "Ipswich Town",
             "away": "Brentford",
-            "raw_xg_h": 0.99,
-            "raw_xg_a": 2.335,
-            "predicted_score": "1 - 2",
-            "top_scores": "0-2 (10%) • 1-2 (10%) • 1-1 (9%)",
-            "expected_goals": "xG Attesi: 0.99 - 2.34",
+            "raw_xg_h": 1.05,
+            "raw_xg_a": 2.559,
+            "predicted_score": "1 - 3",
+            "top_scores": "1-2 (9%) • 0-2 (9%) • 1-1 (8%)",
+            "expected_goals": "xG Attesi: 1.05 - 2.56",
             "probs": {
-                "1": 14,
-                "X": 20,
-                "2": 66
+                "1": 13,
+                "X": 18,
+                "2": 69
             },
             "fair_odds": {
-                "1": 7.36,
-                "X": 4.99,
-                "2": 1.51
+                "1": 7.87,
+                "X": 5.47,
+                "2": 1.45
             },
             "bookie_odds": {
                 "1": 3.85,
@@ -12521,50 +12594,50 @@
             },
             "is_value": true,
             "safe_pick": {
-                "market": "2 Fisso",
-                "prob": 66,
-                "odd": 1.74
+                "market": "Over 2.5 Gol",
+                "prob": 70,
+                "odd": 1.43
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 14,
+                    "prob": 13,
                     "odd": 3.85
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 66,
+                    "prob": 69,
                     "odd": 1.74
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 64,
-                    "odd": 1.55
+                    "prob": 70,
+                    "odd": 1.43
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 36,
-                    "odd": 2.81
+                    "prob": 30,
+                    "odd": 3.3
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 58,
-                    "odd": 1.73
+                    "prob": 61,
+                    "odd": 1.65
                 },
                 {
                     "market": "NoGol",
-                    "prob": 42,
-                    "odd": 2.36
+                    "prob": 39,
+                    "odd": 2.55
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 53,
-                    "odd": 1.88
+                    "prob": 48,
+                    "odd": 2.08
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 61,
-                    "odd": 1.63
+                    "prob": 59,
+                    "odd": 1.69
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -12588,9 +12661,9 @@
                 }
             ],
             "confidence": 5,
-            "over25": "64% (Over 2.5)",
-            "btts": "58% (Gol)",
-            "multigol": "MG 2-4 (61%)",
+            "over25": "70% (Over 2.5)",
+            "btts": "61% (Gol)",
+            "multigol": "MG 2-4 (59%)",
             "corners": "9.1 (Under 9.5)",
             "cards": "4.6 (Over 4.5)"
         },
@@ -12604,72 +12677,72 @@
             "time": "26/12 15:00",
             "home": "Tottenham Hotspur",
             "away": "AFC Bournemouth",
-            "raw_xg_h": 1.646,
-            "raw_xg_a": 1.621,
+            "raw_xg_h": 1.745,
+            "raw_xg_a": 1.776,
             "predicted_score": "2 - 2",
-            "top_scores": "1-1 (11%) • 2-1 (8%) • 1-2 (8%)",
-            "expected_goals": "xG Attesi: 1.65 - 1.62",
+            "top_scores": "1-1 (10%) • 1-2 (8%) • 2-1 (8%)",
+            "expected_goals": "xG Attesi: 1.74 - 1.78",
             "probs": {
-                "1": 38,
-                "X": 25,
-                "2": 37
+                "1": 37,
+                "X": 24,
+                "2": 39
             },
             "fair_odds": {
-                "1": 2.64,
-                "X": 3.94,
-                "2": 2.72
+                "1": 2.69,
+                "X": 4.13,
+                "2": 2.6
             },
             "bookie_odds": {
-                "1": 2.14,
-                "X": 3.55,
-                "2": 3.4
+                "1": 2.23,
+                "X": 3.56,
+                "2": 3.18
             },
             "is_value": true,
             "safe_pick": {
                 "market": "Gol (Entrambe)",
-                "prob": 66,
-                "odd": 1.52
+                "prob": 70,
+                "odd": 1.44
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 38,
-                    "odd": 2.14
+                    "prob": 37,
+                    "odd": 2.23
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 37,
-                    "odd": 3.4
+                    "prob": 39,
+                    "odd": 3.18
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 63,
-                    "odd": 1.58
+                    "prob": 68,
+                    "odd": 1.46
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 37,
-                    "odd": 2.73
+                    "prob": 32,
+                    "odd": 3.15
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 66,
-                    "odd": 1.52
+                    "prob": 70,
+                    "odd": 1.44
                 },
                 {
                     "market": "NoGol",
-                    "prob": 34,
-                    "odd": 2.93
+                    "prob": 30,
+                    "odd": 3.29
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 54,
-                    "odd": 1.86
+                    "prob": 49,
+                    "odd": 2.03
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 62,
-                    "odd": 1.62
+                    "prob": 60,
+                    "odd": 1.67
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -12693,9 +12766,9 @@
                 }
             ],
             "confidence": 1,
-            "over25": "63% (Over 2.5)",
-            "btts": "66% (Gol)",
-            "multigol": "MG 2-4 (62%)",
+            "over25": "68% (Over 2.5)",
+            "btts": "70% (Gol)",
+            "multigol": "MG 2-4 (60%)",
             "corners": "10.5 (Over 9.5)",
             "cards": "4.4 (Under 4.5)"
         },
@@ -12709,20 +12782,20 @@
             "time": "26/12 15:00",
             "home": "Blackburn Rovers",
             "away": "Birmingham City",
-            "raw_xg_h": 0.931,
-            "raw_xg_a": 1.109,
+            "raw_xg_h": 0.947,
+            "raw_xg_a": 1.189,
             "predicted_score": "1 - 1",
-            "top_scores": "1-1 (15%) • 0-0 (14%) • 0-1 (13%)",
-            "expected_goals": "xG Attesi: 0.93 - 1.11",
+            "top_scores": "1-1 (15%) • 0-0 (13%) • 0-1 (13%)",
+            "expected_goals": "xG Attesi: 0.95 - 1.19",
             "probs": {
-                "1": 29,
-                "X": 33,
-                "2": 38
+                "1": 28,
+                "X": 32,
+                "2": 40
             },
             "fair_odds": {
-                "1": 3.48,
-                "X": 3.01,
-                "2": 2.63
+                "1": 3.61,
+                "X": 3.1,
+                "2": 2.5
             },
             "bookie_odds": {
                 "1": 0,
@@ -12732,49 +12805,49 @@
             "is_value": false,
             "safe_pick": {
                 "market": "Multigol 1-3",
-                "prob": 71,
-                "odd": 1.42
+                "prob": 70,
+                "odd": 1.43
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 29,
-                    "odd": 3.48
+                    "prob": 28,
+                    "odd": 3.61
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 38,
-                    "odd": 2.63
+                    "prob": 40,
+                    "odd": 2.5
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 33,
-                    "odd": 2.99
+                    "prob": 36,
+                    "odd": 2.78
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 67,
-                    "odd": 1.5
+                    "prob": 64,
+                    "odd": 1.56
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 42,
-                    "odd": 2.38
+                    "prob": 44,
+                    "odd": 2.27
                 },
                 {
                     "market": "NoGol",
-                    "prob": 58,
-                    "odd": 1.73
+                    "prob": 56,
+                    "odd": 1.79
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 71,
-                    "odd": 1.42
+                    "prob": 70,
+                    "odd": 1.43
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 56,
-                    "odd": 1.78
+                    "prob": 58,
+                    "odd": 1.73
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -12798,9 +12871,9 @@
                 }
             ],
             "confidence": 1,
-            "over25": "33% (Under 2.5)",
-            "btts": "42% (NoGol)",
-            "multigol": "MG 1-3 (71%)",
+            "over25": "36% (Under 2.5)",
+            "btts": "44% (NoGol)",
+            "multigol": "MG 1-3 (70%)",
             "corners": "10.6 (Over 9.5)",
             "cards": "4.3 (Under 4.5)"
         },
@@ -12814,20 +12887,20 @@
             "time": "26/12 15:00",
             "home": "Cardiff City",
             "away": "Millwall",
-            "raw_xg_h": 2.52,
-            "raw_xg_a": 1.706,
+            "raw_xg_h": 2.564,
+            "raw_xg_a": 1.83,
             "predicted_score": "3 - 2",
-            "top_scores": "2-1 (8%) • 1-1 (7%) • 2-2 (7%)",
-            "expected_goals": "xG Attesi: 2.52 - 1.71",
+            "top_scores": "2-1 (7%) • 2-2 (7%) • 1-1 (6%)",
+            "expected_goals": "xG Attesi: 2.56 - 1.83",
             "probs": {
-                "1": 55,
+                "1": 53,
                 "X": 20,
-                "2": 25
+                "2": 27
             },
             "fair_odds": {
-                "1": 1.83,
-                "X": 4.94,
-                "2": 4.0
+                "1": 1.88,
+                "X": 5.0,
+                "2": 3.73
             },
             "bookie_odds": {
                 "1": 0,
@@ -12837,49 +12910,49 @@
             "is_value": false,
             "safe_pick": {
                 "market": "Over 2.5 Gol",
-                "prob": 79,
-                "odd": 1.26
+                "prob": 81,
+                "odd": 1.23
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 55,
-                    "odd": 1.83
+                    "prob": 53,
+                    "odd": 1.88
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 25,
-                    "odd": 4.0
+                    "prob": 27,
+                    "odd": 3.73
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 79,
-                    "odd": 1.26
+                    "prob": 81,
+                    "odd": 1.23
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 21,
-                    "odd": 4.81
+                    "prob": 19,
+                    "odd": 5.35
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 76,
-                    "odd": 1.32
+                    "prob": 78,
+                    "odd": 1.28
                 },
                 {
                     "market": "NoGol",
-                    "prob": 24,
-                    "odd": 4.15
+                    "prob": 22,
+                    "odd": 4.57
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 37,
-                    "odd": 2.7
+                    "prob": 34,
+                    "odd": 2.91
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 52,
-                    "odd": 1.93
+                    "prob": 49,
+                    "odd": 2.02
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -12902,10 +12975,10 @@
                     "odd": 1.66
                 }
             ],
-            "confidence": 3,
-            "over25": "79% (Over 2.5)",
-            "btts": "76% (Gol)",
-            "multigol": "MG 2-4 (52%)",
+            "confidence": 2,
+            "over25": "81% (Over 2.5)",
+            "btts": "78% (Gol)",
+            "multigol": "MG 2-4 (49%)",
             "corners": "11.2 (Over 9.5)",
             "cards": "4.1 (Under 4.5)"
         },
@@ -12919,20 +12992,20 @@
             "time": "26/12 15:00",
             "home": "Charlton Athletic",
             "away": "Southampton",
-            "raw_xg_h": 1.561,
-            "raw_xg_a": 1.55,
+            "raw_xg_h": 1.588,
+            "raw_xg_a": 1.663,
             "predicted_score": "2 - 2",
-            "top_scores": "1-1 (12%) • 2-1 (8%) • 1-2 (8%)",
-            "expected_goals": "xG Attesi: 1.56 - 1.55",
+            "top_scores": "1-1 (11%) • 1-2 (9%) • 2-1 (8%)",
+            "expected_goals": "xG Attesi: 1.59 - 1.66",
             "probs": {
-                "1": 37,
-                "X": 26,
-                "2": 37
+                "1": 36,
+                "X": 25,
+                "2": 39
             },
             "fair_odds": {
-                "1": 2.69,
-                "X": 3.82,
-                "2": 2.73
+                "1": 2.8,
+                "X": 3.93,
+                "2": 2.58
             },
             "bookie_odds": {
                 "1": 0,
@@ -12942,49 +13015,49 @@
             "is_value": false,
             "safe_pick": {
                 "market": "Gol (Entrambe)",
-                "prob": 63,
-                "odd": 1.58
+                "prob": 66,
+                "odd": 1.52
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 37,
-                    "odd": 2.69
+                    "prob": 36,
+                    "odd": 2.8
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 37,
-                    "odd": 2.73
+                    "prob": 39,
+                    "odd": 2.58
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 60,
-                    "odd": 1.66
+                    "prob": 63,
+                    "odd": 1.59
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 40,
-                    "odd": 2.51
+                    "prob": 37,
+                    "odd": 2.71
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 63,
-                    "odd": 1.58
+                    "prob": 66,
+                    "odd": 1.52
                 },
                 {
                     "market": "NoGol",
-                    "prob": 37,
-                    "odd": 2.73
+                    "prob": 34,
+                    "odd": 2.91
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 57,
-                    "odd": 1.77
+                    "prob": 54,
+                    "odd": 1.85
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 63,
-                    "odd": 1.6
+                    "prob": 62,
+                    "odd": 1.62
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -13008,9 +13081,9 @@
                 }
             ],
             "confidence": 1,
-            "over25": "60% (Over 2.5)",
-            "btts": "63% (Gol)",
-            "multigol": "MG 2-4 (63%)",
+            "over25": "63% (Over 2.5)",
+            "btts": "66% (Gol)",
+            "multigol": "MG 2-4 (62%)",
             "corners": "10.9 (Over 9.5)",
             "cards": "4.1 (Under 4.5)"
         },
@@ -13024,20 +13097,20 @@
             "time": "26/12 15:00",
             "home": "Portsmouth",
             "away": "Watford",
-            "raw_xg_h": 1.62,
-            "raw_xg_a": 1.114,
+            "raw_xg_h": 1.649,
+            "raw_xg_a": 1.195,
             "predicted_score": "2 - 1",
-            "top_scores": "1-1 (13%) • 2-1 (9%) • 1-0 (9%)",
-            "expected_goals": "xG Attesi: 1.62 - 1.11",
+            "top_scores": "1-1 (13%) • 2-1 (9%) • 1-0 (8%)",
+            "expected_goals": "xG Attesi: 1.65 - 1.20",
             "probs": {
-                "1": 48,
+                "1": 47,
                 "X": 27,
-                "2": 25
+                "2": 26
             },
             "fair_odds": {
-                "1": 2.09,
-                "X": 3.67,
-                "2": 4.02
+                "1": 2.14,
+                "X": 3.72,
+                "2": 3.78
             },
             "bookie_odds": {
                 "1": 0,
@@ -13046,45 +13119,45 @@
             },
             "is_value": false,
             "safe_pick": {
-                "market": "Multigol 1-3",
+                "market": "Multigol 2-4",
                 "prob": 63,
                 "odd": 1.59
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 48,
-                    "odd": 2.09
+                    "prob": 47,
+                    "odd": 2.14
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 25,
-                    "odd": 4.02
+                    "prob": 26,
+                    "odd": 3.78
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 51,
-                    "odd": 1.94
+                    "prob": 54,
+                    "odd": 1.85
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 49,
-                    "odd": 2.06
+                    "prob": 46,
+                    "odd": 2.18
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 55,
-                    "odd": 1.81
+                    "prob": 58,
+                    "odd": 1.74
                 },
                 {
                     "market": "NoGol",
-                    "prob": 45,
-                    "odd": 2.23
+                    "prob": 42,
+                    "odd": 2.36
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 63,
-                    "odd": 1.59
+                    "prob": 61,
+                    "odd": 1.64
                 },
                 {
                     "market": "Multigol 2-4",
@@ -13113,9 +13186,9 @@
                 }
             ],
             "confidence": 2,
-            "over25": "51% (Over 2.5)",
-            "btts": "55% (Gol)",
-            "multigol": "MG 1-3 (63%)",
+            "over25": "54% (Over 2.5)",
+            "btts": "58% (Gol)",
+            "multigol": "MG 2-4 (63%)",
             "corners": "10.0 (Over 9.5)",
             "cards": "4.6 (Over 4.5)"
         },
@@ -13129,20 +13202,20 @@
             "time": "26/12 15:00",
             "home": "Preston North End",
             "away": "Derby County",
-            "raw_xg_h": 1.048,
-            "raw_xg_a": 1.349,
+            "raw_xg_h": 1.067,
+            "raw_xg_a": 1.448,
             "predicted_score": "1 - 1",
-            "top_scores": "1-1 (14%) • 0-1 (11%) • 0-0 (11%)",
-            "expected_goals": "xG Attesi: 1.05 - 1.35",
+            "top_scores": "1-1 (14%) • 0-1 (10%) • 0-0 (9%)",
+            "expected_goals": "xG Attesi: 1.07 - 1.45",
             "probs": {
-                "1": 28,
-                "X": 30,
-                "2": 42
+                "1": 26,
+                "X": 29,
+                "2": 44
             },
             "fair_odds": {
-                "1": 3.62,
-                "X": 3.32,
-                "2": 2.37
+                "1": 3.78,
+                "X": 3.44,
+                "2": 2.25
             },
             "bookie_odds": {
                 "1": 0,
@@ -13152,49 +13225,49 @@
             "is_value": false,
             "safe_pick": {
                 "market": "Multigol 1-3",
-                "prob": 67,
-                "odd": 1.48
+                "prob": 66,
+                "odd": 1.52
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 28,
-                    "odd": 3.62
+                    "prob": 26,
+                    "odd": 3.78
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 42,
-                    "odd": 2.37
+                    "prob": 44,
+                    "odd": 2.25
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 43,
-                    "odd": 2.33
+                    "prob": 46,
+                    "odd": 2.18
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 57,
-                    "odd": 1.75
+                    "prob": 54,
+                    "odd": 1.85
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 50,
-                    "odd": 2.02
+                    "prob": 52,
+                    "odd": 1.94
                 },
                 {
                     "market": "NoGol",
-                    "prob": 50,
-                    "odd": 1.98
+                    "prob": 48,
+                    "odd": 2.06
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 67,
-                    "odd": 1.48
+                    "prob": 66,
+                    "odd": 1.52
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 61,
-                    "odd": 1.64
+                    "prob": 62,
+                    "odd": 1.62
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -13218,9 +13291,9 @@
                 }
             ],
             "confidence": 1,
-            "over25": "43% (Under 2.5)",
-            "btts": "50% (NoGol)",
-            "multigol": "MG 1-3 (67%)",
+            "over25": "46% (Under 2.5)",
+            "btts": "52% (Gol)",
+            "multigol": "MG 1-3 (66%)",
             "corners": "10.8 (Over 9.5)",
             "cards": "3.9 (Under 4.5)"
         },
@@ -13234,20 +13307,20 @@
             "time": "26/12 15:00",
             "home": "Queens Park Rangers",
             "away": "Bristol City",
-            "raw_xg_h": 1.701,
-            "raw_xg_a": 1.085,
+            "raw_xg_h": 1.731,
+            "raw_xg_a": 1.164,
             "predicted_score": "2 - 1",
-            "top_scores": "1-1 (13%) • 2-1 (10%) • 1-0 (9%)",
-            "expected_goals": "xG Attesi: 1.70 - 1.08",
+            "top_scores": "1-1 (12%) • 2-1 (10%) • 1-0 (8%)",
+            "expected_goals": "xG Attesi: 1.73 - 1.16",
             "probs": {
-                "1": 51,
-                "X": 27,
-                "2": 23
+                "1": 49,
+                "X": 26,
+                "2": 24
             },
             "fair_odds": {
-                "1": 1.98,
-                "X": 3.77,
-                "2": 4.36
+                "1": 2.02,
+                "X": 3.82,
+                "2": 4.1
             },
             "bookie_odds": {
                 "1": 0,
@@ -13263,38 +13336,38 @@
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 51,
-                    "odd": 1.98
+                    "prob": 49,
+                    "odd": 2.02
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 23,
-                    "odd": 4.36
+                    "prob": 24,
+                    "odd": 4.1
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 53,
-                    "odd": 1.9
-                },
-                {
-                    "market": "Under 2.5 Gol",
-                    "prob": 47,
-                    "odd": 2.11
-                },
-                {
-                    "market": "Gol (Entrambe)",
                     "prob": 55,
                     "odd": 1.81
                 },
                 {
-                    "market": "NoGol",
+                    "market": "Under 2.5 Gol",
                     "prob": 45,
                     "odd": 2.24
                 },
                 {
+                    "market": "Gol (Entrambe)",
+                    "prob": 58,
+                    "odd": 1.73
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 42,
+                    "odd": 2.37
+                },
+                {
                     "market": "Multigol 1-3",
-                    "prob": 62,
-                    "odd": 1.61
+                    "prob": 60,
+                    "odd": 1.66
                 },
                 {
                     "market": "Multigol 2-4",
@@ -13323,8 +13396,8 @@
                 }
             ],
             "confidence": 2,
-            "over25": "53% (Over 2.5)",
-            "btts": "55% (Gol)",
+            "over25": "55% (Over 2.5)",
+            "btts": "58% (Gol)",
             "multigol": "MG 2-4 (63%)",
             "corners": "10.4 (Over 9.5)",
             "cards": "3.5 (Under 4.5)"
@@ -13339,20 +13412,20 @@
             "time": "26/12 15:00",
             "home": "Stoke City",
             "away": "Wrexham",
-            "raw_xg_h": 1.107,
-            "raw_xg_a": 0.652,
+            "raw_xg_h": 1.126,
+            "raw_xg_a": 0.699,
             "predicted_score": "1 - 1",
-            "top_scores": "0-0 (19%) • 1-0 (18%) • 1-1 (14%)",
-            "expected_goals": "xG Attesi: 1.11 - 0.65",
+            "top_scores": "0-0 (18%) • 1-0 (17%) • 1-1 (14%)",
+            "expected_goals": "xG Attesi: 1.13 - 0.70",
             "probs": {
-                "1": 45,
-                "X": 35,
-                "2": 20
+                "1": 44,
+                "X": 34,
+                "2": 21
             },
             "fair_odds": {
-                "1": 2.22,
-                "X": 2.87,
-                "2": 4.96
+                "1": 2.26,
+                "X": 2.91,
+                "2": 4.69
             },
             "bookie_odds": {
                 "1": 0,
@@ -13362,39 +13435,39 @@
             "is_value": false,
             "safe_pick": {
                 "market": "Under 2.5 Gol",
-                "prob": 74,
-                "odd": 1.35
+                "prob": 72,
+                "odd": 1.38
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 45,
-                    "odd": 2.22
+                    "prob": 44,
+                    "odd": 2.26
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 20,
-                    "odd": 4.96
+                    "prob": 21,
+                    "odd": 4.69
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 26,
-                    "odd": 3.87
+                    "prob": 28,
+                    "odd": 3.62
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 74,
-                    "odd": 1.35
+                    "prob": 72,
+                    "odd": 1.38
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 33,
-                    "odd": 2.99
+                    "prob": 35,
+                    "odd": 2.83
                 },
                 {
                     "market": "NoGol",
-                    "prob": 67,
-                    "odd": 1.5
+                    "prob": 65,
+                    "odd": 1.55
                 },
                 {
                     "market": "Multigol 1-3",
@@ -13403,8 +13476,8 @@
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 50,
-                    "odd": 1.98
+                    "prob": 52,
+                    "odd": 1.92
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -13427,9 +13500,9 @@
                     "odd": 1.46
                 }
             ],
-            "confidence": 2,
-            "over25": "26% (Under 2.5)",
-            "btts": "33% (NoGol)",
+            "confidence": 1,
+            "over25": "28% (Under 2.5)",
+            "btts": "35% (NoGol)",
             "multigol": "MG 1-3 (71%)",
             "corners": "10.1 (Over 9.5)",
             "cards": "3.7 (Under 4.5)"
@@ -13444,20 +13517,20 @@
             "time": "26/12 15:00",
             "home": "West Ham United",
             "away": "Norwich City",
-            "raw_xg_h": 1.675,
-            "raw_xg_a": 2.099,
+            "raw_xg_h": 1.705,
+            "raw_xg_a": 2.252,
             "predicted_score": "2 - 2",
-            "top_scores": "1-1 (9%) • 1-2 (8%) • 2-2 (7%)",
-            "expected_goals": "xG Attesi: 1.67 - 2.10",
+            "top_scores": "1-2 (8%) • 1-1 (8%) • 2-2 (7%)",
+            "expected_goals": "xG Attesi: 1.70 - 2.25",
             "probs": {
-                "1": 30,
-                "X": 23,
-                "2": 47
+                "1": 29,
+                "X": 22,
+                "2": 50
             },
             "fair_odds": {
-                "1": 3.3,
-                "X": 4.39,
-                "2": 2.13
+                "1": 3.49,
+                "X": 4.58,
+                "2": 2.02
             },
             "bookie_odds": {
                 "1": 0,
@@ -13467,49 +13540,49 @@
             "is_value": false,
             "safe_pick": {
                 "market": "Over 2.5 Gol",
-                "prob": 73,
-                "odd": 1.38
+                "prob": 75,
+                "odd": 1.32
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 30,
-                    "odd": 3.3
+                    "prob": 29,
+                    "odd": 3.49
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 47,
-                    "odd": 2.13
+                    "prob": 50,
+                    "odd": 2.02
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 73,
-                    "odd": 1.38
+                    "prob": 75,
+                    "odd": 1.32
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 27,
-                    "odd": 3.65
+                    "prob": 25,
+                    "odd": 4.08
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 72,
-                    "odd": 1.39
+                    "prob": 74,
+                    "odd": 1.35
                 },
                 {
                     "market": "NoGol",
-                    "prob": 28,
-                    "odd": 3.59
+                    "prob": 26,
+                    "odd": 3.84
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 45,
-                    "odd": 2.23
+                    "prob": 42,
+                    "odd": 2.4
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 57,
-                    "odd": 1.74
+                    "prob": 55,
+                    "odd": 1.81
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -13533,9 +13606,9 @@
                 }
             ],
             "confidence": 2,
-            "over25": "73% (Over 2.5)",
-            "btts": "72% (Gol)",
-            "multigol": "MG 2-4 (57%)",
+            "over25": "75% (Over 2.5)",
+            "btts": "74% (Gol)",
+            "multigol": "MG 2-4 (55%)",
             "corners": "10.6 (Over 9.5)",
             "cards": "3.7 (Under 4.5)"
         },
@@ -13549,20 +13622,20 @@
             "time": "26/12 15:00",
             "home": "Wolverhampton Wanderers",
             "away": "Swansea City",
-            "raw_xg_h": 2.291,
-            "raw_xg_a": 0.979,
+            "raw_xg_h": 2.331,
+            "raw_xg_a": 1.05,
             "predicted_score": "2 - 1",
-            "top_scores": "2-0 (10%) • 2-1 (10%) • 1-1 (9%)",
-            "expected_goals": "xG Attesi: 2.29 - 0.98",
+            "top_scores": "2-1 (10%) • 2-0 (9%) • 1-1 (9%)",
+            "expected_goals": "xG Attesi: 2.33 - 1.05",
             "probs": {
-                "1": 66,
+                "1": 65,
                 "X": 20,
-                "2": 14
+                "2": 15
             },
             "fair_odds": {
-                "1": 1.52,
-                "X": 4.9,
-                "2": 7.25
+                "1": 1.54,
+                "X": 4.92,
+                "2": 6.79
             },
             "bookie_odds": {
                 "1": 0,
@@ -13571,50 +13644,50 @@
             },
             "is_value": false,
             "safe_pick": {
-                "market": "1 Fisso",
+                "market": "Over 2.5 Gol",
                 "prob": 66,
-                "odd": 1.52
+                "odd": 1.53
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 66,
-                    "odd": 1.52
+                    "prob": 65,
+                    "odd": 1.54
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 14,
-                    "odd": 7.25
+                    "prob": 15,
+                    "odd": 6.79
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 63,
-                    "odd": 1.58
+                    "prob": 66,
+                    "odd": 1.53
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 37,
-                    "odd": 2.73
+                    "prob": 34,
+                    "odd": 2.9
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 57,
-                    "odd": 1.75
+                    "prob": 60,
+                    "odd": 1.68
                 },
                 {
                     "market": "NoGol",
-                    "prob": 43,
-                    "odd": 2.33
+                    "prob": 40,
+                    "odd": 2.47
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 54,
-                    "odd": 1.85
+                    "prob": 52,
+                    "odd": 1.92
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 62,
-                    "odd": 1.62
+                    "prob": 61,
+                    "odd": 1.64
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -13637,10 +13710,10 @@
                     "odd": 1.67
                 }
             ],
-            "confidence": 5,
-            "over25": "63% (Over 2.5)",
-            "btts": "57% (Gol)",
-            "multigol": "MG 2-4 (62%)",
+            "confidence": 4,
+            "over25": "66% (Over 2.5)",
+            "btts": "60% (Gol)",
+            "multigol": "MG 2-4 (61%)",
             "corners": "10.7 (Over 9.5)",
             "cards": "4.2 (Under 4.5)"
         },
@@ -13654,20 +13727,20 @@
             "time": "26/12 16:15",
             "home": "US Avellino",
             "away": "Juve Stabia",
-            "raw_xg_h": 1.943,
-            "raw_xg_a": 1.096,
+            "raw_xg_h": 1.98,
+            "raw_xg_a": 1.069,
             "predicted_score": "2 - 1",
             "top_scores": "1-1 (11%) • 2-1 (10%) • 2-0 (9%)",
-            "expected_goals": "xG Attesi: 1.94 - 1.10",
+            "expected_goals": "xG Attesi: 1.98 - 1.07",
             "probs": {
-                "1": 56,
+                "1": 57,
                 "X": 24,
-                "2": 20
+                "2": 19
             },
             "fair_odds": {
-                "1": 1.79,
-                "X": 4.14,
-                "2": 5.01
+                "1": 1.74,
+                "X": 4.21,
+                "2": 5.29
             },
             "bookie_odds": {
                 "1": 0,
@@ -13678,48 +13751,48 @@
             "safe_pick": {
                 "market": "Multigol 2-4",
                 "prob": 63,
-                "odd": 1.59
+                "odd": 1.6
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 56,
-                    "odd": 1.79
+                    "prob": 57,
+                    "odd": 1.74
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 20,
-                    "odd": 5.01
+                    "prob": 19,
+                    "odd": 5.29
                 },
                 {
                     "market": "Over 2.5 Gol",
                     "prob": 59,
-                    "odd": 1.71
+                    "odd": 1.7
                 },
                 {
                     "market": "Under 2.5 Gol",
                     "prob": 41,
-                    "odd": 2.41
+                    "odd": 2.42
                 },
                 {
                     "market": "Gol (Entrambe)",
                     "prob": 58,
-                    "odd": 1.72
+                    "odd": 1.73
                 },
                 {
                     "market": "NoGol",
                     "prob": 42,
-                    "odd": 2.39
+                    "odd": 2.36
                 },
                 {
                     "market": "Multigol 1-3",
                     "prob": 58,
-                    "odd": 1.72
+                    "odd": 1.73
                 },
                 {
                     "market": "Multigol 2-4",
                     "prob": 63,
-                    "odd": 1.59
+                    "odd": 1.6
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -13759,29 +13832,29 @@
             "time": "26/12 17:30",
             "home": "Hull City",
             "away": "Liverpool",
-            "raw_xg_h": 1.4,
-            "raw_xg_a": 1.338,
+            "raw_xg_h": 1.484,
+            "raw_xg_a": 1.467,
             "predicted_score": "1 - 1",
             "top_scores": "1-1 (13%) • 2-1 (8%) • 1-2 (8%)",
-            "expected_goals": "xG Attesi: 1.40 - 1.34",
+            "expected_goals": "xG Attesi: 1.48 - 1.47",
             "probs": {
                 "1": 37,
-                "X": 28,
-                "2": 34
+                "X": 27,
+                "2": 36
             },
             "fair_odds": {
-                "1": 2.68,
-                "X": 3.54,
-                "2": 2.9
+                "1": 2.71,
+                "X": 3.7,
+                "2": 2.77
             },
             "bookie_odds": {
-                "1": 5.63,
-                "X": 4.44,
-                "2": 1.54
+                "1": 5.8,
+                "X": 4.54,
+                "2": 1.56
             },
             "is_value": true,
             "safe_pick": {
-                "market": "Multigol 1-3",
+                "market": "Multigol 2-4",
                 "prob": 63,
                 "odd": 1.59
             },
@@ -13789,37 +13862,37 @@
                 {
                     "market": "1 Fisso",
                     "prob": 37,
-                    "odd": 5.63
+                    "odd": 5.8
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 34,
-                    "odd": 1.54
+                    "prob": 36,
+                    "odd": 1.56
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 52,
-                    "odd": 1.94
+                    "prob": 57,
+                    "odd": 1.77
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 48,
-                    "odd": 2.06
+                    "prob": 43,
+                    "odd": 2.3
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 57,
-                    "odd": 1.76
+                    "prob": 61,
+                    "odd": 1.65
                 },
                 {
                     "market": "NoGol",
-                    "prob": 43,
-                    "odd": 2.32
+                    "prob": 39,
+                    "odd": 2.55
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 63,
-                    "odd": 1.59
+                    "prob": 59,
+                    "odd": 1.68
                 },
                 {
                     "market": "Multigol 2-4",
@@ -13848,8 +13921,8 @@
                 }
             ],
             "confidence": 1,
-            "over25": "52% (Over 2.5)",
-            "btts": "57% (Gol)",
+            "over25": "57% (Over 2.5)",
+            "btts": "61% (Gol)",
             "multigol": "MG 2-4 (63%)",
             "corners": "10.3 (Over 9.5)",
             "cards": "5.0 (Over 4.5)"
@@ -13927,72 +14000,72 @@
             "time": "26/12 20:00",
             "home": "Newcastle United",
             "away": "Manchester City",
-            "raw_xg_h": 1.103,
-            "raw_xg_a": 1.976,
+            "raw_xg_h": 1.169,
+            "raw_xg_a": 2.166,
             "predicted_score": "1 - 2",
-            "top_scores": "1-1 (11%) • 1-2 (10%) • 0-2 (9%)",
-            "expected_goals": "xG Attesi: 1.10 - 1.98",
+            "top_scores": "1-1 (10%) • 1-2 (10%) • 0-2 (8%)",
+            "expected_goals": "xG Attesi: 1.17 - 2.17",
             "probs": {
-                "1": 20,
-                "X": 24,
-                "2": 56
+                "1": 19,
+                "X": 22,
+                "2": 59
             },
             "fair_odds": {
-                "1": 5.08,
-                "X": 4.19,
-                "2": 1.77
+                "1": 5.32,
+                "X": 4.5,
+                "2": 1.69
             },
             "bookie_odds": {
-                "1": 3.88,
-                "X": 4.11,
-                "2": 1.82
+                "1": 3.92,
+                "X": 4.18,
+                "2": 1.85
             },
-            "is_value": false,
+            "is_value": true,
             "safe_pick": {
-                "market": "Multigol 2-4",
-                "prob": 63,
-                "odd": 1.6
+                "market": "Over 2.5 Gol",
+                "prob": 65,
+                "odd": 1.55
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 20,
-                    "odd": 3.88
+                    "prob": 19,
+                    "odd": 3.92
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 56,
-                    "odd": 1.82
+                    "prob": 59,
+                    "odd": 1.85
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 59,
-                    "odd": 1.68
+                    "prob": 65,
+                    "odd": 1.55
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 41,
-                    "odd": 2.46
+                    "prob": 35,
+                    "odd": 2.83
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 59,
-                    "odd": 1.71
+                    "prob": 62,
+                    "odd": 1.61
                 },
                 {
                     "market": "NoGol",
-                    "prob": 41,
-                    "odd": 2.42
+                    "prob": 38,
+                    "odd": 2.63
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 57,
-                    "odd": 1.74
+                    "prob": 53,
+                    "odd": 1.89
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 63,
-                    "odd": 1.6
+                    "prob": 61,
+                    "odd": 1.63
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -14016,9 +14089,9 @@
                 }
             ],
             "confidence": 3,
-            "over25": "59% (Over 2.5)",
-            "btts": "59% (Gol)",
-            "multigol": "MG 2-4 (63%)",
+            "over25": "65% (Over 2.5)",
+            "btts": "62% (Gol)",
+            "multigol": "MG 2-4 (61%)",
             "corners": "10.5 (Over 9.5)",
             "cards": "5.4 (Over 4.5)"
         },
@@ -14473,20 +14546,20 @@
             "time": "27/12 11:30",
             "home": "Modena",
             "away": "Palermo",
-            "raw_xg_h": 1.627,
-            "raw_xg_a": 0.986,
+            "raw_xg_h": 1.659,
+            "raw_xg_a": 0.961,
             "predicted_score": "2 - 1",
             "top_scores": "1-1 (13%) • 1-0 (11%) • 2-0 (10%)",
-            "expected_goals": "xG Attesi: 1.63 - 0.99",
+            "expected_goals": "xG Attesi: 1.66 - 0.96",
             "probs": {
-                "1": 51,
+                "1": 52,
                 "X": 27,
-                "2": 22
+                "2": 21
             },
             "fair_odds": {
-                "1": 1.96,
-                "X": 3.66,
-                "2": 4.63
+                "1": 1.91,
+                "X": 3.71,
+                "2": 4.86
             },
             "bookie_odds": {
                 "1": 0,
@@ -14502,33 +14575,33 @@
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 51,
-                    "odd": 1.96
+                    "prob": 52,
+                    "odd": 1.91
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 22,
-                    "odd": 4.63
+                    "prob": 21,
+                    "odd": 4.86
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 48,
+                    "prob": 49,
                     "odd": 2.06
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 52,
-                    "odd": 1.94
+                    "prob": 51,
+                    "odd": 1.95
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 52,
-                    "odd": 1.94
+                    "prob": 51,
+                    "odd": 1.95
                 },
                 {
                     "market": "NoGol",
-                    "prob": 48,
-                    "odd": 2.07
+                    "prob": 49,
+                    "odd": 2.05
                 },
                 {
                     "market": "Multigol 1-3",
@@ -14562,8 +14635,8 @@
                 }
             ],
             "confidence": 2,
-            "over25": "48% (Under 2.5)",
-            "btts": "52% (Gol)",
+            "over25": "49% (Under 2.5)",
+            "btts": "51% (Gol)",
             "multigol": "MG 1-3 (65%)",
             "corners": "8.7 (Under 9.5)",
             "cards": "4.9 (Over 4.5)"
@@ -14578,20 +14651,20 @@
             "time": "27/12 14:00",
             "home": "Arezzo",
             "away": "Vicenza",
-            "raw_xg_h": 1.31,
-            "raw_xg_a": 1.315,
+            "raw_xg_h": 1.335,
+            "raw_xg_a": 1.283,
             "predicted_score": "1 - 1",
-            "top_scores": "1-1 (14%) • 0-0 (9%) • 1-2 (8%)",
-            "expected_goals": "xG Attesi: 1.31 - 1.32",
+            "top_scores": "1-1 (14%) • 0-0 (9%) • 1-0 (8%)",
+            "expected_goals": "xG Attesi: 1.34 - 1.28",
             "probs": {
-                "1": 35,
+                "1": 37,
                 "X": 29,
-                "2": 36
+                "2": 34
             },
             "fair_odds": {
-                "1": 2.83,
+                "1": 2.72,
                 "X": 3.45,
-                "2": 2.81
+                "2": 2.92
             },
             "bookie_odds": {
                 "1": 0,
@@ -14601,24 +14674,24 @@
             "is_value": false,
             "safe_pick": {
                 "market": "Multigol 1-3",
-                "prob": 64,
+                "prob": 65,
                 "odd": 1.55
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 35,
-                    "odd": 2.83
+                    "prob": 37,
+                    "odd": 2.72
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 36,
-                    "odd": 2.81
+                    "prob": 34,
+                    "odd": 2.92
                 },
                 {
                     "market": "Over 2.5 Gol",
                     "prob": 49,
-                    "odd": 2.05
+                    "odd": 2.06
                 },
                 {
                     "market": "Under 2.5 Gol",
@@ -14633,16 +14706,16 @@
                 {
                     "market": "NoGol",
                     "prob": 45,
-                    "odd": 2.21
+                    "odd": 2.2
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 64,
+                    "prob": 65,
                     "odd": 1.55
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 63,
+                    "prob": 62,
                     "odd": 1.6
                 },
                 {
@@ -14669,7 +14742,7 @@
             "confidence": 1,
             "over25": "49% (Under 2.5)",
             "btts": "55% (Gol)",
-            "multigol": "MG 1-3 (64%)",
+            "multigol": "MG 1-3 (65%)",
             "corners": "9.0 (Under 9.5)",
             "cards": "4.5 (Under 4.5)"
         },
@@ -14683,20 +14756,20 @@
             "time": "27/12 14:00",
             "home": "Catanzaro",
             "away": "Empoli",
-            "raw_xg_h": 2.429,
-            "raw_xg_a": 1.549,
+            "raw_xg_h": 2.476,
+            "raw_xg_a": 1.511,
             "predicted_score": "2 - 2",
             "top_scores": "2-1 (9%) • 1-1 (8%) • 3-1 (7%)",
-            "expected_goals": "xG Attesi: 2.43 - 1.55",
+            "expected_goals": "xG Attesi: 2.48 - 1.51",
             "probs": {
-                "1": 56,
-                "X": 21,
-                "2": 23
+                "1": 58,
+                "X": 20,
+                "2": 22
             },
             "fair_odds": {
-                "1": 1.78,
-                "X": 4.83,
-                "2": 4.32
+                "1": 1.73,
+                "X": 4.92,
+                "2": 4.58
             },
             "bookie_odds": {
                 "1": 0,
@@ -14712,13 +14785,13 @@
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 56,
-                    "odd": 1.78
+                    "prob": 58,
+                    "odd": 1.73
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 23,
-                    "odd": 4.32
+                    "prob": 22,
+                    "odd": 4.58
                 },
                 {
                     "market": "Over 2.5 Gol",
@@ -14728,22 +14801,22 @@
                 {
                     "market": "Under 2.5 Gol",
                     "prob": 24,
-                    "odd": 4.13
+                    "odd": 4.15
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 73,
-                    "odd": 1.38
+                    "prob": 72,
+                    "odd": 1.39
                 },
                 {
                     "market": "NoGol",
-                    "prob": 27,
-                    "odd": 3.64
+                    "prob": 28,
+                    "odd": 3.59
                 },
                 {
                     "market": "Multigol 1-3",
                     "prob": 41,
-                    "odd": 2.42
+                    "odd": 2.43
                 },
                 {
                     "market": "Multigol 2-4",
@@ -14773,7 +14846,7 @@
             ],
             "confidence": 3,
             "over25": "76% (Over 2.5)",
-            "btts": "73% (Gol)",
+            "btts": "72% (Gol)",
             "multigol": "MG 2-4 (55%)",
             "corners": "9.8 (Over 9.5)",
             "cards": "4.5 (Over 4.5)"
@@ -14788,20 +14861,20 @@
             "time": "27/12 14:00",
             "home": "Cremonese",
             "away": "Ascoli",
-            "raw_xg_h": 1.258,
-            "raw_xg_a": 1.374,
+            "raw_xg_h": 1.282,
+            "raw_xg_a": 1.34,
             "predicted_score": "1 - 1",
-            "top_scores": "1-1 (14%) • 0-0 (9%) • 1-2 (9%)",
-            "expected_goals": "xG Attesi: 1.26 - 1.37",
+            "top_scores": "1-1 (14%) • 0-0 (9%) • 1-2 (8%)",
+            "expected_goals": "xG Attesi: 1.28 - 1.34",
             "probs": {
-                "1": 33,
+                "1": 34,
                 "X": 29,
-                "2": 38
+                "2": 37
             },
             "fair_odds": {
-                "1": 3.04,
-                "X": 3.46,
-                "2": 2.61
+                "1": 2.93,
+                "X": 3.45,
+                "2": 2.71
             },
             "bookie_odds": {
                 "1": 0,
@@ -14817,28 +14890,28 @@
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 33,
-                    "odd": 3.04
+                    "prob": 34,
+                    "odd": 2.93
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 38,
-                    "odd": 2.61
+                    "prob": 37,
+                    "odd": 2.71
                 },
                 {
                     "market": "Over 2.5 Gol",
                     "prob": 49,
-                    "odd": 2.04
+                    "odd": 2.05
                 },
                 {
                     "market": "Under 2.5 Gol",
                     "prob": 51,
-                    "odd": 1.96
+                    "odd": 1.95
                 },
                 {
                     "market": "Gol (Entrambe)",
                     "prob": 55,
-                    "odd": 1.82
+                    "odd": 1.83
                 },
                 {
                     "market": "NoGol",
@@ -14852,7 +14925,7 @@
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 63,
+                    "prob": 62,
                     "odd": 1.6
                 },
                 {
@@ -14893,20 +14966,20 @@
             "time": "27/12 14:00",
             "home": "Mantova",
             "away": "Padova",
-            "raw_xg_h": 1.81,
-            "raw_xg_a": 0.807,
+            "raw_xg_h": 1.845,
+            "raw_xg_a": 0.787,
             "predicted_score": "2 - 1",
-            "top_scores": "1-0 (12%) • 2-0 (12%) • 1-1 (12%)",
-            "expected_goals": "xG Attesi: 1.81 - 0.81",
+            "top_scores": "2-0 (12%) • 1-0 (12%) • 1-1 (12%)",
+            "expected_goals": "xG Attesi: 1.84 - 0.79",
             "probs": {
-                "1": 60,
-                "X": 25,
-                "2": 15
+                "1": 61,
+                "X": 24,
+                "2": 14
             },
             "fair_odds": {
-                "1": 1.67,
-                "X": 4.01,
-                "2": 6.63
+                "1": 1.63,
+                "X": 4.1,
+                "2": 7.0
             },
             "bookie_odds": {
                 "1": 0,
@@ -14917,48 +14990,48 @@
             "safe_pick": {
                 "market": "Multigol 1-3",
                 "prob": 65,
-                "odd": 1.54
+                "odd": 1.55
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 60,
-                    "odd": 1.67
+                    "prob": 61,
+                    "odd": 1.63
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 15,
-                    "odd": 6.63
+                    "prob": 14,
+                    "odd": 7.0
                 },
                 {
                     "market": "Over 2.5 Gol",
                     "prob": 49,
-                    "odd": 2.06
+                    "odd": 2.04
                 },
                 {
                     "market": "Under 2.5 Gol",
                     "prob": 51,
-                    "odd": 1.94
+                    "odd": 1.96
                 },
                 {
                     "market": "Gol (Entrambe)",
                     "prob": 47,
-                    "odd": 2.11
+                    "odd": 2.13
                 },
                 {
                     "market": "NoGol",
                     "prob": 53,
-                    "odd": 1.9
+                    "odd": 1.89
                 },
                 {
                     "market": "Multigol 1-3",
                     "prob": 65,
-                    "odd": 1.54
+                    "odd": 1.55
                 },
                 {
                     "market": "Multigol 2-4",
                     "prob": 62,
-                    "odd": 1.61
+                    "odd": 1.6
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -14998,20 +15071,20 @@
             "time": "27/12 14:00",
             "home": "Sudtirol",
             "away": "Carrarese",
-            "raw_xg_h": 0.87,
-            "raw_xg_a": 0.923,
+            "raw_xg_h": 0.886,
+            "raw_xg_a": 0.9,
             "predicted_score": "1 - 1",
             "top_scores": "0-0 (18%) • 1-1 (15%) • 0-1 (14%)",
-            "expected_goals": "xG Attesi: 0.87 - 0.92",
+            "expected_goals": "xG Attesi: 0.89 - 0.90",
             "probs": {
-                "1": 31,
+                "1": 32,
                 "X": 36,
-                "2": 34
+                "2": 32
             },
             "fair_odds": {
-                "1": 3.27,
-                "X": 2.79,
-                "2": 2.98
+                "1": 3.16,
+                "X": 2.78,
+                "2": 3.09
             },
             "bookie_odds": {
                 "1": 0,
@@ -15022,33 +15095,33 @@
             "safe_pick": {
                 "market": "Under 2.5 Gol",
                 "prob": 73,
-                "odd": 1.37
+                "odd": 1.36
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 31,
-                    "odd": 3.27
+                    "prob": 32,
+                    "odd": 3.16
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 34,
-                    "odd": 2.98
+                    "prob": 32,
+                    "odd": 3.09
                 },
                 {
                     "market": "Over 2.5 Gol",
                     "prob": 27,
-                    "odd": 3.74
+                    "odd": 3.76
                 },
                 {
                     "market": "Under 2.5 Gol",
                     "prob": 73,
-                    "odd": 1.37
+                    "odd": 1.36
                 },
                 {
                     "market": "Gol (Entrambe)",
                     "prob": 36,
-                    "odd": 2.74
+                    "odd": 2.75
                 },
                 {
                     "market": "NoGol",
@@ -15103,20 +15176,20 @@
             "time": "27/12 14:00",
             "home": "Virtus Entella",
             "away": "Benevento",
-            "raw_xg_h": 1.198,
-            "raw_xg_a": 0.948,
+            "raw_xg_h": 1.221,
+            "raw_xg_a": 0.925,
             "predicted_score": "1 - 1",
             "top_scores": "1-1 (15%) • 0-0 (13%) • 1-0 (13%)",
-            "expected_goals": "xG Attesi: 1.20 - 0.95",
+            "expected_goals": "xG Attesi: 1.22 - 0.92",
             "probs": {
-                "1": 40,
+                "1": 41,
                 "X": 32,
-                "2": 28
+                "2": 26
             },
             "fair_odds": {
-                "1": 2.48,
-                "X": 3.11,
-                "2": 3.63
+                "1": 2.41,
+                "X": 3.12,
+                "2": 3.78
             },
             "bookie_odds": {
                 "1": 0,
@@ -15132,13 +15205,13 @@
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 40,
-                    "odd": 2.48
+                    "prob": 41,
+                    "odd": 2.41
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 28,
-                    "odd": 3.63
+                    "prob": 26,
+                    "odd": 3.78
                 },
                 {
                     "market": "Over 2.5 Gol",
@@ -15153,7 +15226,7 @@
                 {
                     "market": "Gol (Entrambe)",
                     "prob": 44,
-                    "odd": 2.26
+                    "odd": 2.27
                 },
                 {
                     "market": "NoGol",
@@ -15208,72 +15281,72 @@
             "time": "27/12 14:00",
             "home": "Coventry City",
             "away": "Chelsea",
-            "raw_xg_h": 1.787,
-            "raw_xg_a": 2.251,
+            "raw_xg_h": 1.894,
+            "raw_xg_a": 2.467,
             "predicted_score": "2 - 2",
-            "top_scores": "1-2 (8%) • 1-1 (8%) • 2-2 (7%)",
-            "expected_goals": "xG Attesi: 1.79 - 2.25",
+            "top_scores": "1-2 (7%) • 2-2 (7%) • 1-1 (7%)",
+            "expected_goals": "xG Attesi: 1.89 - 2.47",
             "probs": {
-                "1": 30,
-                "X": 22,
-                "2": 48
+                "1": 29,
+                "X": 21,
+                "2": 50
             },
             "fair_odds": {
-                "1": 3.3,
-                "X": 4.6,
-                "2": 2.09
+                "1": 3.41,
+                "X": 4.87,
+                "2": 1.99
             },
             "bookie_odds": {
-                "1": 4.33,
-                "X": 4.3,
-                "2": 1.7
+                "1": 4.39,
+                "X": 4.37,
+                "2": 1.71
             },
             "is_value": false,
             "safe_pick": {
                 "market": "Over 2.5 Gol",
-                "prob": 77,
-                "odd": 1.3
+                "prob": 81,
+                "odd": 1.24
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 30,
-                    "odd": 4.33
+                    "prob": 29,
+                    "odd": 4.39
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 48,
-                    "odd": 1.7
+                    "prob": 50,
+                    "odd": 1.71
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 77,
-                    "odd": 1.3
+                    "prob": 81,
+                    "odd": 1.24
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 23,
-                    "odd": 4.29
+                    "prob": 19,
+                    "odd": 5.24
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 75,
-                    "odd": 1.33
+                    "prob": 78,
+                    "odd": 1.28
                 },
                 {
                     "market": "NoGol",
-                    "prob": 25,
-                    "odd": 4.04
+                    "prob": 22,
+                    "odd": 4.62
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 40,
-                    "odd": 2.49
+                    "prob": 35,
+                    "odd": 2.87
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 54,
-                    "odd": 1.85
+                    "prob": 50,
+                    "odd": 2.0
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -15297,9 +15370,9 @@
                 }
             ],
             "confidence": 2,
-            "over25": "77% (Over 2.5)",
-            "btts": "75% (Gol)",
-            "multigol": "MG 2-4 (54%)",
+            "over25": "81% (Over 2.5)",
+            "btts": "78% (Gol)",
+            "multigol": "MG 2-4 (50%)",
             "corners": "9.7 (Over 9.5)",
             "cards": "4.4 (Under 4.5)"
         },
@@ -15313,20 +15386,20 @@
             "time": "27/12 16:15",
             "home": "Cesena",
             "away": "Pisa",
-            "raw_xg_h": 0.996,
-            "raw_xg_a": 1.431,
+            "raw_xg_h": 1.015,
+            "raw_xg_a": 1.396,
             "predicted_score": "1 - 1",
             "top_scores": "1-1 (14%) • 0-1 (11%) • 0-0 (10%)",
-            "expected_goals": "xG Attesi: 1.00 - 1.43",
+            "expected_goals": "xG Attesi: 1.02 - 1.40",
             "probs": {
-                "1": 25,
-                "X": 29,
-                "2": 46
+                "1": 26,
+                "X": 30,
+                "2": 44
             },
             "fair_odds": {
-                "1": 4.02,
-                "X": 3.4,
-                "2": 2.19
+                "1": 3.85,
+                "X": 3.36,
+                "2": 2.26
             },
             "bookie_odds": {
                 "1": 0,
@@ -15342,23 +15415,23 @@
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 25,
-                    "odd": 4.02
+                    "prob": 26,
+                    "odd": 3.85
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 46,
-                    "odd": 2.19
+                    "prob": 44,
+                    "odd": 2.26
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 44,
-                    "odd": 2.29
+                    "prob": 43,
+                    "odd": 2.31
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 56,
-                    "odd": 1.78
+                    "prob": 57,
+                    "odd": 1.76
                 },
                 {
                     "market": "Gol (Entrambe)",
@@ -15378,7 +15451,7 @@
                 {
                     "market": "Multigol 2-4",
                     "prob": 61,
-                    "odd": 1.63
+                    "odd": 1.64
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -15401,8 +15474,8 @@
                     "odd": 1.69
                 }
             ],
-            "confidence": 2,
-            "over25": "44% (Under 2.5)",
+            "confidence": 1,
+            "over25": "43% (Under 2.5)",
             "btts": "49% (NoGol)",
             "multigol": "MG 1-3 (67%)",
             "corners": "11.5 (Over 9.5)",
@@ -15418,72 +15491,72 @@
             "time": "27/12 16:30",
             "home": "Manchester United",
             "away": "Nottingham Forest",
-            "raw_xg_h": 2.031,
-            "raw_xg_a": 1.932,
+            "raw_xg_h": 2.153,
+            "raw_xg_a": 2.118,
             "predicted_score": "2 - 2",
-            "top_scores": "1-1 (8%) • 2-1 (8%) • 2-2 (7%)",
-            "expected_goals": "xG Attesi: 2.03 - 1.93",
+            "top_scores": "2-2 (7%) • 1-1 (7%) • 2-1 (7%)",
+            "expected_goals": "xG Attesi: 2.15 - 2.12",
             "probs": {
-                "1": 41,
-                "X": 22,
-                "2": 37
+                "1": 40,
+                "X": 21,
+                "2": 39
             },
             "fair_odds": {
-                "1": 2.46,
-                "X": 4.45,
-                "2": 2.71
+                "1": 2.5,
+                "X": 4.66,
+                "2": 2.59
             },
             "bookie_odds": {
-                "1": 2.12,
-                "X": 3.67,
-                "2": 3.3
+                "1": 2.05,
+                "X": 3.84,
+                "2": 3.47
             },
             "is_value": true,
             "safe_pick": {
                 "market": "Over 2.5 Gol",
-                "prob": 76,
-                "odd": 1.32
+                "prob": 80,
+                "odd": 1.25
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 41,
-                    "odd": 2.12
+                    "prob": 40,
+                    "odd": 2.05
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 37,
-                    "odd": 3.3
+                    "prob": 39,
+                    "odd": 3.47
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 76,
-                    "odd": 1.32
+                    "prob": 80,
+                    "odd": 1.25
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 24,
-                    "odd": 4.1
+                    "prob": 20,
+                    "odd": 4.96
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 75,
-                    "odd": 1.33
+                    "prob": 78,
+                    "odd": 1.28
                 },
                 {
                     "market": "NoGol",
-                    "prob": 25,
-                    "odd": 4.02
+                    "prob": 22,
+                    "odd": 4.64
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 41,
-                    "odd": 2.41
+                    "prob": 36,
+                    "odd": 2.76
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 55,
-                    "odd": 1.81
+                    "prob": 51,
+                    "odd": 1.96
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -15507,9 +15580,9 @@
                 }
             ],
             "confidence": 1,
-            "over25": "76% (Over 2.5)",
-            "btts": "75% (Gol)",
-            "multigol": "MG 2-4 (55%)",
+            "over25": "80% (Over 2.5)",
+            "btts": "78% (Gol)",
+            "multigol": "MG 2-4 (51%)",
             "corners": "9.5 (Under 9.5)",
             "cards": "4.5 (Under 4.5)"
         },
@@ -15523,20 +15596,20 @@
             "time": "27/12 18:30",
             "home": "Sampdoria",
             "away": "Hellas Verona",
-            "raw_xg_h": 1.364,
-            "raw_xg_a": 0.939,
+            "raw_xg_h": 1.391,
+            "raw_xg_a": 0.916,
             "predicted_score": "1 - 1",
             "top_scores": "1-1 (14%) • 1-0 (12%) • 0-0 (11%)",
-            "expected_goals": "xG Attesi: 1.36 - 0.94",
+            "expected_goals": "xG Attesi: 1.39 - 0.92",
             "probs": {
-                "1": 45,
+                "1": 47,
                 "X": 30,
-                "2": 24
+                "2": 23
             },
             "fair_odds": {
-                "1": 2.21,
-                "X": 3.3,
-                "2": 4.09
+                "1": 2.15,
+                "X": 3.32,
+                "2": 4.28
             },
             "bookie_odds": {
                 "1": 0,
@@ -15552,33 +15625,33 @@
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 45,
-                    "odd": 2.21
+                    "prob": 47,
+                    "odd": 2.15
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 24,
-                    "odd": 4.09
+                    "prob": 23,
+                    "odd": 4.28
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 40,
-                    "odd": 2.47
+                    "prob": 41,
+                    "odd": 2.46
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 60,
+                    "prob": 59,
                     "odd": 1.68
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 47,
-                    "odd": 2.14
+                    "prob": 46,
+                    "odd": 2.15
                 },
                 {
                     "market": "NoGol",
-                    "prob": 53,
-                    "odd": 1.88
+                    "prob": 54,
+                    "odd": 1.87
                 },
                 {
                     "market": "Multigol 1-3",
@@ -15612,8 +15685,8 @@
                 }
             ],
             "confidence": 2,
-            "over25": "40% (Under 2.5)",
-            "btts": "47% (NoGol)",
+            "over25": "41% (Under 2.5)",
+            "btts": "46% (NoGol)",
             "multigol": "MG 1-3 (68%)",
             "corners": "10.0 (Over 9.5)",
             "cards": "4.8 (Over 4.5)"
@@ -15628,72 +15701,72 @@
             "time": "27/12 19:00",
             "home": "Crystal Palace",
             "away": "Arsenal",
-            "raw_xg_h": 0.786,
-            "raw_xg_a": 2.163,
+            "raw_xg_h": 0.833,
+            "raw_xg_a": 2.371,
             "predicted_score": "1 - 2",
-            "top_scores": "0-2 (12%) • 0-1 (10%) • 1-1 (10%)",
-            "expected_goals": "xG Attesi: 0.79 - 2.16",
+            "top_scores": "0-2 (11%) • 1-2 (10%) • 0-3 (9%)",
+            "expected_goals": "xG Attesi: 0.83 - 2.37",
             "probs": {
                 "1": 11,
-                "X": 21,
-                "2": 68
+                "X": 19,
+                "2": 71
             },
             "fair_odds": {
-                "1": 8.83,
-                "X": 4.83,
-                "2": 1.47
+                "1": 9.49,
+                "X": 5.31,
+                "2": 1.42
             },
             "bookie_odds": {
-                "1": 6.45,
-                "X": 4.67,
-                "2": 1.46
+                "1": 6.59,
+                "X": 4.75,
+                "2": 1.47
             },
             "is_value": false,
             "safe_pick": {
                 "market": "2 Fisso",
-                "prob": 68,
-                "odd": 1.46
+                "prob": 71,
+                "odd": 1.47
             },
             "slip_options": [
                 {
                     "market": "1 Fisso",
                     "prob": 11,
-                    "odd": 6.45
+                    "odd": 6.59
                 },
                 {
                     "market": "2 Fisso",
-                    "prob": 68,
-                    "odd": 1.46
+                    "prob": 71,
+                    "odd": 1.47
                 },
                 {
                     "market": "Over 2.5 Gol",
-                    "prob": 56,
-                    "odd": 1.77
+                    "prob": 62,
+                    "odd": 1.61
                 },
                 {
                     "market": "Under 2.5 Gol",
-                    "prob": 44,
-                    "odd": 2.3
+                    "prob": 38,
+                    "odd": 2.63
                 },
                 {
                     "market": "Gol (Entrambe)",
-                    "prob": 49,
-                    "odd": 2.03
+                    "prob": 52,
+                    "odd": 1.92
                 },
                 {
                     "market": "NoGol",
-                    "prob": 51,
-                    "odd": 1.97
+                    "prob": 48,
+                    "odd": 2.09
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 60,
-                    "odd": 1.67
+                    "prob": 55,
+                    "odd": 1.81
                 },
                 {
                     "market": "Multigol 2-4",
-                    "prob": 63,
-                    "odd": 1.59
+                    "prob": 62,
+                    "odd": 1.61
                 },
                 {
                     "market": "Over 9.5 Corner",
@@ -15717,9 +15790,9 @@
                 }
             ],
             "confidence": 5,
-            "over25": "56% (Over 2.5)",
-            "btts": "49% (NoGol)",
-            "multigol": "MG 2-4 (63%)",
+            "over25": "62% (Over 2.5)",
+            "btts": "52% (Gol)",
+            "multigol": "MG 2-4 (62%)",
             "corners": "9.4 (Under 9.5)",
             "cards": "4.5 (Under 4.5)"
         },
