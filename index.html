@@ -1218,11 +1218,11 @@
 
             const w = verifyStats.ai_weights || { active: false, samples: 0, leagues: {} };
             const lgMap = w.leagues || {};
-            const lgSummary = Object.keys(lgMap)
-                .filter(k => lgMap[k].samples >= 6)
-                .map(k => `${k}: <strong>x${lgMap[k].home_mult}/${lgMap[k].away_mult}</strong>`)
-                .join(' &bull; ');
-
+            const lgSummary = Object.entries(w.leagues || {})
+                .filter(([k]) => !k.toLowerCase().includes('nba'))
+                .map(([k, v]) => `${k}: x${v.m1}/${v.mg}`)
+                 .join(' &bull; ');
+				
             const trend7d = verifyStats.recent_7d_total > 0
                 ? ` &bull; Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
                 : '';
@@ -1236,7 +1236,7 @@
                 uniqueVerLeagues.map(l => `<option value="${l}" ${l === verifyLeagueFilter ? 'selected' : ''}>${l}</option>`).join('');
 
             const aiBanner = `
-                <div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px; font-size:11px; color:#cbd5e1; text-align:center; line-height:1.5;">
+				<div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px; font-size:11px; color:#cbd5e1; text-align:center; line-height:1.5;">
                     &#129504; <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}<br>
                     ${lgSummary || 'Raccolta minima 6 gare per singolo campionato in corso...'}
                 </div>
@@ -1250,27 +1250,19 @@
                         <span style="font-size:10px; color:#94a3b8; font-weight:700;">ROI</span>
                     </div>
                 </div>
-                <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                    <div style="background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                        <div>
-                            <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">&#9917; Schedina Calcio</span>
-                            <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${calcHits}/${calcChecked} prese</span>
-                        </div>
-                        <div style="font-size:20px; font-weight:900; color:#34d399;">${calcAcc}</div>
+                <div style="grid-column: 1 / -1; background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <div>
+                        <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">&#9917; Schedina Calcio</span>
+                        <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${calcHits}/${calcChecked} prese</span>
                     </div>
-                    <div style="background:rgba(251,191,36,0.12); border:1.5px solid rgba(251,191,36,0.45); border-radius:16px; padding:12px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                        <div>
-                            <span style="display:block; font-size:10px; color:#fbbf24; font-weight:800; text-transform:uppercase;">&#127936; Schedina Basket</span>
-                            <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${baskHits}/${baskChecked} prese</span>
-                        </div>
-                        <div style="font-size:20px; font-weight:900; color:#fbbf24;">${baskAcc}</div>
-                    </div>
+                    <div style="font-size:20px; font-weight:900; color:#34d399;">${calcAcc}</div>
                 </div>
                 <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
                     <select onchange="verifyLeagueFilter = this.value; renderVerified();" class="filter-select" style="width:100%; height:44px; font-size:13px;">
                         ${verLeagueOptions}
                     </select>
                 </div>`;
+
 
             const sumBox = document.getElementById('verify-summary-box');
             sumBox.innerHTML = aiBanner + `
