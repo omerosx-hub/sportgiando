@@ -1,31 +1,31 @@
 {
     "active": true,
-    "samples": 64,
+    "samples": 78,
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
-            "home_mult": 0.995,
-            "away_mult": 0.993,
+            "home_mult": 0.989,
+            "away_mult": 0.975,
             "basket_adv": 1.5,
-            "samples": 6
+            "samples": 7
         },
         "Championship": {
-            "home_mult": 1.018,
-            "away_mult": 1.073,
+            "home_mult": 1.036,
+            "away_mult": 1.151,
             "basket_adv": 1.5,
             "samples": 10
         },
         "Serie A": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
-            "basket_adv": 1.5,
-            "samples": 5
-        },
-        "Serie B": {
-            "home_mult": 1.04,
-            "away_mult": 0.973,
+            "home_mult": 0.984,
+            "away_mult": 1.133,
             "basket_adv": 1.5,
             "samples": 8
+        },
+        "Serie B": {
+            "home_mult": 1.06,
+            "away_mult": 0.949,
+            "basket_adv": 1.5,
+            "samples": 9
         },
         "Eredivisie": {
             "home_mult": 1.0,
@@ -36,37 +36,38 @@
         "NBA": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "basket_adv": 0.61,
+            "basket_adv": 0.59,
             "samples": 16
         },
         "Premier League": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
+            "home_mult": 1.06,
+            "away_mult": 1.096,
             "basket_adv": 1.5,
-            "samples": 5
+            "samples": 8
         },
         "2. Bundesliga": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
+            "home_mult": 1.037,
+            "away_mult": 1.113,
             "basket_adv": 1.5,
-            "samples": 4
+            "samples": 7
         },
         "La Liga": {
             "home_mult": 1.0,
             "away_mult": 1.0,
             "basket_adv": 1.5,
-            "samples": 4
+            "samples": 5
         },
         "La Liga 2": {
             "home_mult": 1.0,
             "away_mult": 1.0,
             "basket_adv": 1.5,
-            "samples": 2
+            "samples": 4
         }
     },
     "market_bonus": {
-        "Over 2.5 Gol": 1.0,
-        "1 Fisso": -1.5,
-        "Multigol 1-3": 0.71
+        "Multigol 1-3": 0.0,
+        "Over 2.5 Gol": 1.71,
+        "Multigol 2-4": 1.0,
+        "1 Fisso": -0.43
     }
 }
