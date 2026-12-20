@@ -310,8 +310,6 @@
                     <option value="Ligue 1">🇫🇷 Ligue 1</option>
                     <option value="Ligue 2">🇫🇷 Ligue 2</option>
                     <option value="Eredivisie">🇳🇱 Eredivisie</option>
-                    <option value="NBA">🏀 NBA</option>
-                    <option value="WNBA">🏀 WNBA</option>
                 </select>
 
                 <select id="date-select" class="filter-select" onchange="applyFilters()">
@@ -441,7 +439,7 @@
                 const data = await res.json();
                 const shortDate = data.last_update ? data.last_update.slice(0, 5) + ' ' + data.last_update.slice(11) : '--';
                 document.getElementById('last-update').innerHTML = '&#128338; ' + shortDate;
-                allMatches = data.matches || [];
+                allMatches = (data.matches || []).filter(m => m.sport === 'Calcio');
                 buildDateSelect();
                 applyFilters();
             } catch (e) {
@@ -452,7 +450,7 @@
                 const resV = await fetch('data/storico_verifiche.json?t=' + Date.now());
                 const dataV = await resV.json();
                 verifyStats = dataV.stats || verifyStats;
-                verifiedRecords = (dataV.records || []).filter(r => r.status === 'finished');
+                verifiedRecords = (dataV.records || []).filter(r => r.status === 'finished' && r.sport === 'Calcio');
             } catch (e) {}
 
             try {
@@ -465,6 +463,8 @@
                 }
             } catch (e) {}
         }
+
+
 
         function switchTab(tab) {
             activeTab = tab;
@@ -533,7 +533,7 @@
             const selectedDate = document.getElementById('date-select')?.value || 'ALL';
 
             if (leagueSelect) {
-                if (selectedSport === 'Basket' && !['ALL', 'TOP', 'VALUE', 'NBA', 'WNBA'].includes(leagueSelect.value)) {
+                if (selectedSport === 'Basket' && !['ALL', 'TOP', 'VALUE'].includes(leagueSelect.value)) {
                     leagueSelect.value = 'ALL';
                 } else if (selectedSport === 'Calcio' && ['NBA', 'WNBA'].includes(leagueSelect.value)) {
                     leagueSelect.value = 'ALL';

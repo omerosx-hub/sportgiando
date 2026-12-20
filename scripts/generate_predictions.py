@@ -487,176 +487,6 @@ def get_football_predictions(now_dt, ai_w):
                 })
     return results
 
-def load_3yr_basketball_stats(api_host, slug, now_dt):
-    seasons = [2027, 2026, 2025] if slug == "nba" else [2026, 2025, 2024]
-    weights = [0.55, 0.30, 0.15]
-    raw_stats = dict()
-    for idx, yr in enumerate(seasons):
-        url = f"https://{api_host}/apis/v2/sports/basketball/{slug}/standings?season={yr}"
-        try:
-            st_data = requests.get(url, headers=HEADERS, timeout=10).json()
-            for child in st_data.get("children", list()):
-                for entry in child.get("standings", {}).get("entries", list()):
-                    t_name = entry["team"]["displayName"]
-                    s_map = {s["name"]: float(s["value"]) for s in entry.get("stats", list()) if "value" in s}
-                    if "avgPointsFor" in s_map and "avgPointsAgainst" in s_map:
-                        raw_stats.setdefault(t_name, list()).append((s_map["avgPointsFor"], s_map["avgPointsAgainst"], weights[idx]))
-        except:
-            continue
-
-    # Forma recente delle ultime partite concluse (ultimi 10 giorni)
-    recent_pts = dict()
-    last_played = dict()
-    sb_base = f"https://{api_host}/apis/site/v2/sports/basketball/{slug}/scoreboard"
-    for d in range(1, 11):
-        day_dt = now_dt - timedelta(days=d)
-        day_str = day_dt.strftime("%Y%m%d")
-        try:
-            evs = requests.get(f"{sb_base}?dates={day_str}", headers=HEADERS, timeout=8).json().get("events", list())
-            for ev in evs:
-                st = ev.get("status", {}).get("type", {})
-                if st.get("completed") or st.get("state") == "post":
-                    comps = ev["competitions"][0]["competitors"]
-                    h_c = next(c for c in comps if c["homeAway"] == "home")
-                    a_c = next(c for c in comps if c["homeAway"] == "away")
-                    hn, an = h_c["team"]["displayName"], a_c["team"]["displayName"]
-                    hs, as_ = float(h_c["score"]), float(a_c["score"])
-                    recent_pts.setdefault(hn, list()).append((hs, as_))
-                    recent_pts.setdefault(an, list()).append((as_, hs))
-                    if hn not in last_played: last_played[hn] = day_dt
-                    if an not in last_played: last_played[an] = day_dt
-        except:
-            continue
-
-
-    weighted_stats = dict()
-    for t_name, records in raw_stats.items():
-        base_ppg = np.average([r[0] for r in records], weights=[r[2] for r in records])
-        base_oppg = np.average([r[1] for r in records], weights=[r[2] for r in records])
-        rec_list = recent_pts.get(t_name, list())[:5]
-        if len(rec_list) >= 2:
-            rec_ppg = np.mean([x[0] for x in rec_list])
-            rec_oppg = np.mean([x[1] for x in rec_list])
-            final_ppg = 0.65 * base_ppg + 0.35 * rec_ppg
-            final_oppg = 0.65 * base_oppg + 0.35 * rec_oppg
-        else:
-            final_ppg, final_oppg = base_ppg, base_oppg
-        weighted_stats[t_name] = {"ppg": final_ppg, "oppg": final_oppg, "last_dt": last_played.get(t_name)}
-    return weighted_stats
-
-def get_basketball_predictions(now_dt, ai_w):
-    results = list()
-    leagues = [("NBA", "nba", "basketball_nba", 226.5), ("WNBA", "wnba", "basketball_wnba", 164.5)]
-    api_host = ".".join(["site", "api", "espn", "com"])
-    base_url = f"https://{api_host}/apis/site/v2/sports/basketball"
-    seen_ids = set()
-
-    for league_name, slug, odds_key, ref_line in leagues:
-        default_pts = 113.0 if slug == "nba" else 82.0
-        lg_p = get_league_params(ai_w, league_name)
-        team_stats = load_3yr_basketball_stats(api_host, slug, now_dt)
-        market_odds = fetch_market_odds(odds_key)
-
-        for i in range(8):
-            day_str = (now_dt + timedelta(days=i)).strftime("%Y%m%d")
-            sb_url = f"{base_url}/{slug}/scoreboard?dates={day_str}"
-            try:
-                events = requests.get(sb_url, headers=HEADERS, timeout=10).json().get("events", list())
-            except:
-                continue
-
-            for ev in events:
-                if ev["id"] in seen_ids:
-                    continue
-                seen_ids.add(ev["id"])
-
-                if ev.get("status", {}).get("type", {}).get("state", "pre") != "pre":
-                    continue
-
-                comp = ev["competitions"][0]
-                competitors = comp["competitors"]
-                home_c = next(c for c in competitors if c["homeAway"] == "home")
-                away_c = next(c for c in competitors if c["homeAway"] == "away")
-
-                home_name = home_c["team"]["displayName"]
-                away_name = away_c["team"]["displayName"]
-                match_dt = datetime.strptime(ev["date"][:16], "%Y-%m-%dT%H:%M")
-
-                h_st = team_stats.get(home_name, {"ppg": default_pts, "oppg": default_pts})
-                a_st = team_stats.get(away_name, {"ppg": default_pts, "oppg": default_pts})
-
-                b2b_h = -3.5 if (h_st.get("last_dt") and (match_dt - h_st["last_dt"]).days <= 1) else 0.0
-                b2b_a = -3.5 if (a_st.get("last_dt") and (match_dt - a_st["last_dt"]).days <= 1) else 0.0
-
-                adv = lg_p["basket_adv"]
-                exp_home = (h_st["ppg"] + a_st["oppg"]) / 2 + adv + b2b_h
-                exp_away = (a_st["ppg"] + h_st["oppg"]) / 2 - adv + b2b_a
-
-                adv = lg_p["basket_adv"]
-                exp_home = (h_st["ppg"] + a_st["oppg"]) / 2 + adv
-                exp_away = (a_st["ppg"] + h_st["oppg"]) / 2 - adv
-                diff = exp_home - exp_away
-                tot_pts = exp_home + exp_away
-
-                prob_1 = round(100 / (1 + np.exp(-0.15 * diff)))
-                prob_2 = 100 - prob_1
-
-                ou_diff = tot_pts - ref_line
-                p_over_pts = round(100 / (1 + np.exp(-0.18 * ou_diff)))
-                ou_label = f"Over {ref_line} ({p_over_pts}%)" if p_over_pts >= 50 else f"Under {ref_line} ({100 - p_over_pts}%)"
-
-                bookie = match_bookie_odds(home_name, away_name, market_odds)
-                fair_1 = round(100 / max(prob_1, 5), 2)
-                fair_2 = round(100 / max(prob_2, 5), 2)
-                is_value = bool(
-                    (bookie["1"] > 1.05 and ((prob_1 / 100.0) - (1.0 / bookie["1"])) >= 0.04 and prob_1 >= 52) or
-                    (bookie["2"] > 1.05 and ((prob_2 / 100.0) - (1.0 / bookie["2"])) >= 0.04 and prob_2 >= 52)
-                )
-
-                q_1 = bookie["1"] if bookie["1"] > 1 else fair_1
-                q_2 = bookie["2"] if bookie["2"] > 1 else fair_2
-                slip_options = [
-                    {"market": f"Vincente {home_name}", "prob": prob_1, "odd": q_1},
-                    {"market": f"Vincente {away_name}", "prob": prob_2, "odd": q_2},
-                    {"market": f"Over {ref_line} Punti", "prob": p_over_pts, "odd": round(100 / max(p_over_pts, 10), 2)},
-                    {"market": f"Under {ref_line} Punti", "prob": 100 - p_over_pts, "odd": round(100 / max(100 - p_over_pts, 10), 2)}
-                ]
-                best_safe = max(slip_options, key=lambda x: x["prob"])
-				
-                p_b = best_safe["prob"]
-                main_b_prob = max(prob_1, prob_2)
-                b_stars = int(np.clip(
-                    1
-                    + (1 if main_b_prob >= 56 else 0)
-                    + (1 if main_b_prob >= 64 else 0)
-                    + (1 if main_b_prob >= 73 else 0)
-                    + (1 if (main_b_prob >= 70 and abs(diff) >= 9.0) else 0),
-                    1, 5
-                ))
-
-
-                results.append({
-                    "event_id": str(ev["id"]), "sport_slug": "basketball", "league_slug": slug,
-                    "sport": "Basket", "league": league_name,
-                    "sort_key": match_dt.strftime("%Y-%m-%d %H:%M"),
-                    "time": match_dt.strftime("%d/%m %H:%M"),
-                    "home": home_name, "away": away_name,
-                    "predicted_score": f"{round(exp_home)} - {round(exp_away)}",
-                    "top_scores": f"Margine atteso: {diff:+.1f} pt",
-                    "expected_goals": f"Totale Punti: {tot_pts:.1f}",
-                    "probs": {"1": prob_1, "X": 0, "2": prob_2},
-                    "fair_odds": {"1": fair_1, "X": 0, "2": fair_2},
-                    "bookie_odds": bookie, "is_value": is_value,
-                    "safe_pick": best_safe, "slip_options": slip_options,
-                    "confidence": b_stars,
-                    "over25": ou_label,
-                    "btts": f"Scarto: {abs(diff):.1f} pt",
-                    "multigol": f"Linea O/U {ref_line}",
-                    "corners": f"Offesa: {h_st['ppg']:.1f} / {a_st['ppg']:.1f}",
-                    "cards": f"Handicap: {home_c['team']['abbreviation']} {-diff:+.1f}"
-                })
-    return results
-
 def eval_pick_outcome(rec):
     pick = rec.get("safe_pick")
     if not pick or "actual_hg" not in rec or "actual_ag" not in rec:
@@ -756,7 +586,6 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
         ("soccer", "ita.1"), ("soccer", "ita.2"), ("soccer", "eng.1"), ("soccer", "eng.2"),
         ("soccer", "ger.1"), ("soccer", "ger.2"), ("soccer", "esp.1"), ("soccer", "esp.2"),
         ("soccer", "fra.1"), ("soccer", "fra.2"), ("soccer", "ned.1"),
-        ("basketball", "nba"), ("basketball", "wnba")
     ]
     completed_scores = dict()
     for sport_slug, league_slug in leagues_to_check:
@@ -913,7 +742,7 @@ def update_standings_file():
 def main():
     now = datetime.now()
     ai_w = load_ai_weights()
-    all_predictions = get_football_predictions(now, ai_w) + get_basketball_predictions(now, ai_w)
+    all_predictions = get_football_predictions(now, ai_w)
     all_predictions.sort(key=lambda x: x["sort_key"])
 
     os.makedirs("data", exist_ok=True)
