@@ -1218,11 +1218,6 @@
 
             const w = verifyStats.ai_weights || { active: false, samples: 0, leagues: {} };
             const lgMap = w.leagues || {};
-            const lgSummary = Object.entries(w.leagues || {})
-                .filter(([k]) => !k.toLowerCase().includes('nba'))
-                .map(([k, v]) => `${k}: x${v.m1}/${v.mg}`)
-                 .join(' &bull; ');
-				
 			const lgSummary = Object.entries(w.leagues || {})
 				.filter(([k]) => !k.toLowerCase().includes('nba'))
 				.map(([k, v]) => {
