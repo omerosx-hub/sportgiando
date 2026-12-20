@@ -1060,11 +1060,6 @@
                             <option value="ALL" ${!slipOnlyToday ? 'selected' : ''}>&#128197; Settimana</option>
                             <option value="TODAY" ${slipOnlyToday ? 'selected' : ''}>&#9200; Solo Oggi (${todayStr})</option>
                         </select>
-                        <select onchange="slipSport = this.value; renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
-                            <option value="ALL" ${slipSport === 'ALL' ? 'selected' : ''}>&#127942; Tutti sport</option>
-                            <option value="Calcio" ${slipSport === 'Calcio' ? 'selected' : ''}>&#9917; Solo Calcio</option>
-                            <option value="Basket" ${slipSport === 'Basket' ? 'selected' : ''}>&#127936; Solo Basket</option>
-                        </select>
                     </div>
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
                         <select onchange="slipCount = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
@@ -1272,11 +1267,6 @@
                     </div>
                 </div>
                 <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                    <select onchange="verifySportFilter = this.value; verifyLeagueFilter = 'ALL'; renderVerified();" class="filter-select" style="width:100%; height:44px; font-size:13px;">
-                        <option value="Calcio" ${verifySportFilter === 'Calcio' ? 'selected' : ''}>&#9917; Solo Calcio</option>
-                        <option value="Basket" ${verifySportFilter === 'Basket' ? 'selected' : ''}>&#127936; Solo Basket</option>
-                        <option value="ALL" ${verifySportFilter === 'ALL' ? 'selected' : ''}>&#127942; Tutti sport</option>
-                    </select>
                     <select onchange="verifyLeagueFilter = this.value; renderVerified();" class="filter-select" style="width:100%; height:44px; font-size:13px;">
                         ${verLeagueOptions}
                     </select>
