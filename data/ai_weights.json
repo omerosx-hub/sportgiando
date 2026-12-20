@@ -1,62 +1,72 @@
 {
     "active": true,
-    "samples": 27,
+    "samples": 64,
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
+            "home_mult": 0.995,
+            "away_mult": 0.993,
             "basket_adv": 1.5,
-            "samples": 1
+            "samples": 6
         },
         "Championship": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
+            "home_mult": 1.018,
+            "away_mult": 1.073,
             "basket_adv": 1.5,
-            "samples": 5
+            "samples": 10
         },
         "Serie A": {
             "home_mult": 1.0,
             "away_mult": 1.0,
             "basket_adv": 1.5,
-            "samples": 2
+            "samples": 5
         },
         "Serie B": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
+            "home_mult": 1.04,
+            "away_mult": 0.973,
             "basket_adv": 1.5,
-            "samples": 1
+            "samples": 8
         },
         "Eredivisie": {
             "home_mult": 1.0,
             "away_mult": 1.0,
             "basket_adv": 1.5,
-            "samples": 1
+            "samples": 4
         },
         "NBA": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "basket_adv": 0.63,
-            "samples": 12
+            "basket_adv": 0.61,
+            "samples": 16
         },
         "Premier League": {
             "home_mult": 1.0,
             "away_mult": 1.0,
             "basket_adv": 1.5,
-            "samples": 1
+            "samples": 5
         },
         "2. Bundesliga": {
             "home_mult": 1.0,
             "away_mult": 1.0,
             "basket_adv": 1.5,
-            "samples": 3
+            "samples": 4
         },
         "La Liga": {
             "home_mult": 1.0,
             "away_mult": 1.0,
             "basket_adv": 1.5,
-            "samples": 1
+            "samples": 4
+        },
+        "La Liga 2": {
+            "home_mult": 1.0,
+            "away_mult": 1.0,
+            "basket_adv": 1.5,
+            "samples": 2
         }
     },
-    "market_bonus": {}
+    "market_bonus": {
+        "Over 2.5 Gol": 1.0,
+        "1 Fisso": -1.5,
+        "Multigol 1-3": 0.71
+    }
 }
