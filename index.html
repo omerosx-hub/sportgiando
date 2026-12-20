@@ -1223,7 +1223,17 @@
                 .map(([k, v]) => `${k}: x${v.m1}/${v.mg}`)
                  .join(' &bull; ');
 				
-            const trend7d = verifyStats.recent_7d_total > 0
+			const lgSummary = Object.entries(w.leagues || {})
+				.filter(([k]) => !k.toLowerCase().includes('nba'))
+				.map(([k, v]) => {
+				const vals = Object.entries(v)
+					.filter(([prop]) => !['samples', 'count', 'n', 'games'].includes(prop))
+					.map(([, val]) => val);
+				return `${k}: x${vals[0] ?? 1}/${vals[1] ?? 1}`;
+				})
+				.join(' &bull; ');
+
+			const trend7d = verifyStats.recent_7d_total > 0
                 ? ` &bull; Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
                 : '';
 
@@ -1240,14 +1250,15 @@
                     &#129504; <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}<br>
                     ${lgSummary || 'Raccolta minima 6 gare per singolo campionato in corso...'}
                 </div>
-                <div style="grid-column: 1 / -1; background:${roiBg}; border:1.5px solid ${roiBorder}; border-radius:16px; padding:13px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
-                    <div>
-                        <span style="display:block; font-size:10px; color:${roiColor}; font-weight:800; text-transform:uppercase; letter-spacing:0.4px;">&#128200; Bilancio &amp; ROI Singole (${roiBets} giocate)</span>
-                        <span style="font-size:12px; color:#e2e8f0; font-weight:700;">Netto: <strong style="color:${roiColor};">${roiSign}${roiProfitUnits.toFixed(2)}u</strong> (${roiSign}${euroNet}&euro; su ${userStake}&euro;) &bull; Quota media @${avgOdd}</span>
+                <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1.5fr 1fr; gap:10px;">
+                    <div style="background:${roiBg}; border:1.5px solid ${roiBorder}; border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; justify-content:center;">
+                        <span style="display:block; font-size:10px; color:${roiColor}; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;">?? Bilancio Singole (${roiBets} giocate)</span>
+                        <span style="font-size:15px; color:${roiColor}; font-weight:900; line-height:1.2;">${roiSign}${roiProfitUnits.toFixed(2)}u <span style="font-size:12px; color:#e2e8f0; font-weight:700;">(${roiSign}${euroNet}&euro; su ${userStake}&euro;)</span></span>
+                        <span style="font-size:11px; color:#94a3b8; font-weight:600; margin-top:2px;">Quota media @${avgOdd}</span>
                     </div>
-                    <div style="text-align:right;">
-                        <span style="display:block; font-size:21px; font-weight:900; color:${roiColor}; line-height:1;">${roiSign}${roiPct}%</span>
-                        <span style="font-size:10px; color:#94a3b8; font-weight:700;">ROI</span>
+                    <div style="background:${roiBg}; border:1.5px solid ${roiBorder}; border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+                        <span style="display:block; font-size:10px; color:#94a3b8; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;">ROI</span>
+                        <span style="display:block; font-size:23px; font-weight:900; color:${roiColor}; line-height:1;">${roiSign}${roiPct}%</span>
                     </div>
                 </div>
                 <div style="grid-column: 1 / -1; background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
