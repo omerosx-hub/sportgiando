@@ -520,41 +520,13 @@
         function applyFilters() {
             const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
             const leagueSelect = document.getElementById('league-select');
-            const selectedLeague = leagueSelect ? leagueSelect.value : 'ALL';
             const selectedDate = document.getElementById('date-select')?.value || 'ALL';
-
-            currentFiltered = allMatches.filter(m => {
-                if (selectedDate !== 'ALL' && !String(m.time || '').startsWith(selectedDate)) {
-                    return false;
-                }
-
-                if (selectedLeague === 'TOP') {
-                    if (!isTopPick(m)) return false;
-                } else if (selectedLeague === 'VALUE') {
-                    if (!m.has_value) return false;
-                } else if (selectedLeague !== 'ALL') {
-                    if (m.league !== selectedLeague) return false;
-                }
-
-                if (query) {
-                    const hay = `${m.home || ''} ${m.away || ''} ${m.league || ''}`.toLowerCase();
-                    if (!hay.includes(query)) return false;
-                }
-
-                return true;
-            });
-
-            renderMatches(currentFiltered);
-        }
-
-
             const currentLeague = leagueSelect ? leagueSelect.value : 'ALL';
+
             const clearBtn = document.getElementById('clear-search');
             if (clearBtn) clearBtn.style.display = query === '' ? 'none' : 'block';
 
             currentFiltered = allMatches.filter(m => {
-                const matchSport = selectedSport === 'ALL' ? true : (m.sport === selectedSport);
-
                 let matchLeague = true;
                 if (currentLeague === 'TOP') matchLeague = isTopPick(m);
                 else if (currentLeague === 'VALUE') matchLeague = Boolean(m.is_value);
@@ -567,9 +539,13 @@
                 else if (selectedStars === '3') matchStars = (stars >= 3);
                 else if (selectedStars === 'LOW') matchStars = (stars <= 2);
 
-                const matchDate = selectedDate === 'ALL' ? true : m.time.startsWith(selectedDate);
-                const matchQuery = query === '' ? true : (m.home.toLowerCase().includes(query) || m.away.toLowerCase().includes(query));
-                return matchSport && matchLeague && matchStars && matchDate && matchQuery;
+                const matchDate = selectedDate === 'ALL' ? true : String(m.time || '').startsWith(selectedDate);
+                const matchQuery = query === '' ? true : (
+                    String(m.home || '').toLowerCase().includes(query) ||
+                    String(m.away || '').toLowerCase().includes(query)
+                );
+
+                return matchLeague && matchStars && matchDate && matchQuery;
             });
 
             const counterEl = document.getElementById('match-counter');
@@ -578,6 +554,7 @@
             }
             renderMatches(currentFiltered);
         }
+
 
         const STANDINGS_ALIASES = {
             "ath madrid": "atletico madrid",
