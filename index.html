@@ -8,7 +8,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#070b14">
     <link rel="icon" href="data:,">
-    <title>Sport Giando</title>
+    <title>Giando's Predictor</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0f172a">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -255,7 +255,7 @@
      <header class="header">
          <h1 style="display:flex; align-items:center; justify-content:center; gap:10px;">
              <img src="giando.png" alt="Giando" style="width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:center 15%; border:2px solid #34d399; background:#ffffff; box-shadow:0 2px 10px rgba(52,211,153,0.4);">
-             <span>&#9917; Sport <span style="color:#34d399;">Giando</span></span>
+             <span>&#9917; Giando's <span style="color:#34d399;">Predictor </span></span>
          </h1>
             <div class="info-row">
                 <div class="info-pill">&#128202; Storico 3 Anni</div>
@@ -285,14 +285,6 @@
         </div>
 
         <div id="controls-area">
-            <div style="margin-bottom: 12px;">
-                <select id="sport-select" class="filter-select" style="width: 100%;" onchange="applyFilters()">
-                    <option value="ALL">&#127942; Tutti sport</option>
-                    <option value="Calcio">&#9917; Solo Calcio</option>
-                    <option value="Basket">&#127936; Solo Basket</option>
-                </select>
-            </div>
-
             <div class="filters-row">
 
                 <select id="league-select" class="filter-select" onchange="applyFilters()">
@@ -527,30 +519,34 @@
 
         function applyFilters() {
             const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
-            const sportEl = document.getElementById('sport-select');
-            const selectedSport = sportEl ? sportEl.value : 'ALL';
             const leagueSelect = document.getElementById('league-select');
+            const selectedLeague = leagueSelect ? leagueSelect.value : 'ALL';
             const selectedDate = document.getElementById('date-select')?.value || 'ALL';
 
-            if (leagueSelect) {
-                if (selectedSport === 'Basket' && !['ALL', 'TOP', 'VALUE'].includes(leagueSelect.value)) {
-                    leagueSelect.value = 'ALL';
-                } else if (selectedSport === 'Calcio' && ['NBA', 'WNBA'].includes(leagueSelect.value)) {
-                    leagueSelect.value = 'ALL';
+            currentFiltered = allMatches.filter(m => {
+                if (selectedDate !== 'ALL' && !String(m.time || '').startsWith(selectedDate)) {
+                    return false;
                 }
 
-                Array.from(leagueSelect.options).forEach(opt => {
-                    if (['ALL', 'TOP', 'VALUE'].includes(opt.value)) {
-                        opt.hidden = false;
-                    } else if (selectedSport === 'Basket') {
-                        opt.hidden = !['NBA', 'WNBA'].includes(opt.value);
-                    } else if (selectedSport === 'Calcio') {
-                        opt.hidden = ['NBA', 'WNBA'].includes(opt.value);
-                    } else {
-                        opt.hidden = false;
-                    }
-                });
-            }
+                if (selectedLeague === 'TOP') {
+                    if (!isTopPick(m)) return false;
+                } else if (selectedLeague === 'VALUE') {
+                    if (!m.has_value) return false;
+                } else if (selectedLeague !== 'ALL') {
+                    if (m.league !== selectedLeague) return false;
+                }
+
+                if (query) {
+                    const hay = `${m.home || ''} ${m.away || ''} ${m.league || ''}`.toLowerCase();
+                    if (!hay.includes(query)) return false;
+                }
+
+                return true;
+            });
+
+            renderMatches(currentFiltered);
+        }
+
 
             const currentLeague = leagueSelect ? leagueSelect.value : 'ALL';
             const clearBtn = document.getElementById('clear-search');
