@@ -1224,9 +1224,10 @@
 				const vals = Object.entries(v)
 					.filter(([prop]) => !['samples', 'count', 'n', 'games'].includes(prop))
 					.map(([, val]) => val);
-				return `${k}: x${vals[0] ?? 1}/${vals[1] ?? 1}`;
+				return `<strong>${k}:</strong> x${vals[0] ?? 1}/${vals[1] ?? 1}`;
 				})
-				.join(' &bull; ');
+				.join('<br>');
+
 
 			const trend7d = verifyStats.recent_7d_total > 0
                 ? ` &bull; Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
@@ -1241,13 +1242,16 @@
                 uniqueVerLeagues.map(l => `<option value="${l}" ${l === verifyLeagueFilter ? 'selected' : ''}>${l}</option>`).join('');
 
             const aiBanner = `
-				<div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px; font-size:11px; color:#cbd5e1; text-align:center; line-height:1.5;">
-                    &#129504; <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}<br>
-                    ${lgSummary || 'Raccolta minima 6 gare per singolo campionato in corso...'}
-                </div>
+				<div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px 14px; font-size:11px; color:#cbd5e1; text-align:left; line-height:1.6;">
+					&#129504; <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}<br>
+					<div style="margin-top:6px;">
+						${lgSummary || 'Raccolta minima 6 gare per singolo campionato in corso...'}
+					</div>
+				</div>
+
                 <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1.5fr 1fr; gap:10px;">
                     <div style="background:${roiBg}; border:1.5px solid ${roiBorder}; border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; justify-content:center;">
-                        <span style="display:block; font-size:10px; color:${roiColor}; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;">?? Bilancio Singole (${roiBets} giocate)</span>
+                        <span style="display:block; font-size:10px; color:${roiColor}; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;">&#128200; Bilancio Singole (${roiBets} giocate)</span>
                         <span style="font-size:15px; color:${roiColor}; font-weight:900; line-height:1.2;">${roiSign}${roiProfitUnits.toFixed(2)}u <span style="font-size:12px; color:#e2e8f0; font-weight:700;">(${roiSign}${euroNet}&euro; su ${userStake}&euro;)</span></span>
                         <span style="font-size:11px; color:#94a3b8; font-weight:600; margin-top:2px;">Quota media @${avgOdd}</span>
                     </div>
@@ -1256,19 +1260,18 @@
                         <span style="display:block; font-size:23px; font-weight:900; color:${roiColor}; line-height:1;">${roiSign}${roiPct}%</span>
                     </div>
                 </div>
-                <div style="grid-column: 1 / -1; background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                    <div>
-                        <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">&#9917; Schedina Calcio</span>
-                        <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${calcHits}/${calcChecked} prese</span>
-                    </div>
-                    <div style="font-size:20px; font-weight:900; color:#34d399;">${calcAcc}</div>
-                </div>
-                <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                    <select onchange="verifyLeagueFilter = this.value; renderVerified();" class="filter-select" style="width:100%; height:44px; font-size:13px;">
+                <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1fr 1.2fr; gap:10px; align-items:stretch;">
+                    <select onchange="verifyLeagueFilter = this.value; renderVerified();" class="filter-select" style="width:100%; height:100%; min-height:48px; font-size:13px; border-radius:16px;">
                         ${verLeagueOptions}
                     </select>
-                </div>`;
-
+                    <div style="background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                        <div>
+                            <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">&#9917; Schedina Calcio</span>
+                            <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${calcHits}/${calcChecked} prese</span>
+                        </div>
+                        <div style="font-size:19px; font-weight:900; color:#34d399;">${calcAcc}</div>
+                    </div>
+                </div>
 
             const sumBox = document.getElementById('verify-summary-box');
             sumBox.innerHTML = aiBanner + `
