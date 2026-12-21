@@ -1263,7 +1263,18 @@ function renderSlipBuilder() {
 
             const w = verifyStats.ai_weights || { active: false, samples: 0, leagues: {} };
             const lgMap = w.leagues || {};
-            const lgSummary = allConfiguredLeagues
+
+			const uniqueVerLeagues = [...new Set(bySport.map(r => r.league).filter(Boolean))];
+			const allConfiguredLeagues = [
+				"Serie A", "Serie B", "Premier League", "Championship",
+				"Bundesliga", "2. Bundesliga", "La Liga", "La Liga 2",
+				"Ligue 1", "Ligue 2", "Eredivisie",
+				"Champions League", "Europa League", "Conference League",
+				"Coppa Italia", "FA Cup", "EFL Cup", "Copa del Rey", "DFB-Pokal", "Coupe de France"
+				];
+			const mergedLeagues = [...new Set([...allConfiguredLeagues, ...uniqueVerLeagues])]
+				.filter(l => !l.toLowerCase().includes('nba'));
+			const lgSummary = allConfiguredLeagues
                 .map(k => {
                     const v = lgMap[k] || { home_mult: 1, away_mult: 1 };
                     return `<div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:8px; padding:4px 8px; display:flex; justify-content:space-between; align-items:center; gap:4px;">
@@ -1277,17 +1288,6 @@ function renderSlipBuilder() {
                 ? ` &bull; Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
                 : '';
             
-			const uniqueVerLeagues = [...new Set(bySport.map(r => r.league).filter(Boolean))];
-			const allConfiguredLeagues = [
-				"Serie A", "Serie B", "Premier League", "Championship",
-				"Bundesliga", "2. Bundesliga", "La Liga", "La Liga 2",
-				"Ligue 1", "Ligue 2", "Eredivisie",
-				"Champions League", "Europa League", "Conference League",
-				"Coppa Italia", "FA Cup", "EFL Cup", "Copa del Rey", "DFB-Pokal", "Coupe de France"
-				];
-			const mergedLeagues = [...new Set([...allConfiguredLeagues, ...uniqueVerLeagues])]
-				.filter(l => !l.toLowerCase().includes('nba'));
-
 			const verLeagueOptions = `<option value="ALL">&#127942; Tutti i campionati (${bySport.length})</option>` +
 				mergedLeagues.map(l => `<option value="${l}" ${l === verifyLeagueFilter ? 'selected' : ''}>${l}</option>`).join('');
 
