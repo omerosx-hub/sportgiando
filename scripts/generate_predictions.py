@@ -380,8 +380,12 @@ def get_football_predictions(now_dt, ai_w):
                 fat_h = get_fatigue_multiplier(df, home, match_dt)
                 fat_a = get_fatigue_multiplier(df, away, match_dt)
 
-                exp_hg = float(np.clip(h_att * a_def * avg_hg * lg_p["home_mult"] * h2h_h * fat_h, 0.25, 4.5))
-                exp_ag = float(np.clip(a_att * h_def * avg_ag * lg_p["away_mult"] * h2h_a * fat_a, 0.25, 4.5))
+                teams_cal = ai_w.get("teams", {})
+                h_cal = teams_cal.get(raw_home, {"att_mult": 1.0, "def_mult": 1.0})
+                a_cal = teams_cal.get(raw_away, {"att_mult": 1.0, "def_mult": 1.0})
+
+                exp_hg = float(np.clip(h_att * a_def * avg_hg * lg_p["home_mult"] * h_cal["att_mult"] * a_cal["def_mult"] * h2h_h * fat_h, 0.25, 4.5))
+                exp_ag = float(np.clip(a_att * h_def * avg_ag * lg_p["away_mult"] * a_cal["att_mult"] * h_cal["def_mult"] * h2h_a * fat_a, 0.25, 4.5))
 
 
                 # Matrice Poisson + correzione Dixon-Coles
@@ -552,6 +556,45 @@ def recalibrate_ai_weights(verified_list, current_w):
 
         leagues_dict[lg_name] = lg_entry
 
+    # Calibrazione per singola squadra (attacco = gol fatti, difesa = gol subiti)
+    teams_dict = current_w.get("teams", {})
+    team_xg_records = [r for r in calcio_verified if "raw_xg_h" in r and "actual_hg" in r]
+    all_teams = set()
+    for r in team_xg_records:
+        if r.get("home"): all_teams.add(r["home"])
+        if r.get("away"): all_teams.add(r["away"])
+
+    for t_name in all_teams:
+        t_recs = [r for r in team_xg_records if r.get("home") == t_name or r.get("away") == t_name]
+        t_entry = teams_dict.get(t_name, {"att_mult": 1.0, "def_mult": 1.0, "samples": 0})
+        t_entry["samples"] = len(t_recs)
+
+        if len(t_recs) >= 4:
+            pred_gf, real_gf, pred_ga, real_ga = [], [], [], []
+            for r in t_recs:
+                if r.get("home") == t_name:
+                    pred_gf.append(r["raw_xg_h"])
+                    real_gf.append(r["actual_hg"])
+                    pred_ga.append(r["raw_xg_a"])
+                    real_ga.append(r["actual_ag"])
+                else:
+                    pred_gf.append(r["raw_xg_a"])
+                    real_gf.append(r["actual_ag"])
+                    pred_ga.append(r["raw_xg_h"])
+                    real_ga.append(r["actual_hg"])
+
+            m_pred_gf = np.mean(pred_gf)
+            m_real_gf = np.mean(real_gf)
+            m_pred_ga = np.mean(pred_ga)
+            m_real_ga = np.mean(real_ga)
+
+            if m_pred_gf > 0:
+                t_entry["att_mult"] = round(float(np.clip(t_entry["att_mult"] * (1 + 0.12 * ((m_real_gf / m_pred_gf) - 1)), 0.88, 1.12)), 3)
+            if m_pred_ga > 0:
+                t_entry["def_mult"] = round(float(np.clip(t_entry["def_mult"] * (1 + 0.12 * ((m_real_ga / m_pred_ga) - 1)), 0.88, 1.12)), 3)
+
+        teams_dict[t_name] = t_entry
+
     # Auto-ranking mercati basato sulle performance storiche reali
     mkt_stats = dict()
     for r in calcio_verified:
@@ -572,7 +615,9 @@ def recalibrate_ai_weights(verified_list, current_w):
 
     current_w["market_bonus"] = market_bonus
     current_w["leagues"] = leagues_dict
+    current_w["teams"] = teams_dict
     return current_w
+
 
 
 
