@@ -1219,28 +1219,29 @@
             const lgMap = w.leagues || {};
 			const lgSummary = Object.entries(w.leagues || {})
 				.filter(([k]) => !k.toLowerCase().includes('nba'))
-				.map(([k, v]) => {
-				const vals = Object.entries(v)
-					.filter(([prop]) => !['samples', 'count', 'n', 'games'].includes(prop))
-					.map(([, val]) => val);
-				return `<strong>${k}:</strong> x${vals[0] ?? 1}/${vals[1] ?? 1}`;
-				})
+				.map(([k, v]) => `<strong>${k}:</strong> x${v.home_mult ?? 1}/${v.away_mult ?? 1}`)
 				.join('<br>');
+
 
 
 			const trend7d = verifyStats.recent_7d_total > 0
                 ? ` &bull; Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
                 : '';
 
-            const uniqueVerLeagues = Array.from(new Set(bySport.map(r => r.league)));
-            if (verifyLeagueFilter !== 'ALL' && !uniqueVerLeagues.includes(verifyLeagueFilter)) {
-                verifyLeagueFilter = 'ALL';
-            }
+			const allConfiguredLeagues = [
+				"Serie A", "Serie B", "Premier League", "Championship",
+				"Bundesliga", "2. Bundesliga", "La Liga", "La Liga 2",
+				"Ligue 1", "Ligue 2", "Eredivisie",
+				"Champions League", "Europa League", "Conference League",
+				"Coppa Italia", "FA Cup", "EFL Cup", "Copa del Rey", "DFB-Pokal", "Coupe de France"
+				];
+			const mergedLeagues = [...new Set([...allConfiguredLeagues, ...uniqueVerLeagues])]
+				.filter(l => !l.toLowerCase().includes('nba'));
 
-            const verLeagueOptions = `<option value="ALL">&#127942; Tutti i campionati (${bySport.length})</option>` +
-                uniqueVerLeagues.map(l => `<option value="${l}" ${l === verifyLeagueFilter ? 'selected' : ''}>${l}</option>`).join('');
+			const verLeagueOptions = `<option value="ALL">&#127942; Tutti i campionati (${bySport.length})</option>` +
+				mergedLeagues.map(l => `<option value="${l}" ${l === verifyLeagueFilter ? 'selected' : ''}>${l}</option>`).join('');
 
-            const aiBanner = `
+			const aiBanner = `
 				<div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px 14px; font-size:11px; color:#cbd5e1; text-align:left; line-height:1.6;">
 					&#129504; <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}<br>
 					<div style="margin-top:6px;">
