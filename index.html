@@ -429,6 +429,73 @@
             saveMySlip();
             renderSlipBuilder();
         }
+		
+        let savedSlips = JSON.parse(localStorage.getItem('sportgiando_saved_slips') || '[]');
+
+        function archiveCurrentSlip(sourceMode) {
+            const items = sourceMode === 'AI'
+                ? currentAiPicks.map(m => ({
+                    event_id: String(m.event_id),
+                    sport: m.sport || 'Calcio',
+                    league: m.league,
+                    time: m.time,
+                    home: m.home,
+                    away: m.away,
+                    pick: m.chosen_pick
+                }))
+                : mySlipItems.map(item => ({
+                    event_id: String(item.event_id),
+                    sport: item.sport || 'Calcio',
+                    league: item.league,
+                    time: item.time,
+                    home: item.home,
+                    away: item.away,
+                    pick: item.pick
+                }));
+
+            if (items.length === 0) return;
+
+            let totalOdd = 1.0;
+            items.forEach(it => {
+                totalOdd *= parseFloat(String(it.pick.odd).replace(',', '.')) || 1.0;
+            });
+
+            const stakeVal = Number(userStake) || 10;
+            const newSlip = {
+                id: 'slip_' + Date.now(),
+                createdAt: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+                type: sourceMode === 'AI' ? 'Schedina A.I.' : 'Mia Schedina',
+                stake: stakeVal,
+                totalOdd: Number(totalOdd.toFixed(2)),
+                potentialWin: Number((stakeVal * totalOdd).toFixed(2)),
+                items: items
+            };
+
+            savedSlips.unshift(newSlip);
+            localStorage.setItem('sportgiando_saved_slips', JSON.stringify(savedSlips));
+            slipMode = 'ARCHIVE';
+            renderSlipBuilder();
+        }
+
+        function deleteSavedSlip(slipId) {
+            savedSlips = savedSlips.filter(s => s.id !== slipId);
+            localStorage.setItem('sportgiando_saved_slips', JSON.stringify(savedSlips));
+            renderSlipBuilder();
+        }
+
+        function checkArchivedPickStatus(item) {
+            const rec = verifiedRecords.find(r =>
+                String(r.event_id) === String(item.event_id) ||
+                (r.home === item.home && r.away === item.away)
+            );
+            if (!rec) return { status: 'PENDING', score: null };
+            const simMatch = Object.assign({}, rec, { safe_pick: item.pick });
+            const outcome = evaluateSafePick(simMatch);
+            if (outcome === true) return { status: 'WON', score: rec.actual_score };
+            if (outcome === false) return { status: 'LOST', score: rec.actual_score };
+            return { status: 'PENDING', score: rec.actual_score };
+        }
+		
         function isTopPick(m) {
             return Math.max(m.probs['1'], m.probs['2']) >= 64;
         }
@@ -904,6 +971,9 @@ function renderSlipBuilder() {
                     <button class="subtab-btn ${slipMode === 'MY' ? 'active' : ''}" onclick="slipMode = 'MY'; renderSlipBuilder();">
                         &#128221; Mia Schedina (${mySlipItems.length})
                     </button>
+                    <button class="subtab-btn ${slipMode === 'ARCHIVE' ? 'active' : ''}" onclick="slipMode = 'ARCHIVE'; renderSlipBuilder();">
+                        &#128218; Archivio (${savedSlips.length})
+                    </button>
                 </div>
             `;
 
@@ -942,6 +1012,7 @@ function renderSlipBuilder() {
                         <button class="print-btn" style="margin-bottom:0;" onclick="copySlipToWhatsApp()">
                             &#128203; Copia Mia Schedina per WhatsApp
                         </button>
+                        ${mySlipItems.length > 0 ? `<button onclick="archiveCurrentSlip('MY')" style="width:100%; height:42px; margin-top:8px; border-radius:14px; background:rgba(56,189,248,0.16); border:1.5px solid rgba(56,189,248,0.5); color:#38bdf8; font-weight:800; font-size:13px; cursor:pointer;">&#128190; Archivia in Storico</button>` : ''}
                         ${mySlipItems.length > 0 ? `<div style="text-align:center; margin-top:10px;"><button onclick="clearMySlip()" style="background:none; border:none; color:#f87171; font-size:12px; text-decoration:underline; cursor:pointer;">Svuota Mia Schedina</button></div>` : ''}
                     </div>
                 `;
@@ -973,6 +1044,92 @@ function renderSlipBuilder() {
                 grid.innerHTML = subTabsHtml + myHeaderHtml + (myCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800; margin-bottom:6px;">La tua schedina &egrave; vuota</p><p style="font-size:13px; color:#94a3b8;">Premi <strong>&#10133; Aggiungi a schedina</strong> nelle card dei Pronostici oppure trasferisci tutta la <strong>Schedina A.I.</strong></p></div>`);
                 return;
             }
+			
+            if (slipMode === 'ARCHIVE') {
+                document.getElementById('match-counter').innerHTML = `&#128218; ${savedSlips.length} salvate`;
+
+                let totalStaked = 0;
+                let totalReturned = 0;
+                let wonCount = 0;
+
+                const archiveCardsHtml = savedSlips.map(slip => {
+                    totalStaked += slip.stake;
+                    let hasLost = false;
+                    let hasPending = false;
+
+                    const rowsHtml = slip.items.map(it => {
+                        const chk = checkArchivedPickStatus(it);
+                        if (chk.status === 'LOST') hasLost = true;
+                        else if (chk.status === 'PENDING') hasPending = true;
+
+                        let icon = '&#9203;';
+                        let col = '#94a3b8';
+                        if (chk.status === 'WON') { icon = '&#9989;'; col = '#34d399'; }
+                        else if (chk.status === 'LOST') { icon = '&#10060;'; col = '#f87171'; }
+
+                        return `
+                        <div style="padding:7px 0; border-top:1px solid rgba(255,255,255,0.07); display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px;">
+                            <div>
+                                <div style="font-weight:700; color:#e2e8f0;">${icon} ${it.home} - ${it.away} ${chk.score ? `<span style="color:#fbbf24;">(${chk.score})</span>` : ''}</div>
+                                <div style="font-size:11px; color:#94a3b8;">${it.league} &bull; <strong style="color:${col};">${it.pick.market}</strong></div>
+                            </div>
+                            <span style="font-weight:800; color:#34d399;">@${it.pick.odd}</span>
+                        </div>`;
+                    }).join('');
+
+                    let slipBadge = '&#9203; IN CORSO';
+                    let slipBorder = 'rgba(251,191,36,0.35)';
+                    let boxClass = 'match-box';
+                    if (hasLost) {
+                        slipBadge = '&#10060; PERSA';
+                        slipBorder = 'rgba(248,113,113,0.45)';
+                        boxClass = 'match-box miss-box';
+                    } else if (!hasPending && slip.items.length > 0) {
+                        slipBadge = '&#9989; VINTA';
+                        slipBorder = 'rgba(52,211,153,0.55)';
+                        boxClass = 'match-box hit-box';
+                        totalReturned += slip.potentialWin;
+                        wonCount++;
+                    }
+
+                    return `
+                    <article class="${boxClass}" style="border:1.5px solid ${slipBorder};">
+                        <div class="row-top">
+                            <span>${slip.type} &bull; ${slip.createdAt}</span>
+                            <button class="exclude-btn" onclick="deleteSavedSlip('${slip.id}')">&#128465; Elimina</button>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <div>
+                                <span style="font-weight:900; font-size:14px;">${slipBadge}</span>
+                                <span style="display:block; font-size:11px; color:#94a3b8;">Puntata: ${slip.stake}&euro; &bull; Quota @${slip.totalOdd}</span>
+                            </div>
+                            <div style="text-align:right;">
+                                <span style="font-size:10px; color:#94a3b8; display:block;">Vincita Pot.</span>
+                                <span style="font-weight:900; font-size:17px; color:#34d399;">${slip.potentialWin}&euro;</span>
+                            </div>
+                        </div>
+                        ${rowsHtml}
+                    </article>`;
+                }).join('');
+
+                const netProfit = (totalReturned - totalStaked).toFixed(2);
+                const netColor = Number(netProfit) >= 0 ? '#34d399' : '#f87171';
+                const archiveHeaderHtml = savedSlips.length > 0 ? `
+                    <div class="match-box" style="margin-bottom:4px; border:1.5px solid rgba(56,189,248,0.35); display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <span style="font-weight:800; font-size:14px; display:block;">&#128218; Storico Giocate (${wonCount}/${savedSlips.length} vinte)</span>
+                            <span style="font-size:11px; color:#94a3b8;">Giocato totale: ${totalStaked.toFixed(2)}&euro; &bull; Incassato: ${totalReturned.toFixed(2)}&euro;</span>
+                        </div>
+                        <div style="text-align:right;">
+                            <span style="font-size:10px; color:#94a3b8; display:block;">Bilancio</span>
+                            <span style="font-weight:900; font-size:17px; color:${netColor};">${Number(netProfit) >= 0 ? '+' : ''}${netProfit}&euro;</span>
+                        </div>
+                    </div>` : '';
+
+                grid.innerHTML = subTabsHtml + archiveHeaderHtml + (archiveCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800; margin-bottom:6px;">Nessuna schedina archiviata</p><p style="font-size:13px; color:#94a3b8;">Usa il tasto <strong>&#128190; Archivia</strong> nella Schedina A.I. o in Mia Schedina per salvarla e seguirne i risultati!</p></div>`);
+                return;
+            }
+			
             const euroCups = ['Champions League', 'Europa League', 'Conference League'];
             const natCups = ['Coppa Italia', 'FA Cup', 'EFL Cup', 'Copa del Rey', 'DFB-Pokal', 'Coupe de France'];
 
@@ -1121,6 +1278,7 @@ function renderSlipBuilder() {
                             &#128221; Modifica in Mia
                         </button>
                     </div>
+                    ${currentAiPicks.length > 0 ? `<button onclick="archiveCurrentSlip('AI')" style="width:100%; height:42px; margin-top:8px; border-radius:14px; background:rgba(56,189,248,0.16); border:1.5px solid rgba(56,189,248,0.5); color:#38bdf8; font-weight:800; font-size:13px; cursor:pointer;">&#128190; Archivia Schedina A.I.</button>` : ''}
                     ${excludedSlipIds.size > 0 ? `<div style="text-align:center; margin-top:10px;"><button onclick="resetSlipExclusions()" style="background:none; border:none; color:#38bdf8; font-size:12px; text-decoration:underline; cursor:pointer;">Ripristina ${excludedSlipIds.size} gare escluse</button></div>` : ''}
                 </div>
             `;
