@@ -10,6 +10,7 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "")
 
 FOOTBALL_LEAGUES = {
+    # --- CAMPIONATI ---
     "ita.1": {"name": "Serie A", "code": "I1", "odds_key": "soccer_italy_serie_a"},
     "ita.2": {"name": "Serie B", "code": "I2", "odds_key": ""},
     "eng.1": {"name": "Premier League", "code": "E0", "odds_key": "soccer_epl"},
@@ -20,8 +21,22 @@ FOOTBALL_LEAGUES = {
     "esp.2": {"name": "La Liga 2", "code": "SP2", "odds_key": ""},
     "fra.1": {"name": "Ligue 1", "code": "F1", "odds_key": "soccer_france_ligue_one"},
     "fra.2": {"name": "Ligue 2", "code": "F2", "odds_key": ""},
-    "ned.1": {"name": "Eredivisie", "code": "N1", "odds_key": "soccer_netherlands_eredivisie"}
+    "ned.1": {"name": "Eredivisie", "code": "N1", "odds_key": "soccer_netherlands_eredivisie"},
+
+    # --- COPPE EUROPEE ---
+    "uefa.champions": {"name": "Champions League", "code": "", "odds_key": "soccer_uefa_champs_league"},
+    "uefa.europa": {"name": "Europa League", "code": "", "odds_key": "soccer_uefa_europa_league"},
+    "uefa.europa.conf": {"name": "Conference League", "code": "", "odds_key": "soccer_uefa_europa_conference_league"},
+
+    # --- COPPE NAZIONALI ---
+    "ita.coppa_italia": {"name": "Coppa Italia", "code": "", "odds_key": "soccer_italy_coppa_italia"},
+    "eng.fa": {"name": "FA Cup", "code": "", "odds_key": "soccer_fa_cup"},
+    "eng.league_cup": {"name": "EFL Cup", "code": "", "odds_key": "soccer_england_efl_cup"},
+    "esp.copa_del_rey": {"name": "Copa del Rey", "code": "", "odds_key": "soccer_spain_copa_del_rey"},
+    "ger.dfb_pokal": {"name": "DFB-Pokal", "code": "", "odds_key": "soccer_germany_dfb_pokal"},
+    "fra.coupe_de_france": {"name": "Coupe de France", "code": "", "odds_key": "soccer_france_coupe_de_france"}
 }
+
 
 TEAM_MAPPING = {
     "AC Milan": "Milan", "Internazionale": "Inter", "Inter Milan": "Inter",
@@ -188,13 +203,13 @@ def load_ai_weights():
     return default_w
 
 def get_league_params(ai_w, league_name):
-    lg = ai_w.get("leagues", dict()).get(league_name, dict())
+    lg = ai_w.get("leagues", {}).get(league_name, {})
     return {
         "home_mult": lg.get("home_mult", 1.0),
         "away_mult": lg.get("away_mult", 1.0),
-        "basket_adv": lg.get("basket_adv", 1.5),
         "samples": lg.get("samples", 0)
     }
+
 
 def load_historical_football(code, now_dt):
     seasons = ["2627", "2526", "2425"]
@@ -504,43 +519,42 @@ def eval_pick_outcome(rec):
     if mkt == "Multigol 2-4": return 2 <= tot <= 4
     return None
 def recalibrate_ai_weights(verified_list, current_w):
-    total_samples = len(verified_list)
+    calcio_verified = [r for r in verified_list if r.get("sport") == "Calcio" and "nba" not in str(r.get("league", "")).lower()]
+    total_samples = len(calcio_verified)
     current_w["samples"] = total_samples
     current_w["active"] = bool(total_samples >= 10)
-    leagues_dict = current_w.get("leagues", dict())
+    
+    # Rimuove eventuali residui NBA dal dizionario salvato in precedenza
+    leagues_dict = {k: v for k, v in current_w.get("leagues", {}).items() if "nba" not in k.lower()}
 
-    all_league_names = set(r.get("league") for r in verified_list if r.get("league"))
+    # Inizializza tutte le competizioni configurate in FOOTBALL_LEAGUES a 1.0 / 1.0
+    for info in FOOTBALL_LEAGUES.values():
+        leagues_dict.setdefault(info["name"], {"home_mult": 1.0, "away_mult": 1.0, "samples": 0})
+
+    all_league_names = set(r.get("league") for r in calcio_verified if r.get("league"))
     for lg_name in all_league_names:
-        lg_records = [r for r in verified_list if r.get("league") == lg_name]
-        lg_entry = leagues_dict.get(lg_name, {"home_mult": 1.0, "away_mult": 1.0, "basket_adv": 1.5, "samples": 0})
+        lg_records = [r for r in calcio_verified if r.get("league") == lg_name]
+        lg_entry = leagues_dict.get(lg_name, {"home_mult": 1.0, "away_mult": 1.0, "samples": 0})
+        lg_entry.pop("basket_adv", None)
         lg_entry["samples"] = len(lg_records)
 
         if len(lg_records) >= 6:
-            if lg_records[0].get("sport") == "Calcio":
-                xg_recs = [r for r in lg_records if "raw_xg_h" in r and "actual_hg" in r]
-                if len(xg_recs) >= 6:
-                    pred_h = np.mean([r["raw_xg_h"] for r in xg_recs])
-                    real_h = np.mean([r["actual_hg"] for r in xg_recs])
-                    pred_a = np.mean([r["raw_xg_a"] for r in xg_recs])
-                    real_a = np.mean([r["actual_ag"] for r in xg_recs])
-                    if pred_h > 0:
-                        lg_entry["home_mult"] = round(float(np.clip(lg_entry["home_mult"] * (1 + 0.18 * ((real_h / pred_h) - 1)), 0.80, 1.20)), 3)
-                    if pred_a > 0:
-                        lg_entry["away_mult"] = round(float(np.clip(lg_entry["away_mult"] * (1 + 0.18 * ((real_a / pred_a) - 1)), 0.80, 1.20)), 3)
-            else:
-                b_recs = [r for r in lg_records if "actual_hg" in r]
-                if len(b_recs) >= 6:
-                    avg_margin = np.mean([r["actual_hg"] - r["actual_ag"] for r in b_recs])
-                    target_adv = np.clip(avg_margin / 2.0, 0.5, 3.8)
-                    lg_entry["basket_adv"] = round(float(lg_entry["basket_adv"] + 0.18 * (target_adv - lg_entry["basket_adv"])), 2)
+            xg_recs = [r for r in lg_records if "raw_xg_h" in r and "actual_hg" in r]
+            if len(xg_recs) >= 6:
+                pred_h = np.mean([r["raw_xg_h"] for r in xg_recs])
+                real_h = np.mean([r["actual_hg"] for r in xg_recs])
+                pred_a = np.mean([r["raw_xg_a"] for r in xg_recs])
+                real_a = np.mean([r["actual_ag"] for r in xg_recs])
+                if pred_h > 0:
+                    lg_entry["home_mult"] = round(float(np.clip(lg_entry["home_mult"] * (1 + 0.18 * ((real_h / pred_h) - 1)), 0.80, 1.20)), 3)
+                if pred_a > 0:
+                    lg_entry["away_mult"] = round(float(np.clip(lg_entry["away_mult"] * (1 + 0.18 * ((real_a / pred_a) - 1)), 0.80, 1.20)), 3)
 
         leagues_dict[lg_name] = lg_entry
 
     # Auto-ranking mercati basato sulle performance storiche reali
     mkt_stats = dict()
-    for r in verified_list:
-        if r.get("sport") != "Calcio":
-            continue
+    for r in calcio_verified:
         res = eval_pick_outcome(r)
         if res is None:
             continue
@@ -559,6 +573,8 @@ def recalibrate_ai_weights(verified_list, current_w):
     current_w["market_bonus"] = market_bonus
     current_w["leagues"] = leagues_dict
     return current_w
+
+
 
 def update_and_verify_history(now_dt, new_predictions, ai_w):
     history_file = "data/storico_verifiche.json"
