@@ -4,26 +4,26 @@
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
-            "home_mult": 0.997,
-            "away_mult": 1.022,
+            "home_mult": 1.005,
+            "away_mult": 1.072,
             "basket_adv": 1.5,
             "samples": 9
         },
         "Championship": {
-            "home_mult": 1.054,
+            "home_mult": 1.073,
             "away_mult": 1.2,
             "basket_adv": 1.5,
             "samples": 10
         },
         "Serie A": {
-            "home_mult": 0.96,
+            "home_mult": 0.937,
             "away_mult": 1.2,
             "basket_adv": 1.5,
             "samples": 10
         },
         "Serie B": {
-            "home_mult": 1.114,
-            "away_mult": 0.918,
+            "home_mult": 1.17,
+            "away_mult": 0.888,
             "basket_adv": 1.5,
             "samples": 10
         },
@@ -36,24 +36,24 @@
         "NBA": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "basket_adv": 0.57,
+            "basket_adv": 0.56,
             "samples": 16
         },
         "Premier League": {
-            "home_mult": 1.121,
+            "home_mult": 1.186,
             "away_mult": 1.2,
             "basket_adv": 1.5,
             "samples": 9
         },
         "2. Bundesliga": {
-            "home_mult": 1.075,
+            "home_mult": 1.115,
             "away_mult": 1.2,
             "basket_adv": 1.5,
             "samples": 7
         },
         "La Liga": {
-            "home_mult": 0.989,
-            "away_mult": 0.973,
+            "home_mult": 0.978,
+            "away_mult": 0.946,
             "basket_adv": 1.5,
             "samples": 7
         },
