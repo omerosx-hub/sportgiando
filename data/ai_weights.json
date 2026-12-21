@@ -4,23 +4,23 @@
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
-            "home_mult": 1.013,
-            "away_mult": 1.124,
+            "home_mult": 1.022,
+            "away_mult": 1.179,
             "samples": 9
         },
         "Championship": {
-            "home_mult": 1.092,
+            "home_mult": 1.111,
             "away_mult": 1.2,
             "samples": 10
         },
         "Serie A": {
-            "home_mult": 0.915,
+            "home_mult": 0.893,
             "away_mult": 1.2,
             "samples": 10
         },
         "Serie B": {
             "home_mult": 1.2,
-            "away_mult": 0.859,
+            "away_mult": 0.831,
             "samples": 10
         },
         "Eredivisie": {
@@ -34,13 +34,13 @@
             "samples": 9
         },
         "2. Bundesliga": {
-            "home_mult": 1.156,
+            "home_mult": 1.199,
             "away_mult": 1.2,
             "samples": 7
         },
         "La Liga": {
-            "home_mult": 0.967,
-            "away_mult": 0.92,
+            "home_mult": 0.956,
+            "away_mult": 0.895,
             "samples": 7
         },
         "La Liga 2": {
