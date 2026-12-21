@@ -1273,7 +1273,8 @@ function renderSlipBuilder() {
 			const trend7d = verifyStats.recent_7d_total > 0
                 ? ` &bull; Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
                 : '';
-
+            
+			const uniqueVerLeagues = [...new Set(bySport.map(r => r.league).filter(Boolean))];
 			const allConfiguredLeagues = [
 				"Serie A", "Serie B", "Premier League", "Championship",
 				"Bundesliga", "2. Bundesliga", "La Liga", "La Liga 2",
