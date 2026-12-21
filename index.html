@@ -889,36 +889,12 @@
             renderSlipBuilder();
         }
 
-        function changeMySlipPick(eid, idx) {
-            const idStr = String(eid);
-            const item = mySlipItems.find(x => String(x.event_id) === idStr);
-            const match = allMatches.find(x => String(x.event_id) === idStr);
-            if (item && match && match.slip_options && match.slip_options[idx]) {
-                item.pick = match.slip_options[idx];
-                saveMySlip();
-                renderSlipBuilder();
-            }
-        }
-		
-        function getMatchStars(m) {
-            const p1 = Number(m.probs?.['1']) || 0;
-            const p2 = Number(m.probs?.['2']) || 0;
-            const safeProb = Number(m.safe_pick?.prob) || 0;
-            const bestProb = Math.max(p1, p2, safeProb);
-
-            if (bestProb >= 75) return 5;
-            if (bestProb >= 68) return 4;
-            if (bestProb >= 60) return 3;
-            if (bestProb >= 53) return 2;
-            return 1;
-        }
-
-
-        function renderSlipBuilder() {
+function renderSlipBuilder() {
             const grid = document.getElementById('matches-grid');
             const todayStr = getTodayStr();
             const minStars = Number(window.slipMinStars) || 1;
             const onlyVal = Boolean(window.slipOnlyValue);
+            const slipLeague = window.slipLeagueFilter || 'ALL';
 
             const subTabsHtml = `
                 <div class="subtabs-row" style="margin-bottom:0;">
@@ -980,7 +956,7 @@
                     return `
                     <article class="match-box hit-box">
                         <div class="row-top">
-                            <span>${item.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${item.league} &bull; ${item.time}</span>
+                            <span>&#9917; ${item.league} &bull; ${item.time}</span>
                             <button class="exclude-btn" onclick="toggleMySlip('${item.event_id}', false)">&#10006; Rimuovi</button>
                         </div>
                         <div class="row-teams" style="margin-bottom:6px;">
@@ -997,6 +973,8 @@
                 grid.innerHTML = subTabsHtml + myHeaderHtml + (myCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800; margin-bottom:6px;">La tua schedina &egrave; vuota</p><p style="font-size:13px; color:#94a3b8;">Premi <strong>&#10133; Aggiungi a schedina</strong> nelle card dei Pronostici oppure trasferisci tutta la <strong>Schedina A.I.</strong></p></div>`);
                 return;
             }
+            const euroCups = ['Champions League', 'Europa League', 'Conference League'];
+            const natCups = ['Coppa Italia', 'FA Cup', 'EFL Cup', 'Copa del Rey', 'DFB-Pokal', 'Coupe de France'];
 
             const pool = [];
             allMatches.forEach(m => {
@@ -1004,14 +982,15 @@
                 if (slipOnlyToday && !m.time.startsWith(todayStr)) return;
                 if (slipSport !== 'ALL' && m.sport !== slipSport) return;
 
-                const rawConf = m.confidence || m.stars || m.rating || 1;
-                const confStr = String(rawConf);
-                const starMatches = confStr.split('\u2605').length - 1;
+                if (slipLeague !== 'ALL') {
+                    if (slipLeague === 'EURO_CUPS' && !euroCups.includes(m.league)) return;
+                    else if (slipLeague === 'NAT_CUPS' && !natCups.includes(m.league)) return;
+                    else if (slipLeague !== 'EURO_CUPS' && slipLeague !== 'NAT_CUPS' && m.league !== slipLeague) return;
+                }
+
                 const confVal = getMatchStars(m);
                 if (confVal < minStars) return;
                 if (onlyVal && !m.is_value) return;
-				
-
 
                 const opts = m.slip_options || (m.safe_pick ? [m.safe_pick] : []);
                 const validOpts = opts
@@ -1060,9 +1039,8 @@
             const minOddList = [1.25, 1.35, 1.45, 1.55, 1.70, 1.85]
                 .map(q => `<option value="${q}" ${q === slipMinOdd ? 'selected' : ''}>Min @${q.toFixed(2)}</option>`)
                 .join('');
-
             const aiHeaderHtml = `
-			<div class="match-box" style="margin-bottom:4px; border:1.5px solid rgba(251,191,36,0.35);">
+                <div class="match-box" style="margin-bottom:4px; border:1.5px solid rgba(251,191,36,0.35);">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                         <div>
                             <span style="font-weight:800; font-size:16px; display:block;">&#129302; Schedina A.I.</span>
@@ -1085,23 +1063,54 @@
                             <span style="color:#34d399; font-weight:900; font-size:14px; line-height:1.2;">${potentialWin}&euro;</span>
                         </div>
                     </div>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+                    <div style="display:grid; grid-template-columns: 1.5fr 0.7fr; gap:8px; margin-bottom:8px;">
+                        <select onchange="window.slipLeagueFilter = this.value; renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
+                            <option value="ALL" ${slipLeague === 'ALL' ? 'selected' : ''}>&#127942; Campionati &amp; Coppe</option>
+                            <option value="EURO_CUPS" ${slipLeague === 'EURO_CUPS' ? 'selected' : ''}>&#127775; Solo Coppe Europee</option>
+                            <option value="NAT_CUPS" ${slipLeague === 'NAT_CUPS' ? 'selected' : ''}>&#127941; Solo Coppe Nazionali</option>
+                            <optgroup label="Campionati">
+                                <option value="Serie A" ${slipLeague === 'Serie A' ? 'selected' : ''}>&#127470;&#127481; Serie A</option>
+                                <option value="Serie B" ${slipLeague === 'Serie B' ? 'selected' : ''}>&#127470;&#127481; Serie B</option>
+                                <option value="Premier League" ${slipLeague === 'Premier League' ? 'selected' : ''}>&#127468;&#127463; Premier League</option>
+                                <option value="Championship" ${slipLeague === 'Championship' ? 'selected' : ''}>&#127468;&#127463; Championship</option>
+                                <option value="Bundesliga" ${slipLeague === 'Bundesliga' ? 'selected' : ''}>&#127465;&#127466; Bundesliga</option>
+                                <option value="2. Bundesliga" ${slipLeague === '2. Bundesliga' ? 'selected' : ''}>&#127465;&#127466; 2. Bundesliga</option>
+                                <option value="La Liga" ${slipLeague === 'La Liga' ? 'selected' : ''}>&#127466;&#127480; La Liga</option>
+                                <option value="La Liga 2" ${slipLeague === 'La Liga 2' ? 'selected' : ''}>&#127466;&#127480; La Liga 2</option>
+                                <option value="Ligue 1" ${slipLeague === 'Ligue 1' ? 'selected' : ''}>&#127467;&#127479; Ligue 1</option>
+                                <option value="Ligue 2" ${slipLeague === 'Ligue 2' ? 'selected' : ''}>&#127467;&#127479; Ligue 2</option>
+                                <option value="Eredivisie" ${slipLeague === 'Eredivisie' ? 'selected' : ''}>&#127475;&#127473; Eredivisie</option>
+                            </optgroup>
+                            <optgroup label="Coppe Europee">
+                                <option value="Champions League" ${slipLeague === 'Champions League' ? 'selected' : ''}>&#127775; Champions League</option>
+                                <option value="Europa League" ${slipLeague === 'Europa League' ? 'selected' : ''}>&#128992; Europa League</option>
+                                <option value="Conference League" ${slipLeague === 'Conference League' ? 'selected' : ''}>&#128994; Conference League</option>
+                            </optgroup>
+                            <optgroup label="Coppe Nazionali">
+                                <option value="Coppa Italia" ${slipLeague === 'Coppa Italia' ? 'selected' : ''}>&#127470;&#127481; Coppa Italia</option>
+                                <option value="FA Cup" ${slipLeague === 'FA Cup' ? 'selected' : ''}>&#127468;&#127463; FA Cup</option>
+                                <option value="EFL Cup" ${slipLeague === 'EFL Cup' ? 'selected' : ''}>&#127468;&#127463; EFL Cup</option>
+                                <option value="Copa del Rey" ${slipLeague === 'Copa del Rey' ? 'selected' : ''}>&#127466;&#127480; Copa del Rey</option>
+                                <option value="DFB-Pokal" ${slipLeague === 'DFB-Pokal' ? 'selected' : ''}>&#127465;&#127466; DFB-Pokal</option>
+                                <option value="Coupe de France" ${slipLeague === 'Coupe de France' ? 'selected' : ''}>&#127467;&#127479; Coupe de France</option>
+                            </optgroup>
+                        </select>
                         <select onchange="slipCount = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
                             ${optionsList}
                         </select>
-                        <select onchange="slipMinOdd = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
+                    </div>
+                    <div style="display:grid; grid-template-columns: 0.95fr 1.05fr 1fr; gap:6px; margin-bottom:10px;">
+                        <select onchange="slipMinOdd = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:12px; padding:0 6px;">
                             ${minOddList}
                         </select>
-                    </div>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px;">
-                        <select onchange="window.slipMinStars = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:13px;">
-                            <option value="1" ${minStars === 1 ? 'selected' : ''}>&#11088; Tutte le stelle</option>
-                            <option value="3" ${minStars === 3 ? 'selected' : ''}>&#11088;&#11088;&#11088; 3&#9733; e oltre</option>
-                            <option value="4" ${minStars === 4 ? 'selected' : ''}>&#11088;&#11088;&#11088;&#11088; Solo 4&#9733;+</option>
-                            <option value="5" ${minStars === 5 ? 'selected' : ''}>&#11088;&#11088;&#11088;&#11088;&#11088; Solo 5&#9733;</option>
+                        <select onchange="window.slipMinStars = Number(this.value); renderSlipBuilder();" class="filter-select" style="width:100%; height:42px; font-size:12px; padding:0 6px;">
+                            <option value="1" ${minStars === 1 ? 'selected' : ''}>&#11088; Tutte</option>
+                            <option value="3" ${minStars === 3 ? 'selected' : ''}>&#11088; 3&#9733;+</option>
+                            <option value="4" ${minStars === 4 ? 'selected' : ''}>&#11088; 4&#9733;+</option>
+                            <option value="5" ${minStars === 5 ? 'selected' : ''}>&#11088; 5&#9733;</option>
                         </select>
-                        <button onclick="window.slipOnlyValue = !window.slipOnlyValue; renderSlipBuilder();" style="height:42px; border-radius:12px; font-size:13px; font-weight:800; cursor:pointer; border:1.5px solid ${onlyVal ? '#38bdf8' : 'rgba(255,255,255,0.12)'}; background:${onlyVal ? 'rgba(56,189,248,0.18)' : 'rgba(255,255,255,0.05)'}; color:${onlyVal ? '#38bdf8' : '#e2e8f0'};">
-                            &#128142; Solo Value: ${onlyVal ? 'ON' : 'OFF'}
+                        <button onclick="window.slipOnlyValue = !window.slipOnlyValue; renderSlipBuilder();" style="height:42px; border-radius:12px; font-size:12px; font-weight:800; cursor:pointer; padding:0 6px; border:1.5px solid ${onlyVal ? '#38bdf8' : 'rgba(255,255,255,0.12)'}; background:${onlyVal ? 'rgba(56,189,248,0.18)' : 'rgba(255,255,255,0.05)'}; color:${onlyVal ? '#38bdf8' : '#e2e8f0'};">
+                            &#128142; Value: ${onlyVal ? 'ON' : 'OFF'}
                         </button>
                     </div>
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
@@ -1116,13 +1125,8 @@
                 </div>
             `;
 
-
             const aiCardsHtml = currentAiPicks.map(m => {
                 const inSlip = isInMySlip(m.event_id);
-                const rawConf = m.confidence || m.stars || m.rating || 1;
-                const confStr = String(rawConf);
-                const starMatches = confStr.split('\u2605').length - 1;
-                const parsedConf = starMatches > 0 ? starMatches : (parseInt(confStr.replace(/[^0-9]/g, ''), 10) || 1);
                 const starsCount = getMatchStars(m);
                 const filledStars = `<span style="color:#fbbf24;">${'&#9733;'.repeat(starsCount)}</span>`;
                 const emptyStars = `<span style="color:rgba(255,255,255,0.22);">${'&#9733;'.repeat(5 - starsCount)}</span>`;
@@ -1131,7 +1135,7 @@
                 return `
                 <article class="match-box top-pick">
                     <div class="row-top">
-                        <span>${m.sport === 'Basket' ? '&#127936;' : '&#9917;'} ${m.league} &bull; ${starsHtml} ${m.is_value ? '&bull; <span style="color:#38bdf8;">&#128142;</span>' : ''} &bull; ${m.time}</span>
+                        <span>&#9917; ${m.league} &bull; ${starsHtml} ${m.is_value ? '&bull; <span style="color:#38bdf8;">&#128142;</span>' : ''} &bull; ${m.time}</span>
                         <button class="exclude-btn" onclick="excludeFromSlip('${m.event_id}')">&#10006; Escludi</button>
                     </div>
                     <div class="row-teams" style="margin-bottom:6px;">
@@ -1147,8 +1151,34 @@
                 </article>`;
             }).join('');
 
-            grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800;">Nessuna gara soddisfa i filtri scelti</p><p style="font-size:13px; color:#94a3b8; margin-top:4px;">Prova ad abbassare le stelle minime, disattivare Solo Value o abbassare la quota.</p></div>`);
+            grid.innerHTML = subTabsHtml + aiHeaderHtml + (aiCardsHtml || `<div class="match-box" style="text-align:center;"><p style="font-weight:800;">Nessuna gara soddisfa i filtri scelti</p><p style="font-size:13px; color:#94a3b8; margin-top:4px;">Prova ad abbassare le stelle minime, disattivare Solo Value o cambiare campionato.</p></div>`);
         }
+		
+		
+        function changeMySlipPick(eid, idx) {
+            const idStr = String(eid);
+            const item = mySlipItems.find(x => String(x.event_id) === idStr);
+            const match = allMatches.find(x => String(x.event_id) === idStr);
+            if (item && match && match.slip_options && match.slip_options[idx]) {
+                item.pick = match.slip_options[idx];
+                saveMySlip();
+                renderSlipBuilder();
+            }
+        }
+		
+        function getMatchStars(m) {
+            const p1 = Number(m.probs?.['1']) || 0;
+            const p2 = Number(m.probs?.['2']) || 0;
+            const safeProb = Number(m.safe_pick?.prob) || 0;
+            const bestProb = Math.max(p1, p2, safeProb);
+
+            if (bestProb >= 75) return 5;
+            if (bestProb >= 68) return 4;
+            if (bestProb >= 60) return 3;
+            if (bestProb >= 53) return 2;
+            return 1;
+        }
+
 
 		
         function evaluateSafePick(m) {
