@@ -157,50 +157,62 @@ def predict_match_from_history(match, past_matches, info):
         "is_backtest": True
     }
 def fetch_season_finished(slug):
-    yesterday = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y%m%d")
-    url = f"https://espn.com{slug}/scoreboard?dates={START_DATE}-{yesterday}&limit=1000"
-    try:
-        r = requests.get(url, timeout=15)
-        if not r.ok:
-            return []
-        data = r.json()
-    except Exception:
-        return []
-
+    start_dt = datetime.strptime(START_DATE, "%Y%m%d").replace(tzinfo=timezone.utc)
+    end_dt = datetime.now(timezone.utc) - timedelta(days=1)
+    seen_ids = set()
     finished = []
-    for ev in data.get("events", []):
-        comp = (ev.get("competitions") or [{}])[0]
-        state = comp.get("status", {}).get("type", {}).get("state")
-        if state != "post":
-            continue
-        competitors = comp.get("competitors", [])
-        if len(competitors) < 2:
-            continue
-        h_obj = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
-        a_obj = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
-        try:
-            hg = int(float(h_obj.get("score", 0)))
-            ag = int(float(a_obj.get("score", 0)))
-        except Exception:
-            continue
 
-        dt_raw = ev.get("date", "")
+    curr = start_dt
+    while curr <= end_dt:
+        chunk_end = min(curr + timedelta(days=14), end_dt)
+        d1 = curr.strftime("%Y%m%d")
+        d2 = chunk_end.strftime("%Y%m%d")
+        url = f"https://espn.com{slug}/scoreboard?dates={d1}-{d2}&limit=1000"
         try:
-            dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00"))
-            time_str = dt.strftime("%d/%m %H:%M")
+            r = requests.get(url, timeout=15)
+            data = r.json() if r.ok else {}
         except Exception:
-            dt = datetime.min.replace(tzinfo=timezone.utc)
-            time_str = "--/-- --:--"
+            data = {}
 
-        finished.append({
-            "event_id": str(ev.get("id")),
-            "dt": dt,
-            "time_str": time_str,
-            "home": h_obj.get("team", {}).get("displayName", ""),
-            "away": a_obj.get("team", {}).get("displayName", ""),
-            "hg": hg,
-            "ag": ag
-        })
+        for ev in data.get("events", []):
+            eid = str(ev.get("id"))
+            if eid in seen_ids:
+                continue
+            comp = (ev.get("competitions") or [{}])[0]
+            state = comp.get("status", {}).get("type", {}).get("state")
+            if state != "post":
+                continue
+            competitors = comp.get("competitors", [])
+            if len(competitors) < 2:
+                continue
+            h_obj = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
+            a_obj = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
+            try:
+                hg = int(float(h_obj.get("score", 0)))
+                ag = int(float(a_obj.get("score", 0)))
+            except Exception:
+                continue
+
+            dt_raw = ev.get("date", "")
+            try:
+                dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00"))
+                time_str = dt.strftime("%d/%m %H:%M")
+            except Exception:
+                dt = datetime.min.replace(tzinfo=timezone.utc)
+                time_str = "--/-- --:--"
+
+            seen_ids.add(eid)
+            finished.append({
+                "event_id": eid,
+                "dt": dt,
+                "time_str": time_str,
+                "home": h_obj.get("team", {}).get("displayName", ""),
+                "away": a_obj.get("team", {}).get("displayName", ""),
+                "hg": hg,
+                "ag": ag
+            })
+
+        curr = chunk_end + timedelta(days=1)
 
     finished.sort(key=lambda x: x["dt"])
     return finished
