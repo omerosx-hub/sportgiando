@@ -1471,15 +1471,33 @@ function renderSlipBuilder() {
             Object.entries(byLg).forEach(([lg, list]) => {
                 list.sort((a, b) => getMatchSortKey(a).localeCompare(getMatchSortKey(b)));
                 const stTable = standingsMap[lg] || [];
-                const totalTeams = stTable.length || 20;
-                const matchesPerRound = Math.max(4, Math.floor(totalTeams / 2));
                 const maxPlayed = stTable.reduce((mx, t) => Math.max(mx, Number(t.played) || 0), 0);
 
-                const totalRoundsInList = Math.max(1, Math.ceil(list.length / matchesPerRound));
-                const startRound = maxPlayed >= totalRoundsInList ? (maxPlayed - totalRoundsInList + 1) : 1;
+                // Raggruppa le partite dello stesso campionato in turni reali (pausa > 60 ore = nuova giornata)
+                const clusters = [];
+                list.forEach(item => {
+                    const sk = getMatchSortKey(item);
+                    const ts = sk ? Date.parse(sk.replace(' ', 'T') + ':00Z') : NaN;
+                    if (!clusters.length || isNaN(ts)) {
+                        clusters.push([item]);
+                    } else {
+                        const prevSk = getMatchSortKey(clusters[clusters.length - 1][clusters[clusters.length - 1].length - 1]);
+                        const prevTs = Date.parse(prevSk.replace(' ', 'T') + ':00Z');
+                        const diffHours = (ts - prevTs) / (1000 * 60 * 60);
+                        if (diffHours > 60) {
+                            clusters.push([item]);
+                        } else {
+                            clusters[clusters.length - 1].push(item);
+                        }
+                    }
+                });
 
-                list.forEach((item, idx) => {
-                    item._round = startRound + Math.floor(idx / matchesPerRound);
+                const endRound = maxPlayed > 0 ? maxPlayed : clusters.length;
+                const startRound = Math.max(1, endRound - clusters.length + 1);
+
+                clusters.forEach((group, idx) => {
+                    const rNum = startRound + idx;
+                    group.forEach(item => { item._round = rNum; });
                 });
             });
         }
