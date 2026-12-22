@@ -394,10 +394,10 @@
         let activeTab = 'pred';
         let slipMode = 'AI';
         let slipCount = 4;
-        let slipMinOdd = 1.35;
+        let slipMinOdd = 1.28;
         let slipOnlyToday = false;
         let slipSport = 'ALL';
-        let slipMinStars = 1;
+        let slipMinStars = 4;
         let slipOnlyValue = false;
         let verifyLeagueFilter = 'ALL';
         let verifyRoundFilter = 'ALL';
@@ -1208,6 +1208,12 @@ function renderSlipBuilder() {
 			
             const euroCups = ['Champions League', 'Europa League', 'Conference League'];
             const natCups = ['Coppa Italia', 'FA Cup', 'EFL Cup', 'Copa del Rey', 'DFB-Pokal', 'Coupe de France'];
+            const topLeagues = new Set([
+                'Serie A', 'Premier League', 'La Liga', 'Bundesliga',
+                'Ligue 1', 'Serie B', 'Championship', 'Champions League'
+            ]);
+
+            const effectiveMinStars = Number(window.slipMinStars ?? slipMinStars ?? 4);
 
             const pool = [];
             allMatches.forEach(m => {
@@ -1222,21 +1228,31 @@ function renderSlipBuilder() {
                 }
 
                 const confVal = getMatchStars(m);
-                if (confVal < minStars) return;
+                if (confVal < effectiveMinStars) return;
                 if (onlyVal && !m.is_value) return;
 
                 const opts = m.slip_options || (m.safe_pick ? [m.safe_pick] : []);
                 const validOpts = opts
-                    .filter(o => o.odd >= slipMinOdd && o.prob >= 52)
-                    .sort((a, b) => b.prob - a.prob);
+                    .filter(o => o.odd >= slipMinOdd && o.prob >= 55)
+                    .sort((a, b) => {
+                        const scoreA = a.prob + (a.odd >= 1.28 && a.odd <= 1.65 ? 4 : 0);
+                        const scoreB = b.prob + (b.odd >= 1.28 && b.odd <= 1.65 ? 4 : 0);
+                        return scoreB - scoreA;
+                    });
 
                 if (validOpts.length > 0) {
-                    pool.push(Object.assign({}, m, { chosen_pick: validOpts[0] }));
+                    const best = validOpts[0];
+                    const aiScore = best.prob
+                        + (confVal >= 5 ? 8 : 0)
+                        + (topLeagues.has(m.league) ? 5 : (natCups.includes(m.league) ? -4 : 0))
+                        + (best.odd >= 1.28 && best.odd <= 1.65 ? 4 : 0);
+                    pool.push(Object.assign({}, m, { chosen_pick: best, _aiScore: aiScore }));
                 }
             });
 
-            pool.sort((a, b) => b.chosen_pick.prob - a.chosen_pick.prob);
+            pool.sort((a, b) => b._aiScore - a._aiScore);
             currentAiPicks = pool.slice(0, slipCount);
+
 
             let totalOdd = 1.0;
             let combProb = 1.0;
