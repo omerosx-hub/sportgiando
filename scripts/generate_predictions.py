@@ -909,7 +909,7 @@ def update_standings_file():
     with open("data/standings.json", "w", encoding="utf-8") as f:
         json.dump(standings_data, f, ensure_ascii=False, indent=2)
     print(f"Classifiche e forma salvate per {len(standings_data)} campionati.")
-				return standings_data
+    return standings_data
 def main():
     now = datetime.now()
     os.makedirs("data", exist_ok=True)
