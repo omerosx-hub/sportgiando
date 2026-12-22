@@ -3,6 +3,7 @@ name: Aggiornamento Giornaliero Pronostici
 on:
   schedule:
     - cron: '0 6 * * *'
+    - cron: '15 19 * * *'
   workflow_dispatch:
 
 permissions:
