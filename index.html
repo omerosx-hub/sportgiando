@@ -1632,23 +1632,22 @@ function renderSlipBuilder() {
 
             const sumBox = document.getElementById('verify-summary-box');
             sumBox.innerHTML = aiBanner + `
-                <div class="summary-card" style="border-color:rgba(52,211,153,0.45);">
-                    <div class="summary-num" style="color:#34d399;">${safePickGlobal}</div>
-                    <div class="summary-lbl">Consigliate (${calcChecked})</div>
-                </div>
-                <div class="summary-card" style="border-color:rgba(251,191,36,0.45);">
-                    <div class="summary-num" style="color:#fbbf24;">${highConfVal}</div>
-                    <div class="summary-lbl">${highConfSub}</div>
-                </div>
-                <div class="summary-card">
-                    <div class="summary-num">${verifyStats.acc_over}%</div>
-                    <div class="summary-lbl">Over/Under 2.5</div>
-                </div>
-                <div class="summary-card">
-                    <div class="summary-num">${verifyStats.acc_btts}%</div>
-                    <div class="summary-lbl">Gol / NoGol</div>
+                <div style="grid-column: 1 / -1; display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:8px;">
+                    <div class="summary-card" style="border-color:rgba(251,191,36,0.45);">
+                        <div class="summary-num" style="color:#fbbf24;">${highConfVal}</div>
+                        <div class="summary-lbl">${highConfSub}</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-num">${verifyStats.acc_over}%</div>
+                        <div class="summary-lbl">Over/Under 2.5</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-num">${verifyStats.acc_btts}%</div>
+                        <div class="summary-lbl">Gol / NoGol</div>
+                    </div>
                 </div>
             `;
+
 
             const grid = document.getElementById('matches-grid');
             if (filteredVerified.length === 0) {
