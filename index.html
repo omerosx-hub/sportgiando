@@ -1519,9 +1519,11 @@ function renderSlipBuilder() {
                 verifyRoundFilter = 'ALL';
             }
 
+		
             const filteredVerified = verifyRoundFilter === 'ALL'
                 ? byLeague
-                : byLeague.filter(r => r._round === Number(verifyRoundFilter));
+                : byLeague.filter(r => Number(r._round) === Number(verifyRoundFilter));
+				
 
             document.getElementById('match-counter').innerHTML = `&#9989; ${filteredVerified.length} verificate`;
             let calcChecked = 0, calcHits = 0;
@@ -1660,12 +1662,14 @@ function renderSlipBuilder() {
             }
 
             grid.innerHTML = filteredVerified.map(m => {
+                const hit1x2 = Boolean(m.hit_1x2);
                 const pick = m.safe_pick;
                 const pickHit = evaluateSafePick(m);
-                const mainWin = pickHit !== null ? pickHit : Boolean(m.hit_1x2);
+                const mainWin = pickHit !== null ? pickHit : hit1x2;
                 const stars = m.confidence ? ' &bull; ' + '&#9733;'.repeat(Math.min(5, Math.max(1, Number(m.confidence)))) : '';
                 const isCup = /coppa|cup|pokal|coupe|champions|europa|conference/i.test(m.league || '');
                 const roundBadge = m._round ? ` &bull; ${m._round}&ordf; ${isCup ? 'Turno' : 'Giorn.'}` : '';
+
 
                 let pickBadge = '<span style="color:#fbbf24; font-weight:800;">&#127919; CONSIGLIATA</span>';
                 let pickBorder = 'rgba(251, 191, 36, 0.55)';
