@@ -1,26 +1,26 @@
 {
     "active": true,
-    "samples": 71,
+    "samples": 73,
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
-            "home_mult": 1.022,
-            "away_mult": 1.179,
+            "home_mult": 1.031,
+            "away_mult": 1.2,
             "samples": 9
         },
         "Championship": {
-            "home_mult": 1.111,
+            "home_mult": 1.131,
             "away_mult": 1.2,
             "samples": 10
         },
         "Serie A": {
-            "home_mult": 0.893,
+            "home_mult": 0.872,
             "away_mult": 1.2,
             "samples": 10
         },
         "Serie B": {
             "home_mult": 1.2,
-            "away_mult": 0.831,
+            "away_mult": 0.804,
             "samples": 10
         },
         "Eredivisie": {
@@ -31,17 +31,17 @@
         "Premier League": {
             "home_mult": 1.2,
             "away_mult": 1.2,
-            "samples": 9
+            "samples": 10
         },
         "2. Bundesliga": {
-            "home_mult": 1.199,
+            "home_mult": 1.2,
             "away_mult": 1.2,
             "samples": 7
         },
         "La Liga": {
-            "home_mult": 0.956,
-            "away_mult": 0.895,
-            "samples": 7
+            "home_mult": 0.954,
+            "away_mult": 0.871,
+            "samples": 8
         },
         "La Liga 2": {
             "home_mult": 1.0,
@@ -105,11 +105,11 @@
         }
     },
     "market_bonus": {
+        "Over 2.5 Gol": 0.38,
+        "Multigol 1-3": 0.78,
         "1 Fisso": 1.5,
         "Under 2.5 Gol": -3.0,
-        "Multigol 1-3": 0.55,
-        "Multigol 2-4": -0.43,
-        "Over 2.5 Gol": 1.71
+        "Multigol 2-4": -0.43
     },
     "teams": {
         "Karlsruher SC": {
@@ -818,6 +818,26 @@
             "samples": 1
         },
         "Sampdoria": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 1
+        },
+        "Real Betis": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 1
+        },
+        "Aston Villa": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 1
+        },
+        "Chelsea": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 1
+        },
+        "Athletic Club": {
             "att_mult": 1.0,
             "def_mult": 1.0,
             "samples": 1
