@@ -422,7 +422,7 @@ def get_football_predictions(now_dt, ai_w, standings_data=None):
                 fat_h = get_fatigue_multiplier(df, home, match_dt)
                 fat_a = get_fatigue_multiplier(df, away, match_dt)
 
-				tbl_h, tbl_a, h_form_str, a_form_str = get_table_form_multiplier(standings_data, info["name"], home, away)
+                tbl_h, tbl_a, h_form_str, a_form_str = get_table_form_multiplier(standings_data, info["name"], home, away)
 
                 teams_cal = ai_w.get("teams", {})
                 h_cal = teams_cal.get(raw_home, {"att_mult": 1.0, "def_mult": 1.0})
