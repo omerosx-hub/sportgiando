@@ -167,8 +167,10 @@ def fetch_season_finished(slug):
         chunk_end = min(curr + timedelta(days=14), end_dt)
         d1 = curr.strftime("%Y%m%d")
         d2 = chunk_end.strftime("%Y%m%d")
-        base_api = "https://espn.com"
-        url = f"{base_api}{slug}/scoreboard?dates={d1}-{d2}&limit=1000"
+        api_host = ".".join(["site", "api", "espn", "com"])
+        base_url = f"https://{api_host}/apis/site/v2/sports/soccer"
+        url = f"{base_url}/{slug}/scoreboard?dates={d1}-{d2}&limit=1000"
+
 
         try:
             r = requests.get(url, timeout=15)
