@@ -1,1157 +1,1548 @@
 {
     "active": true,
-    "samples": 234,
+    "samples": 1817,
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
-            "home_mult": 0.864,
-            "away_mult": 1.126,
-            "samples": 20
+            "home_mult": 0.915,
+            "away_mult": 0.82,
+            "samples": 108
         },
         "Championship": {
-            "home_mult": 1.141,
-            "away_mult": 0.983,
-            "samples": 35
+            "home_mult": 0.951,
+            "away_mult": 0.82,
+            "samples": 240
         },
         "Serie A": {
-            "home_mult": 0.97,
-            "away_mult": 0.865,
-            "samples": 23
+            "home_mult": 0.895,
+            "away_mult": 0.85,
+            "samples": 135
         },
         "Serie B": {
-            "home_mult": 1.154,
+            "home_mult": 0.878,
             "away_mult": 0.82,
-            "samples": 22
+            "samples": 160
         },
         "Eredivisie": {
             "home_mult": 0.82,
-            "away_mult": 0.82,
-            "samples": 21
+            "away_mult": 0.875,
+            "samples": 122
         },
         "Premier League": {
-            "home_mult": 0.977,
-            "away_mult": 1.08,
-            "samples": 27
+            "home_mult": 0.941,
+            "away_mult": 0.863,
+            "samples": 131
         },
         "2. Bundesliga": {
-            "home_mult": 1.068,
-            "away_mult": 1.103,
-            "samples": 24
+            "home_mult": 0.992,
+            "away_mult": 0.82,
+            "samples": 125
         },
         "La Liga": {
-            "home_mult": 0.852,
-            "away_mult": 1.102,
-            "samples": 21
+            "home_mult": 0.82,
+            "away_mult": 0.825,
+            "samples": 142
         },
         "La Liga 2": {
-            "home_mult": 0.985,
+            "home_mult": 0.909,
             "away_mult": 0.82,
-            "samples": 17
+            "samples": 176
         },
         "Ligue 1": {
-            "home_mult": 1.22,
-            "away_mult": 1.114,
-            "samples": 12
+            "home_mult": 0.888,
+            "away_mult": 0.82,
+            "samples": 99
         },
         "Ligue 2": {
-            "home_mult": 1.171,
-            "away_mult": 1.193,
-            "samples": 11
+            "home_mult": 0.912,
+            "away_mult": 1.06,
+            "samples": 108
         },
         "Champions League": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
-            "samples": 0
+            "home_mult": 0.879,
+            "away_mult": 0.865,
+            "samples": 75
         },
         "Europa League": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
-            "samples": 0
+            "home_mult": 0.989,
+            "away_mult": 0.933,
+            "samples": 62
         },
         "Conference League": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
-            "samples": 0
+            "home_mult": 1.179,
+            "away_mult": 0.908,
+            "samples": 57
         },
         "Coppa Italia": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
-            "samples": 0
+            "home_mult": 0.82,
+            "away_mult": 0.869,
+            "samples": 13
         },
         "FA Cup": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "samples": 0
+            "samples": 2
         },
         "EFL Cup": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
-            "samples": 1
+            "home_mult": 1.22,
+            "away_mult": 1.023,
+            "samples": 27
         },
         "Copa del Rey": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
-            "samples": 0
+            "home_mult": 0.82,
+            "away_mult": 1.22,
+            "samples": 10
         },
         "DFB-Pokal": {
-            "home_mult": 1.0,
-            "away_mult": 1.0,
-            "samples": 0
+            "home_mult": 1.22,
+            "away_mult": 0.985,
+            "samples": 21
         },
         "Coupe de France": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "samples": 0
+            "samples": 4
         }
     },
     "market_bonus": {
-        "1X Doppia Chance": 3.16,
-        "Over 2.5 Gol": 0.49,
-        "X2 Doppia Chance": 0.67,
-        "Gol (Entrambe Segnano)": -1.5,
-        "2 Fisso": -0.25,
-        "1 Fisso": 2.74,
-        "Multigol 1-3": 1.0,
-        "Under 2.5 Gol": -3.37,
+        "1X Doppia Chance": 2.52,
+        "Over 2.5 Gol": 0.26,
+        "X2 Doppia Chance": 0.77,
+        "Gol (Entrambe Segnano)": -0.57,
+        "2 Fisso": -2.32,
+        "1 Fisso": 0.5,
+        "NoGol": -2.02,
+        "Multigol 1-3": 0.59,
+        "Under 2.5 Gol": -2.67,
         "Multigol 2-4": -0.43
     },
     "teams": {
         "Karlsruher SC": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.969,
+            "def_mult": 1.023,
+            "samples": 15
         },
         "Osasuna": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.907,
+            "def_mult": 1.002,
+            "samples": 14
         },
         "Catanzaro": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.003,
+            "def_mult": 0.93,
+            "samples": 16
         },
         "Padova": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.985,
+            "def_mult": 1.01,
+            "samples": 16
         },
         "Hellas Verona": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.945,
+            "def_mult": 0.963,
+            "samples": 17
         },
         "US Avellino": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.97,
+            "def_mult": 0.951,
+            "samples": 16
         },
         "Atalanta": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.064,
+            "def_mult": 0.971,
+            "samples": 17
         },
         "Stoke City": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.969,
+            "def_mult": 0.945,
+            "samples": 20
         },
         "Hannover 96": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.943,
+            "def_mult": 1.016,
+            "samples": 15
         },
         "Southampton": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.962,
+            "def_mult": 0.998,
+            "samples": 21
         },
         "Blackburn Rovers": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.97,
+            "def_mult": 0.995,
+            "samples": 21
         },
         "Bologna": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.985,
+            "def_mult": 0.943,
+            "samples": 14
         },
         "Como": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.951,
+            "def_mult": 0.929,
+            "samples": 20
         },
         "1. FC Heidenheim 1846": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.954,
+            "def_mult": 0.947,
+            "samples": 14
         },
         "Borussia M\u00f6nchengladbach": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.944,
+            "def_mult": 0.961,
+            "samples": 14
         },
         "Burnley": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.998,
+            "def_mult": 1.006,
+            "samples": 20
         },
         "Juve Stabia": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.994,
+            "def_mult": 0.979,
+            "samples": 16
         },
         "SV Elversberg": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.948,
+            "def_mult": 0.961,
+            "samples": 13
         },
         "TSV Eintracht Braunschweig": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.943,
+            "def_mult": 0.952,
+            "samples": 14
         },
         "Newcastle United": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.991,
+            "def_mult": 0.956,
+            "samples": 15
         },
         "Frosinone": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.969,
+            "def_mult": 1.107,
+            "samples": 15
         },
         "Millwall": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.948,
+            "def_mult": 1.011,
+            "samples": 21
         },
         "Sparta Rotterdam": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.938,
+            "def_mult": 1.007,
+            "samples": 12
         },
         "Heerenveen": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.986,
+            "def_mult": 0.892,
+            "samples": 13
         },
         "West Bromwich Albion": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.936,
+            "def_mult": 0.925,
+            "samples": 20
         },
         "Udinese": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.931,
+            "def_mult": 1.002,
+            "samples": 15
         },
         "Dynamo Dresden": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.989,
+            "def_mult": 0.985,
+            "samples": 16
         },
         "Hertha Berlin": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.998,
+            "def_mult": 1.027,
+            "samples": 15
         },
         "Ipswich Town": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.987,
+            "def_mult": 0.984,
+            "samples": 14
         },
         "Getafe": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.973,
+            "def_mult": 0.938,
+            "samples": 18
         },
         "Torino": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.979,
+            "def_mult": 0.952,
+            "samples": 15
         },
         "Cardiff City": {
-            "att_mult": 1.031,
-            "def_mult": 1.058,
-            "samples": 4
+            "att_mult": 0.996,
+            "def_mult": 0.989,
+            "samples": 21
         },
         "RB Leipzig": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.985,
+            "def_mult": 0.971,
+            "samples": 19
         },
         "Cesena": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.938,
+            "def_mult": 0.956,
+            "samples": 16
         },
         "Sheffield United": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.007,
+            "def_mult": 1.06,
+            "samples": 21
         },
         "Juventus": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.008,
+            "def_mult": 0.999,
+            "samples": 20
         },
         "Brentford": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.975,
+            "def_mult": 1.01,
+            "samples": 14
         },
         "Sunderland": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.998,
+            "def_mult": 0.991,
+            "samples": 20
         },
         "Real Oviedo": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.966,
+            "def_mult": 0.97,
+            "samples": 16
         },
         "Palermo": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.004,
+            "def_mult": 0.973,
+            "samples": 18
         },
         "FC Cologne": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.955,
+            "def_mult": 0.931,
+            "samples": 14
         },
         "1. FC Union Berlin": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.909,
+            "def_mult": 0.982,
+            "samples": 13
         },
         "Crystal Palace": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.978,
+            "def_mult": 0.975,
+            "samples": 20
         },
         "Real Sociedad": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.934,
+            "def_mult": 1.003,
+            "samples": 19
         },
         "Hull City": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.119,
+            "def_mult": 0.993,
+            "samples": 14
         },
         "SC Paderborn 07": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.04,
+            "def_mult": 1.009,
+            "samples": 13
         },
         "Schalke 04": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.941,
+            "def_mult": 0.989,
+            "samples": 13
         },
         "Wrexham": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.99,
+            "def_mult": 0.949,
+            "samples": 20
         },
         "Vicenza": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.937,
+            "def_mult": 0.954,
+            "samples": 16
         },
         "Ceuta": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.01,
+            "def_mult": 0.942,
+            "samples": 17
         },
         "Cremonese": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.028,
+            "def_mult": 0.953,
+            "samples": 18
         },
         "Modena": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.953,
+            "def_mult": 0.914,
+            "samples": 16
         },
         "Napoli": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.925,
+            "def_mult": 0.927,
+            "samples": 19
         },
         "AC Milan": {
             "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "def_mult": 0.967,
+            "samples": 17
         },
         "Espanyol": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.888,
+            "def_mult": 0.89,
+            "samples": 14
         },
         "AZ Alkmaar": {
-            "att_mult": 1.006,
-            "def_mult": 0.984,
-            "samples": 4
+            "att_mult": 0.939,
+            "def_mult": 1.011,
+            "samples": 18
         },
         "Virtus Entella": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.91,
+            "def_mult": 1.01,
+            "samples": 16
         },
         "Sudtirol": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.92,
+            "def_mult": 0.968,
+            "samples": 17
         },
         "Carrarese": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 1.031,
+            "def_mult": 0.945,
+            "samples": 16
         },
         "Sevilla": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.941,
+            "def_mult": 0.917,
+            "samples": 14
         },
         "SV Darmstadt 98": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.964,
+            "def_mult": 0.934,
+            "samples": 16
         },
         "FC Utrecht": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.948,
+            "def_mult": 0.962,
+            "samples": 14
         },
         "SC Freiburg": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.969,
+            "def_mult": 0.925,
+            "samples": 18
         },
         "VfL Bochum": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.038,
+            "def_mult": 1.002,
+            "samples": 15
         },
         "SpVgg Greuther F\u00fcrth": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.917,
+            "def_mult": 0.953,
+            "samples": 14
         },
         "Levante": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.937,
+            "def_mult": 0.962,
+            "samples": 14
         },
         "Everton": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.989,
+            "def_mult": 1.029,
+            "samples": 16
         },
         "Eintracht Frankfurt": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.985,
+            "def_mult": 0.945,
+            "samples": 14
         },
         "Girona": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.935,
+            "def_mult": 0.98,
+            "samples": 17
         },
         "FC Augsburg": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.978,
+            "def_mult": 1.013,
+            "samples": 13
         },
         "Hamburg SV": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.972,
+            "def_mult": 0.933,
+            "samples": 13
         },
         "Monza": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.975,
+            "def_mult": 0.923,
+            "samples": 15
         },
         "Nottingham Forest": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.069,
+            "def_mult": 0.962,
+            "samples": 14
         },
         "VfB Stuttgart": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.903,
+            "def_mult": 0.971,
+            "samples": 18
         },
         "Alav\u00e9s": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.985,
+            "def_mult": 0.984,
+            "samples": 15
         },
         "Barcelona": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.018,
+            "def_mult": 0.943,
+            "samples": 20
         },
         "Preston North End": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.008,
+            "def_mult": 0.938,
+            "samples": 20
         },
         "Ascoli": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.936,
+            "def_mult": 1.002,
+            "samples": 16
         },
         "West Ham United": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.972,
+            "def_mult": 0.956,
+            "samples": 22
         },
         "Birmingham City": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.976,
+            "def_mult": 0.939,
+            "samples": 20
         },
         "Villarreal": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.961,
+            "def_mult": 0.945,
+            "samples": 20
         },
         "Venezia": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.929,
+            "def_mult": 0.94,
+            "samples": 15
         },
         "Lecce": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.964,
+            "def_mult": 0.97,
+            "samples": 14
         },
         "Lazio": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.027,
+            "def_mult": 0.995,
+            "samples": 14
         },
         "Eibar": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.976,
+            "def_mult": 0.944,
+            "samples": 16
         },
         "Portsmouth": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.908,
+            "def_mult": 0.925,
+            "samples": 20
         },
         "Norwich City": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.994,
+            "def_mult": 0.964,
+            "samples": 22
         },
         "PSV Eindhoven": {
-            "att_mult": 1.049,
-            "def_mult": 0.88,
-            "samples": 4
+            "att_mult": 0.983,
+            "def_mult": 0.935,
+            "samples": 18
         },
         "Willem II": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.899,
+            "def_mult": 0.941,
+            "samples": 14
         },
         "TSG Hoffenheim": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.005,
+            "def_mult": 0.924,
+            "samples": 17
         },
         "Burgos": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.957,
+            "def_mult": 0.968,
+            "samples": 16
         },
         "Bayern Munich": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.994,
+            "def_mult": 0.986,
+            "samples": 18
         },
         "Kaiserslautern": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.059,
+            "def_mult": 1.12,
+            "samples": 16
         },
         "Liverpool": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.963,
+            "def_mult": 0.952,
+            "samples": 21
         },
         "Bayer Leverkusen": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.02,
+            "def_mult": 0.963,
+            "samples": 17
         },
         "Pisa": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.949,
+            "def_mult": 0.967,
+            "samples": 17
         },
         "Swansea City": {
-            "att_mult": 1.12,
-            "def_mult": 0.88,
-            "samples": 4
+            "att_mult": 0.997,
+            "def_mult": 1.005,
+            "samples": 20
         },
         "Coventry City": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.989,
+            "def_mult": 1.058,
+            "samples": 14
         },
         "Manchester City": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.043,
+            "def_mult": 0.97,
+            "samples": 20
         },
         "Parma": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.968,
+            "def_mult": 0.962,
+            "samples": 15
         },
         "Excelsior": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.91,
+            "def_mult": 0.997,
+            "samples": 13
         },
         "AS Roma": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.955,
+            "def_mult": 1.013,
+            "samples": 17
         },
         "AFC Bournemouth": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.001,
+            "def_mult": 1.042,
+            "samples": 21
         },
         "Mainz": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.913,
+            "def_mult": 1.055,
+            "samples": 13
         },
         "Werder Bremen": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.967,
+            "def_mult": 0.934,
+            "samples": 13
         },
         "Mallorca": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.919,
+            "def_mult": 0.933,
+            "samples": 16
         },
         "Valencia": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.967,
+            "def_mult": 0.92,
+            "samples": 14
         },
         "Celta Vigo": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.964,
+            "def_mult": 0.972,
+            "samples": 18
         },
         "Fortuna Sittard": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.898,
+            "def_mult": 0.929,
+            "samples": 14
         },
         "Middlesbrough": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.953,
+            "def_mult": 0.961,
+            "samples": 21
         },
         "Fulham": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.936,
+            "def_mult": 0.95,
+            "samples": 15
         },
         "Albacete": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.004,
+            "def_mult": 0.944,
+            "samples": 18
         },
         "Arminia Bielefeld": {
-            "att_mult": 0.96,
-            "def_mult": 0.96,
-            "samples": 4
+            "att_mult": 0.945,
+            "def_mult": 0.954,
+            "samples": 14
         },
         "St. Pauli": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.959,
+            "def_mult": 0.966,
+            "samples": 14
         },
         "1. FC Magdeburg": {
-            "att_mult": 0.944,
-            "def_mult": 0.912,
-            "samples": 4
+            "att_mult": 0.986,
+            "def_mult": 0.941,
+            "samples": 15
         },
         "Charlton Athletic": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.922,
+            "def_mult": 0.949,
+            "samples": 20
         },
         "PEC Zwolle": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.902,
+            "def_mult": 0.909,
+            "samples": 13
         },
         "Benevento": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.965,
+            "def_mult": 0.936,
+            "samples": 16
         },
         "Genoa": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.929,
+            "def_mult": 0.937,
+            "samples": 15
         },
         "Leeds United": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.002,
+            "def_mult": 0.94,
+            "samples": 14
         },
         "Borussia Dortmund": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.944,
+            "def_mult": 0.993,
+            "samples": 18
         },
         "Telstar": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.951,
+            "def_mult": 0.944,
+            "samples": 14
         },
         "Elche": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.926,
+            "def_mult": 0.894,
+            "samples": 14
         },
         "Fiorentina": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.937,
+            "def_mult": 0.961,
+            "samples": 16
         },
         "Manchester United": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.96,
+            "def_mult": 0.963,
+            "samples": 19
         },
         "Mantova": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.947,
+            "def_mult": 0.966,
+            "samples": 17
         },
         "Racing Santander": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.935,
+            "def_mult": 0.981,
+            "samples": 14
         },
         "Sassuolo": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.964,
+            "def_mult": 0.972,
+            "samples": 15
         },
         "Arsenal": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.041,
+            "def_mult": 1.023,
+            "samples": 21
         },
         "Atl\u00e9tico Madrid": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.987,
+            "def_mult": 0.947,
+            "samples": 21
         },
         "Arezzo": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.938,
+            "def_mult": 0.954,
+            "samples": 16
         },
         "Wolverhampton Wanderers": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.946,
+            "def_mult": 0.986,
+            "samples": 21
         },
         "Empoli": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.989,
+            "def_mult": 1.033,
+            "samples": 16
         },
         "Tenerife": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.942,
+            "def_mult": 0.955,
+            "samples": 18
         },
         "Brighton & Hove Albion": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.987,
+            "def_mult": 0.91,
+            "samples": 19
         },
         "VfL Wolfsburg": {
-            "att_mult": 1.021,
-            "def_mult": 0.931,
-            "samples": 4
+            "att_mult": 0.984,
+            "def_mult": 0.982,
+            "samples": 15
         },
         "Tottenham Hotspur": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.982,
+            "def_mult": 0.937,
+            "samples": 15
         },
         "Queens Park Rangers": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.975,
+            "def_mult": 0.991,
+            "samples": 20
         },
         "Cagliari": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.932,
+            "def_mult": 0.959,
+            "samples": 15
         },
         "Internazionale": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.016,
+            "def_mult": 0.968,
+            "samples": 18
         },
         "Bristol City": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.934,
+            "def_mult": 1.034,
+            "samples": 20
         },
         "Sampdoria": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.002,
+            "def_mult": 0.934,
+            "samples": 16
         },
         "Real Betis": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.963,
+            "def_mult": 0.927,
+            "samples": 19
         },
         "Aston Villa": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.992,
+            "def_mult": 0.954,
+            "samples": 18
         },
         "Chelsea": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.991,
+            "def_mult": 0.979,
+            "samples": 15
         },
         "Athletic Club": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.002,
+            "def_mult": 0.917,
+            "samples": 15
         },
         "FC Twente": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.936,
+            "def_mult": 0.977,
+            "samples": 16
         },
         "AS Monaco": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.974,
+            "def_mult": 1.101,
+            "samples": 15
         },
         "Lorient": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.998,
+            "def_mult": 0.937,
+            "samples": 11
         },
         "Saint-\u00c9tienne": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.92,
+            "def_mult": 0.993,
+            "samples": 12
         },
         "1. FC N\u00fcrnberg": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.954,
+            "def_mult": 1.018,
+            "samples": 15
         },
         "Nantes": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.965,
+            "def_mult": 0.913,
+            "samples": 12
         },
         "Derby County": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.956,
+            "def_mult": 0.952,
+            "samples": 20
         },
         "C\u00f3rdoba": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.006,
+            "def_mult": 0.951,
+            "samples": 16
         },
         "Clermont Foot": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 1.022,
+            "def_mult": 1.057,
+            "samples": 13
         },
         "Stade Rennais": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.041,
+            "def_mult": 1.024,
+            "samples": 15
         },
         "Dijon FCO": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.976,
+            "def_mult": 0.952,
+            "samples": 12
         },
         "Rodez Aveyron": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.925,
+            "def_mult": 0.976,
+            "samples": 12
         },
         "Grenoble": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.983,
+            "def_mult": 0.93,
+            "samples": 12
         },
         "Troyes": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.956,
+            "def_mult": 0.909,
+            "samples": 11
         },
         "Le Havre AC": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.996,
+            "def_mult": 1.019,
+            "samples": 11
         },
         "Stade de Reims": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.969,
+            "def_mult": 0.988,
+            "samples": 12
         },
         "M\u00e1laga": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.982,
+            "def_mult": 1.035,
+            "samples": 14
         },
         "Toulouse": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.963,
+            "def_mult": 0.979,
+            "samples": 12
         },
         "Granada": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.912,
+            "def_mult": 0.999,
+            "samples": 18
         },
         "Lens": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.013,
+            "def_mult": 0.959,
+            "samples": 14
         },
         "Montpellier": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.969,
+            "def_mult": 1.006,
+            "samples": 12
         },
         "Red Star FC 93": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 1.025,
+            "def_mult": 1.069,
+            "samples": 13
         },
         "Go Ahead Eagles": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.883,
+            "def_mult": 0.968,
+            "samples": 14
         },
         "Lyon": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.957,
+            "def_mult": 0.99,
+            "samples": 17
         },
         "C\u00e1diz": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.958,
+            "def_mult": 1.008,
+            "samples": 18
         },
         "Bolton Wanderers": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 1.037,
+            "def_mult": 0.99,
+            "samples": 20
         },
         "Sporting Gij\u00f3n": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.979,
+            "def_mult": 0.968,
+            "samples": 18
         },
         "NEC Nijmegen": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.933,
+            "def_mult": 0.93,
+            "samples": 18
         },
         "Metz": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.093,
+            "def_mult": 1.001,
+            "samples": 12
         },
         "SC Cambuur": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.968,
+            "def_mult": 0.912,
+            "samples": 13
         },
         "VfL Osnabruck": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.922,
+            "def_mult": 0.9,
+            "samples": 13
         },
         "Guingamp": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.995,
+            "def_mult": 0.986,
+            "samples": 12
         },
         "Feyenoord Rotterdam": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 3
+            "att_mult": 0.97,
+            "def_mult": 0.999,
+            "samples": 20
         },
         "Holstein Kiel": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.96,
+            "def_mult": 0.917,
+            "samples": 16
         },
         "Marseille": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.976,
+            "def_mult": 0.901,
+            "samples": 14
         },
         "Ajax Amsterdam": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.944,
+            "def_mult": 0.94,
+            "samples": 18
         },
         "Boulogne": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 1.12,
+            "def_mult": 1.108,
+            "samples": 12
         },
         "Real Madrid": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.986,
+            "def_mult": 0.918,
+            "samples": 21
         },
         "Stade Laval": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.997,
+            "def_mult": 1.032,
+            "samples": 12
         },
         "Angers": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.92,
+            "def_mult": 1.03,
+            "samples": 11
         },
         "Nice": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.073,
+            "def_mult": 0.942,
+            "samples": 12
         },
         "Rayo Vallecano": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.915,
+            "def_mult": 0.926,
+            "samples": 14
         },
         "Annecy": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 1.044,
+            "def_mult": 1.039,
+            "samples": 12
         },
         "Eldense": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 1.009,
+            "def_mult": 0.948,
+            "samples": 17
         },
         "Real Sociedad II": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.938,
+            "def_mult": 0.949,
+            "samples": 16
         },
         "Lincoln City": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.945,
+            "def_mult": 0.977,
+            "samples": 21
         },
         "Le Mans": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.921,
+            "def_mult": 0.934,
+            "samples": 11
         },
         "CD Sabadell": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.931,
+            "def_mult": 1.032,
+            "samples": 17
         },
         "Castell\u00f3n": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.979,
+            "def_mult": 0.943,
+            "samples": 17
         },
         "Paris Saint-Germain": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.981,
+            "def_mult": 0.88,
+            "samples": 16
         },
         "ADO Den Haag": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.968,
+            "def_mult": 0.936,
+            "samples": 13
         },
         "RC Celta Fortuna": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.923,
+            "def_mult": 0.954,
+            "samples": 16
         },
         "AJ Auxerre": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.926,
+            "def_mult": 0.94,
+            "samples": 11
         },
         "Almer\u00eda": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 2
+            "att_mult": 0.967,
+            "def_mult": 1.01,
+            "samples": 17
         },
         "Real Valladolid": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 1.011,
+            "def_mult": 0.972,
+            "samples": 16
         },
         "Pau": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 1.083,
+            "def_mult": 1.12,
+            "samples": 12
         },
         "Deportivo": {
-            "att_mult": 1.0,
-            "def_mult": 1.0,
-            "samples": 1
+            "att_mult": 0.899,
+            "def_mult": 0.971,
+            "samples": 14
         },
         "Energie Cottbus": {
+            "att_mult": 0.958,
+            "def_mult": 0.948,
+            "samples": 14
+        },
+        "Dunkerque": {
+            "att_mult": 1.044,
+            "def_mult": 0.963,
+            "samples": 12
+        },
+        "Lille": {
+            "att_mult": 0.911,
+            "def_mult": 0.96,
+            "samples": 16
+        },
+        "Watford": {
+            "att_mult": 0.984,
+            "def_mult": 0.976,
+            "samples": 20
+        },
+        "Strasbourg": {
+            "att_mult": 0.911,
+            "def_mult": 0.951,
+            "samples": 11
+        },
+        "FC Groningen": {
+            "att_mult": 0.957,
+            "def_mult": 0.969,
+            "samples": 14
+        },
+        "Paris FC": {
+            "att_mult": 0.94,
+            "def_mult": 1.02,
+            "samples": 12
+        },
+        "RB Salzburg": {
             "att_mult": 1.0,
             "def_mult": 1.0,
             "samples": 3
         },
-        "Dunkerque": {
+        "Heart of Midlothian": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Viking FK": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Celtic": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Sabah FK": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Riga FC": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "CSKA Sofia": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Levski Sofia": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Ferencvaros": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "FC Porto": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Galatasaray": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Benfica": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Viktoria Plzen": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "NK Celje": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Jablonec": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "FC Lugano": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Jagiellonia Bialystok": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Pafos": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "FC Nordsj\u00e6lland": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Iberia 1999": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "LASK Linz": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Fenerbahce": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Hajduk Split": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "AS Nancy Lorraine": {
+            "att_mult": 0.968,
+            "def_mult": 0.963,
+            "samples": 13
+        },
+        "Peterborough United": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 2
+        },
+        "Dinamo Zagreb": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Braga": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Shakhtar Donetsk": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Bodo/Glimt": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "F.C. K\u00f8benhavn": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Ararat-Armenia": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Reading": {
             "att_mult": 1.0,
             "def_mult": 1.0,
             "samples": 1
         },
-        "Lille": {
+        "Crewe Alexandra": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 1
+        },
+        "FC Thun": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "OFI Crete": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "KAA Gent": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Brest": {
+            "att_mult": 0.939,
+            "def_mult": 0.943,
+            "samples": 11
+        },
+        "SK Sturm Graz": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Hapoel Be'er": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "SK Brann": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Sporting CP": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Club Brugge": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Bradford City": {
             "att_mult": 1.0,
             "def_mult": 1.0,
             "samples": 2
         },
-        "Watford": {
+        "Sparta Prague": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Omonia Nicosia": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Trabzonspor": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Besiktas": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "AGF": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Kauno Zalgiris": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Anderlecht": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Mj\u00e4llby AIF": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Lillestrom": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Union St.-Gilloise": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Panathinaikos": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Borac Banja Luka": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "AEK Athens": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Slavia Prague": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Lincoln Red Imps": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Kairat Almaty": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "KuPS Kuopio": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Lech Poznan": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Las Palmas": {
+            "att_mult": 0.954,
+            "def_mult": 0.934,
+            "samples": 17
+        },
+        "Universitatea Craiova": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Egnatia": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Torreense": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Slovan Bratislava": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Sint-Truidense": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Legan\u00e9s": {
+            "att_mult": 0.958,
+            "def_mult": 1.024,
+            "samples": 16
+        },
+        "Sochaux": {
+            "att_mult": 1.049,
+            "def_mult": 1.007,
+            "samples": 13
+        },
+        "Fleetwood Town": {
             "att_mult": 1.0,
             "def_mult": 1.0,
             "samples": 2
         },
-        "Strasbourg": {
+        "Inter D'Escaldes": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Red Star Belgrade": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "FC Andorra": {
+            "att_mult": 0.923,
+            "def_mult": 0.944,
+            "samples": 17
+        },
+        "FC Midtjylland": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Olympiacos": {
+            "att_mult": 1.0,
+            "def_mult": 1.0,
+            "samples": 3
+        },
+        "Plymouth Argyle": {
             "att_mult": 1.0,
             "def_mult": 1.0,
             "samples": 1
