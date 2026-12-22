@@ -1622,23 +1622,23 @@ function renderSlipBuilder() {
                         ${verRoundOptions}
                     </select>
                 </div>
-                <div style="grid-column: 1 / -1; background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <div style="grid-column: 1 / -1; background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:11px 14px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
                     <div>
-                        <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">&#9917; Safe Pick Global</span>
-                        <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${calcHits}/${calcChecked} prese</span>
+                        <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">&#9989; Consigliate Prese (Filtro Attivo)</span>
+                        <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${roiHits}/${roiBets} giocate &bull; Storico totale: ${calcHits}/${calcChecked} (${safePickGlobal})</span>
                     </div>
-                    <div style="font-size:20px; font-weight:900; color:#34d399;">${safePickGlobal}</div>
+                    <div style="font-size:21px; font-weight:900; color:#34d399;">${roiBets > 0 ? Math.round((roiHits / roiBets) * 100) + '%' : safePickGlobal}</div>
                 </div>`;
 
             const sumBox = document.getElementById('verify-summary-box');
             sumBox.innerHTML = aiBanner + `
+                <div class="summary-card" style="border-color:rgba(52,211,153,0.45);">
+                    <div class="summary-num" style="color:#34d399;">${safePickGlobal}</div>
+                    <div class="summary-lbl">Consigliate (${calcChecked})</div>
+                </div>
                 <div class="summary-card" style="border-color:rgba(251,191,36,0.45);">
                     <div class="summary-num" style="color:#fbbf24;">${highConfVal}</div>
                     <div class="summary-lbl">${highConfSub}</div>
-                </div>
-                <div class="summary-card">
-                    <div class="summary-num">${verifyStats.acc_1x2}%</div>
-                    <div class="summary-lbl">Esito 1X2</div>
                 </div>
                 <div class="summary-card">
                     <div class="summary-num">${verifyStats.acc_over}%</div>
@@ -1661,11 +1661,13 @@ function renderSlipBuilder() {
             }
 
             grid.innerHTML = filteredVerified.map(m => {
-                const hit1x2 = m.hit_1x2;
-                const stars = m.confidence ? ' &bull; ' + '&#9733;'.repeat(Math.min(5, Math.max(1, Number(m.confidence)))) : '';
-                const roundBadge = m._round ? ` &bull; ${m._round}&ordf; Giorn.` : '';
                 const pick = m.safe_pick;
                 const pickHit = evaluateSafePick(m);
+                const mainWin = pickHit !== null ? pickHit : Boolean(m.hit_1x2);
+                const stars = m.confidence ? ' &bull; ' + '&#9733;'.repeat(Math.min(5, Math.max(1, Number(m.confidence)))) : '';
+                const isCup = /coppa|cup|pokal|coupe|champions|europa|conference/i.test(m.league || '');
+                const roundBadge = m._round ? ` &bull; ${m._round}&ordf; ${isCup ? 'Turno' : 'Giorn.'}` : '';
+
                 let pickBadge = '<span style="color:#fbbf24; font-weight:800;">&#127919; CONSIGLIATA</span>';
                 let pickBorder = 'rgba(251, 191, 36, 0.55)';
                 let pickBg = 'rgba(251, 191, 36, 0.12)';
@@ -1690,11 +1692,12 @@ function renderSlipBuilder() {
                     </div>` : '';
 
                 return `
-                <article class="match-box ${hit1x2 ? 'hit-box' : 'miss-box'}">
+                <article class="match-box ${mainWin ? 'hit-box' : 'miss-box'}">
                     <div class="row-top">
                         <span>&#9917; ${m.league}${roundBadge} &bull; ${m.time}${stars}</span>
-                        <span>${hit1x2 ? '&#9989; PRESO' : '&#10060; PERSO'}</span>
+                        <span>${mainWin ? '&#9989; PRESA' : '&#10060; PERSA'}</span>
                     </div>
+
                     <div class="row-teams">
                         <div class="team-name">${m.home}</div>
                         <div class="score-val">${m.actual_score}<span class="actual-sub">Prev: ${m.predicted_score}</span></div>
