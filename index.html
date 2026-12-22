@@ -426,23 +426,38 @@
             return mySlipItems.some(x => String(x.event_id) === String(eid));
         }
 
-        function toggleMySlip(eid, fromAi) {
+        function toggleMySlip(eid, fromAi, customMarket) {
             const idStr = String(eid);
             const idx = mySlipItems.findIndex(x => String(x.event_id) === idStr);
-            if (idx >= 0) {
-                mySlipItems.splice(idx, 1);
+            const sourceList = fromAi ? currentAiPicks : allMatches;
+            const m = sourceList.find(x => String(x.event_id) === idStr) || allMatches.find(x => String(x.event_id) === idStr);
+
+            if (customMarket && m) {
+                const chosenOpt = (m.slip_options || []).find(o => o.market === customMarket);
+                if (!chosenOpt) return;
+                if (idx >= 0 && mySlipItems[idx].pick && mySlipItems[idx].pick.market === customMarket) {
+                    mySlipItems.splice(idx, 1);
+                } else {
+                    const entry = { event_id: idStr, sport: m.sport, league: m.league, time: m.time, home: m.home, away: m.away, pick: chosenOpt };
+                    if (idx >= 0) mySlipItems[idx] = entry;
+                    else mySlipItems.push(entry);
+                }
             } else {
-                const sourceList = fromAi ? currentAiPicks : allMatches;
-                const m = sourceList.find(x => String(x.event_id) === idStr) || allMatches.find(x => String(x.event_id) === idStr);
-                if (!m) return;
-                const pick = (fromAi && m.chosen_pick) ? m.chosen_pick : (m.safe_pick || (m.slip_options && m.slip_options[0]));
-                if (!pick) return;
-                mySlipItems.push({ event_id: idStr, sport: m.sport, league: m.league, time: m.time, home: m.home, away: m.away, pick: pick });
+                if (idx >= 0) {
+                    mySlipItems.splice(idx, 1);
+                } else {
+                    if (!m) return;
+                    const pick = (fromAi && m.chosen_pick) ? m.chosen_pick : (m.safe_pick || (m.slip_options && m.slip_options[0]));
+                    if (!pick) return;
+                    mySlipItems.push({ event_id: idStr, sport: m.sport, league: m.league, time: m.time, home: m.home, away: m.away, pick: pick });
+                }
             }
+
             saveMySlip();
             if (activeTab === 'pred') renderMatches(currentFiltered);
             else if (activeTab === 'slip') renderSlipBuilder();
         }
+
 
         function clearMySlip() {
             mySlipItems = [];
@@ -891,9 +906,47 @@
                             <span class="stat-val">${isBasket ? m.cards : corShort + ' cor &bull; ' + cardShort + ' cart'}</span>
                         </div>
                     </div>
-                    <button class="add-slip-btn ${inSlip ? 'added' : ''}" onclick="toggleMySlip('${m.event_id}', false)">
-                        ${inSlip ? '&#9989; In Mia Schedina' : '&#10133; Aggiungi a schedina' + pickHint}
-                    </button>
+                    ${(() => {
+                        const rawOpts = Array.isArray(m.slip_options) ? [...m.slip_options] : [];
+                        const orderedOpts = [];
+                        if (safePick) orderedOpts.push(safePick);
+                        rawOpts
+                            .filter(o => !safePick || o.market !== safePick.market)
+                            .sort((a, b) => {
+                                const penA = (a.market.includes('Corner') || a.market.includes('Cartellini')) ? 4 : 0;
+                                const penB = (b.market.includes('Corner') || b.market.includes('Cartellini')) ? 4 : 0;
+                                return (b.prob - penB) - (a.prob - penA);
+                            })
+                            .forEach(o => { if (orderedOpts.length < 3) orderedOpts.push(o); });
+
+                        const slipItem = mySlipItems.find(x => String(x.event_id) === String(m.event_id));
+                        const tiers = [
+                            { tag: '1&#176; PI&Ugrave; SICURA', bg: 'rgba(52,211,153,0.14)', border: 'rgba(52,211,153,0.45)', color: '#34d399', activeBg: '#10b981', activeColor: '#06281e' },
+                            { tag: '2&#176; MEDIA', bg: 'rgba(56,189,248,0.13)', border: 'rgba(56,189,248,0.42)', color: '#38bdf8', activeBg: '#0ea5e9', activeColor: '#082032' },
+                            { tag: '3&#176; PI&Ugrave; SPINTA', bg: 'rgba(251,191,36,0.13)', border: 'rgba(251,191,36,0.42)', color: '#fbbf24', activeBg: '#f59e0b', activeColor: '#271702' }
+                        ];
+
+                        return `
+                        <div style="margin-top:12px;">
+                            <div style="font-size:10px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:6px;">
+                                &#10133; Aggiungi a Mia Schedina (per grado di sicurezza):
+                            </div>
+                            <div style="display:grid; grid-template-columns: repeat(${orderedOpts.length || 1}, minmax(0, 1fr)); gap:6px;">
+                                ${orderedOpts.map((opt, i) => {
+                                    const t = tiers[i] || tiers[0];
+                                    const isSel = slipItem && slipItem.pick && slipItem.pick.market === opt.market;
+                                    const safeMarketStr = String(opt.market).replace(/'/g, "\\'");
+                                    return `
+                                    <button onclick="toggleMySlip('${m.event_id}', false, '${safeMarketStr}')" style="padding:7px 6px; border-radius:11px; background:${isSel ? t.activeBg : t.bg}; border:1.5px solid ${t.border}; color:${isSel ? t.activeColor : t.color}; cursor:pointer; text-align:center; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; transition:all 0.15s;">
+                                        <span style="font-size:9px; font-weight:900; opacity:0.95;">${isSel ? '&#9989; IN SCHEDINA' : t.tag}</span>
+                                        <span style="font-size:11px; font-weight:900; color:${isSel ? t.activeColor : '#ffffff'}; line-height:1.15;">${opt.market}</span>
+                                        <span style="font-size:10px; font-weight:800;">${opt.prob}% &bull; @${opt.odd}</span>
+                                    </button>`;
+                                }).join('')}
+                            </div>
+                        </div>`;
+                    })()}
+
                     ${!isBasket ? `<button onclick="openStandingsModal('${m.league.replace(/'/g, "\\'")}', '${m.home.replace(/'/g, "\\'")}', '${m.away.replace(/'/g, "\\'")}')" style="width:100%; margin-top:8px; height:36px; border-radius:11px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.38); color:#38bdf8; font-size:12px; font-weight:800; cursor:pointer;">&#128202; Vedi Classifica ${m.league}</button>` : ''}
                 </article>`;
             }).join('');
