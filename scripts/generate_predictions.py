@@ -311,7 +311,38 @@ def dixon_coles_tau(g1, g2, lam, mu, rho=-0.11):
     elif g1 == 1 and g2 == 1:
         return max(0.0, 1.0 - rho)
     return 1.0
-def get_football_predictions(now_dt, ai_w):
+	
+def get_table_form_multiplier(standings_data, league_name, home, away):
+    table = standings_data.get(league_name, [])
+    if not table:
+        return 1.0, 1.0, "", ""
+
+    by_team = {row["team"]: row for row in table}
+    h_row = by_team.get(home)
+    a_row = by_team.get(away)
+    if not h_row or not a_row:
+        return 1.0, 1.0, "", ""
+
+    h_ppg = h_row["pts"] / max(h_row["played"], 1)
+    a_ppg = a_row["pts"] / max(a_row["played"], 1)
+
+    pts_map = {"V": 3, "N": 1, "P": 0}
+    h_form_list = h_row.get("form", [])
+    a_form_list = a_row.get("form", [])
+    h_form_ppg = sum(pts_map.get(x, 0) for x in h_form_list) / max(len(h_form_list), 1)
+    a_form_ppg = sum(pts_map.get(x, 0) for x in a_form_list) / max(len(a_form_list), 1)
+
+    h_strength = 0.60 * h_ppg + 0.40 * h_form_ppg
+    a_strength = 0.60 * a_ppg + 0.40 * a_form_ppg
+    diff = h_strength - a_strength
+
+    mult_h = float(np.clip(1.0 + diff * 0.032, 0.93, 1.07))
+    mult_a = float(np.clip(1.0 - diff * 0.032, 0.93, 1.07))
+    return mult_h, mult_a, "".join(h_form_list), "".join(a_form_list)
+	
+	
+def get_football_predictions(now_dt, ai_w, standings_data=None):
+    standings_data = standings_data or {}
     results = []
     api_host = ".".join(["site", "api", "espn", "com"])
     base_url = f"https://{api_host}/apis/site/v2/sports/soccer"
@@ -391,6 +422,15 @@ def get_football_predictions(now_dt, ai_w):
                 fat_h = get_fatigue_multiplier(df, home, match_dt)
                 fat_a = get_fatigue_multiplier(df, away, match_dt)
 
+				tbl_h, tbl_a, h_form_str, a_form_str = get_table_form_multiplier(standings_data, info["name"], home, away)
+
+                teams_cal = ai_w.get("teams", {})
+                h_cal = teams_cal.get(raw_home, {"att_mult": 1.0, "def_mult": 1.0})
+                a_cal = teams_cal.get(raw_away, {"att_mult": 1.0, "def_mult": 1.0})
+
+                exp_hg = float(np.clip(h_att * a_def * avg_hg * lg_p["home_mult"] * h_cal["att_mult"] * a_cal["def_mult"] * h2h_h * fat_h * tbl_h, 0.25, 4.5))
+                exp_ag = float(np.clip(a_att * h_def * avg_ag * lg_p["away_mult"] * a_cal["att_mult"] * h_cal["def_mult"] * h2h_a * fat_a * tbl_a, 0.25, 4.5))
+
                 teams_cal = ai_w.get("teams", {})
                 h_cal = teams_cal.get(raw_home, {"att_mult": 1.0, "def_mult": 1.0})
                 a_cal = teams_cal.get(raw_away, {"att_mult": 1.0, "def_mult": 1.0})
@@ -468,12 +508,24 @@ def get_football_predictions(now_dt, ai_w):
                 ]
 
                 def pick_score(opt):
-                    base = opt["prob"] + market_bonus.get(opt["market"], 0.0)
-                    if opt["prob"] > 88:
-                        base -= 15.0
+                    prob = opt["prob"]
+                    odd = opt["odd"]
+                    base = prob + market_bonus.get(opt["market"], 0.0)
+
+                    # Fascia d'oro @1.28 - @1.65: massimo equilibrio tra resa e sicurezza
+                    if 1.28 <= odd <= 1.65 and prob >= 58:
+                        base += 4.5
+                    elif 1.22 <= odd < 1.28 and prob >= 68:
+                        base += 1.5
+                    elif odd < 1.22 or prob > 85:
+                        base -= 8.5
+                    elif odd > 2.10:
+                        base -= 6.0
+
                     if "Corner" in opt["market"] or "Cartellini" in opt["market"]:
                         base -= 4.0
                     return base
+
 
                 best_safe = max(slip_options, key=pick_score)
 
@@ -495,6 +547,7 @@ def get_football_predictions(now_dt, ai_w):
                     "sort_key": match_dt.strftime("%Y-%m-%d %H:%M"),
                     "time": match_dt.strftime("%d/%m %H:%M"),
                     "home": raw_home, "away": raw_away,
+                    "home_form": h_form_str, "away_form": a_form_str,
                     "raw_xg_h": round(exp_hg, 3), "raw_xg_a": round(exp_ag, 3),
                     "predicted_score": f"{round(exp_hg)} - {round(exp_ag)}",
                     "top_scores": top_3_str,
@@ -856,16 +909,16 @@ def update_standings_file():
     with open("data/standings.json", "w", encoding="utf-8") as f:
         json.dump(standings_data, f, ensure_ascii=False, indent=2)
     print(f"Classifiche e forma salvate per {len(standings_data)} campionati.")
-
+				return standings_data
 def main():
     now = datetime.now()
+    os.makedirs("data", exist_ok=True)
     ai_w = load_ai_weights()
-    all_predictions = get_football_predictions(now, ai_w)
+    standings_data = update_standings_file()
+    all_predictions = get_football_predictions(now, ai_w, standings_data)
     all_predictions.sort(key=lambda x: x["sort_key"])
 
-    os.makedirs("data", exist_ok=True)
     update_and_verify_history(now, all_predictions, ai_w)
-    update_standings_file()
 
     output = {
         "last_update": now.strftime("%d/%m/%Y %H:%M"),
@@ -875,6 +928,7 @@ def main():
     with open("data/pronostici.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=4, ensure_ascii=False, default=bool)
     print(f"Completato! Salvate {len(all_predictions)} partite.")
+
 
 if __name__ == "__main__":
     main()
