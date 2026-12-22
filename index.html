@@ -400,6 +400,7 @@
         let slipMinStars = 1;
         let slipOnlyValue = false;
         let verifyLeagueFilter = 'ALL';
+        let verifyRoundFilter = 'ALL';
 	    let verifySportFilter = 'Calcio';
         let userStake = Number(localStorage.getItem('sg_stake')) || 10;
         let excludedSlipIds = new Set();
@@ -1447,17 +1448,64 @@ function renderSlipBuilder() {
             return null;
         }
 
+
+        function getMatchSortKey(m) {
+            if (m.sort_key && /^\d{4}-\d{2}-\d{2}/.test(m.sort_key)) return m.sort_key;
+            if (m.time && /^\d{2}\/\d{2}/.test(m.time)) {
+                const [dPart, hPart] = m.time.split(' ');
+                const [dd, mm] = dPart.split('/').map(Number);
+                const yyyy = mm >= 7 ? 2026 : 2027;
+                return `${yyyy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')} ${hPart || '00:00'}`;
+            }
+            return '';
+        }
+
+        function attachRoundNumbers(records) {
+            const byLg = {};
+            records.forEach(r => {
+                const lg = r.league || 'Altro';
+                if (!byLg[lg]) byLg[lg] = [];
+                byLg[lg].push(r);
+            });
+
+            Object.entries(byLg).forEach(([lg, list]) => {
+                list.sort((a, b) => getMatchSortKey(a).localeCompare(getMatchSortKey(b)));
+                const stTable = standingsMap[lg] || [];
+                const totalTeams = stTable.length || 20;
+                const matchesPerRound = Math.max(4, Math.floor(totalTeams / 2));
+                const maxPlayed = stTable.reduce((mx, t) => Math.max(mx, Number(t.played) || 0), 0);
+
+                const totalRoundsInList = Math.max(1, Math.ceil(list.length / matchesPerRound));
+                const startRound = maxPlayed >= totalRoundsInList ? (maxPlayed - totalRoundsInList + 1) : 1;
+
+                list.forEach((item, idx) => {
+                    item._round = startRound + Math.floor(idx / matchesPerRound);
+                });
+            });
+        }
+
         function renderVerified() {
             const bySport = verifySportFilter === 'ALL'
-                ? verifiedRecords
+                ? [...verifiedRecords]
                 : verifiedRecords.filter(r => r.sport === verifySportFilter);
 
-            const filteredVerified = verifyLeagueFilter === 'ALL'
+            attachRoundNumbers(bySport);
+            bySport.sort((a, b) => getMatchSortKey(b).localeCompare(getMatchSortKey(a)));
+
+            const byLeague = verifyLeagueFilter === 'ALL'
                 ? bySport
                 : bySport.filter(r => r.league === verifyLeagueFilter);
 
-            document.getElementById('match-counter').innerHTML = `&#9989; ${filteredVerified.length} verificate`;
+            const availableRounds = [...new Set(byLeague.map(r => r._round).filter(Boolean))].sort((a, b) => b - a);
+            if (verifyRoundFilter !== 'ALL' && !availableRounds.includes(Number(verifyRoundFilter))) {
+                verifyRoundFilter = 'ALL';
+            }
 
+            const filteredVerified = verifyRoundFilter === 'ALL'
+                ? byLeague
+                : byLeague.filter(r => r._round === Number(verifyRoundFilter));
+
+            document.getElementById('match-counter').innerHTML = `&#9989; ${filteredVerified.length} verificate`;
             let calcChecked = 0, calcHits = 0;
             let roiBets = 0, roiHits = 0, roiProfitUnits = 0, roiOddSum = 0;
 
@@ -1519,13 +1567,15 @@ function renderSlipBuilder() {
                     </div>`;
                 })
                 .join('');
-            // --- FINE PEZZO 1 ---
             const trend7d = verifyStats.recent_7d_total > 0
                 ? ` &bull; Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
                 : '';
 
             const verLeagueOptions = `<option value="ALL">&#127942; Tutti i campionati (${bySport.length})</option>` +
                 mergedLeagues.map(l => `<option value="${l}" ${l === verifyLeagueFilter ? 'selected' : ''}>${l}</option>`).join('');
+
+            const verRoundOptions = `<option value="ALL">&#128197; Tutte le giornate</option>` +
+                availableRounds.map(r => `<option value="${r}" ${Number(verifyRoundFilter) === r ? 'selected' : ''}>${r}&ordf; Giornata</option>`).join('');
 
             const aiBanner = `
                 <div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px 14px; font-size:11px; color:#cbd5e1; text-align:left; line-height:1.4;">
@@ -1546,17 +1596,20 @@ function renderSlipBuilder() {
                         <span style="display:block; font-size:23px; font-weight:900; color:${roiColor}; line-height:1;">${roiSign}${roiPct}%</span>
                     </div>
                 </div>
-                <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1fr 1.2fr; gap:10px; align-items:stretch;">
-                    <select onchange="verifyLeagueFilter = this.value; renderVerified();" class="filter-select" style="width:100%; height:100%; min-height:48px; font-size:13px; border-radius:16px;">
+                <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1fr 1fr; gap:10px; align-items:stretch;">
+                    <select onchange="verifyLeagueFilter = this.value; verifyRoundFilter = 'ALL'; renderVerified();" class="filter-select" style="width:100%; height:100%; min-height:46px; font-size:13px; border-radius:16px;">
                         ${verLeagueOptions}
                     </select>
-                    <div style="background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                        <div>
-                            <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">&#9917; Safe Pick Global</span>
-                            <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${calcHits}/${calcChecked} prese</span>
-                        </div>
-                        <div style="font-size:19px; font-weight:900; color:#34d399;">${safePickGlobal}</div>
+                    <select onchange="verifyRoundFilter = this.value; renderVerified();" class="filter-select" style="width:100%; height:100%; min-height:46px; font-size:13px; border-radius:16px;">
+                        ${verRoundOptions}
+                    </select>
+                </div>
+                <div style="grid-column: 1 / -1; background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <div>
+                        <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">&#9917; Safe Pick Global</span>
+                        <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${calcHits}/${calcChecked} prese</span>
                     </div>
+                    <div style="font-size:20px; font-weight:900; color:#34d399;">${safePickGlobal}</div>
                 </div>`;
 
             const sumBox = document.getElementById('verify-summary-box');
@@ -1592,6 +1645,7 @@ function renderSlipBuilder() {
             grid.innerHTML = filteredVerified.map(m => {
                 const hit1x2 = m.hit_1x2;
                 const stars = m.confidence ? ' &bull; ' + '&#9733;'.repeat(Math.min(5, Math.max(1, Number(m.confidence)))) : '';
+                const roundBadge = m._round ? ` &bull; ${m._round}&ordf; Giorn.` : '';
                 const pick = m.safe_pick;
                 const pickHit = evaluateSafePick(m);
                 let pickBadge = '<span style="color:#fbbf24; font-weight:800;">&#127919; CONSIGLIATA</span>';
@@ -1620,7 +1674,7 @@ function renderSlipBuilder() {
                 return `
                 <article class="match-box ${hit1x2 ? 'hit-box' : 'miss-box'}">
                     <div class="row-top">
-                        <span>&#9917; ${m.league} &bull; ${m.time}${stars}</span>
+                        <span>&#9917; ${m.league}${roundBadge} &bull; ${m.time}${stars}</span>
                         <span>${hit1x2 ? '&#9989; PRESO' : '&#10060; PERSO'}</span>
                     </div>
                     <div class="row-teams">
@@ -1642,7 +1696,8 @@ function renderSlipBuilder() {
                 </article>`;
             }).join('');
         }
-
+		
+		
 
 
 		
