@@ -1419,28 +1419,31 @@ function renderSlipBuilder() {
         function evaluateSafePick(m) {
             if (!m.safe_pick || !m.safe_pick.market) return null;
             const market = m.safe_pick.market;
-            const hg = Number(m.actual_hg);
-            const ag = Number(m.actual_ag);
+            let hg = Number(m.actual_hg);
+            let ag = Number(m.actual_ag);
+
+            if ((isNaN(hg) || isNaN(ag)) && typeof m.actual_score === 'string' && m.actual_score.includes('-')) {
+                const parts = m.actual_score.split('-');
+                hg = parseInt(parts[0].trim(), 10);
+                ag = parseInt(parts[1].trim(), 10);
+            }
+            if (isNaN(hg) || isNaN(ag)) return null;
+
             const tot = hg + ag;
 
             if (market === '1 Fisso' || market === 'Vincente ' + m.home) return hg > ag;
             if (market === '2 Fisso' || market === 'Vincente ' + m.away) return ag > hg;
             if (market === 'X Fisso') return hg === ag;
+            if (market === '1X Doppia Chance') return hg >= ag;
+            if (market === 'X2 Doppia Chance') return ag >= hg;
+            if (market === '12 Doppia Chance') return hg !== ag;
             if (market === 'Over 2.5 Gol') return tot > 2.5;
             if (market === 'Under 2.5 Gol') return tot < 2.5;
-            if (market === 'Gol (Entrambe)') return hg > 0 && ag > 0;
+            if (market === 'Gol (Entrambe)' || market === 'Gol (Entrambe Segnano)') return hg > 0 && ag > 0;
             if (market === 'NoGol') return hg === 0 || ag === 0;
             if (market === 'Multigol 1-3') return tot >= 1 && tot <= 3;
             if (market === 'Multigol 2-4') return tot >= 2 && tot <= 4;
 
-            if (market.startsWith('Over ') && market.endsWith(' Punti')) {
-                const line = parseFloat(market.replace('Over ', '').replace(' Punti', ''));
-                return !isNaN(line) ? tot > line : null;
-            }
-            if (market.startsWith('Under ') && market.endsWith(' Punti')) {
-                const line = parseFloat(market.replace('Under ', '').replace(' Punti', ''));
-                return !isNaN(line) ? tot < line : null;
-            }
             return null;
         }
 
@@ -1453,22 +1456,16 @@ function renderSlipBuilder() {
                 ? bySport
                 : bySport.filter(r => r.league === verifyLeagueFilter);
 
-            document.getElementById('match-counter').innerHTML = `&#9989; ${filteredVerified.length} verificate`;
+            document.getElementById('match-counter').innerHTML = `? ${filteredVerified.length} verificate`;
 
             let calcChecked = 0, calcHits = 0;
-            let baskChecked = 0, baskHits = 0;
             let roiBets = 0, roiHits = 0, roiProfitUnits = 0, roiOddSum = 0;
 
             verifiedRecords.forEach(m => {
                 const res = evaluateSafePick(m);
                 if (res === null) return;
-                if (m.sport === 'Basket') {
-                    baskChecked++;
-                    if (res === true) baskHits++;
-                } else {
-                    calcChecked++;
-                    if (res === true) calcHits++;
-                }
+                calcChecked++;
+                if (res === true) calcHits++;
             });
 
             filteredVerified.forEach(m => {
@@ -1494,22 +1491,26 @@ function renderSlipBuilder() {
             const avgOdd = roiBets > 0 ? (roiOddSum / roiBets).toFixed(2) : '--';
 
             const calcAcc = calcChecked > 0 ? Math.round((calcHits / calcChecked) * 100) + '%' : '--';
-            const baskAcc = baskChecked > 0 ? Math.round((baskHits / baskChecked) * 100) + '%' : '--';
+            const safePickGlobal = verifyStats.acc_safe_pick != null ? `${verifyStats.acc_safe_pick}%` : calcAcc;
+
+            const highConfObj = verifyStats.by_confidence?.high_4_5 || { count: 0, acc_1x2: 0, acc_safe: 0 };
+            const highConfVal = highConfObj.count > 0 ? `${highConfObj.acc_safe || highConfObj.acc_1x2}%` : '--';
+            const highConfSub = highConfObj.count > 0 ? `Top 4-5? (${highConfObj.count})` : 'Top 4-5?';
 
             const w = verifyStats.ai_weights || { active: false, samples: 0, leagues: {} };
             const lgMap = w.leagues || {};
 
-			const uniqueVerLeagues = [...new Set(bySport.map(r => r.league).filter(Boolean))];
-			const allConfiguredLeagues = [
-				"Serie A", "Serie B", "Premier League", "Championship",
-				"Bundesliga", "2. Bundesliga", "La Liga", "La Liga 2",
-				"Ligue 1", "Ligue 2", "Eredivisie",
-				"Champions League", "Europa League", "Conference League",
-				"Coppa Italia", "FA Cup", "EFL Cup", "Copa del Rey", "DFB-Pokal", "Coupe de France"
-				];
-			const mergedLeagues = [...new Set([...allConfiguredLeagues, ...uniqueVerLeagues])]
-				.filter(l => !l.toLowerCase().includes('nba'));
-			const lgSummary = allConfiguredLeagues
+            const uniqueVerLeagues = [...new Set(bySport.map(r => r.league).filter(Boolean))];
+            const allConfiguredLeagues = [
+                "Serie A", "Serie B", "Premier League", "Championship",
+                "Bundesliga", "2. Bundesliga", "La Liga", "La Liga 2",
+                "Ligue 1", "Ligue 2", "Eredivisie",
+                "Champions League", "Europa League", "Conference League",
+                "Coppa Italia", "FA Cup", "EFL Cup", "Copa del Rey", "DFB-Pokal", "Coupe de France"
+            ];
+            const mergedLeagues = [...new Set([...allConfiguredLeagues, ...uniqueVerLeagues])]
+                .filter(l => !l.toLowerCase().includes('nba'));
+            const lgSummary = allConfiguredLeagues
                 .map(k => {
                     const v = lgMap[k] || { home_mult: 1, away_mult: 1 };
                     return `<div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:8px; padding:4px 8px; display:flex; justify-content:space-between; align-items:center; gap:4px;">
@@ -1518,17 +1519,17 @@ function renderSlipBuilder() {
                     </div>`;
                 })
                 .join('');
-
+            // --- FINE PEZZO 1 ---
             const trend7d = verifyStats.recent_7d_total > 0
                 ? ` &bull; Trend 7gg: <strong style="color:#fbbf24;">${verifyStats.recent_7d_acc}%</strong> (${verifyStats.recent_7d_total} gare)`
                 : '';
-            
-			const verLeagueOptions = `<option value="ALL">&#127942; Tutti i campionati (${bySport.length})</option>` +
-				mergedLeagues.map(l => `<option value="${l}" ${l === verifyLeagueFilter ? 'selected' : ''}>${l}</option>`).join('');
+
+            const verLeagueOptions = `<option value="ALL">?? Tutti i campionati (${bySport.length})</option>` +
+                mergedLeagues.map(l => `<option value="${l}" ${l === verifyLeagueFilter ? 'selected' : ''}>${l}</option>`).join('');
 
             const aiBanner = `
                 <div style="grid-column: 1 / -1; background:#111827; border:1px solid rgba(52,211,153,0.4); border-radius:16px; padding:12px 14px; font-size:11px; color:#cbd5e1; text-align:left; line-height:1.4;">
-                    &#129504; <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}
+                    ?? <strong style="color:#34d399;">AI Calibrata per Campionato</strong> (${w.samples} gare)${trend7d}
                     <div style="margin-top:8px; display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:6px;">
                         ${lgSummary}
                     </div>
@@ -1536,7 +1537,7 @@ function renderSlipBuilder() {
 
                 <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 1.5fr 1fr; gap:10px;">
                     <div style="background:${roiBg}; border:1.5px solid ${roiBorder}; border-radius:16px; padding:12px 14px; display:flex; flex-direction:column; justify-content:center;">
-                        <span style="display:block; font-size:10px; color:${roiColor}; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;">&#128200; Bilancio Singole (${roiBets} giocate)</span>
+                        <span style="display:block; font-size:10px; color:${roiColor}; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;">?? Bilancio Singole (${roiBets} giocate)</span>
                         <span style="font-size:15px; color:${roiColor}; font-weight:900; line-height:1.2;">${roiSign}${roiProfitUnits.toFixed(2)}u <span style="font-size:12px; color:#e2e8f0; font-weight:700;">(${roiSign}${euroNet}&euro; su ${userStake}&euro;)</span></span>
                         <span style="font-size:11px; color:#94a3b8; font-weight:600; margin-top:2px;">Quota media @${avgOdd}</span>
                     </div>
@@ -1551,16 +1552,19 @@ function renderSlipBuilder() {
                     </select>
                     <div style="background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
                         <div>
-                            <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">&#9917; Schedina Calcio</span>
+                            <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">? Safe Pick Global</span>
                             <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${calcHits}/${calcChecked} prese</span>
                         </div>
-                        <div style="font-size:19px; font-weight:900; color:#34d399;">${calcAcc}</div>
+                        <div style="font-size:19px; font-weight:900; color:#34d399;">${safePickGlobal}</div>
                     </div>
                 </div>`;
 
-
             const sumBox = document.getElementById('verify-summary-box');
             sumBox.innerHTML = aiBanner + `
+                <div class="summary-card" style="border-color:rgba(251,191,36,0.45);">
+                    <div class="summary-num" style="color:#fbbf24;">${highConfVal}</div>
+                    <div class="summary-lbl">${highConfSub}</div>
+                </div>
                 <div class="summary-card">
                     <div class="summary-num">${verifyStats.acc_1x2}%</div>
                     <div class="summary-lbl">Esito 1X2</div>
@@ -1574,6 +1578,7 @@ function renderSlipBuilder() {
                     <div class="summary-lbl">Gol / NoGol</div>
                 </div>
             `;
+
             const grid = document.getElementById('matches-grid');
             if (filteredVerified.length === 0) {
                 grid.innerHTML = `
@@ -1585,72 +1590,59 @@ function renderSlipBuilder() {
             }
 
             grid.innerHTML = filteredVerified.map(m => {
-                const isBasket = m.sport === 'Basket';
-                const sportIcon = isBasket ? '&#127936;' : '&#9917;';
                 const hit1x2 = m.hit_1x2;
-
+                const stars = m.confidence ? ' &bull; ' + '?'.repeat(Math.min(5, Math.max(1, Number(m.confidence)))) : '';
                 const pick = m.safe_pick;
                 const pickHit = evaluateSafePick(m);
-                let pickBadge = '';
+                let pickBadge = '<span style="color:#fbbf24; font-weight:800;">?? CONSIGLIATA</span>';
                 let pickBorder = 'rgba(251, 191, 36, 0.55)';
                 let pickBg = 'rgba(251, 191, 36, 0.12)';
 
                 if (pickHit === true) {
-                    pickBadge = '<span style="color:#34d399; font-weight:900;">&#9989; PRESA</span>';
+                    pickBadge = '<span style="color:#34d399; font-weight:900;">? PRESA</span>';
                     pickBorder = 'rgba(52, 211, 153, 0.6)';
                     pickBg = 'rgba(52, 211, 153, 0.14)';
                 } else if (pickHit === false) {
-                    pickBadge = '<span style="color:#f87171; font-weight:900;">&#10060; PERSA</span>';
+                    pickBadge = '<span style="color:#f87171; font-weight:900;">? PERSA</span>';
                     pickBorder = 'rgba(248, 113, 113, 0.55)';
                     pickBg = 'rgba(248, 113, 113, 0.12)';
-                } else {
-                    pickBadge = '<span style="color:#fbbf24; font-weight:800;">&#127919; CONSIGLIATA</span>';
                 }
 
                 const slipHighlightHtml = pick ? `
                     <div style="margin-top:14px; padding:11px 14px; border-radius:14px; background:${pickBg}; border:1.5px solid ${pickBorder}; display:flex; justify-content:space-between; align-items:center; gap:8px;">
                         <div>
-                            <span style="display:block; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:#fbbf24; font-weight:800;">&#127915; Giocata Consigliata Schedina</span>
+                            <span style="display:block; font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:#fbbf24; font-weight:800;">?? Giocata Consigliata Schedina</span>
                             <span style="font-size:14px; font-weight:900; color:#ffffff;">${pick.market} <span style="color:#cbd5e1; font-weight:700; font-size:12px;">(${pick.prob}% &bull; @${pick.odd})</span></span>
                         </div>
-                        <div style="text-align:right; font-size:12px; white-space:nowrap;">
-                            ${pickBadge}
-                        </div>
+                        <div style="text-align:right; font-size:12px; white-space:nowrap;">${pickBadge}</div>
                     </div>` : '';
 
                 return `
                 <article class="match-box ${hit1x2 ? 'hit-box' : 'miss-box'}">
                     <div class="row-top">
-                        <span>${sportIcon} ${m.league} &bull; ${m.time}</span>
-                        <span>${hit1x2 ? '&#9989; PRESO' : '&#10060; PERSO'}</span>
+                        <span>? ${m.league} &bull; ${m.time}${stars}</span>
+                        <span>${hit1x2 ? '? PRESO' : '? PERSO'}</span>
                     </div>
                     <div class="row-teams">
                         <div class="team-name">${m.home}</div>
-                        <div class="score-val">
-                            ${m.actual_score}
-                            <span class="actual-sub">Prev: ${m.predicted_score}</span>
-                        </div>
+                        <div class="score-val">${m.actual_score}<span class="actual-sub">Prev: ${m.predicted_score}</span></div>
                         <div class="team-name away">${m.away}</div>
                     </div>
                     ${slipHighlightHtml}
                     <div class="stats-grid" style="margin-top:14px;">
                         <div>
                             <span class="stat-label">Pronostico Esito (${m.pred_sign})</span>
-                            <span class="stat-val">${hit1x2 ? '&#9989; Corretto' : '&#10060; Errato'}</span>
+                            <span class="stat-val">${hit1x2 ? '? Corretto' : '? Errato'}</span>
                         </div>
-                        ${!isBasket ? `
                         <div class="stat-right">
                             <span class="stat-label">Over/Under &amp; Gol</span>
-                            <span class="stat-val">${m.hit_over ? '&#9989;' : '&#10060;'} ${String(m.over25 || '').includes('Over') ? 'Over 2.5' : 'Under 2.5'} &bull; ${m.hit_btts ? '&#9989;' : '&#10060;'} ${String(m.btts || '').includes('(Gol)') ? 'Gol' : 'NoGol'}</span>
-                        </div>` : `
-                        <div class="stat-right">
-                            <span class="stat-label">Totale Previsto</span>
-                            <span class="stat-val">${m.expected_goals}</span>
-                        </div>`}
+                            <span class="stat-val">${m.hit_over ? '?' : '?'} ${String(m.over25 || '').includes('Over') ? 'Over 2.5' : 'Under 2.5'} &bull; ${m.hit_btts ? '?' : '?'} ${String(m.btts || '').includes('(Gol)') ? 'Gol' : 'NoGol'}</span>
+                        </div>
                     </div>
                 </article>`;
             }).join('');
         }
+
 
 		
         async function downloadPDF() {
