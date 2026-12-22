@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import math
 import requests
@@ -46,14 +47,38 @@ def dixon_coles_tau(i, j, lam_h, lam_a, rho=-0.11):
         return 1.0 - rho
     return 1.0
 
-def predict_match_from_history(match, past_matches, info):
+def check_safe_pick_hit(market, hg, ag):
+    tot = hg + ag
+    if market == "1 Fisso":
+        return hg > ag
+    if market == "2 Fisso":
+        return ag > hg
+    if market == "1X Doppia Chance":
+        return hg >= ag
+    if market == "X2 Doppia Chance":
+        return ag >= hg
+    if market == "Over 2.5 Gol":
+        return tot >= 3
+    if market == "Under 2.5 Gol":
+        return tot <= 2
+    if market == "Gol (Entrambe Segnano)":
+        return hg >= 1 and ag >= 1
+    if market == "NoGol":
+        return hg == 0 or ag == 0
+    if market == "Multigol 1-3":
+        return 1 <= tot <= 3
+    if market == "Multigol 2-4":
+        return 2 <= tot <= 4
+    return False
+
+def predict_match_from_history(match, team_history, info):
     home = match["home"]
     away = match["away"]
     base = info["base"]
     h_adv = info["h_adv"]
 
-    h_games = [g for g in past_matches if g["home"] == home or g["away"] == home][-12:]
-    a_games = [g for g in past_matches if g["home"] == away or g["away"] == away][-12:]
+    h_games = team_history.get(home, [])[-12:]
+    a_games = team_history.get(away, [])[-12:]
 
     if len(h_games) < 3 or len(a_games) < 3:
         return None
@@ -134,6 +159,7 @@ def predict_match_from_history(match, past_matches, info):
     hit_over = (pred_over == ((hg + ag) >= 3))
     pred_btts = p_btts >= 0.5
     hit_btts = (pred_btts == (hg >= 1 and ag >= 1))
+    hit_safe = check_safe_pick_hit(best["market"], hg, ag)
 
     return {
         "event_id": match["event_id"],
@@ -154,6 +180,7 @@ def predict_match_from_history(match, past_matches, info):
         "hit_1x2": hit_1x2,
         "hit_over": hit_over,
         "hit_btts": hit_btts,
+        "hit_safe": hit_safe,
         "is_backtest": True
     }
 def fetch_season_finished(slug):
@@ -182,7 +209,6 @@ def fetch_season_finished(slug):
 
         events = data.get("events", [])
         if not events:
-            # Fallback giorno per giorno se l'intervallo non e' supportato
             day = curr
             while day <= chunk_end:
                 d_str = day.strftime("%Y%m%d")
@@ -225,6 +251,7 @@ def fetch_season_finished(slug):
             seen_ids.add(eid)
             finished.append({
                 "event_id": eid,
+                "slug": slug,
                 "dt": dt,
                 "time_str": time_str,
                 "home": h_obj.get("team", {}).get("displayName", ""),
@@ -238,6 +265,16 @@ def fetch_season_finished(slug):
     finished.sort(key=lambda x: x["dt"])
     return finished
 
+def parse_xg(record):
+    xg_str = record.get("expected_goals", "")
+    m = re.search(r"([0-9]+\.[0-9]+)\s*-\s*([0-9]+\.[0-9]+)", xg_str)
+    if m:
+        return float(m.group(1)), float(m.group(2))
+    ps = record.get("predicted_score", "")
+    if "-" in ps:
+        parts = ps.split("-")
+        return float(parts[0].strip()), float(parts[1].strip())
+    return None, None
 
 def main():
     os.makedirs("data", exist_ok=True)
@@ -251,18 +288,26 @@ def main():
             existing_records = []
 
     existing_ids = {str(r.get("event_id")) for r in existing_records}
-    backtest_records = []
+    all_raw_games = []
 
     for slug, info in FOOTBALL_LEAGUES.items():
         print(f"Scarico storico {info['name']}...")
         games = fetch_season_finished(slug)
         print(f"  -> {len(games)} partite concluse trovate")
-        for idx, g in enumerate(games):
-            if g["event_id"] in existing_ids:
-                continue
-            rec = predict_match_from_history(g, games[:idx], info)
+        all_raw_games.extend(games)
+
+    all_raw_games.sort(key=lambda x: x["dt"])
+    team_history = {}
+    backtest_records = []
+
+    for g in all_raw_games:
+        info = FOOTBALL_LEAGUES[g["slug"]]
+        if g["event_id"] not in existing_ids:
+            rec = predict_match_from_history(g, team_history, info)
             if rec:
                 backtest_records.append(rec)
+        team_history.setdefault(g["home"], []).append(g)
+        team_history.setdefault(g["away"], []).append(g)
 
     all_records = existing_records + backtest_records
     all_records.sort(key=lambda r: r.get("time", ""), reverse=True)
@@ -271,18 +316,51 @@ def main():
     acc_1x2 = round(sum(1 for r in all_records if r.get("hit_1x2")) / tot * 100) if tot else 0
     acc_over = round(sum(1 for r in all_records if r.get("hit_over")) / tot * 100) if tot else 0
     acc_btts = round(sum(1 for r in all_records if r.get("hit_btts")) / tot * 100) if tot else 0
+    safe_recs = [r for r in all_records if "hit_safe" in r]
+    acc_safe = round(sum(1 for r in safe_recs if r.get("hit_safe")) / len(safe_recs) * 100) if safe_recs else 0
+
+    high_conf = [r for r in all_records if r.get("confidence", 0) >= 4]
+    mid_conf = [r for r in all_records if r.get("confidence", 0) == 3]
+    low_conf = [r for r in all_records if r.get("confidence", 0) <= 2]
+
+    by_confidence = {
+        "high_4_5": {
+            "count": len(high_conf),
+            "acc_1x2": round(sum(1 for r in high_conf if r.get("hit_1x2")) / len(high_conf) * 100) if high_conf else 0,
+            "acc_safe": round(sum(1 for r in high_conf if r.get("hit_safe")) / len(high_conf) * 100) if high_conf else 0,
+        },
+        "mid_3": {
+            "count": len(mid_conf),
+            "acc_1x2": round(sum(1 for r in mid_conf if r.get("hit_1x2")) / len(mid_conf) * 100) if mid_conf else 0,
+            "acc_safe": round(sum(1 for r in mid_conf if r.get("hit_safe")) / len(mid_conf) * 100) if mid_conf else 0,
+        },
+        "low_1_2": {
+            "count": len(low_conf),
+            "acc_1x2": round(sum(1 for r in low_conf if r.get("hit_1x2")) / len(low_conf) * 100) if low_conf else 0,
+            "acc_safe": round(sum(1 for r in low_conf if r.get("hit_safe")) / len(low_conf) * 100) if low_conf else 0,
+        }
+    }
 
     league_weights = {}
     for slug, info in FOOTBALL_LEAGUES.items():
         lname = info["name"]
-        lrecs = [r for r in all_records if r.get("league") == lname and r.get("actual_score") and r.get("predicted_score")]
-        if len(lrecs) >= 5:
-            act_h = sum(int(r["actual_score"].split("-")[0].strip()) for r in lrecs)
-            act_a = sum(int(r["actual_score"].split("-")[1].strip()) for r in lrecs)
-            pred_h = sum(int(r["predicted_score"].split("-")[0].strip()) for r in lrecs)
-            pred_a = sum(int(r["predicted_score"].split("-")[1].strip()) for r in lrecs)
-            hm = round(max(0.80, min(1.25, act_h / max(1, pred_h))), 3)
-            am = round(max(0.80, min(1.25, act_a / max(1, pred_a))), 3)
+        lrecs = [r for r in all_records if r.get("league") == lname and r.get("actual_score")]
+        act_h = act_a = pred_h = pred_a = 0.0
+        valid_n = 0
+        for r in lrecs:
+            xh, xa = parse_xg(r)
+            if xh is None:
+                continue
+            parts = r["actual_score"].split("-")
+            act_h += float(parts[0].strip())
+            act_a += float(parts[1].strip())
+            pred_h += xh
+            pred_a += xa
+            valid_n += 1
+
+        if valid_n >= 8 and pred_h > 0 and pred_a > 0:
+            hm = round(max(0.82, min(1.22, act_h / pred_h)), 3)
+            am = round(max(0.82, min(1.22, act_a / pred_a)), 3)
         else:
             hm, am = 1.0, 1.0
         league_weights[lname] = {"home_mult": hm, "away_mult": am}
@@ -293,6 +371,8 @@ def main():
             "acc_1x2": acc_1x2,
             "acc_over": acc_over,
             "acc_btts": acc_btts,
+            "acc_safe_pick": acc_safe,
+            "by_confidence": by_confidence,
             "recent_7d_total": min(tot, 40),
             "recent_7d_acc": acc_1x2,
             "ai_weights": {
@@ -308,6 +388,8 @@ def main():
         json.dump(out, f, ensure_ascii=False, indent=2)
 
     print(f"\nCompletato! Archiviate {len(all_records)} partite totali in {VERIF_FILE}.")
+    print(f"Resa globale -> 1X2: {acc_1x2}% | Over/Under: {acc_over}% | GG/NG: {acc_btts}% | Safe Pick: {acc_safe}%")
+    print(f"Alta Confidenza (4-5 stelle, N={by_confidence['high_4_5']['count']}): 1X2 = {by_confidence['high_4_5']['acc_1x2']}% | Safe Pick = {by_confidence['high_4_5']['acc_safe']}%")
 
 if __name__ == "__main__":
     main()
