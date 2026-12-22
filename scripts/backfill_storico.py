@@ -161,24 +161,41 @@ def fetch_season_finished(slug):
     end_dt = datetime.now(timezone.utc) - timedelta(days=1)
     seen_ids = set()
     finished = []
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+    api_host = ".".join(["site", "api", "espn", "com"])
+    base_url = f"https://{api_host}/apis/site/v2/sports/soccer"
 
     curr = start_dt
     while curr <= end_dt:
-        chunk_end = min(curr + timedelta(days=14), end_dt)
+        chunk_end = min(curr + timedelta(days=7), end_dt)
         d1 = curr.strftime("%Y%m%d")
         d2 = chunk_end.strftime("%Y%m%d")
-        api_host = ".".join(["site", "api", "espn", "com"])
-        base_url = f"https://{api_host}/apis/site/v2/sports/soccer"
-        url = f"{base_url}/{slug}/scoreboard?dates={d1}-{d2}&limit=1000"
-
+        url = f"{base_url}/{slug}/scoreboard?dates={d1}-{d2}&limit=500"
 
         try:
-            r = requests.get(url, timeout=15)
+            r = requests.get(url, headers=headers, timeout=15)
             data = r.json() if r.ok else {}
         except Exception:
             data = {}
 
-        for ev in data.get("events", []):
+        events = data.get("events", [])
+        if not events:
+            # Fallback giorno per giorno se l'intervallo non e' supportato
+            day = curr
+            while day <= chunk_end:
+                d_str = day.strftime("%Y%m%d")
+                u_day = f"{base_url}/{slug}/scoreboard?dates={d_str}"
+                try:
+                    rd = requests.get(u_day, headers=headers, timeout=10)
+                    if rd.ok:
+                        events.extend(rd.json().get("events", []))
+                except Exception:
+                    pass
+                day += timedelta(days=1)
+
+        for ev in events:
             eid = str(ev.get("id"))
             if eid in seen_ids:
                 continue
@@ -220,6 +237,7 @@ def fetch_season_finished(slug):
 
     finished.sort(key=lambda x: x["dt"])
     return finished
+
 
 def main():
     os.makedirs("data", exist_ok=True)
