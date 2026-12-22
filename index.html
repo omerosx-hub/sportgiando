@@ -287,78 +287,80 @@
         <div id="controls-area">
             <div class="filters-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
                 <select id="league-select" class="filter-select" style="width:100%;" onchange="applyFilters()">
-                    <option value="ALL">?? Campionati &amp; Coppe</option>
-                    <option value="TOP">?? Solo Top Pick</option>
-                    <option value="VALUE">?? Solo Quote Value</option>
+                    <option value="ALL">&#127942; Campionati &amp; Coppe</option>
+                    <option value="TOP">&#128293; Solo Top Pick</option>
+                    <option value="VALUE">&#128142; Solo Quote Value</option>
                     <optgroup label="Campionati">
-                        <option value="Serie A">???? Serie A</option>
-                        <option value="Serie B">???? Serie B</option>
-                        <option value="Premier League">???? Premier League</option>
-                        <option value="Championship">???? Championship</option>
-                        <option value="Bundesliga">???? Bundesliga</option>
-                        <option value="2. Bundesliga">???? 2. Bundesliga</option>
-                        <option value="La Liga">???? La Liga</option>
-                        <option value="La Liga 2">???? La Liga 2</option>
-                        <option value="Ligue 1">???? Ligue 1</option>
-                        <option value="Ligue 2">???? Ligue 2</option>
-                        <option value="Eredivisie">???? Eredivisie</option>
+                        <option value="Serie A">&#127470;&#127481; Serie A</option>
+                        <option value="Serie B">&#127470;&#127481; Serie B</option>
+                        <option value="Premier League">&#127468;&#127463; Premier League</option>
+                        <option value="Championship">&#127468;&#127463; Championship</option>
+                        <option value="Bundesliga">&#127465;&#127466; Bundesliga</option>
+                        <option value="2. Bundesliga">&#127465;&#127466; 2. Bundesliga</option>
+                        <option value="La Liga">&#127466;&#127480; La Liga</option>
+                        <option value="La Liga 2">&#127466;&#127480; La Liga 2</option>
+                        <option value="Ligue 1">&#127467;&#127479; Ligue 1</option>
+                        <option value="Ligue 2">&#127467;&#127479; Ligue 2</option>
+                        <option value="Eredivisie">&#127475;&#127473; Eredivisie</option>
                     </optgroup>
                     <optgroup label="Coppe Europee">
-                        <option value="Champions League">?? Champions League</option>
-                        <option value="Europa League">?? Europa League</option>
-                        <option value="Conference League">?? Conference League</option>
+                        <option value="Champions League">&#127775; Champions League</option>
+                        <option value="Europa League">&#128992; Europa League</option>
+                        <option value="Conference League">&#128994; Conference League</option>
                     </optgroup>
                     <optgroup label="Coppe Nazionali">
-                        <option value="Coppa Italia">???? Coppa Italia</option>
-                        <option value="FA Cup">???? FA Cup</option>
-                        <option value="EFL Cup">???? EFL Cup</option>
-                        <option value="Copa del Rey">???? Copa del Rey</option>
-                        <option value="DFB-Pokal">???? DFB-Pokal</option>
-                        <option value="Coupe de France">???? Coupe de France</option>
+                        <option value="Coppa Italia">&#127470;&#127481; Coppa Italia</option>
+                        <option value="FA Cup">&#127468;&#127463; FA Cup</option>
+                        <option value="EFL Cup">&#127468;&#127463; EFL Cup</option>
+                        <option value="Copa del Rey">&#127466;&#127480; Copa del Rey</option>
+                        <option value="DFB-Pokal">&#127465;&#127466; DFB-Pokal</option>
+                        <option value="Coupe de France">&#127467;&#127479; Coupe de France</option>
                     </optgroup>
                 </select>
 
                 <select id="standings-select" class="filter-select" style="width:100%;" onchange="if(this.value){ openStandingsModal(this.value); this.value=''; }">
-                    <option value="">?? Classifiche</option>
+                    <option value="">&#128202; Classifiche</option>
                     <optgroup label="Campionati">
-                        <option value="Serie A">???? Serie A</option>
-                        <option value="Serie B">???? Serie B</option>
-                        <option value="Premier League">???? Premier League</option>
-                        <option value="Championship">???? Championship</option>
-                        <option value="Bundesliga">???? Bundesliga</option>
-                        <option value="2. Bundesliga">???? 2. Bundesliga</option>
-                        <option value="La Liga">???? La Liga</option>
-                        <option value="La Liga 2">???? La Liga 2</option>
-                        <option value="Ligue 1">???? Ligue 1</option>
-                        <option value="Ligue 2">???? Ligue 2</option>
-                        <option value="Eredivisie">???? Eredivisie</option>
+                        <option value="Serie A">&#127470;&#127481; Serie A</option>
+                        <option value="Serie B">&#127470;&#127481; Serie B</option>
+                        <option value="Premier League">&#127468;&#127463; Premier League</option>
+                        <option value="Championship">&#127468;&#127463; Championship</option>
+                        <option value="Bundesliga">&#127465;&#127466; Bundesliga</option>
+                        <option value="2. Bundesliga">&#127465;&#127466; 2. Bundesliga</option>
+                        <option value="La Liga">&#127466;&#127480; La Liga</option>
+                        <option value="La Liga 2">&#127466;&#127480; La Liga 2</option>
+                        <option value="Ligue 1">&#127467;&#127479; Ligue 1</option>
+                        <option value="Ligue 2">&#127467;&#127479; Ligue 2</option>
+                        <option value="Eredivisie">&#127475;&#127473; Eredivisie</option>
                     </optgroup>
                     <optgroup label="Coppe Europee">
-                        <option value="Champions League">?? Champions League</option>
-                        <option value="Europa League">?? Europa League</option>
-                        <option value="Conference League">?? Conference League</option>
+                        <option value="Champions League">&#127775; Champions League</option>
+                        <option value="Europa League">&#128992; Europa League</option>
+                        <option value="Conference League">&#128994; Conference League</option>
                     </optgroup>
                     <optgroup label="Coppe Nazionali">
-                        <option value="Coppa Italia">???? Coppa Italia</option>
-                        <option value="FA Cup">???? FA Cup</option>
-                        <option value="EFL Cup">???? EFL Cup</option>
-                        <option value="Copa del Rey">???? Copa del Rey</option>
-                        <option value="DFB-Pokal">???? DFB-Pokal</option>
-                        <option value="Coupe de France">???? Coupe de France</option>
+                        <option value="Coppa Italia">&#127470;&#127481; Coppa Italia</option>
+                        <option value="FA Cup">&#127468;&#127463; FA Cup</option>
+                        <option value="EFL Cup">&#127468;&#127463; EFL Cup</option>
+                        <option value="Copa del Rey">&#127466;&#127480; Copa del Rey</option>
+                        <option value="DFB-Pokal">&#127465;&#127466; DFB-Pokal</option>
+                        <option value="Coupe de France">&#127467;&#127479; Coupe de France</option>
                     </optgroup>
                 </select>
             </div>
 
-            <div class="filters-row" style="margin-bottom:8px;">
-                <select id="date-select" class="filter-select" style="width:100%;" onchange="applyFilters()">
-                    <option value="ALL">?? Tutte le date</option>
+            <div class="filters-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px; align-items:stretch;">
+                <select id="date-select" class="filter-select" style="width:100%; height:44px;" onchange="applyFilters()">
+                    <option value="ALL">&#128197; Tutte le date</option>
                 </select>
+
+                <button class="print-btn" style="width:100%; height:44px; margin:0; padding:0 10px; font-size:13px; display:flex; align-items:center; justify-content:center; gap:6px;" onclick="downloadPDF()">
+                    &#128196; Salva PDF
+                </button>
             </div>
-			
-            <button class="print-btn" onclick="downloadPDF()">
-                ?? Salva PDF Risultati Filtrati
-            </button>
         </div>
+
+
 
 		
 		<div id="star-filters" style="display:flex; gap:6px; overflow-x:auto; padding:8px 0 4px 0;">
