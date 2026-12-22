@@ -1,62 +1,62 @@
 {
     "active": true,
-    "samples": 73,
+    "samples": 234,
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
-            "home_mult": 1.04,
+            "home_mult": 1.049,
             "away_mult": 1.2,
-            "samples": 9
+            "samples": 20
         },
         "Championship": {
-            "home_mult": 1.151,
+            "home_mult": 1.171,
             "away_mult": 1.2,
-            "samples": 10
+            "samples": 35
         },
         "Serie A": {
-            "home_mult": 0.851,
+            "home_mult": 0.831,
             "away_mult": 1.2,
-            "samples": 10
+            "samples": 23
         },
         "Serie B": {
             "home_mult": 1.2,
             "away_mult": 0.8,
-            "samples": 10
+            "samples": 22
         },
         "Eredivisie": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "samples": 5
+            "samples": 21
         },
         "Premier League": {
             "home_mult": 1.2,
             "away_mult": 1.2,
-            "samples": 10
+            "samples": 27
         },
         "2. Bundesliga": {
             "home_mult": 1.2,
             "away_mult": 1.2,
-            "samples": 7
+            "samples": 24
         },
         "La Liga": {
-            "home_mult": 0.952,
-            "away_mult": 0.848,
-            "samples": 8
+            "home_mult": 0.95,
+            "away_mult": 0.826,
+            "samples": 21
         },
         "La Liga 2": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "samples": 4
+            "samples": 17
         },
         "Ligue 1": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "samples": 0
+            "samples": 12
         },
         "Ligue 2": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "samples": 0
+            "samples": 11
         },
         "Champions League": {
             "home_mult": 1.0,
@@ -86,7 +86,7 @@
         "EFL Cup": {
             "home_mult": 1.0,
             "away_mult": 1.0,
-            "samples": 0
+            "samples": 1
         },
         "Copa del Rey": {
             "home_mult": 1.0,
