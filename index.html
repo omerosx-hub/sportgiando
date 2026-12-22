@@ -1588,7 +1588,7 @@ function renderSlipBuilder() {
                         <div class="stat-right">
                             <span class="stat-label">Over/Under &amp; Gol</span>
                             <span class="stat-val">${m.hit_over ? '&#9989;' : '&#10060;'} ${String(m.over25 || '').includes('Over') ? 'Over 2.5' : 'Under 2.5'} &bull; ${m.hit_btts ? '&#9989;' : '&#10060;'} ${String(m.btts || '').includes('(Gol)') ? 'Gol' : 'NoGol'}</span>
-                        </div>
+                        </div>` : `
                         <div class="stat-right">
                             <span class="stat-label">Totale Previsto</span>
                             <span class="stat-val">${m.expected_goals}</span>
@@ -1597,6 +1597,7 @@ function renderSlipBuilder() {
                 </article>`;
             }).join('');
         }
+
 		
         async function downloadPDF() {
             if (!currentFiltered || currentFiltered.length === 0) {
