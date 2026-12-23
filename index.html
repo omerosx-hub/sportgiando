@@ -324,7 +324,7 @@
                     <input id="search-input" type="text" oninput="applyFilters()" placeholder="&#x1F50D; Squadra..." class="filter-select" style="width:100%; height:100%; padding:0 34px 0 12px; background-image:none;">
                     <button id="clear-search" type="button" onclick="document.getElementById('search-input').value=''; applyFilters();" aria-label="Cancella ricerca" style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; border:none; background:rgba(148,163,184,0.28); color:#f8fafc; font-size:12px; font-weight:800; line-height:1; cursor:pointer; padding:0;">&#x2715;</button>
                 </div>
-                <button id="dc-toggle-btn" type="button" onclick="toggleDoubleChance()" style="padding:0 14px; min-height:42px; border-radius:12px; border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">DC: OFF</button>
+                <button id="dc-toggle-btn" type="button" onclick="toggleDoubleChance()" style="padding:0 14px; min-height:42px; border-radius:12px; border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">Doppia Chance: OFF</button>
             </div>
 
             <div class="filters-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
@@ -601,6 +601,7 @@
         }
 
         function isDoubleChanceMarket(market) {
+            const mk = String(market || '').toLowerCase();
             const mk = String(market || '').toLowerCase();
             return mk.includes('doppia chance') || /^(1x|x2|12)\b/.test(mk);
         }
