@@ -256,12 +256,21 @@ def load_historical_football(code, now_dt):
             continue
     return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
 
+def load_all_european_df(now_dt):
+    dfs = []
+    for info in FOOTBALL_LEAGUES.values():
+        if info.get("code"):
+            d = load_historical_football(info["code"], now_dt)
+            if not d.empty:
+                dfs.append(d)
+    return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
+
 def apply_recent_form_boost(games_df):
     w = np.array(games_df["Weight"], dtype=float, copy=True)
     current_mask = np.array(games_df["SeasonIdx"] == 0, dtype=bool)
     current_indices = np.where(current_mask)[0]
     if len(current_indices) > 0:
-        w[current_indices[-6:]] *= 1.35
+        w[current_indices[-6:]] *= 1.40
     return w
 
 def get_h2h_factor(df, home, away):
@@ -301,7 +310,7 @@ def get_fatigue_multiplier(df, team, match_dt):
         return 0.96
     return 1.0
 
-def dixon_coles_tau(g1, g2, lam, mu, rho=-0.11):
+def dixon_coles_tau(g1, g2, lam, mu, rho=-0.12):
     if g1 == 0 and g2 == 0:
         return max(0.0, 1.0 - lam * mu * rho)
     elif g1 == 0 and g2 == 1:
@@ -311,7 +320,7 @@ def dixon_coles_tau(g1, g2, lam, mu, rho=-0.11):
     elif g1 == 1 and g2 == 1:
         return max(0.0, 1.0 - rho)
     return 1.0
-	
+
 def get_table_form_multiplier(standings_data, league_name, home, away):
     table = standings_data.get(league_name, [])
     if not table:
@@ -336,11 +345,9 @@ def get_table_form_multiplier(standings_data, league_name, home, away):
     a_strength = 0.60 * a_ppg + 0.40 * a_form_ppg
     diff = h_strength - a_strength
 
-    mult_h = float(np.clip(1.0 + diff * 0.032, 0.93, 1.07))
-    mult_a = float(np.clip(1.0 - diff * 0.032, 0.93, 1.07))
+    mult_h = float(np.clip(1.0 + diff * 0.036, 0.92, 1.08))
+    mult_a = float(np.clip(1.0 - diff * 0.036, 0.92, 1.08))
     return mult_h, mult_a, "".join(h_form_list), "".join(a_form_list)
-	
-	
 def get_football_predictions(now_dt, ai_w, standings_data=None):
     standings_data = standings_data or {}
     results = []
@@ -348,10 +355,17 @@ def get_football_predictions(now_dt, ai_w, standings_data=None):
     base_url = f"https://{api_host}/apis/site/v2/sports/soccer"
     seen_ids = set()
     market_bonus = ai_w.get("market_bonus", {})
+    euro_df_cache = None
 
     for slug, info in FOOTBALL_LEAGUES.items():
-        df = load_historical_football(info["code"], now_dt)
-        if df.empty:
+        if info["code"]:
+            df = load_historical_football(info["code"], now_dt)
+        else:
+            if euro_df_cache is None:
+                euro_df_cache = load_all_european_df(now_dt)
+            df = euro_df_cache
+
+        if df is None or df.empty:
             continue
 
         lg_p = get_league_params(ai_w, info["name"])
@@ -411,17 +425,16 @@ def get_football_predictions(now_dt, ai_w, standings_data=None):
                     h_def_s = np.average(h_games["AST"], weights=h_w) / avg_ast
                     a_att_s = np.average(a_games["AST"], weights=a_w) / avg_ast
                     a_def_s = np.average(a_games["HST"], weights=a_w) / avg_hst
-                    h_att = 0.70 * h_att_g + 0.30 * h_att_s
-                    h_def = 0.70 * h_def_g + 0.30 * h_def_s
-                    a_att = 0.70 * a_att_g + 0.30 * a_att_s
-                    a_def = 0.70 * a_def_g + 0.30 * a_def_s
+                    h_att = 0.68 * h_att_g + 0.32 * h_att_s
+                    h_def = 0.68 * h_def_g + 0.32 * h_def_s
+                    a_att = 0.68 * a_att_g + 0.32 * a_att_s
+                    a_def = 0.68 * a_def_g + 0.32 * a_def_s
                 else:
                     h_att, h_def, a_att, a_def = h_att_g, h_def_g, a_att_g, a_def_g
 
                 h2h_h, h2h_a = get_h2h_factor(df, home, away)
                 fat_h = get_fatigue_multiplier(df, home, match_dt)
                 fat_a = get_fatigue_multiplier(df, away, match_dt)
-
                 tbl_h, tbl_a, h_form_str, a_form_str = get_table_form_multiplier(standings_data, info["name"], home, away)
 
                 teams_cal = ai_w.get("teams", {})
@@ -431,21 +444,14 @@ def get_football_predictions(now_dt, ai_w, standings_data=None):
                 exp_hg = float(np.clip(h_att * a_def * avg_hg * lg_p["home_mult"] * h_cal["att_mult"] * a_cal["def_mult"] * h2h_h * fat_h * tbl_h, 0.25, 4.5))
                 exp_ag = float(np.clip(a_att * h_def * avg_ag * lg_p["away_mult"] * a_cal["att_mult"] * h_cal["def_mult"] * h2h_a * fat_a * tbl_a, 0.25, 4.5))
 
-                teams_cal = ai_w.get("teams", {})
-                h_cal = teams_cal.get(raw_home, {"att_mult": 1.0, "def_mult": 1.0})
-                a_cal = teams_cal.get(raw_away, {"att_mult": 1.0, "def_mult": 1.0})
-
-                exp_hg = float(np.clip(h_att * a_def * avg_hg * lg_p["home_mult"] * h_cal["att_mult"] * a_cal["def_mult"] * h2h_h * fat_h, 0.25, 4.5))
-                exp_ag = float(np.clip(a_att * h_def * avg_ag * lg_p["away_mult"] * a_cal["att_mult"] * h_cal["def_mult"] * h2h_a * fat_a, 0.25, 4.5))
-
                 matrix = np.zeros((8, 8))
                 for g1 in range(8):
                     for g2 in range(8):
                         base_p = poisson.pmf(g1, exp_hg) * poisson.pmf(g2, exp_ag)
-                        matrix[g1, g2] = base_p * dixon_coles_tau(g1, g2, exp_hg, exp_ag, rho=-0.11)
+                        matrix[g1, g2] = base_p * dixon_coles_tau(g1, g2, exp_hg, exp_ag, rho=-0.12)
                 matrix /= np.sum(matrix)
 
-                p1, px, p2, p_o25, p_btts, p_mg13, p_mg24 = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+                p1, px, p2, p_o15, p_o25, p_u35, p_btts, p_mg13, p_mg24 = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
                 score_probs = []
                 for g1 in range(8):
                     for g2 in range(8):
@@ -455,10 +461,23 @@ def get_football_predictions(now_dt, ai_w, standings_data=None):
                         if g1 > g2: p1 += p
                         elif g1 == g2: px += p
                         else: p2 += p
-                        if tot_g > 2.5: p_o25 += p
+                        if tot_g >= 2: p_o15 += p
+                        if tot_g >= 3: p_o25 += p
+                        if tot_g <= 3: p_u35 += p
                         if g1 > 0 and g2 > 0: p_btts += p
                         if 1 <= tot_g <= 3: p_mg13 += p
                         if 2 <= tot_g <= 4: p_mg24 += p
+
+                bookie = match_bookie_odds(home, away, market_odds)
+                if bookie["1"] > 1.02 and bookie["X"] > 1.02 and bookie["2"] > 1.02:
+                    inv1, invx, inv2 = 1.0 / bookie["1"], 1.0 / bookie["X"], 1.0 / bookie["2"]
+                    overround = inv1 + invx + inv2
+                    imp1, impx, imp2 = inv1 / overround, invx / overround, inv2 / overround
+                    p1 = 0.65 * p1 + 0.35 * imp1
+                    px = 0.65 * px + 0.35 * impx
+                    p2 = 0.65 * p2 + 0.35 * imp2
+                    s_tot = p1 + px + p2
+                    p1, px, p2 = p1 / s_tot, px / s_tot, p2 / s_tot
 
                 score_probs.sort(key=lambda x: x[1], reverse=True)
                 top_3_str = " • ".join([f"{s[0]} ({round(s[1]*100)}%)" for s in score_probs[:3]])
@@ -474,15 +493,14 @@ def get_football_predictions(now_dt, ai_w, standings_data=None):
                 p_card_u45 = float(poisson.cdf(4, exp_cards))
                 p_card_o45 = 1.0 - p_card_u45
 
-                bookie = match_bookie_odds(home, away, market_odds)
                 fair_1 = round(1 / p1, 2) if p1 > 0.05 else 99.0
                 fair_x = round(1 / px, 2) if px > 0.05 else 99.0
                 fair_2 = round(1 / p2, 2) if p2 > 0.05 else 99.0
 
                 is_value = bool(
-                    (bookie["1"] > 1.05 and (p1 - (1.0 / bookie["1"])) >= 0.04 and p1 >= 0.34) or
+                    (bookie["1"] > 1.05 and (p1 - (1.0 / bookie["1"])) >= 0.04 and p1 >= 0.36) or
                     (bookie["X"] > 1.05 and (px - (1.0 / bookie["X"])) >= 0.04 and px >= 0.30) or
-                    (bookie["2"] > 1.05 and (p2 - (1.0 / bookie["2"])) >= 0.04 and p2 >= 0.34)
+                    (bookie["2"] > 1.05 and (p2 - (1.0 / bookie["2"])) >= 0.04 and p2 >= 0.36)
                 )
 
                 mg_best = f"MG 1-3 ({round(p_mg13*100)}%)" if p_mg13 >= p_mg24 else f"MG 2-4 ({round(p_mg24*100)}%)"
@@ -490,11 +508,16 @@ def get_football_predictions(now_dt, ai_w, standings_data=None):
 
                 q_1 = bookie["1"] if bookie["1"] > 1 else fair_1
                 q_2 = bookie["2"] if bookie["2"] > 1 else fair_2
+                q_1x = round(1 / max(p1 + px, 0.1), 2)
+                q_x2 = round(1 / max(p2 + px, 0.1), 2)
+
                 slip_options = [
                     {"market": "1 Fisso", "prob": round(p1 * 100), "odd": q_1},
                     {"market": "2 Fisso", "prob": round(p2 * 100), "odd": q_2},
-                    {"market": "1X Doppia Chance", "prob": round((p1 + px) * 100), "odd": round(1 / max(p1 + px, 0.1), 2)},
-                    {"market": "X2 Doppia Chance", "prob": round((p2 + px) * 100), "odd": round(1 / max(p2 + px, 0.1), 2)},
+                    {"market": "1X Doppia Chance", "prob": round((p1 + px) * 100), "odd": q_1x},
+                    {"market": "X2 Doppia Chance", "prob": round((p2 + px) * 100), "odd": q_x2},
+                    {"market": "Over 1.5 Gol", "prob": round(p_o15 * 100), "odd": round(1 / max(p_o15, 0.1), 2)},
+                    {"market": "Under 3.5 Gol", "prob": round(p_u35 * 100), "odd": round(1 / max(p_u35, 0.1), 2)},
                     {"market": "Over 2.5 Gol", "prob": round(p_o25 * 100), "odd": round(1 / max(p_o25, 0.1), 2)},
                     {"market": "Under 2.5 Gol", "prob": round((1 - p_o25) * 100), "odd": round(1 / max(1 - p_o25, 0.1), 2)},
                     {"market": "Gol (Entrambe)", "prob": round(p_btts * 100), "odd": round(1 / max(p_btts, 0.1), 2)},
@@ -512,33 +535,31 @@ def get_football_predictions(now_dt, ai_w, standings_data=None):
                     odd = opt["odd"]
                     base = prob + market_bonus.get(opt["market"], 0.0)
 
-                    # Fascia d'oro @1.28 - @1.65: massimo equilibrio tra resa e sicurezza
-                    if 1.28 <= odd <= 1.65 and prob >= 58:
+                    if prob >= 78 and odd >= 1.20:
+                        base += 6.0
+                    elif 1.25 <= odd <= 1.70 and prob >= 66:
                         base += 4.5
-                    elif 1.22 <= odd < 1.28 and prob >= 68:
-                        base += 1.5
-                    elif odd < 1.22 or prob > 85:
-                        base -= 8.5
-                    elif odd > 2.10:
+                    elif odd < 1.15:
                         base -= 6.0
+                    elif odd > 2.15:
+                        base -= 8.0
 
                     if "Corner" in opt["market"] or "Cartellini" in opt["market"]:
-                        base -= 4.0
+                        base -= 6.0
                     return base
-
 
                 best_safe = max(slip_options, key=pick_score)
 
                 main_prob = round(max(p1, px, p2) * 100)
                 second_prob = round(sorted([p1, px, p2], reverse=True)[1] * 100)
                 dom_gap = main_prob - second_prob
-                raw_stars = (
-                    1
-                    + (1 if main_prob >= 45 else 0)
-                    + (1 if main_prob >= 55 else 0)
-                    + (1 if main_prob >= 66 else 0)
-                    + (1 if (main_prob >= 60 and dom_gap >= 22) else 0)
-                )
+                safe_prob = best_safe["prob"]
+
+                raw_stars = 1
+                if safe_prob >= 66 or main_prob >= 48: raw_stars += 1
+                if safe_prob >= 73 or main_prob >= 58: raw_stars += 1
+                if safe_prob >= 79 and (dom_gap >= 16 or main_prob >= 62): raw_stars += 1
+                if safe_prob >= 84 and dom_gap >= 24: raw_stars += 1
                 confidence_stars = int(np.clip(raw_stars, 1, 5))
 
                 results.append({
@@ -586,6 +607,8 @@ def eval_pick_outcome(rec):
     if mkt == "2 Fisso": return ag > hg
     if mkt == "1X Doppia Chance": return hg >= ag
     if mkt == "X2 Doppia Chance": return ag >= hg
+    if mkt == "Over 1.5 Gol": return tot >= 2
+    if mkt == "Under 3.5 Gol": return tot <= 3
     if mkt == "Over 2.5 Gol": return tot > 2.5
     if mkt == "Under 2.5 Gol": return tot < 2.5
     if mkt in ("Gol (Entrambe)", "Gol (Entrambe Segnano)"): return hg > 0 and ag > 0
@@ -620,12 +643,17 @@ def get_xg_and_goals(r):
 
     return xh, xa, hg, ag
 
-
 def recalibrate_ai_weights(verified_list, current_w):
     calcio_verified = [r for r in verified_list if r.get("sport") == "Calcio" and "nba" not in str(r.get("league", "")).lower()]
     total_samples = len(calcio_verified)
     current_w["samples"] = total_samples
     current_w["active"] = bool(total_samples >= 10)
+
+    def rec_weight(r):
+        s = str(r.get("season", ""))
+        if "2026" in s: return 3.0
+        if "2025/2026" in s: return 1.5
+        return 0.75
 
     leagues_dict = {k: v for k, v in current_w.get("leagues", {}).items() if "nba" not in k.lower()}
     for info in FOOTBALL_LEAGUES.values():
@@ -638,17 +666,22 @@ def recalibrate_ai_weights(verified_list, current_w):
         lg_entry.pop("basket_adv", None)
         lg_entry["samples"] = len(lg_records)
 
-        parsed = [get_xg_and_goals(r) for r in lg_records]
-        parsed = [p for p in parsed if p is not None]
+        parsed = []
+        for r in lg_records:
+            p = get_xg_and_goals(r)
+            if p is not None:
+                parsed.append((p[0], p[1], p[2], p[3], rec_weight(r)))
+
         if len(parsed) >= 6:
-            pred_h = np.mean([p[0] for p in parsed])
-            pred_a = np.mean([p[1] for p in parsed])
-            real_h = np.mean([p[2] for p in parsed])
-            real_a = np.mean([p[3] for p in parsed])
+            ws = [x[4] for x in parsed]
+            pred_h = np.average([x[0] for x in parsed], weights=ws)
+            pred_a = np.average([x[1] for x in parsed], weights=ws)
+            real_h = np.average([x[2] for x in parsed], weights=ws)
+            real_a = np.average([x[3] for x in parsed], weights=ws)
             if pred_h > 0:
-                lg_entry["home_mult"] = round(float(np.clip(real_h / pred_h, 0.82, 1.22)), 3)
+                lg_entry["home_mult"] = round(float(np.clip(real_h / pred_h, 0.80, 1.25)), 3)
             if pred_a > 0:
-                lg_entry["away_mult"] = round(float(np.clip(real_a / pred_a, 0.82, 1.22)), 3)
+                lg_entry["away_mult"] = round(float(np.clip(real_a / pred_a, 0.80, 1.25)), 3)
 
         leagues_dict[lg_name] = lg_entry
 
@@ -657,10 +690,10 @@ def recalibrate_ai_weights(verified_list, current_w):
     for r in calcio_verified:
         p = get_xg_and_goals(r)
         if p is not None:
-            team_parsed.append((r.get("home"), r.get("away"), p[0], p[1], p[2], p[3]))
+            team_parsed.append((r.get("home"), r.get("away"), p[0], p[1], p[2], p[3], rec_weight(r)))
 
     all_teams = set()
-    for h_n, a_n, _, _, _, _ in team_parsed:
+    for h_n, a_n, _, _, _, _, _ in team_parsed:
         if h_n: all_teams.add(h_n)
         if a_n: all_teams.add(a_n)
 
@@ -669,9 +702,10 @@ def recalibrate_ai_weights(verified_list, current_w):
         t_entry = teams_dict.get(t_name, {"att_mult": 1.0, "def_mult": 1.0, "samples": 0})
         t_entry["samples"] = len(t_recs)
 
-        if len(t_recs) >= 4:
-            pred_gf, real_gf, pred_ga, real_ga = [], [], [], []
-            for h_n, a_n, xh, xa, hg, ag in t_recs:
+        if len(t_recs) >= 6:
+            pred_gf, real_gf, pred_ga, real_ga, ws = [], [], [], [], []
+            for h_n, a_n, xh, xa, hg, ag, w_val in t_recs:
+                ws.append(w_val)
                 if h_n == t_name:
                     pred_gf.append(xh); real_gf.append(hg)
                     pred_ga.append(xa); real_ga.append(ag)
@@ -679,12 +713,14 @@ def recalibrate_ai_weights(verified_list, current_w):
                     pred_gf.append(xa); real_gf.append(ag)
                     pred_ga.append(xh); real_ga.append(hg)
 
-            m_pred_gf, m_real_gf = np.mean(pred_gf), np.mean(real_gf)
-            m_pred_ga, m_real_ga = np.mean(pred_ga), np.mean(real_ga)
+            m_pred_gf = np.average(pred_gf, weights=ws)
+            m_real_gf = np.average(real_gf, weights=ws)
+            m_pred_ga = np.average(pred_ga, weights=ws)
+            m_real_ga = np.average(real_ga, weights=ws)
             if m_pred_gf > 0:
-                t_entry["att_mult"] = round(float(np.clip(1 + 0.25 * ((m_real_gf / m_pred_gf) - 1), 0.88, 1.12)), 3)
+                t_entry["att_mult"] = round(float(np.clip(1 + 0.45 * ((m_real_gf / m_pred_gf) - 1), 0.84, 1.18)), 3)
             if m_pred_ga > 0:
-                t_entry["def_mult"] = round(float(np.clip(1 + 0.25 * ((m_real_ga / m_pred_ga) - 1), 0.88, 1.12)), 3)
+                t_entry["def_mult"] = round(float(np.clip(1 + 0.45 * ((m_real_ga / m_pred_ga) - 1), 0.84, 1.18)), 3)
 
         teams_dict[t_name] = t_entry
 
@@ -694,16 +730,18 @@ def recalibrate_ai_weights(verified_list, current_w):
         if res is None:
             continue
         m_name = r["safe_pick"]["market"]
-        st = mkt_stats.setdefault(m_name, [0, 0])
-        st[0] += 1
+        w_val = rec_weight(r)
+        st = mkt_stats.setdefault(m_name, [0.0, 0.0, 0])
+        st[0] += w_val
         if res:
-            st[1] += 1
+            st[1] += w_val
+        st[2] += 1
 
     market_bonus = dict()
-    for m_name, (cnt, wins) in mkt_stats.items():
-        if cnt >= 5:
-            win_rate = wins / cnt
-            market_bonus[m_name] = round(float(np.clip((win_rate - 0.60) * 15.0, -5.0, 6.0)), 2)
+    for m_name, (w_tot, w_wins, cnt) in mkt_stats.items():
+        if cnt >= 10 and w_tot > 0:
+            win_rate = w_wins / w_tot
+            market_bonus[m_name] = round(float(np.clip((win_rate - 0.65) * 18.0, -6.0, 7.0)), 2)
 
     current_w["market_bonus"] = market_bonus
     current_w["leagues"] = leagues_dict
@@ -918,6 +956,7 @@ def update_standings_file():
         json.dump(standings_data, f, ensure_ascii=False, indent=2)
     print(f"Classifiche e forma salvate per {len(standings_data)} campionati.")
     return standings_data
+
 def main():
     now = datetime.now()
     os.makedirs("data", exist_ok=True)
@@ -936,7 +975,6 @@ def main():
     with open("data/pronostici.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=4, ensure_ascii=False, default=bool)
     print(f"Completato! Salvate {len(all_predictions)} partite.")
-
-
-if __name__ == "__main__":
-    main()
+    
+if name == "main":
+   main()
