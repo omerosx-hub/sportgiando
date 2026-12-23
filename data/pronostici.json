@@ -1,5 +1,5 @@
 {
-    "last_update": "23/12/2026 16:48",
+    "last_update": "23/12/2026 17:11",
     "date_range": "23/12 - 30/12",
     "matches": [
         {
@@ -503,7 +503,7 @@
                     "odd": 1.75
                 }
             ],
-            "confidence": 4,
+            "confidence": 3,
             "over25": "39% (Under 2.5)",
             "btts": "46% (NoGol)",
             "multigol": "MG 1-3 (69%)",
@@ -630,7 +630,7 @@
                     "odd": 1.96
                 }
             ],
-            "confidence": 5,
+            "confidence": 4,
             "over25": "61% (Over 2.5)",
             "btts": "55% (Gol)",
             "multigol": "MG 2-4 (62%)",
@@ -2281,7 +2281,7 @@
                     "odd": 2.66
                 }
             ],
-            "confidence": 4,
+            "confidence": 3,
             "over25": "54% (Over 2.5)",
             "btts": "55% (Gol)",
             "multigol": "MG 2-4 (63%)",
@@ -2408,7 +2408,7 @@
                     "odd": 2.18
                 }
             ],
-            "confidence": 4,
+            "confidence": 3,
             "over25": "37% (Under 2.5)",
             "btts": "42% (NoGol)",
             "multigol": "MG 1-3 (70%)",
@@ -3297,7 +3297,7 @@
                     "odd": 1.79
                 }
             ],
-            "confidence": 5,
+            "confidence": 4,
             "over25": "75% (Over 2.5)",
             "btts": "73% (Gol)",
             "multigol": "MG 2-4 (56%)",
@@ -3709,12 +3709,12 @@
             },
             "fair_odds": {
                 "1": 8.66,
-                "X": 4.87,
+                "X": 4.86,
                 "2": 1.47
             },
             "bookie_odds": {
-                "1": 7.09,
-                "X": 4.93,
+                "1": 7.08,
+                "X": 4.9,
                 "2": 1.45
             },
             "is_value": false,
@@ -3727,7 +3727,7 @@
                 {
                     "market": "1 Fisso",
                     "prob": 12,
-                    "odd": 7.09
+                    "odd": 7.08
                 },
                 {
                     "market": "2 Fisso",
@@ -3737,7 +3737,7 @@
                 {
                     "market": "1X Doppia Chance",
                     "prob": 32,
-                    "odd": 3.12
+                    "odd": 3.11
                 },
                 {
                     "market": "X2 Doppia Chance",
@@ -3805,7 +3805,7 @@
                     "odd": 1.87
                 }
             ],
-            "confidence": 4,
+            "confidence": 3,
             "over25": "54% (Over 2.5)",
             "btts": "46% (NoGol)",
             "multigol": "MG 2-4 (63%)",
@@ -4821,7 +4821,7 @@
                     "odd": 1.5
                 }
             ],
-            "confidence": 4,
+            "confidence": 3,
             "over25": "37% (Under 2.5)",
             "btts": "42% (NoGol)",
             "multigol": "MG 1-3 (70%)",
@@ -5202,7 +5202,7 @@
                     "odd": 1.46
                 }
             ],
-            "confidence": 4,
+            "confidence": 3,
             "over25": "69% (Over 2.5)",
             "btts": "67% (Gol)",
             "multigol": "MG 2-4 (60%)",
@@ -5710,7 +5710,7 @@
                     "odd": 1.97
                 }
             ],
-            "confidence": 5,
+            "confidence": 4,
             "over25": "72% (Over 2.5)",
             "btts": "70% (Gol)",
             "multigol": "MG 2-4 (58%)",
@@ -6091,7 +6091,7 @@
                     "odd": 2.51
                 }
             ],
-            "confidence": 4,
+            "confidence": 3,
             "over25": "54% (Over 2.5)",
             "btts": "58% (Gol)",
             "multigol": "MG 2-4 (63%)",
