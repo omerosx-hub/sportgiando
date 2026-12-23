@@ -192,40 +192,50 @@ def predict_match_from_history(match, team_history, info):
         "hit_safe": hit_safe,
         "is_backtest": True
     }
+
 from concurrent.futures import ThreadPoolExecutor
 
 def fetch_season_finished(slug):
     start_dt = datetime.strptime(START_DATE, "%Y%m%d").replace(tzinfo=timezone.utc)
     end_dt = datetime.now(timezone.utc) - timedelta(days=1)
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://espn.com"
     }
     api_host = ".".join(["site", "api", "espn", "com"])
     base_url = f"https://{api_host}/apis/site/v2/sports/soccer"
 
-    chunks = []
+    days = []
     curr = start_dt
     while curr <= end_dt:
-        chunk_end = min(curr + timedelta(days=7), end_dt)
-        chunks.append((curr.strftime("%Y%m%d"), chunk_end.strftime("%Y%m%d")))
-        curr = chunk_end + timedelta(days=1)
+        days.append(curr.strftime("%Y%m%d"))
+        curr += timedelta(days=1)
 
-    def fetch_chunk(date_range):
-        d1, d2 = date_range
-        url = f"{base_url}/{slug}/scoreboard?dates={d1}-{d2}&limit=500"
+    debug_printed = False
+
+    def fetch_day(d_str):
+        nonlocal debug_printed
+        url = f"{base_url}/{slug}/scoreboard?dates={d_str}"
         try:
             r = requests.get(url, headers=headers, timeout=10)
+            if not debug_printed and slug == "ita.1" and d_str.endswith("15"):
+                debug_printed = True
+                print(f"    [DEBUG {d_str}] HTTP {r.status_code} | len={len(r.text)}", flush=True)
             if r.ok:
                 return r.json().get("events", [])
-        except Exception:
-            pass
+        except Exception as e:
+            if not debug_printed and slug == "ita.1":
+                debug_printed = True
+                print(f"    [DEBUG ERR] {e}", flush=True)
         return []
 
     seen_ids = set()
     finished = []
 
-    with ThreadPoolExecutor(max_workers=12) as executor:
-        results = executor.map(fetch_chunk, chunks)
+    with ThreadPoolExecutor(max_workers=20) as executor:
+        results = executor.map(fetch_day, days)
 
     for events in results:
         for ev in events:
@@ -270,6 +280,7 @@ def fetch_season_finished(slug):
 
     finished.sort(key=lambda x: x["dt"])
     return finished
+
 
 
 
