@@ -596,15 +596,24 @@
             return mk.includes('doppia chance') || /^(1x|x2|12)\b/.test(mk);
         }
 
+        function getFilteredSlipOptions(m) {
+            const rawOpts = Array.isArray(m?.slip_options) ? m.slip_options : [];
+            return rawOpts
+                .filter(o => allowDoubleChance || !isDoubleChanceMarket(o.market))
+                .slice()
+                .sort((a, b) => Number(b.prob || 0) - Number(a.prob || 0));
+        }
+
         function getDisplayPick(m) {
             if (!m) return null;
-            if (allowDoubleChance) return m.safe_pick || null;
-            if (m.safe_pick && !isDoubleChanceMarket(m.safe_pick.market)) {
+            if (allowDoubleChance && m.safe_pick) return m.safe_pick;
+            if (!allowDoubleChance && m.safe_pick && !isDoubleChanceMarket(m.safe_pick.market)) {
                 return m.safe_pick;
             }
-            const alt = (m.slip_options || []).find(o => !isDoubleChanceMarket(o.market));
-            return alt || null;
+            const filtered = getFilteredSlipOptions(m);
+            return filtered[0] || null;
         }
+
 
 
 
@@ -940,7 +949,7 @@
                     </div>
                     ${(() => {
                         const rawOpts = Array.isArray(m.slip_options) ? [...m.slip_options] : [];
-                        const orderedOpts = [];
+                        const orderedOpts = getFilteredSlipOptions(m).slice(0, 3);
                         if (safePick) orderedOpts.push(safePick);
                         rawOpts
                             .filter(o => !safePick || o.market !== safePick.market)
