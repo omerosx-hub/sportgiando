@@ -4,6 +4,7 @@ import json
 import math
 import requests
 from datetime import datetime, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor
 
 START_DATE = "20240715"
 VERIF_FILE = "data/storico_verifiche.json"
@@ -43,15 +44,15 @@ def poisson_pmf(k, lam):
         return 1.0 if k == 0 else 0.0
     return (math.exp(-lam) * (lam ** k)) / math.factorial(k)
 
-def dixon_coles_tau(i, j, lam_h, lam_a, rho=-0.11):
+def dixon_coles_tau(i, j, lam_h, lam_a, rho=-0.12):
     if i == 0 and j == 0:
-        return 1.0 - (lam_h * lam_a * rho)
+        return max(0.0, 1.0 - (lam_h * lam_a * rho))
     elif i == 0 and j == 1:
-        return 1.0 + (lam_h * rho)
+        return max(0.0, 1.0 + (lam_h * rho))
     elif i == 1 and j == 0:
-        return 1.0 + (lam_a * rho)
+        return max(0.0, 1.0 + (lam_a * rho))
     elif i == 1 and j == 1:
-        return 1.0 - rho
+        return max(0.0, 1.0 - rho)
     return 1.0
 
 def check_safe_pick_hit(market, hg, ag):
@@ -64,11 +65,15 @@ def check_safe_pick_hit(market, hg, ag):
         return hg >= ag
     if market == "X2 Doppia Chance":
         return ag >= hg
+    if market == "Over 1.5 Gol":
+        return tot >= 2
+    if market == "Under 3.5 Gol":
+        return tot <= 3
     if market == "Over 2.5 Gol":
         return tot >= 3
     if market == "Under 2.5 Gol":
         return tot <= 2
-    if market == "Gol (Entrambe Segnano)":
+    if market in ("Gol (Entrambe)", "Gol (Entrambe Segnano)"):
         return hg >= 1 and ag >= 1
     if market == "NoGol":
         return hg == 0 or ag == 0
@@ -78,19 +83,48 @@ def check_safe_pick_hit(market, hg, ag):
         return 2 <= tot <= 4
     return False
 
-def predict_match_from_history(match, team_history, info):
+def update_elo(elo_map, home, away, hg, ag, k_factor=22.0):
+    r_h = elo_map.get(home, 1500.0)
+    r_a = elo_map.get(away, 1500.0)
+    exp_h = 1.0 / (1.0 + 10.0 ** ((r_a - (r_h + 65.0)) / 400.0))
+    act_h = 1.0 if hg > ag else (0.5 if hg == ag else 0.0)
+    goal_diff = abs(hg - ag)
+    mult = 1.0 if goal_diff <= 1 else (1.25 if goal_diff == 2 else 1.50)
+    delta = k_factor * mult * (act_h - exp_h)
+    elo_map[home] = r_h + delta
+    elo_map[away] = r_a - delta
+def predict_match_from_history(match, team_history, elo_map, info):
     home = match["home"]
     away = match["away"]
     base = info["base"]
     h_adv = info["h_adv"]
 
-    h_games = team_history.get(home, [])[-12:]
-    a_games = team_history.get(away, [])[-12:]
-
-    if len(h_games) < 3 or len(a_games) < 3:
+    all_h = team_history.get(home, [])
+    all_a = team_history.get(away, [])
+    if len(all_h) < 4 or len(all_a) < 4:
         return None
 
-    def weighted_stats(team, games):
+    h_home_games = [g for g in all_h if g["home"] == home][-15:]
+    a_away_games = [g for g in all_a if g["away"] == away][-15:]
+    h_recent = all_h[-12:]
+    a_recent = all_a[-12:]
+
+    def venue_stats(team, games, is_home):
+        if not games:
+            return base, base
+        gf_w, ga_w, w_sum = 0.0, 0.0, 0.0
+        for idx, g in enumerate(games):
+            w = 0.90 ** (len(games) - 1 - idx)
+            if is_home:
+                gf_w += g["hg"] * w
+                ga_w += g["ag"] * w
+            else:
+                gf_w += g["ag"] * w
+                ga_w += g["hg"] * w
+            w_sum += w
+        return (gf_w / w_sum), (ga_w / w_sum)
+
+    def overall_stats(team, games):
         gf_w, ga_w, w_sum = 0.0, 0.0, 0.0
         for idx, g in enumerate(games):
             w = 0.88 ** (len(games) - 1 - idx)
@@ -103,13 +137,40 @@ def predict_match_from_history(match, team_history, info):
             w_sum += w
         return (gf_w / w_sum), (ga_w / w_sum)
 
-    h_att, h_def = weighted_stats(home, h_games)
-    a_att, a_def = weighted_stats(away, a_games)
+    hv_att, hv_def = venue_stats(home, h_home_games, True)
+    ho_att, ho_def = overall_stats(home, h_recent)
+    h_att = 0.60 * hv_att + 0.40 * ho_att if len(h_home_games) >= 3 else ho_att
+    h_def = 0.60 * hv_def + 0.40 * ho_def if len(h_home_games) >= 3 else ho_def
 
-    lam_h = max(0.35, min(3.8, ((h_att / base) * (a_def / base) * base * h_adv)))
-    lam_a = max(0.30, min(3.5, ((a_att / base) * (h_def / base) * base) / (h_adv ** 0.35)))
+    av_att, av_def = venue_stats(away, a_away_games, False)
+    ao_att, ao_def = overall_stats(away, a_recent)
+    a_att = 0.60 * av_att + 0.40 * ao_att if len(a_away_games) >= 3 else ao_att
+    a_def = 0.60 * av_def + 0.40 * ao_def if len(a_away_games) >= 3 else ao_def
 
-    p1 = px = p2 = p_over25 = p_btts = 0.0
+    elo_h = elo_map.get(home, 1500.0)
+    elo_a = elo_map.get(away, 1500.0)
+    elo_diff = max(-450.0, min(450.0, elo_h - elo_a))
+    elo_mult_h = 1.0 + (elo_diff / 400.0) * 0.24
+    elo_mult_a = 1.0 - (elo_diff / 400.0) * 0.24
+
+    def form_ppg(team, games):
+        last5 = games[-5:]
+        pts = 0
+        for g in last5:
+            if g["home"] == team:
+                pts += 3 if g["hg"] > g["ag"] else (1 if g["hg"] == g["ag"] else 0)
+            else:
+                pts += 3 if g["ag"] > g["hg"] else (1 if g["ag"] == g["hg"] else 0)
+        return pts / max(len(last5), 1)
+
+    form_diff = form_ppg(home, all_h) - form_ppg(away, all_a)
+    form_mult_h = max(0.92, min(1.08, 1.0 + form_diff * 0.025))
+    form_mult_a = max(0.92, min(1.08, 1.0 - form_diff * 0.025))
+
+    lam_h = max(0.28, min(4.2, ((h_att / base) * (a_def / base) * base * h_adv * elo_mult_h * form_mult_h)))
+    lam_a = max(0.25, min(3.8, ((a_att / base) * (h_def / base) * base * elo_mult_a * form_mult_a) / (h_adv ** 0.30)))
+
+    p1 = px = p2 = p_o15 = p_over25 = p_u35 = p_btts = 0.0
     p_mg13 = p_mg24 = 0.0
 
     for i in range(8):
@@ -117,19 +178,24 @@ def predict_match_from_history(match, team_history, info):
         for j in range(8):
             pj = poisson_pmf(j, lam_a)
             prob = pi * pj * dixon_coles_tau(i, j, lam_h, lam_a)
+            tot_g = i + j
             if i > j:
                 p1 += prob
             elif i == j:
                 px += prob
             else:
                 p2 += prob
-            if (i + j) >= 3:
+            if tot_g >= 2:
+                p_o15 += prob
+            if tot_g >= 3:
                 p_over25 += prob
+            if tot_g <= 3:
+                p_u35 += prob
             if i >= 1 and j >= 1:
                 p_btts += prob
-            if 1 <= (i + j) <= 3:
+            if 1 <= tot_g <= 3:
                 p_mg13 += prob
-            if 2 <= (i + j) <= 4:
+            if 2 <= tot_g <= 4:
                 p_mg24 += prob
 
     tot = p1 + px + p2
@@ -141,13 +207,13 @@ def predict_match_from_history(match, team_history, info):
     sorted_p = sorted(probs.values(), reverse=True)
     gap = sorted_p[0] - sorted_p[1]
 
-    conf = 5 if gap >= 32 else (4 if gap >= 22 else (3 if gap >= 14 else (2 if gap >= 7 else 1)))
-
     candidates = [
         {"market": "1 Fisso", "prob": probs["1"]},
         {"market": "2 Fisso", "prob": probs["2"]},
         {"market": "1X Doppia Chance", "prob": probs["1"] + probs["X"]},
         {"market": "X2 Doppia Chance", "prob": probs["2"] + probs["X"]},
+        {"market": "Over 1.5 Gol", "prob": round(p_o15 * 100)},
+        {"market": "Under 3.5 Gol", "prob": round(p_u35 * 100)},
         {"market": "Over 2.5 Gol", "prob": round(p_over25 * 100)},
         {"market": "Under 2.5 Gol", "prob": round((1 - p_over25) * 100)},
         {"market": "Gol (Entrambe Segnano)", "prob": round(p_btts * 100)},
@@ -155,9 +221,36 @@ def predict_match_from_history(match, team_history, info):
         {"market": "Multigol 1-3", "prob": round(p_mg13 * 100)},
         {"market": "Multigol 2-4", "prob": round(p_mg24 * 100)},
     ]
-    valid = [c for c in candidates if 58 <= c["prob"] <= 88]
-    best = max(valid, key=lambda x: x["prob"]) if valid else max(candidates, key=lambda x: x["prob"])
+
+    def pick_score(c):
+        prob = c["prob"]
+        odd = round(max(1.10, 100.0 / max(10, prob)), 2)
+        score = float(prob)
+        if prob >= 78 and odd >= 1.20:
+            score += 6.0
+        elif 1.25 <= odd <= 1.70 and prob >= 66:
+            score += 4.5
+        elif odd < 1.15:
+            score -= 6.0
+        elif odd > 2.15:
+            score -= 8.0
+        return score
+
+    best = max(candidates, key=pick_score)
     fair_odd = round(max(1.12, 100.0 / max(10, best["prob"])), 2)
+
+    main_prob = sorted_p[0]
+    safe_prob = best["prob"]
+    raw_stars = 1
+    if safe_prob >= 66 or main_prob >= 48:
+        raw_stars += 1
+    if safe_prob >= 73 or main_prob >= 58:
+        raw_stars += 1
+    if safe_prob >= 79 and (gap >= 16 or main_prob >= 62):
+        raw_stars += 1
+    if safe_prob >= 84 and gap >= 24:
+        raw_stars += 1
+    conf = max(1, min(5, raw_stars))
 
     hg, ag = match["hg"], match["ag"]
     actual_sign = "1" if hg > ag else ("2" if ag > hg else "X")
@@ -177,6 +270,8 @@ def predict_match_from_history(match, team_history, info):
         "time": match["time_str"],
         "home": home,
         "away": away,
+        "raw_xg_h": round(lam_h, 3),
+        "raw_xg_a": round(lam_a, 3),
         "predicted_score": f"{round(lam_h)} - {round(lam_a)}",
         "expected_goals": f"xG Attesi: {lam_h:.2f} - {lam_a:.2f}",
         "pred_sign": pred_sign,
@@ -185,6 +280,8 @@ def predict_match_from_history(match, team_history, info):
         "btts": f"{round(p_btts*100)}% (Gol)" if pred_btts else f"{round((1-p_btts)*100)}% (NoGol)",
         "safe_pick": {"market": best["market"], "prob": best["prob"], "odd": fair_odd},
         "actual_score": f"{hg} - {ag}",
+        "actual_hg": hg,
+        "actual_ag": ag,
         "status": "finished",
         "hit_1x2": hit_1x2,
         "hit_over": hit_over,
@@ -192,9 +289,6 @@ def predict_match_from_history(match, team_history, info):
         "hit_safe": hit_safe,
         "is_backtest": True
     }
-
-from concurrent.futures import ThreadPoolExecutor
-
 def fetch_season_finished(slug):
     start_dt = datetime.strptime(START_DATE, "%Y%m%d").replace(tzinfo=timezone.utc)
     end_dt = datetime.now(timezone.utc) - timedelta(days=1)
@@ -213,22 +307,14 @@ def fetch_season_finished(slug):
         days.append(curr.strftime("%Y%m%d"))
         curr += timedelta(days=1)
 
-    debug_printed = False
-
     def fetch_day(d_str):
-        nonlocal debug_printed
         url = f"{base_url}/{slug}/scoreboard?dates={d_str}"
         try:
             r = requests.get(url, headers=headers, timeout=10)
-            if not debug_printed and slug == "ita.1" and d_str.endswith("15"):
-                debug_printed = True
-                print(f"    [DEBUG {d_str}] HTTP {r.status_code} | len={len(r.text)}", flush=True)
             if r.ok:
                 return r.json().get("events", [])
-        except Exception as e:
-            if not debug_printed and slug == "ita.1":
-                debug_printed = True
-                print(f"    [DEBUG ERR] {e}", flush=True)
+        except Exception:
+            pass
         return []
 
     seen_ids = set()
@@ -281,10 +367,9 @@ def fetch_season_finished(slug):
     finished.sort(key=lambda x: x["dt"])
     return finished
 
-
-
-
 def parse_xg(record):
+    if "raw_xg_h" in record and "raw_xg_a" in record:
+        return float(record["raw_xg_h"]), float(record["raw_xg_a"])
     xg_str = record.get("expected_goals", "")
     m = re.search(r"([0-9]+\.[0-9]+)\s*-\s*([0-9]+\.[0-9]+)", xg_str)
     if m:
@@ -321,16 +406,18 @@ def main():
 
     all_raw_games.sort(key=lambda x: x["dt"])
     team_history = {}
+    elo_map = {}
     backtest_records = []
 
     for g in all_raw_games:
         info = FOOTBALL_LEAGUES[g["slug"]]
         if g["event_id"] not in existing_ids:
-            rec = predict_match_from_history(g, team_history, info)
+            rec = predict_match_from_history(g, team_history, elo_map, info)
             if rec:
                 backtest_records.append(rec)
         team_history.setdefault(g["home"], []).append(g)
         team_history.setdefault(g["away"], []).append(g)
+        update_elo(elo_map, g["home"], g["away"], g["hg"], g["ag"])
 
     all_records = existing_records + backtest_records
     all_records.sort(key=lambda r: r.get("date_iso", r.get("time", "")), reverse=True)
