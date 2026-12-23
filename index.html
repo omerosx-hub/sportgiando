@@ -548,7 +548,7 @@
         async function loadData() {
             updateSlipTabLabel();
             try {
-                const res = await fetch('data/pronostici.json?t=' + Date.now());
+				const res = await fetch('data/pronostici.json?t=' + Date.now(), { cache: 'no-store' });
                 const data = await res.json();
                 const shortDate = data.last_update ? data.last_update.slice(0, 5) + ' ' + data.last_update.slice(11) : '--';
                 document.getElementById('last-update').innerHTML = '&#128338; ' + shortDate;
@@ -560,14 +560,14 @@
             }
 
             try {
-                const resV = await fetch('data/storico_verifiche.json?t=' + Date.now());
+				const resV = await fetch('data/storico_verifiche.json?t=' + Date.now(), { cache: 'no-store' });
                 const dataV = await resV.json();
                 verifyStats = dataV.stats || verifyStats;
                 verifiedRecords = (dataV.records || []).filter(r => r.status === 'finished' && r.sport === 'Calcio');
             } catch (e) {}
 
             try {
-                const resS = await fetch('data/standings.json?t=' + Date.now());
+				const resS = await fetch('data/standings.json?t=' + Date.now(), { cache: 'no-store' });
                 if (resS.ok) {
                     standingsMap = await resS.json();
                     if (activeTab === 'pred') {
@@ -1974,7 +1974,27 @@ function renderSlipBuilder() {
         } catch (e) {
             console.error("Errore Firebase:", e);
         }
-    </script>
+
+        let lastLoadTimestamp = Date.now();
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                const elapsedMinutes = (Date.now() - lastLoadTimestamp) / 60000;
+                if (elapsedMinutes > 10) {
+                    lastLoadTimestamp = Date.now();
+                    loadData();
+                    if (activeTab === 'verify') renderVerified();
+                }
+            }
+        });
+
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) {
+                loadData();
+            }
+        });
+
+		</script>
 
 	<footer style="text-align:center; padding:18px 12px 26px; font-size:11px; color:#64748b; border-top:1px solid rgba(255,255,255,0.06); margin-top:24px;">
     &copy; 2026 Giando's Predictor AI &bull; Tutti i diritti riservati.<br>
