@@ -693,12 +693,12 @@
                 else if (currentLeague === 'VALUE') matchLeague = Boolean(m.is_value);
                 else if (currentLeague !== 'ALL') matchLeague = (m.league === currentLeague);
 
-                const stars = Number(m.confidence) || 1;
-                let matchStars = true;
-                if (selectedStars === '5') matchStars = (stars === 5);
-                else if (selectedStars === '4') matchStars = (stars >= 4);
-                else if (selectedStars === '3') matchStars = (stars >= 3);
-                else if (selectedStars === 'LOW') matchStars = (stars <= 2);
+                if (selectedStars === '5' && getMatchStars(m) !== 5) return false;
+                if (selectedStars === '4' && getMatchStars(m) < 4) return false;
+                if (selectedStars === '3' && getMatchStars(m) < 3) return false;
+                if (selectedStars === 'LOW' && getMatchStars(m) > 2) return false;
+
+
 
                 const matchDate = selectedDate === 'ALL' ? true : String(m.time || '').startsWith(selectedDate);
                 const matchQuery = query === '' ? true : (
@@ -1451,17 +1451,17 @@ function renderSlipBuilder() {
         }
 		
         function getMatchStars(m) {
-            const p1 = Number(m.probs?.['1']) || 0;
-            const p2 = Number(m.probs?.['2']) || 0;
-            const safeProb = Number(m.safe_pick?.prob) || 0;
-            const bestProb = Math.max(p1, p2, safeProb);
+            const baseConf = Number(m.confidence) || 1;
+            const disp = typeof getDisplayPick === 'function' ? getDisplayPick(m) : m.safe_pick;
+            const origProb = Number(m.safe_pick?.prob) || 0;
+            const dispProb = Number(disp?.prob) || origProb;
 
-            if (bestProb >= 75) return 5;
-            if (bestProb >= 68) return 4;
-            if (bestProb >= 60) return 3;
-            if (bestProb >= 53) return 2;
-            return 1;
+            if (dispProb < origProb - 6) {
+                return Math.max(1, baseConf - 1);
+            }
+            return Math.max(1, Math.min(5, baseConf));
         }
+
 
 
 		
