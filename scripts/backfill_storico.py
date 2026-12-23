@@ -192,31 +192,42 @@ def predict_match_from_history(match, team_history, info):
         "hit_safe": hit_safe,
         "is_backtest": True
     }
+from concurrent.futures import ThreadPoolExecutor
+
 def fetch_season_finished(slug):
     start_dt = datetime.strptime(START_DATE, "%Y%m%d").replace(tzinfo=timezone.utc)
     end_dt = datetime.now(timezone.utc) - timedelta(days=1)
-    seen_ids = set()
-    finished = []
-    session = requests.Session()
-    session.headers.update({
+    headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-    })
+    }
     api_host = ".".join(["site", "api", "espn", "com"])
     base_url = f"https://{api_host}/apis/site/v2/sports/soccer"
 
+    chunks = []
     curr = start_dt
     while curr <= end_dt:
-        chunk_end = min(curr + timedelta(days=30), end_dt)
-        d1 = curr.strftime("%Y%m%d")
-        d2 = chunk_end.strftime("%Y%m%d")
+        chunk_end = min(curr + timedelta(days=7), end_dt)
+        chunks.append((curr.strftime("%Y%m%d"), chunk_end.strftime("%Y%m%d")))
+        curr = chunk_end + timedelta(days=1)
+
+    def fetch_chunk(date_range):
+        d1, d2 = date_range
         url = f"{base_url}/{slug}/scoreboard?dates={d1}-{d2}&limit=500"
-
         try:
-            r = session.get(url, timeout=8)
-            events = r.json().get("events", []) if r.ok else []
+            r = requests.get(url, headers=headers, timeout=10)
+            if r.ok:
+                return r.json().get("events", [])
         except Exception:
-            events = []
+            pass
+        return []
 
+    seen_ids = set()
+    finished = []
+
+    with ThreadPoolExecutor(max_workers=12) as executor:
+        results = executor.map(fetch_chunk, chunks)
+
+    for events in results:
         for ev in events:
             eid = str(ev.get("id"))
             if eid in seen_ids:
@@ -257,10 +268,9 @@ def fetch_season_finished(slug):
                 "ag": ag
             })
 
-        curr = chunk_end + timedelta(days=1)
-
     finished.sort(key=lambda x: x["dt"])
     return finished
+
 
 
 def parse_xg(record):
