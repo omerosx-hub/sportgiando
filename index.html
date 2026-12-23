@@ -401,7 +401,7 @@
         let verifyLeagueFilter = 'ALL';
         let verifyRoundFilter = 'ALL';
         let verifyStarsFilter = 'ALL';
-        let verifySeasonFilter = 'ALL';
+		let verifySeasonFilter = 'LATEST';
 	    let verifySportFilter = 'Calcio';
         let userStake = Number(localStorage.getItem('sg_stake')) || 10;
         let excludedSlipIds = new Set();
@@ -1520,6 +1520,20 @@ function renderSlipBuilder() {
             return getMatchSortKey(m);
         }
 
+        const LEAGUE_MATCHES_PER_ROUND = {
+            "Serie A": 10,
+            "Serie B": 10,
+            "Premier League": 10,
+            "Championship": 12,
+            "Bundesliga": 9,
+            "2. Bundesliga": 9,
+            "La Liga": 10,
+            "La Liga 2": 11,
+            "Ligue 1": 9,
+            "Ligue 2": 9,
+            "Eredivisie": 9
+        };
+
         function attachRoundNumbers(records) {
             const bySeasonLg = {};
             records.forEach(r => {
@@ -1533,35 +1547,30 @@ function renderSlipBuilder() {
             Object.values(bySeasonLg).forEach(({ season, lg, list }) => {
                 list.sort((a, b) => getFullChronoKey(a).localeCompare(getFullChronoKey(b)));
 
+                const perRound = LEAGUE_MATCHES_PER_ROUND[lg];
+                if (perRound) {
+                    list.forEach((item, idx) => {
+                        item._round = Math.floor(idx / perRound) + 1;
+                    });
+                    return;
+                }
+
                 const stTable = (season === '2026/2027' && typeof standingsMap !== 'undefined') ? (standingsMap[lg] || []) : [];
                 const maxPlayed = stTable.reduce((mx, t) => Math.max(mx, Number(t.played) || 0), 0);
 
                 const clusters = [];
-                let seenTeams = new Set();
-
                 list.forEach(item => {
                     const ts = Date.parse(getFullChronoKey(item));
-                    const h = (item.home || '').trim();
-                    const a = (item.away || '').trim();
-
                     if (!clusters.length || isNaN(ts)) {
                         clusters.push([item]);
-                        seenTeams = new Set([h, a]);
                     } else {
                         const prevItem = clusters[clusters.length - 1][clusters[clusters.length - 1].length - 1];
                         const prevTs = Date.parse(getFullChronoKey(prevItem));
                         const diffHours = (ts - prevTs) / (1000 * 60 * 60);
-
-                        const teamRepeated = seenTeams.has(h) || seenTeams.has(a);
-                        const isLongBreak = diffHours > 84 && clusters[clusters.length - 1].length >= 5;
-
-                        if (teamRepeated || isLongBreak) {
+                        if (diffHours > 60) {
                             clusters.push([item]);
-                            seenTeams = new Set([h, a]);
                         } else {
                             clusters[clusters.length - 1].push(item);
-                            seenTeams.add(h);
-                            seenTeams.add(a);
                         }
                     }
                 });
@@ -1575,6 +1584,7 @@ function renderSlipBuilder() {
                 });
             });
         }
+
 
 
 
@@ -1603,9 +1613,12 @@ function renderSlipBuilder() {
                 : verifiedRecords.filter(r => r.sport === verifySportFilter);
 
             const availableSeasons = [...new Set(bySport.map(r => getRecordSeason(r)))].sort((a, b) => b.localeCompare(a));
-            if (verifySeasonFilter !== 'ALL' && !availableSeasons.includes(verifySeasonFilter)) {
-                verifySeasonFilter = 'ALL';
+            if (verifySeasonFilter === 'LATEST') {
+                verifySeasonFilter = availableSeasons[0] || 'ALL';
+            } else if (verifySeasonFilter !== 'ALL' && !availableSeasons.includes(verifySeasonFilter)) {
+                verifySeasonFilter = availableSeasons[0] || 'ALL';
             }
+
 
             const bySeason = verifySeasonFilter === 'ALL'
                 ? bySport
