@@ -948,17 +948,8 @@
                         </div>
                     </div>
                     ${(() => {
-                        const rawOpts = Array.isArray(m.slip_options) ? [...m.slip_options] : [];
                         const orderedOpts = getFilteredSlipOptions(m).slice(0, 3);
-                        if (safePick) orderedOpts.push(safePick);
-                        rawOpts
-                            .filter(o => !safePick || o.market !== safePick.market)
-                            .sort((a, b) => {
-                                const penA = (a.market.includes('Corner') || a.market.includes('Cartellini')) ? 4 : 0;
-                                const penB = (b.market.includes('Corner') || b.market.includes('Cartellini')) ? 4 : 0;
-                                return (b.prob - penB) - (a.prob - penA);
-                            })
-                            .forEach(o => { if (orderedOpts.length < 3) orderedOpts.push(o); });
+                        if (orderedOpts.length === 0) return '';
 
                         const slipItem = mySlipItems.find(x => String(x.event_id) === String(m.event_id));
                         const tiers = [
