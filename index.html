@@ -1466,6 +1466,7 @@ function renderSlipBuilder() {
 
 		
         function evaluateSafePick(m) {
+            if (typeof m.hit_safe === 'boolean') return m.hit_safe;
             if (!m.safe_pick || !m.safe_pick.market) return null;
             const market = m.safe_pick.market;
             let hg = Number(m.actual_hg);
@@ -1486,6 +1487,8 @@ function renderSlipBuilder() {
             if (market === '1X Doppia Chance') return hg >= ag;
             if (market === 'X2 Doppia Chance') return ag >= hg;
             if (market === '12 Doppia Chance') return hg !== ag;
+            if (market === 'Over 1.5 Gol') return tot >= 2;
+            if (market === 'Under 3.5 Gol') return tot <= 3;
             if (market === 'Over 2.5 Gol') return tot > 2.5;
             if (market === 'Under 2.5 Gol') return tot < 2.5;
             if (market === 'Gol (Entrambe)' || market === 'Gol (Entrambe Segnano)') return hg > 0 && ag > 0;
@@ -1495,6 +1498,7 @@ function renderSlipBuilder() {
 
             return null;
         }
+
 
 
         function getMatchSortKey(m) {
