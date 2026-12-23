@@ -556,11 +556,12 @@ def get_football_predictions(now_dt, ai_w, standings_data=None):
                 safe_prob = best_safe["prob"]
 
                 raw_stars = 1
-                if safe_prob >= 66 or main_prob >= 48: raw_stars += 1
-                if safe_prob >= 73 or main_prob >= 58: raw_stars += 1
-                if safe_prob >= 79 and (dom_gap >= 16 or main_prob >= 62): raw_stars += 1
-                if safe_prob >= 84 and dom_gap >= 24: raw_stars += 1
+                if safe_prob >= 68 or main_prob >= 50: raw_stars += 1
+                if safe_prob >= 75 or main_prob >= 60: raw_stars += 1
+                if safe_prob >= 80 and (dom_gap >= 22 or main_prob >= 64): raw_stars += 1
+                if safe_prob >= 86 and dom_gap >= 30: raw_stars += 1
                 confidence_stars = int(np.clip(raw_stars, 1, 5))
+
 
                 results.append({
                     "event_id": str(ev["id"]), "sport_slug": "soccer", "league_slug": slug,

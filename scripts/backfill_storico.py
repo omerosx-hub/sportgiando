@@ -242,15 +242,16 @@ def predict_match_from_history(match, team_history, elo_map, info):
     main_prob = sorted_p[0]
     safe_prob = best["prob"]
     raw_stars = 1
-    if safe_prob >= 66 or main_prob >= 48:
+    if safe_prob >= 68 or main_prob >= 50:
         raw_stars += 1
-    if safe_prob >= 73 or main_prob >= 58:
+    if safe_prob >= 75 or main_prob >= 60:
         raw_stars += 1
-    if safe_prob >= 79 and (gap >= 16 or main_prob >= 62):
+    if safe_prob >= 80 and (gap >= 22 or main_prob >= 64):
         raw_stars += 1
-    if safe_prob >= 84 and gap >= 24:
+    if safe_prob >= 86 and gap >= 30:
         raw_stars += 1
     conf = max(1, min(5, raw_stars))
+
 
     hg, ag = match["hg"], match["ag"]
     actual_sign = "1" if hg > ag else ("2" if ag > hg else "X")
