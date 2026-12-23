@@ -498,10 +498,11 @@ def get_football_predictions(now_dt, ai_w, standings_data=None):
                 fair_2 = round(1 / p2, 2) if p2 > 0.05 else 99.0
 
                 is_value = bool(
-                    (bookie["1"] > 1.05 and (p1 - (1.0 / bookie["1"])) >= 0.04 and p1 >= 0.36) or
-                    (bookie["X"] > 1.05 and (px - (1.0 / bookie["X"])) >= 0.04 and px >= 0.30) or
-                    (bookie["2"] > 1.05 and (p2 - (1.0 / bookie["2"])) >= 0.04 and p2 >= 0.36)
+                    (bookie["1"] > 1.05 and (p1 - (1.0 / bookie["1"])) >= 0.022 and p1 >= 0.35) or
+                    (bookie["X"] > 1.05 and (px - (1.0 / bookie["X"])) >= 0.025 and px >= 0.28) or
+                    (bookie["2"] > 1.05 and (p2 - (1.0 / bookie["2"])) >= 0.022 and p2 >= 0.35)
                 )
+
 
                 mg_best = f"MG 1-3 ({round(p_mg13*100)}%)" if p_mg13 >= p_mg24 else f"MG 2-4 ({round(p_mg24*100)}%)"
                 over_label = "Over 2.5" if p_o25 >= ai_w["over25_thresh"] else "Under 2.5"
