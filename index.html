@@ -1660,8 +1660,13 @@ function renderSlipBuilder() {
                 if (res === true) calcHits++;
             });
 
+            let activeHits = 0, activeTotal = 0;
             filteredVerified.forEach(m => {
                 const res = evaluateSafePick(m);
+                if (res !== null) {
+                    activeTotal++;
+                    if (res === true) activeHits++;
+                }
                 const odd = Number(m.safe_pick?.odd) || 0;
                 if (res === null || odd <= 1) return;
                 roiBets++;
@@ -1673,6 +1678,7 @@ function renderSlipBuilder() {
                     roiProfitUnits -= 1;
                 }
             });
+
 
             const roiPct = roiBets > 0 ? ((roiProfitUnits / roiBets) * 100).toFixed(1) : '0.0';
             const roiSign = roiProfitUnits >= 0 ? '+' : '';
@@ -1746,9 +1752,9 @@ function renderSlipBuilder() {
                 <div style="grid-column: 1 / -1; background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:11px 14px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
                     <div>
                         <span style="display:block; font-size:10px; color:#34d399; font-weight:800; text-transform:uppercase;">&#x2705; Consigliate Prese (Filtro Attivo)</span>
-                        <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${roiHits}/${roiBets} giocate &bull; Stagione: ${calcHits}/${calcChecked} (${safePickGlobal})</span>
+                        <span style="font-size:11px; color:#e2e8f0; font-weight:700;">${activeHits}/${activeTotal} giocate &bull; Stagione: ${calcHits}/${calcChecked} (${safePickGlobal})</span>
                     </div>
-                    <div style="font-size:21px; font-weight:900; color:#34d399;">${roiBets > 0 ? Math.round((roiHits / roiBets) * 100) + '%' : safePickGlobal}</div>
+                    <div style="font-size:21px; font-weight:900; color:#34d399;">${activeTotal > 0 ? Math.round((activeHits / activeTotal) * 100) + '%' : safePickGlobal}</div>
                 </div>`;
 
             document.getElementById('verify-summary-box').innerHTML = aiBanner + `
