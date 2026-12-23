@@ -284,8 +284,8 @@
             <button id="tab-ver" class="tab-btn" onclick="switchTab('ver')">&#9989; Verifica</button>
         </div>
 
-        <div id="controls-area">
-            <div class="filters-row" style="display:grid; grid-template-columns: 1.2fr 1fr; gap:8px; margin-bottom:8px;">
+<div id="controls-area">
+            <div class="filters-row" style="margin-bottom:8px;">
                 <select id="league-select" class="filter-select" style="width:100%;" onchange="applyFilters()">
                     <option value="ALL">&#x1F3C6; Campionati &amp; Coppe</option>
                     <option value="TOP">&#x1F525; Solo Top Pick</option>
@@ -317,10 +317,14 @@
                         <option value="Coupe de France">&#x1F1EB;&#x1F1F7; Coupe de France</option>
                     </optgroup>
                 </select>
-				<div style="position:relative; width:100%;">
-                    <input id="search-input" type="text" oninput="applyFilters()" placeholder="&#x1F50D; Squadra..." class="filter-select" style="width:100%; padding:0 34px 0 12px; background-image:none;">
-                    <button id="clear-search" type="button" onclick="document.getElementById('search-input').value=''; applyFilters();" aria-label="Cancella ricerca" style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; border:none; background:rgba(148,163,184,0.28); color:#f8fafc; font-size:12px; font-weight:800; line-height:1; cursor:pointer; align-items:center; justify-content:center; padding:0;">&#x2715;</button>
+            </div>
+
+            <div class="filters-row" style="display:grid; grid-template-columns: 1fr auto; gap:8px; margin-bottom:8px; align-items:stretch;">
+                <div style="position:relative; width:100%;">
+                    <input id="search-input" type="text" oninput="applyFilters()" placeholder="&#x1F50D; Squadra..." class="filter-select" style="width:100%; height:100%; padding:0 34px 0 12px; background-image:none;">
+                    <button id="clear-search" type="button" onclick="document.getElementById('search-input').value=''; applyFilters();" aria-label="Cancella ricerca" style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; border:none; background:rgba(148,163,184,0.28); color:#f8fafc; font-size:12px; font-weight:800; line-height:1; cursor:pointer; padding:0;">&#x2715;</button>
                 </div>
+                <button id="dc-toggle-btn" type="button" onclick="toggleDoubleChance()" style="padding:0 14px; min-height:42px; border-radius:12px; border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">DC: OFF</button>
             </div>
 
             <div class="filters-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
@@ -351,15 +355,15 @@
             </button>
         </div>
 
+        <div id="star-filters" style="display:flex; gap:6px; overflow-x:auto; padding:8px 0 4px 0;">
+            <button class="star-btn" onclick="setStarFilter('ALL', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:#fbbf24; color:#0f172a; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">Tutte ?</button>
+            <button class="star-btn" onclick="setStarFilter('5', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">5 ?</button>
+            <button class="star-btn" onclick="setStarFilter('4', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">4+ ?</button>
+            <button class="star-btn" onclick="setStarFilter('3', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">3+ ?</button>
+            <button class="star-btn" onclick="setStarFilter('LOW', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">1-2 ?</button>
+        </div>
 
-		<div id="star-filters" style="display:flex; gap:6px; overflow-x:auto; padding:8px 0 4px 0;">
-			<button class="star-btn" onclick="setStarFilter('ALL', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:#fbbf24; color:#0f172a; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">Tutte &#9733;</button>
-			<button class="star-btn" onclick="setStarFilter('5', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">5 &#9733;</button>
-			<button class="star-btn" onclick="setStarFilter('4', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">4+ &#9733;</button>
-			<button class="star-btn" onclick="setStarFilter('3', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">3+ &#9733;</button>
-			<button class="star-btn" onclick="setStarFilter('LOW', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">1-2 &#9733;</button>
-			<button id="dc-toggle-btn" onclick="toggleDoubleChance()" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap; margin-left:auto;">DC: OFF</button>
-		</div>
+
 
         <div id="verify-summary-box" class="verify-summary" style="display:none;"></div>
         <main id="matches-grid" class="matches-list"></main>
