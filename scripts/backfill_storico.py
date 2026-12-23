@@ -5,7 +5,7 @@ import math
 import requests
 from datetime import datetime, timedelta, timezone
 
-START_DATE = "20260801"
+START_DATE = "20240715"
 VERIF_FILE = "data/storico_verifiche.json"
 
 FOOTBALL_LEAGUES = {
@@ -30,6 +30,13 @@ FOOTBALL_LEAGUES = {
     "ger.dfb_pokal": {"name": "DFB-Pokal", "h_adv": 1.16, "base": 1.52},
     "fra.coupe_de_france": {"name": "Coupe de France", "h_adv": 1.15, "base": 1.36},
 }
+
+def get_football_season(dt):
+    if dt.year <= 1900:
+        return "2026/2027"
+    if dt.month >= 7:
+        return f"{dt.year}/{dt.year + 1}"
+    return f"{dt.year - 1}/{dt.year}"
 
 def poisson_pmf(k, lam):
     if lam <= 0:
@@ -165,6 +172,8 @@ def predict_match_from_history(match, team_history, info):
         "event_id": match["event_id"],
         "sport": "Calcio",
         "league": info["name"],
+        "season": match["season"],
+        "date_iso": match["dt"].isoformat(),
         "time": match["time_str"],
         "home": home,
         "away": away,
@@ -196,7 +205,7 @@ def fetch_season_finished(slug):
 
     curr = start_dt
     while curr <= end_dt:
-        chunk_end = min(curr + timedelta(days=7), end_dt)
+        chunk_end = min(curr + timedelta(days=14), end_dt)
         d1 = curr.strftime("%Y%m%d")
         d2 = chunk_end.strftime("%Y%m%d")
         url = f"{base_url}/{slug}/scoreboard?dates={d1}-{d2}&limit=500"
@@ -243,16 +252,17 @@ def fetch_season_finished(slug):
             dt_raw = ev.get("date", "")
             try:
                 dt = datetime.fromisoformat(dt_raw.replace("Z", "+00:00"))
-                time_str = dt.strftime("%d/%m %H:%M")
+                time_str = dt.strftime("%d/%m/%y %H:%M")
             except Exception:
                 dt = datetime.min.replace(tzinfo=timezone.utc)
-                time_str = "--/-- --:--"
+                time_str = "--/--/-- --:--"
 
             seen_ids.add(eid)
             finished.append({
                 "event_id": eid,
                 "slug": slug,
                 "dt": dt,
+                "season": get_football_season(dt),
                 "time_str": time_str,
                 "home": h_obj.get("team", {}).get("displayName", ""),
                 "away": a_obj.get("team", {}).get("displayName", ""),
@@ -283,7 +293,11 @@ def main():
         try:
             with open(VERIF_FILE, "r", encoding="utf-8") as f:
                 old = json.load(f)
-                existing_records = [r for r in old.get("records", []) if not r.get("is_backtest")]
+                for r in old.get("records", []):
+                    if not r.get("is_backtest"):
+                        if not r.get("season"):
+                            r["season"] = "2026/2027"
+                        existing_records.append(r)
         except Exception:
             existing_records = []
 
@@ -291,7 +305,7 @@ def main():
     all_raw_games = []
 
     for slug, info in FOOTBALL_LEAGUES.items():
-        print(f"Scarico storico {info['name']}...")
+        print(f"Scarico storico 3 stagioni {info['name']}...")
         games = fetch_season_finished(slug)
         print(f"  -> {len(games)} partite concluse trovate")
         all_raw_games.extend(games)
@@ -310,7 +324,7 @@ def main():
         team_history.setdefault(g["away"], []).append(g)
 
     all_records = existing_records + backtest_records
-    all_records.sort(key=lambda r: r.get("time", ""), reverse=True)
+    all_records.sort(key=lambda r: r.get("date_iso", r.get("time", "")), reverse=True)
 
     tot = len(all_records)
     acc_1x2 = round(sum(1 for r in all_records if r.get("hit_1x2")) / tot * 100) if tot else 0
