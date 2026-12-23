@@ -773,10 +773,18 @@ def update_and_verify_history(now_dt, new_predictions, ai_w):
         if rec.get("status") == "finished":
             if "hit_safe" not in rec:
                 rec["hit_safe"] = eval_pick_outcome(rec)
+            if not rec.get("season"):
+                dt_iso = rec.get("date_iso") or rec.get("sort_key") or ""
+                if len(dt_iso) >= 7 and dt_iso[:4].isdigit():
+                    yy, mm = int(dt_iso[:4]), int(dt_iso[5:7])
+                    rec["season"] = f"{yy}/{yy + 1}" if mm >= 7 else f"{yy - 1}/{yy}"
+                else:
+                    rec["season"] = "2026/2027"
             verified_list.append(rec)
 
-    verified_list.sort(key=lambda x: x.get("sort_key", x.get("time", "")), reverse=True)
-    verified_list = verified_list[:2500]
+    verified_list.sort(key=lambda x: x.get("date_iso") or x.get("sort_key") or x.get("time", ""), reverse=True)
+    verified_list = verified_list[:15000]
+
     updated_w = recalibrate_ai_weights(verified_list, ai_w)
     with open("data/ai_weights.json", "w", encoding="utf-8") as f:
         json.dump(updated_w, f, indent=4, default=bool)

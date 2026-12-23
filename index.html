@@ -1507,29 +1507,43 @@ function renderSlipBuilder() {
             return '';
         }
 
+        function getFullChronoKey(m) {
+            if (m.date_iso) return m.date_iso;
+            if (m.sort_key) return m.sort_key;
+            const parts = String(m.time || '').match(/(\d{2})\/(\d{2})(?:\/(\d{2,4}))?\s*(\d{2}:\d{2})?/);
+            if (parts) {
+                let y = parts[3] ? Number(parts[3]) : 2026;
+                if (y < 100) y += 2000;
+                const hm = parts[4] || '00:00';
+                return `${y}-${parts[2]}-${parts[1]}T${hm}:00Z`;
+            }
+            return getMatchSortKey(m);
+        }
+
         function attachRoundNumbers(records) {
-            const byLg = {};
+            const bySeasonLg = {};
             records.forEach(r => {
+                const season = getRecordSeason(r);
                 const lg = r.league || 'Altro';
-                if (!byLg[lg]) byLg[lg] = [];
-                byLg[lg].push(r);
+                const key = `${season}__${lg}`;
+                if (!bySeasonLg[key]) bySeasonLg[key] = { season, lg, list: [] };
+                bySeasonLg[key].list.push(r);
             });
 
-            Object.entries(byLg).forEach(([lg, list]) => {
-                list.sort((a, b) => getMatchSortKey(a).localeCompare(getMatchSortKey(b)));
-                const stTable = standingsMap[lg] || [];
+            Object.values(bySeasonLg).forEach(({ season, lg, list }) => {
+                list.sort((a, b) => getFullChronoKey(a).localeCompare(getFullChronoKey(b)));
+
+                const stTable = (season === '2026/2027' && typeof standingsMap !== 'undefined') ? (standingsMap[lg] || []) : [];
                 const maxPlayed = stTable.reduce((mx, t) => Math.max(mx, Number(t.played) || 0), 0);
 
-                // Raggruppa le partite dello stesso campionato in turni reali (pausa > 60 ore = nuova giornata)
                 const clusters = [];
                 list.forEach(item => {
-                    const sk = getMatchSortKey(item);
-                    const ts = sk ? Date.parse(sk.replace(' ', 'T') + ':00Z') : NaN;
+                    const ts = Date.parse(getFullChronoKey(item));
                     if (!clusters.length || isNaN(ts)) {
                         clusters.push([item]);
                     } else {
-                        const prevSk = getMatchSortKey(clusters[clusters.length - 1][clusters[clusters.length - 1].length - 1]);
-                        const prevTs = Date.parse(prevSk.replace(' ', 'T') + ':00Z');
+                        const prevItem = clusters[clusters.length - 1][clusters[clusters.length - 1].length - 1];
+                        const prevTs = Date.parse(getFullChronoKey(prevItem));
                         const diffHours = (ts - prevTs) / (1000 * 60 * 60);
                         if (diffHours > 60) {
                             clusters.push([item]);
@@ -1548,6 +1562,7 @@ function renderSlipBuilder() {
                 });
             });
         }
+
 
         function getRecordSeason(m) {
             if (m.season) return m.season;
