@@ -1537,18 +1537,31 @@ function renderSlipBuilder() {
                 const maxPlayed = stTable.reduce((mx, t) => Math.max(mx, Number(t.played) || 0), 0);
 
                 const clusters = [];
+                let seenTeams = new Set();
+
                 list.forEach(item => {
                     const ts = Date.parse(getFullChronoKey(item));
+                    const h = (item.home || '').trim();
+                    const a = (item.away || '').trim();
+
                     if (!clusters.length || isNaN(ts)) {
                         clusters.push([item]);
+                        seenTeams = new Set([h, a]);
                     } else {
                         const prevItem = clusters[clusters.length - 1][clusters[clusters.length - 1].length - 1];
                         const prevTs = Date.parse(getFullChronoKey(prevItem));
                         const diffHours = (ts - prevTs) / (1000 * 60 * 60);
-                        if (diffHours > 60) {
+
+                        const teamRepeated = seenTeams.has(h) || seenTeams.has(a);
+                        const isLongBreak = diffHours > 84 && clusters[clusters.length - 1].length >= 5;
+
+                        if (teamRepeated || isLongBreak) {
                             clusters.push([item]);
+                            seenTeams = new Set([h, a]);
                         } else {
                             clusters[clusters.length - 1].push(item);
+                            seenTeams.add(h);
+                            seenTeams.add(a);
                         }
                     }
                 });
@@ -1562,6 +1575,7 @@ function renderSlipBuilder() {
                 });
             });
         }
+
 
 
         function getRecordSeason(m) {
