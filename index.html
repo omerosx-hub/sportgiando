@@ -871,7 +871,7 @@
                 const corShort = m.corners.split(' ')[0];
                 const cardShort = m.cards.split(' ')[0];
                 const inSlip = isInMySlip(m.event_id);
-                const safePick = m.safe_pick || (m.slip_options && m.slip_options[0]);
+                const safePick = getDisplayPick(m) || (m.slip_options && m.slip_options[0]);
                 const pickHint = safePick ? ` (${safePick.market} @${safePick.odd})` : '';
 
                 const rawConf = m.confidence || m.stars || m.rating || 1;
@@ -1727,7 +1727,7 @@ function renderSlipBuilder() {
 
             grid.innerHTML = filteredVerified.map(m => {
                 const hit1x2 = Boolean(m.hit_1x2);
-                const pick = getDisplayPick(m);
+                const pick = m.safe_pick;
                 const pickHit = evaluateSafePick(m);
                 const mainWin = pickHit !== null ? pickHit : hit1x2;
                 const stars = m.confidence ? ' &bull; ' + '&#9733;'.repeat(Math.min(5, Math.max(1, Number(m.confidence)))) : '';
