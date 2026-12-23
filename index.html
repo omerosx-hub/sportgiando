@@ -402,6 +402,7 @@
         let verifyRoundFilter = 'ALL';
         let verifyStarsFilter = 'ALL';
 		let verifySeasonFilter = 'LATEST';
+        let verifyTeamFilter = '';		
 	    let verifySportFilter = 'Calcio';
         let userStake = Number(localStorage.getItem('sg_stake')) || 10;
         let excludedSlipIds = new Set();
@@ -1644,9 +1645,15 @@ function renderSlipBuilder() {
                 verifyRoundFilter = 'ALL';
             }
 
-            const filteredVerified = verifyRoundFilter === 'ALL'
+            const byRound = verifyRoundFilter === 'ALL'
                 ? byStars
                 : byStars.filter(r => Number(r._round) === Number(verifyRoundFilter));
+
+            const teamQ = verifyTeamFilter.trim().toLowerCase();
+            const filteredVerified = teamQ
+                ? byRound.filter(r => (r.home || '').toLowerCase().includes(teamQ) || (r.away || '').toLowerCase().includes(teamQ))
+                : byRound;
+
 
             document.getElementById('match-counter').innerHTML = `&#x2705; ${filteredVerified.length} verificate`;
 
@@ -1696,7 +1703,7 @@ function renderSlipBuilder() {
             const topFiltered = filteredVerified.filter(r => Number(r.confidence) >= 4);
             const topHits = topFiltered.filter(r => evaluateSafePick(r) === true).length;
             const highConfVal = topFiltered.length > 0 ? `${Math.round((topHits / topFiltered.length) * 100)}%` : '--';
-            const highConfSub = topFiltered.length > 0 ? `Top 4-5? (${topFiltered.length})` : 'Top 4-5?';
+            const highConfSub = topFiltered.length > 0 ? `Top 4-5&#x2605; (${topFiltered.length})` : 'Top 4-5&#x2605;';
 
             const overAcc = filteredVerified.length > 0
                 ? Math.round((filteredVerified.filter(r => r.hit_over).length / filteredVerified.length) * 100)
@@ -1746,8 +1753,11 @@ function renderSlipBuilder() {
                 <div style="grid-column: 1 / -1; display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:8px; align-items:stretch;">
                     <select onchange="verifySeasonFilter = this.value; verifyRoundFilter = 'ALL'; renderVerified();" class="filter-select" style="width:100%; height:100%; min-height:46px; font-size:12px; border-radius:16px;">${verSeasonOptions}</select>
                     <select onchange="verifyLeagueFilter = this.value; verifyRoundFilter = 'ALL'; renderVerified();" class="filter-select" style="width:100%; height:100%; min-height:46px; font-size:12px; border-radius:16px;">${verLeagueOptions}</select>
+                </div>
+                <div style="grid-column: 1 / -1; display:grid; grid-template-columns: 0.85fr 0.95fr 1.2fr; gap:8px; align-items:stretch;">
                     <select onchange="verifyStarsFilter = this.value; verifyRoundFilter = 'ALL'; renderVerified();" class="filter-select" style="width:100%; height:100%; min-height:46px; font-size:12px; border-radius:16px;">${verStarsOptions}</select>
                     <select onchange="verifyRoundFilter = this.value; renderVerified();" class="filter-select" style="width:100%; height:100%; min-height:46px; font-size:12px; border-radius:16px;">${verRoundOptions}</select>
+                    <input id="ver-team-search" type="search" value="${verifyTeamFilter.replace(/"/g, '&quot;')}" oninput="verifyTeamFilter = this.value; renderVerified();" placeholder="&#x1F50D; Squadra..." class="filter-select" style="width:100%; height:100%; min-height:46px; font-size:12px; border-radius:16px; padding:0 12px; background-image:none;">
                 </div>
                 <div style="grid-column: 1 / -1; background:rgba(52,211,153,0.12); border:1.5px solid rgba(52,211,153,0.45); border-radius:16px; padding:11px 14px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
                     <div>
@@ -1763,6 +1773,7 @@ function renderSlipBuilder() {
                     <div class="summary-card"><div class="summary-num">${overAcc}%</div><div class="summary-lbl">Over/Under 2.5</div></div>
                     <div class="summary-card"><div class="summary-num">${bttsAcc}%</div><div class="summary-lbl">Gol / NoGol</div></div>
                 </div>`;
+
 
             const grid = document.getElementById('matches-grid');
             if (filteredVerified.length === 0) {
@@ -1789,7 +1800,13 @@ function renderSlipBuilder() {
 
                 return `<article class="match-box ${mainWin ? 'hit-box' : 'miss-box'}"><div class="row-top"><span>&#x26BD; ${m.league}${roundBadge} &bull; ${m.time}${stars}</span><span>${mainWin ? '&#x2705; PRESA' : '&#x274C; PERSA'}</span></div><div class="row-teams"><div class="team-name">${m.home}</div><div class="score-val">${m.actual_score}<span class="actual-sub">Prev: ${m.predicted_score}</span></div><div class="team-name away">${m.away}</div></div>${slipHighlightHtml}<div class="stats-grid" style="margin-top:14px;"><div><span class="stat-label">Pronostico Esito (${m.pred_sign})</span><span class="stat-val">${hit1x2 ? '&#x2705; Corretto' : '&#x274C; Errato'}</span></div><div class="stat-right"><span class="stat-label">Over/Under &amp; Gol</span><span class="stat-val">${m.hit_over ? '&#x2705;' : '&#x274C;'} ${String(m.over25 || '').includes('Over') ? 'Over 2.5' : 'Under 2.5'} &bull; ${m.hit_btts ? '&#x2705;' : '&#x274C;'} ${String(m.btts || '').includes('(Gol)') ? 'Gol' : 'NoGol'}</span></div></div></article>`;
             }).join('');
-        }
+
+            if (document.activeElement?.id !== 'ver-team-search' && verifyTeamFilter) {
+                const inp = document.getElementById('ver-team-search');
+                if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+            }
+
+			}
 
 		
 
