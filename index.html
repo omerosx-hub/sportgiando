@@ -349,14 +349,13 @@
 
 
 
-
-		
 		<div id="star-filters" style="display:flex; gap:6px; overflow-x:auto; padding:8px 0 4px 0;">
 			<button class="star-btn" onclick="setStarFilter('ALL', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:#fbbf24; color:#0f172a; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">Tutte &#9733;</button>
 			<button class="star-btn" onclick="setStarFilter('5', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">5 &#9733;</button>
 			<button class="star-btn" onclick="setStarFilter('4', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">4+ &#9733;</button>
 			<button class="star-btn" onclick="setStarFilter('3', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">3+ &#9733;</button>
 			<button class="star-btn" onclick="setStarFilter('LOW', this)" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#f8fafc; font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;">1-2 &#9733;</button>
+			<button id="dc-toggle-btn" onclick="toggleDoubleChance()" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap; margin-left:auto;">DC: OFF</button>
 		</div>
 
         <div id="verify-summary-box" class="verify-summary" style="display:none;"></div>
@@ -407,6 +406,7 @@
         let excludedSlipIds = new Set();
         let currentAiPicks = [];
         let mySlipItems = [];
+        let allowDoubleChance = false;		
 
         try {
             const savedSlip = JSON.parse(localStorage.getItem('sg_my_slip'));
@@ -575,6 +575,35 @@
                     }
                 }
             } catch (e) {}
+        }
+
+
+        function toggleDoubleChance() {
+            allowDoubleChance = !allowDoubleChance;
+            const btn = document.getElementById('dc-toggle-btn');
+            if (btn) {
+                btn.innerHTML = allowDoubleChance ? 'DC: ON' : 'DC: OFF';
+                btn.style.borderColor = allowDoubleChance ? 'rgba(52,211,153,0.55)' : 'rgba(248,113,113,0.45)';
+                btn.style.background = allowDoubleChance ? 'rgba(52,211,153,0.18)' : 'rgba(248,113,113,0.12)';
+                btn.style.color = allowDoubleChance ? '#34d399' : '#f87171';
+            }
+            applyFilters();
+            if (activeTab === 'slip') renderSlipBuilder();
+        }
+
+        function isDoubleChanceMarket(market) {
+            const mk = String(market || '').toLowerCase();
+            return mk.includes('doppia chance') || /^(1x|x2|12)\b/.test(mk);
+        }
+
+        function getDisplayPick(m) {
+            if (!m) return null;
+            if (allowDoubleChance) return m.safe_pick || null;
+            if (m.safe_pick && !isDoubleChanceMarket(m.safe_pick.market)) {
+                return m.safe_pick;
+            }
+            const alt = (m.slip_options || []).find(o => !isDoubleChanceMarket(o.market));
+            return alt || null;
         }
 
 
@@ -1233,7 +1262,7 @@ function renderSlipBuilder() {
 
                 const opts = m.slip_options || (m.safe_pick ? [m.safe_pick] : []);
                 const validOpts = opts
-                    .filter(o => o.odd >= slipMinOdd && o.prob >= 55)
+                    .filter(o => o.odd >= slipMinOdd && o.prob >= 55 && (allowDoubleChance || !isDoubleChanceMarket(o.market)))
                     .sort((a, b) => {
                         const scoreA = a.prob + (a.odd >= 1.28 && a.odd <= 1.65 ? 4 : 0);
                         const scoreB = b.prob + (b.odd >= 1.28 && b.odd <= 1.65 ? 4 : 0);
@@ -1698,7 +1727,7 @@ function renderSlipBuilder() {
 
             grid.innerHTML = filteredVerified.map(m => {
                 const hit1x2 = Boolean(m.hit_1x2);
-                const pick = m.safe_pick;
+                const pick = getDisplayPick(m);
                 const pickHit = evaluateSafePick(m);
                 const mainWin = pickHit !== null ? pickHit : hit1x2;
                 const stars = m.confidence ? ' &bull; ' + '&#9733;'.repeat(Math.min(5, Math.max(1, Number(m.confidence)))) : '';
