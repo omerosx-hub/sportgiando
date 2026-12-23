@@ -698,15 +698,13 @@
                 if (selectedStars === '3' && getMatchStars(m) < 3) return false;
                 if (selectedStars === 'LOW' && getMatchStars(m) > 2) return false;
 
-
-
                 const matchDate = selectedDate === 'ALL' ? true : String(m.time || '').startsWith(selectedDate);
                 const matchQuery = query === '' ? true : (
                     String(m.home || '').toLowerCase().includes(query) ||
                     String(m.away || '').toLowerCase().includes(query)
                 );
 
-                return matchLeague && matchStars && matchDate && matchQuery;
+                return matchLeague && matchDate && matchQuery;
             });
 
             const counterEl = document.getElementById('match-counter');
