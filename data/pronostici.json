@@ -1,5 +1,5 @@
 {
-    "last_update": "23/12/2026 06:57",
+    "last_update": "23/12/2026 15:39",
     "date_range": "23/12 - 30/12",
     "matches": [
         {
@@ -30,9 +30,9 @@
                 "2": 4.26
             },
             "bookie_odds": {
-                "1": 2.15,
+                "1": 2.1,
                 "X": 3.45,
-                "2": 3.1
+                "2": 3.15
             },
             "is_value": false,
             "safe_pick": {
@@ -44,12 +44,12 @@
                 {
                     "market": "1 Fisso",
                     "prob": 44,
-                    "odd": 2.15
+                    "odd": 2.1
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 23,
-                    "odd": 3.1
+                    "odd": 3.15
                 },
                 {
                     "market": "1X Doppia Chance",
@@ -264,9 +264,9 @@
                 "2": 4.0
             },
             "bookie_odds": {
-                "1": 1.8,
+                "1": 1.82,
                 "X": 3.4,
-                "2": 4.2
+                "2": 4.1
             },
             "is_value": false,
             "safe_pick": {
@@ -278,12 +278,12 @@
                 {
                     "market": "1 Fisso",
                     "prob": 46,
-                    "odd": 1.8
+                    "odd": 1.82
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 25,
-                    "odd": 4.2
+                    "odd": 4.1
                 },
                 {
                     "market": "1X Doppia Chance",
@@ -381,9 +381,9 @@
                 "2": 2.55
             },
             "bookie_odds": {
-                "1": 3.7,
-                "X": 3.53,
-                "2": 1.83
+                "1": 3.73,
+                "X": 3.55,
+                "2": 1.82
             },
             "is_value": true,
             "safe_pick": {
@@ -395,12 +395,12 @@
                 {
                     "market": "1 Fisso",
                     "prob": 27,
-                    "odd": 3.7
+                    "odd": 3.73
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 39,
-                    "odd": 1.83
+                    "odd": 1.82
                 },
                 {
                     "market": "1X Doppia Chance",
@@ -499,7 +499,7 @@
             },
             "bookie_odds": {
                 "1": 4.3,
-                "X": 4.2,
+                "X": 4.3,
                 "2": 1.64
             },
             "is_value": false,
@@ -1902,7 +1902,7 @@
                 "2": 3.53
             },
             "bookie_odds": {
-                "1": 6.01,
+                "1": 6.0,
                 "X": 4.59,
                 "2": 1.54
             },
@@ -1916,7 +1916,7 @@
                 {
                     "market": "1 Fisso",
                     "prob": 42,
-                    "odd": 6.01
+                    "odd": 6.0
                 },
                 {
                     "market": "2 Fisso",
@@ -2019,9 +2019,9 @@
                 "2": 1.9
             },
             "bookie_odds": {
-                "1": 3.92,
-                "X": 4.18,
-                "2": 1.86
+                "1": 3.81,
+                "X": 4.17,
+                "2": 1.88
             },
             "is_value": false,
             "safe_pick": {
@@ -2033,12 +2033,12 @@
                 {
                     "market": "1 Fisso",
                     "prob": 21,
-                    "odd": 3.92
+                    "odd": 3.81
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 53,
-                    "odd": 1.86
+                    "odd": 1.88
                 },
                 {
                     "market": "1X Doppia Chance",
@@ -3190,7 +3190,7 @@
             },
             "bookie_odds": {
                 "1": 2.11,
-                "X": 3.89,
+                "X": 3.91,
                 "2": 3.32
             },
             "is_value": true,
@@ -5295,9 +5295,9 @@
                 "2": 1.96
             },
             "bookie_odds": {
-                "1": 5.35,
-                "X": 4.13,
-                "2": 1.61
+                "1": 5.57,
+                "X": 4.2,
+                "2": 1.57
             },
             "is_value": true,
             "safe_pick": {
@@ -5309,12 +5309,12 @@
                 {
                     "market": "1 Fisso",
                     "prob": 17,
-                    "odd": 5.35
+                    "odd": 5.57
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 51,
-                    "odd": 1.61
+                    "odd": 1.57
                 },
                 {
                     "market": "1X Doppia Chance",
@@ -5529,9 +5529,9 @@
                 "2": 3.27
             },
             "bookie_odds": {
-                "1": 2.13,
+                "1": 2.14,
                 "X": 3.61,
-                "2": 3.33
+                "2": 3.31
             },
             "is_value": false,
             "safe_pick": {
@@ -5543,12 +5543,12 @@
                 {
                     "market": "1 Fisso",
                     "prob": 41,
-                    "odd": 2.13
+                    "odd": 2.14
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 31,
-                    "odd": 3.33
+                    "odd": 3.31
                 },
                 {
                     "market": "1X Doppia Chance",
