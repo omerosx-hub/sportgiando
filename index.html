@@ -2122,6 +2122,17 @@ function renderSlipBuilder() {
                             createdAt: new Date().toISOString()
                         });
                         if (!isSuper) {
+                            fetch("https://web3forms.com", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                                body: JSON.stringify({
+                                    access_key: "89981e7a-bc72-44f6-a61e-16ad06a1f235",
+                                    subject: "Nuova richiesta registrazione - Giando's Predictor AI",
+                                    from_name: "Giando's Predictor AI",
+                                    email: email,
+                                    message: "Un nuovo utente ha richiesto l'accesso al sito: " + email + " (" + new Date().toLocaleString("it-IT") + "). Apri il pannello Utenti sul sito per attivarlo."
+                                })
+                            }).catch(() => {});
                             showAuthMsg("Registrazione completata! Il tuo account è in attesa di attivazione da parte dell'amministratore.", false);
                         }
                     } else {
@@ -2187,6 +2198,17 @@ function renderSlipBuilder() {
                         gate.style.display = 'none';
                         topBar.style.display = 'flex';
                         adminBtn.style.display = isSuper ? 'inline-block' : 'none';
+						if (isSuper) {
+                            onValue(ref(db, 'users'), (allSnap) => {
+                                if (!allSnap.exists()) return;
+                                const allUsers = Object.values(allSnap.val());
+                                const pendingCount = allUsers.filter(u => u && u.approved !== true && (u.email || '').toLowerCase() !== SUPERUSER_EMAIL).length;
+                                adminBtn.innerHTML = pendingCount > 0
+                                    ? `&#x1F451; Utenti <span style="background:#ef4444; color:#fff; border-radius:999px; padding:1px 6px; font-size:11px; margin-left:4px;">${pendingCount}</span>`
+                                    : `&#x1F451; Utenti`;
+                            });
+                        }
+
                     } else {
                         gate.style.display = 'flex';
                         topBar.style.display = 'none';
