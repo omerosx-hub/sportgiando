@@ -2138,7 +2138,7 @@ function renderSlipBuilder() {
                             } catch (mailErr) {
                                 console.warn("Invio email fallito:", mailErr);
                             }
-                            showAuthMsg("Registrazione completata! Il tuo account è in attesa di attivazione da parte dell'amministratore.", false);
+                            showAuthMsg("Registrazione completata! Il tuo account \u00e8 in attesa di attivazione da parte dell'amministratore.", false);
                         }
                     } else {
                         await signInWithEmailAndPassword(auth, email, pass);
