@@ -251,7 +251,50 @@
     </style>
 </head>
 <body>
-    <div class="container">
+ <!-- SCHERMATA DI ACCESSO / REGISTRAZIONE -->
+<div id="auth-gate" style="position:fixed; inset:0; z-index:99999; background:#0b1120; display:flex; align-items:center; justify-content:center; padding:16px;">
+    <div style="width:100%; max-width:400px; background:#111827; border:1px solid rgba(56,189,248,0.3); border-radius:20px; padding:24px 20px; box-shadow:0 20px 50px rgba(0,0,0,0.65); text-align:center;">
+        <img src="giando.png" alt="Giando" style="width:68px; height:68px; border-radius:50%; border:2px solid #34d399; margin-bottom:10px; object-fit:cover;">
+        <h2 style="margin:0 0 4px 0; color:#f8fafc; font-size:20px; font-weight:900;">Giando's Predictor AI</h2>
+        <p id="auth-subtitle" style="margin:0 0 18px 0; color:#94a3b8; font-size:13px;">Accedi con la tua email per visualizzare i pronostici</p>
+
+        <div id="auth-msg" style="display:none; margin-bottom:14px; padding:10px 12px; border-radius:12px; font-size:12px; font-weight:700; line-height:1.4;"></div>
+
+        <form id="auth-form" onsubmit="event.preventDefault(); window.handleAuthSubmit();" style="display:flex; flex-direction:column; gap:10px;">
+            <input id="auth-email" type="email" required placeholder="La tua email" style="width:100%; box-sizing:border-box; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#f8fafc; font-size:14px;">
+            <input id="auth-pass" type="password" required minlength="6" placeholder="Password (min. 6 caratteri)" style="width:100%; box-sizing:border-box; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.15); background:#1e293b; color:#f8fafc; font-size:14px;">
+            <button id="auth-submit-btn" type="submit" style="width:100%; padding:13px; border-radius:12px; border:none; background:linear-gradient(135deg,#34d399,#10b981); color:#06281e; font-weight:900; font-size:14px; cursor:pointer; margin-top:2px;">Accedi</button>
+        </form>
+
+        <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px; font-size:12px;">
+            <button type="button" id="auth-toggle-mode" onclick="window.toggleAuthMode()" style="background:none; border:none; color:#38bdf8; font-weight:700; cursor:pointer;">Non hai un account? Registrati ora</button>
+            <button type="button" onclick="window.handleResetPassword()" style="background:none; border:none; color:#94a3b8; font-size:11px; cursor:pointer;">Password dimenticata?</button>
+        </div>
+
+        <button id="auth-logout-waiting" type="button" onclick="window.logoutUser()" style="display:none; width:100%; margin-top:14px; padding:10px; border-radius:12px; border:1px solid rgba(248,113,113,0.4); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer;">Esci e cambia account</button>
+    </div>
+</div>
+
+<!-- MODALE SUPERUSER GESTIONE UTENTI -->
+<div id="admin-users-modal" style="display:none; position:fixed; inset:0; z-index:99998; background:rgba(0,0,0,0.82); align-items:center; justify-content:center; padding:16px;">
+    <div style="width:100%; max-width:480px; max-height:85vh; background:#111827; border:1px solid rgba(251,191,36,0.45); border-radius:20px; padding:18px; display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0; color:#fbbf24; font-size:16px; font-weight:900;">&#x1F451; Gestione Utenti</h3>
+            <button type="button" onclick="document.getElementById('admin-users-modal').style.display='none'" style="background:rgba(255,255,255,0.08); border:none; color:#f8fafc; border-radius:10px; padding:6px 10px; font-weight:800; cursor:pointer;">&#x2715; Chiudi</button>
+        </div>
+        <div id="admin-users-list" style="overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding-right:2px;">
+            <p style="color:#94a3b8; font-size:12px; text-align:center;">Caricamento utenti...</p>
+        </div>
+    </div>
+</div>
+
+<!-- BARRA UTENTE FISSA IN ALTO A DESTRA (DOPO ACCESSO) -->
+<div id="user-top-bar" style="display:none; position:fixed; bottom:12px; right:12px; z-index:9000; gap:6px; align-items:center;">
+    <button id="btn-open-admin" type="button" onclick="window.openAdminUsersModal()" style="display:none; padding:8px 12px; border-radius:999px; border:1px solid rgba(251,191,36,0.5); background:#111827; color:#fbbf24; font-weight:900; font-size:12px; box-shadow:0 4px 14px rgba(0,0,0,0.5); cursor:pointer;">&#x1F451; Utenti</button>
+    <button type="button" onclick="window.logoutUser()" style="padding:8px 12px; border-radius:999px; border:1px solid rgba(248,113,113,0.45); background:#111827; color:#f87171; font-weight:800; font-size:12px; box-shadow:0 4px 14px rgba(0,0,0,0.5); cursor:pointer;">Esci</button>
+</div>
+
+     <div class="container">
      <header class="header">
          <h1 style="display:flex; align-items:center; justify-content:center; gap:10px;">
              <img src="giando.png" alt="Giando" style="width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:center 15%; border:2px solid #34d399; background:#ffffff; box-shadow:0 2px 10px rgba(52,211,153,0.4);">
@@ -2007,36 +2050,197 @@ function renderSlipBuilder() {
             el.innerHTML = `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 6px #34d399;margin-right:6px;vertical-align:middle;"></span>${n} online`;
         }
 
+
+        const SUPERUSER_EMAIL = "TUA_EMAIL_SUPERUSER@GMAIL.COM".toLowerCase().trim();
+        let isRegisterMode = false;
+
+        function showAuthMsg(text, isError = false) {
+            const box = document.getElementById('auth-msg');
+            if (!box) return;
+            box.style.display = 'block';
+            box.style.background = isError ? 'rgba(248,113,113,0.14)' : 'rgba(52,211,153,0.14)';
+            box.style.border = isError ? '1px solid rgba(248,113,113,0.45)' : '1px solid rgba(52,211,153,0.45)';
+            box.style.color = isError ? '#fca5a5' : '#6ee7b7';
+            box.textContent = text;
+        }
+
+        window.toggleAuthMode = function() {
+            isRegisterMode = !isRegisterMode;
+            document.getElementById('auth-submit-btn').textContent = isRegisterMode ? 'Crea Account' : 'Accedi';
+            document.getElementById('auth-toggle-mode').textContent = isRegisterMode
+                ? 'Hai già un account? Accedi'
+                : 'Non hai un account? Registrati ora';
+            document.getElementById('auth-subtitle').textContent = isRegisterMode
+                ? 'Scegli email e password per richiedere l\'accesso'
+                : 'Accedi con la tua email per visualizzare i pronostici';
+            document.getElementById('auth-msg').style.display = 'none';
+        };
+
         try {
             const scheme = window.location.protocol + '//';
             const cdn = scheme + ['www', 'gstatic', 'com'].join('.') + '/firebasejs/10.12.2/';
             const dbHost = scheme + ['sport-giando-default-rtdb', 'europe-west1', 'firebasedatabase', 'app'].join('.');
 
             const { initializeApp } = await import(cdn + 'firebase-app.js');
-            const { getDatabase, ref, push, onValue, onDisconnect, serverTimestamp } = await import(cdn + 'firebase-database.js');
+            const { getDatabase, ref, push, set, get, update, onValue, onDisconnect, serverTimestamp } = await import(cdn + 'firebase-database.js');
+            const { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } = await import(cdn + 'firebase-auth.js');
 
-            const app = initializeApp({ databaseURL: dbHost });
+            const app = initializeApp({
+                apiKey: "AIzaSyAQbfX3cANh6ya_QT3_ZzYWuMK2h8NMptE",
+                authDomain: ['sport-giando', 'firebaseapp', 'com'].join('.'),
+                databaseURL: dbHost
+            });
+
             const db = getDatabase(app);
+            const auth = getAuth(app);
+
             const presenceListRef = ref(db, 'online_users');
             const connectedRef = ref(db, '.info/connected');
-
             onValue(connectedRef, (snap) => {
                 if (snap.val() === true) {
-                    const userRef = push(presenceListRef, {
-                        joined: serverTimestamp()
-                    });
+                    const userRef = push(presenceListRef, { joined: serverTimestamp() });
                     onDisconnect(userRef).remove();
                 }
             });
-
             onValue(presenceListRef, (snap) => {
                 const count = snap.exists() ? Object.keys(snap.val()).length : 1;
                 setOnline(count);
             });
+
+            window.handleAuthSubmit = async function() {
+                const email = document.getElementById('auth-email').value.trim().toLowerCase();
+                const pass = document.getElementById('auth-pass').value;
+                const btn = document.getElementById('auth-submit-btn');
+                btn.disabled = true;
+                try {
+                    if (isRegisterMode) {
+                        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+                        const isSuper = (email === SUPERUSER_EMAIL);
+                        await set(ref(db, 'users/' + cred.user.uid), {
+                            email: email,
+                            approved: isSuper,
+                            createdAt: new Date().toISOString()
+                        });
+                        if (!isSuper) {
+                            showAuthMsg("Registrazione completata! Il tuo account è in attesa di attivazione da parte dell'amministratore.", false);
+                        }
+                    } else {
+                        await signInWithEmailAndPassword(auth, email, pass);
+                    }
+                } catch (err) {
+                    const code = err.code || '';
+                    if (code.includes('email-already-in-use')) showAuthMsg("Questa email è già registrata. Clicca su 'Accedi'.", true);
+                    else if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) showAuthMsg("Email o password non corretti.", true);
+                    else if (code.includes('weak-password')) showAuthMsg("La password deve avere almeno 6 caratteri.", true);
+                    else showAuthMsg("Errore: " + err.message, true);
+                } finally {
+                    btn.disabled = false;
+                }
+            };
+            window.handleResetPassword = async function() {
+                const email = document.getElementById('auth-email').value.trim();
+                if (!email) {
+                    showAuthMsg("Inserisci prima la tua email nel campo sopra.", true);
+                    return;
+                }
+                try {
+                    await sendPasswordResetEmail(auth, email);
+                    showAuthMsg("Email di recupero password inviata a " + email + " (controlla anche lo spam).", false);
+                } catch (err) {
+                    showAuthMsg("Impossibile inviare email: " + err.message, true);
+                }
+            };
+
+            window.logoutUser = async function() {
+                await signOut(auth);
+                location.reload();
+            };
+
+            onAuthStateChanged(auth, async (user) => {
+                const gate = document.getElementById('auth-gate');
+                const topBar = document.getElementById('user-top-bar');
+                const adminBtn = document.getElementById('btn-open-admin');
+                const waitLogout = document.getElementById('auth-logout-waiting');
+
+                if (!user) {
+                    gate.style.display = 'flex';
+                    topBar.style.display = 'none';
+                    return;
+                }
+
+                const email = (user.email || '').toLowerCase();
+                const isSuper = (email === SUPERUSER_EMAIL);
+                const userNodeRef = ref(db, 'users/' + user.uid);
+
+                const snapOnce = await get(userNodeRef);
+                if (!snapOnce.exists()) {
+                    await set(userNodeRef, {
+                        email: email,
+                        approved: isSuper,
+                        createdAt: new Date().toISOString()
+                    });
+                }
+
+                onValue(userNodeRef, (snap) => {
+                    const data = snap.val() || {};
+                    if (isSuper || data.approved === true) {
+                        gate.style.display = 'none';
+                        topBar.style.display = 'flex';
+                        adminBtn.style.display = isSuper ? 'inline-block' : 'none';
+                    } else {
+                        gate.style.display = 'flex';
+                        topBar.style.display = 'none';
+                        document.getElementById('auth-form').style.display = 'none';
+                        document.getElementById('auth-toggle-mode').style.display = 'none';
+                        waitLogout.style.display = 'block';
+                        showAuthMsg("Account (" + email + ") in attesa di attivazione da parte dell'amministratore. Riprova tra poco!", false);
+                    }
+                });
+            });
+
+            window.openAdminUsersModal = function() {
+                const modal = document.getElementById('admin-users-modal');
+                const listEl = document.getElementById('admin-users-list');
+                modal.style.display = 'flex';
+
+                onValue(ref(db, 'users'), (snap) => {
+                    if (!snap.exists()) {
+                        listEl.innerHTML = '<p style="color:#94a3b8; font-size:12px; text-align:center;">Nessun utente registrato.</p>';
+                        return;
+                    }
+                    const users = snap.val();
+                    const entries = Object.entries(users).sort((a, b) => (b[1].createdAt || '').localeCompare(a[1].createdAt || ''));
+
+                    listEl.innerHTML = entries.map(([uid, u]) => {
+                        const isMe = (u.email || '').toLowerCase() === SUPERUSER_EMAIL;
+                        const active = u.approved === true;
+                        const statusColor = active ? '#34d399' : '#fbbf24';
+                        const statusText = isMe ? 'SUPERUSER' : (active ? 'ATTIVO' : 'IN ATTESA / DISATTIVO');
+                        const btnLabel = active ? 'Disattiva' : 'Attiva';
+                        const btnBg = active ? 'rgba(248,113,113,0.18)' : 'rgba(52,211,153,0.22)';
+                        const btnColor = active ? '#f87171' : '#34d399';
+                        const actionBtn = isMe ? '' : '<button type="button" onclick="window.toggleUserApproval(\'' + uid + '\', ' + (!active) + ')" style="padding:7px 12px; border-radius:10px; border:1px solid ' + btnColor + '; background:' + btnBg + '; color:' + btnColor + '; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">' + btnLabel + '</button>';
+
+                        return '<div style="background:#1e293b; border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                            '<div style="min-width:0;">' +
+                                '<div style="color:#f8fafc; font-weight:800; font-size:13px; overflow:hidden; text-overflow:ellipsis;">' + (u.email || uid) + '</div>' +
+                                '<div style="color:' + statusColor + '; font-weight:800; font-size:10px; margin-top:2px;">' + statusText + '</div>' +
+                            '</div>' +
+                            actionBtn +
+                        '</div>';
+                    }).join('');
+                });
+            };
+
+            window.toggleUserApproval = async function(uid, newState) {
+                await update(ref(db, 'users/' + uid), { approved: newState });
+            };
+
         } catch (e) {
             console.error("Errore Firebase:", e);
         }
-
+		
+		
         let lastLoadTimestamp = Date.now();
 
         document.addEventListener('visibilitychange', () => {
