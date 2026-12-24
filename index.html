@@ -2068,7 +2068,7 @@ function renderSlipBuilder() {
             isRegisterMode = !isRegisterMode;
             document.getElementById('auth-submit-btn').textContent = isRegisterMode ? 'Crea Account' : 'Accedi';
             document.getElementById('auth-toggle-mode').textContent = isRegisterMode
-                ? 'Hai già un account? Accedi'
+                ? 'Hai gia un account? Accedi'
                 : 'Non hai un account? Registrati ora';
             document.getElementById('auth-subtitle').textContent = isRegisterMode
                 ? 'Scegli email e password per richiedere l\'accesso'
@@ -2122,17 +2122,22 @@ function renderSlipBuilder() {
                             createdAt: new Date().toISOString()
                         });
                         if (!isSuper) {
-                            fetch("https://web3forms.com", {
-                                method: "POST",
-                                headers: { "Content-Type": "application/json", "Accept": "application/json" },
-                                body: JSON.stringify({
-                                    access_key: "89981e7a-bc72-44f6-a61e-16ad06a1f235",
-                                    subject: "Nuova richiesta registrazione - Giando's Predictor AI",
-                                    from_name: "Giando's Predictor AI",
-                                    email: email,
-                                    message: "Un nuovo utente ha richiesto l'accesso al sito: " + email + " (" + new Date().toLocaleString("it-IT") + "). Apri il pannello Utenti sul sito per attivarlo."
-                                })
-                            }).catch(() => {});
+                            const w3Url = window.location.protocol + '//' + ['api', 'web3forms', 'com'].join('.') + '/submit';
+                            try {
+                                await fetch(w3Url, {
+                                    method: "POST",
+                                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                                    body: JSON.stringify({
+                                        access_key: "89981e7a-bc72-44f6-a61e-16ad06a1f235",
+                                        subject: "Nuova richiesta registrazione - Giando's Predictor AI",
+                                        from_name: "Giando's Predictor AI",
+                                        email: email,
+                                        message: "Un nuovo utente ha richiesto l'accesso al sito: " + email + " (" + new Date().toLocaleString("it-IT") + "). Apri il pannello Utenti sul sito per attivarlo."
+                                    })
+                                });
+                            } catch (mailErr) {
+                                console.warn("Invio email fallito:", mailErr);
+                            }
                             showAuthMsg("Registrazione completata! Il tuo account è in attesa di attivazione da parte dell'amministratore.", false);
                         }
                     } else {
