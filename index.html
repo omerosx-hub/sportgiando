@@ -572,17 +572,34 @@
         }
 
         function checkArchivedPickStatus(item) {
-            const rec = verifiedRecords.find(r =>
-                String(r.event_id) === String(item.event_id) ||
-                (r.home === item.home && r.away === item.away)
-            );
-            if (!rec) return { status: 'PENDING', score: null };
-            const simMatch = Object.assign({}, rec, { safe_pick: item.pick });
+            let rec = null;
+            if (item.event_id && item.event_id !== 'undefined' && item.event_id !== 'null') {
+                rec = verifiedRecords.find(r => String(r.event_id) === String(item.event_id));
+            }
+
+            if (!rec && item.time) {
+                rec = verifiedRecords.find(r =>
+                    r.home === item.home &&
+                    r.away === item.away &&
+                    String(r.time) === String(item.time)
+                );
+            }
+
+            if (!rec || !rec.actual_score || !String(rec.actual_score).includes('-')) {
+                return { status: 'PENDING', score: null };
+            }
+
+            const simMatch = Object.assign({}, rec, {
+                safe_pick: item.pick,
+                hit_safe: undefined
+            });
+
             const outcome = evaluateSafePick(simMatch);
             if (outcome === true) return { status: 'WON', score: rec.actual_score };
             if (outcome === false) return { status: 'LOST', score: rec.actual_score };
             return { status: 'PENDING', score: rec.actual_score };
         }
+
 		
         function isTopPick(m) {
             return Math.max(m.probs['1'], m.probs['2']) >= 64;
@@ -2246,11 +2263,15 @@ function renderSlipBuilder() {
                         const btnLabel = active ? 'Disattiva' : 'Attiva';
                         const btnBg = active ? 'rgba(248,113,113,0.18)' : 'rgba(52,211,153,0.22)';
                         const btnColor = active ? '#f87171' : '#34d399';
+                        const dateStr = u.createdAt
+                            ? new Date(u.createdAt).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+                            : 'Data non disp.';
                         const actionBtn = isMe ? '' : '<button type="button" onclick="window.toggleUserApproval(\'' + uid + '\', ' + (!active) + ')" style="padding:7px 12px; border-radius:10px; border:1px solid ' + btnColor + '; background:' + btnBg + '; color:' + btnColor + '; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">' + btnLabel + '</button>';
 
                         return '<div style="background:#1e293b; border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
                             '<div style="min-width:0;">' +
                                 '<div style="color:#f8fafc; font-weight:800; font-size:13px; overflow:hidden; text-overflow:ellipsis;">' + (u.email || uid) + '</div>' +
+                                '<div style="color:#94a3b8; font-size:11px; margin-top:2px;">Iscritto: ' + dateStr + '</div>' +
                                 '<div style="color:' + statusColor + '; font-weight:800; font-size:10px; margin-top:2px;">' + statusText + '</div>' +
                             '</div>' +
                             actionBtn +
@@ -2258,6 +2279,7 @@ function renderSlipBuilder() {
                     }).join('');
                 });
             };
+
 
             window.toggleUserApproval = async function(uid, newState) {
                 await update(ref(db, 'users/' + uid), { approved: newState });
