@@ -1,6 +1,6 @@
 {
-    "last_update": "24/12/2026 19:48",
-    "date_range": "24/12 - 31/12",
+    "last_update": "25/12/2026 06:59",
+    "date_range": "25/12 - 01/01",
     "matches": [
         {
             "event_id": "401878737",
@@ -15,7 +15,7 @@
             "home_form": "NVNVV",
             "away_form": "VPVNV",
             "raw_xg_h": 1.132,
-            "raw_xg_a": 0.973,
+            "raw_xg_a": 0.972,
             "predicted_score": "1 - 1",
             "top_scores": "1-1 (15%) • 0-0 (14%) • 1-0 (12%)",
             "expected_goals": "xG Attesi: 1.13 - 0.97",
@@ -142,7 +142,7 @@
             "home_form": "NNNVP",
             "away_form": "PNVVV",
             "raw_xg_h": 1.002,
-            "raw_xg_a": 1.437,
+            "raw_xg_a": 1.436,
             "predicted_score": "1 - 1",
             "top_scores": "1-1 (14%) • 0-1 (11%) • 0-0 (10%)",
             "expected_goals": "xG Attesi: 1.00 - 1.44",
@@ -279,14 +279,14 @@
                 "2": 27
             },
             "fair_odds": {
-                "1": 2.29,
+                "1": 2.3,
                 "X": 3.44,
-                "2": 3.68
+                "2": 3.65
             },
             "bookie_odds": {
-                "1": 1.82,
+                "1": 1.84,
                 "X": 3.4,
-                "2": 4.1
+                "2": 4.0
             },
             "is_value": false,
             "safe_pick": {
@@ -298,22 +298,22 @@
                 {
                     "market": "1 Fisso",
                     "prob": 44,
-                    "odd": 1.82
+                    "odd": 1.84
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 27,
-                    "odd": 4.1
+                    "odd": 4.0
                 },
                 {
                     "market": "1X Doppia Chance",
                     "prob": 73,
-                    "odd": 1.37
+                    "odd": 1.38
                 },
                 {
                     "market": "X2 Doppia Chance",
                     "prob": 56,
-                    "odd": 1.78
+                    "odd": 1.77
                 },
                 {
                     "market": "Over 1.5 Gol",
@@ -396,7 +396,7 @@
             "home_form": "PNNPP",
             "away_form": "PNNVV",
             "raw_xg_h": 0.818,
-            "raw_xg_a": 1.364,
+            "raw_xg_a": 1.365,
             "predicted_score": "1 - 1",
             "top_scores": "1-1 (14%) • 0-1 (14%) • 0-0 (13%)",
             "expected_goals": "xG Attesi: 0.82 - 1.36",
@@ -407,12 +407,12 @@
             },
             "fair_odds": {
                 "1": 4.58,
-                "X": 3.45,
+                "X": 3.46,
                 "2": 2.03
             },
             "bookie_odds": {
                 "1": 3.95,
-                "X": 3.63,
+                "X": 3.65,
                 "2": 1.81
             },
             "is_value": false,
@@ -455,7 +455,7 @@
                 {
                     "market": "Over 2.5 Gol",
                     "prob": 37,
-                    "odd": 2.69
+                    "odd": 2.68
                 },
                 {
                     "market": "Under 2.5 Gol",
@@ -533,13 +533,13 @@
                 "2": 66
             },
             "fair_odds": {
-                "1": 7.26,
-                "X": 5.07,
+                "1": 7.16,
+                "X": 5.11,
                 "2": 1.5
             },
             "bookie_odds": {
-                "1": 4.3,
-                "X": 4.2,
+                "1": 4.2,
+                "X": 4.3,
                 "2": 1.64
             },
             "is_value": true,
@@ -552,7 +552,7 @@
                 {
                     "market": "1 Fisso",
                     "prob": 14,
-                    "odd": 4.3
+                    "odd": 4.2
                 },
                 {
                     "market": "2 Fisso",
@@ -661,7 +661,7 @@
             },
             "fair_odds": {
                 "1": 2.79,
-                "X": 3.68,
+                "X": 3.69,
                 "2": 2.7
             },
             "bookie_odds": {
@@ -714,7 +714,7 @@
                 {
                     "market": "Under 2.5 Gol",
                     "prob": 44,
-                    "odd": 2.27
+                    "odd": 2.28
                 },
                 {
                     "market": "Gol (Entrambe)",
@@ -903,7 +903,7 @@
             "away": "Millwall",
             "home_form": "PVNVV",
             "away_form": "PVNNN",
-            "raw_xg_h": 2.186,
+            "raw_xg_h": 2.185,
             "raw_xg_a": 1.468,
             "predicted_score": "2 - 1",
             "top_scores": "1-1 (9%) • 2-1 (9%) • 2-2 (7%)",
@@ -1158,7 +1158,7 @@
             "home_form": "PPVPP",
             "away_form": "NPNPV",
             "raw_xg_h": 1.271,
-            "raw_xg_a": 0.963,
+            "raw_xg_a": 0.964,
             "predicted_score": "1 - 1",
             "top_scores": "1-1 (15%) • 0-0 (12%) • 1-0 (12%)",
             "expected_goals": "xG Attesi: 1.27 - 0.96",
@@ -1744,7 +1744,7 @@
                 },
                 {
                     "market": "Multigol 1-3",
-                    "prob": 54,
+                    "prob": 55,
                     "odd": 1.83
                 },
                 {
@@ -1793,7 +1793,7 @@
             "home_form": "NVVNP",
             "away_form": "VVPNN",
             "raw_xg_h": 1.91,
-            "raw_xg_a": 0.813,
+            "raw_xg_a": 0.812,
             "predicted_score": "2 - 1",
             "top_scores": "2-0 (12%) • 1-1 (11%) • 1-0 (11%)",
             "expected_goals": "xG Attesi: 1.91 - 0.81",
@@ -2058,12 +2058,12 @@
             },
             "fair_odds": {
                 "1": 3.93,
-                "X": 3.72,
+                "X": 3.73,
                 "2": 2.1
             },
             "bookie_odds": {
-                "1": 5.98,
-                "X": 4.57,
+                "1": 6.02,
+                "X": 4.58,
                 "2": 1.54
             },
             "is_value": false,
@@ -2076,7 +2076,7 @@
                 {
                     "market": "1 Fisso",
                     "prob": 25,
-                    "odd": 5.98
+                    "odd": 6.02
                 },
                 {
                     "market": "2 Fisso",
@@ -3195,18 +3195,18 @@
             "top_scores": "1-2 (9%) • 1-1 (8%) • 1-3 (7%)",
             "expected_goals": "xG Attesi: 1.44 - 2.47",
             "probs": {
-                "1": 21,
+                "1": 20,
                 "X": 21,
                 "2": 59
             },
             "fair_odds": {
                 "1": 4.88,
-                "X": 4.78,
+                "X": 4.77,
                 "2": 1.71
             },
             "bookie_odds": {
-                "1": 4.73,
-                "X": 4.44,
+                "1": 4.74,
+                "X": 4.4,
                 "2": 1.68
             },
             "is_value": false,
@@ -3218,8 +3218,8 @@
             "slip_options": [
                 {
                     "market": "1 Fisso",
-                    "prob": 21,
-                    "odd": 4.73
+                    "prob": 20,
+                    "odd": 4.74
                 },
                 {
                     "market": "2 Fisso",
@@ -3233,7 +3233,7 @@
                 },
                 {
                     "market": "X2 Doppia Chance",
-                    "prob": 79,
+                    "prob": 80,
                     "odd": 1.26
                 },
                 {
@@ -3454,14 +3454,14 @@
                 "2": 41
             },
             "fair_odds": {
-                "1": 2.85,
-                "X": 4.11,
+                "1": 2.84,
+                "X": 4.13,
                 "2": 2.47
             },
             "bookie_odds": {
-                "1": 2.08,
-                "X": 3.76,
-                "2": 3.52
+                "1": 2.07,
+                "X": 3.81,
+                "2": 3.51
             },
             "is_value": true,
             "safe_pick": {
@@ -3473,12 +3473,12 @@
                 {
                     "market": "1 Fisso",
                     "prob": 35,
-                    "odd": 2.08
+                    "odd": 2.07
                 },
                 {
                     "market": "2 Fisso",
                     "prob": 41,
-                    "odd": 3.52
+                    "odd": 3.51
                 },
                 {
                     "market": "1X Doppia Chance",
@@ -3709,12 +3709,12 @@
             },
             "fair_odds": {
                 "1": 9.98,
-                "X": 5.15,
+                "X": 5.14,
                 "2": 1.42
             },
             "bookie_odds": {
-                "1": 7.47,
-                "X": 5.01,
+                "1": 7.46,
+                "X": 4.99,
                 "2": 1.43
             },
             "is_value": false,
@@ -3727,7 +3727,7 @@
                 {
                     "market": "1 Fisso",
                     "prob": 10,
-                    "odd": 7.47
+                    "odd": 7.46
                 },
                 {
                     "market": "2 Fisso",
@@ -3737,7 +3737,7 @@
                 {
                     "market": "1X Doppia Chance",
                     "prob": 29,
-                    "odd": 3.4
+                    "odd": 3.39
                 },
                 {
                     "market": "X2 Doppia Chance",
@@ -3824,7 +3824,7 @@
             "away": "Blackburn Rovers",
             "home_form": "VNVPV",
             "away_form": "VPNPP",
-            "raw_xg_h": 1.433,
+            "raw_xg_h": 1.432,
             "raw_xg_a": 0.889,
             "predicted_score": "1 - 1",
             "top_scores": "1-1 (14%) • 1-0 (13%) • 0-0 (11%)",
@@ -3964,10 +3964,10 @@
             "fair_odds": {
                 "1": 3.09,
                 "X": 3.21,
-                "2": 2.74
+                "2": 2.75
             },
             "bookie_odds": {
-                "1": 4.99,
+                "1": 4.97,
                 "X": 3.7,
                 "2": 1.72
             },
@@ -3981,7 +3981,7 @@
                 {
                     "market": "1 Fisso",
                     "prob": 32,
-                    "odd": 4.99
+                    "odd": 4.97
                 },
                 {
                     "market": "2 Fisso",
@@ -4078,10 +4078,10 @@
             "away": "Brighton & Hove Albion",
             "home_form": "VNNPP",
             "away_form": "PNNVV",
-            "raw_xg_h": 0.919,
-            "raw_xg_a": 1.293,
+            "raw_xg_h": 0.92,
+            "raw_xg_a": 1.294,
             "predicted_score": "1 - 1",
-            "top_scores": "1-1 (15%) • 0-1 (13%) • 0-0 (13%)",
+            "top_scores": "1-1 (15%) • 0-1 (13%) • 0-0 (12%)",
             "expected_goals": "xG Attesi: 0.92 - 1.29",
             "probs": {
                 "1": 29,
@@ -4206,7 +4206,7 @@
             "home_form": "PPPPP",
             "away_form": "PVPVN",
             "raw_xg_h": 0.873,
-            "raw_xg_a": 1.738,
+            "raw_xg_a": 1.737,
             "predicted_score": "1 - 2",
             "top_scores": "1-1 (12%) • 0-1 (11%) • 0-2 (11%)",
             "expected_goals": "xG Attesi: 0.87 - 1.74",
@@ -4586,7 +4586,7 @@
             "away": "Charlton Athletic",
             "home_form": "NNNNV",
             "away_form": "PVPNN",
-            "raw_xg_h": 1.656,
+            "raw_xg_h": 1.657,
             "raw_xg_a": 0.649,
             "predicted_score": "2 - 1",
             "top_scores": "1-0 (15%) • 2-0 (14%) • 1-1 (12%)",
@@ -4656,7 +4656,7 @@
                 {
                     "market": "Gol (Entrambe)",
                     "prob": 40,
-                    "odd": 2.51
+                    "odd": 2.5
                 },
                 {
                     "market": "NoGol",
@@ -5860,7 +5860,7 @@
             "raw_xg_a": 1.205,
             "predicted_score": "2 - 1",
             "top_scores": "1-1 (13%) • 2-1 (9%) • 1-0 (8%)",
-            "expected_goals": "xG Attesi: 1.62 - 1.21",
+            "expected_goals": "xG Attesi: 1.61 - 1.20",
             "probs": {
                 "1": 50,
                 "X": 26,
@@ -6351,6 +6351,1403 @@
             "multigol": "MG 2-4 (62%)",
             "corners": "9.3 (Under 9.5)",
             "cards": "5.1 (Over 4.5)"
+        },
+        {
+            "event_id": "401879660",
+            "sport_slug": "soccer",
+            "league_slug": "eng.2",
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2027-01-01 12:30",
+            "time": "01/01 12:30",
+            "home": "Millwall",
+            "away": "Wolverhampton Wanderers",
+            "home_form": "PVNNN",
+            "away_form": "NVVNP",
+            "raw_xg_h": 0.875,
+            "raw_xg_a": 1.417,
+            "predicted_score": "1 - 1",
+            "top_scores": "1-1 (14%) • 0-1 (13%) • 0-0 (12%)",
+            "expected_goals": "xG Attesi: 0.88 - 1.42",
+            "probs": {
+                "1": 22,
+                "X": 30,
+                "2": 48
+            },
+            "fair_odds": {
+                "1": 4.6,
+                "X": 3.32,
+                "2": 2.08
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "Under 3.5 Gol",
+                "prob": 80,
+                "odd": 1.25
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 22,
+                    "odd": 4.6
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 48,
+                    "odd": 2.08
+                },
+                {
+                    "market": "1X Doppia Chance",
+                    "prob": 52,
+                    "odd": 1.93
+                },
+                {
+                    "market": "X2 Doppia Chance",
+                    "prob": 78,
+                    "odd": 1.28
+                },
+                {
+                    "market": "Over 1.5 Gol",
+                    "prob": 68,
+                    "odd": 1.47
+                },
+                {
+                    "market": "Under 3.5 Gol",
+                    "prob": 80,
+                    "odd": 1.25
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 40,
+                    "odd": 2.49
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 60,
+                    "odd": 1.67
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 46,
+                    "odd": 2.19
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 54,
+                    "odd": 1.84
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 68,
+                    "odd": 1.46
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 60,
+                    "odd": 1.67
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 69,
+                    "odd": 1.45
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 31,
+                    "odd": 3.23
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 52,
+                    "odd": 1.91
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 48,
+                    "odd": 2.09
+                }
+            ],
+            "confidence": 3,
+            "over25": "40% (Under 2.5)",
+            "btts": "46% (NoGol)",
+            "multigol": "MG 1-3 (68%)",
+            "corners": "11.3 (Over 9.5)",
+            "cards": "4.8 (Over 4.5)"
+        },
+        {
+            "event_id": "401879665",
+            "sport_slug": "soccer",
+            "league_slug": "eng.2",
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2027-01-01 15:00",
+            "time": "01/01 15:00",
+            "home": "Birmingham City",
+            "away": "Portsmouth",
+            "home_form": "PPNVP",
+            "away_form": "PPVPP",
+            "raw_xg_h": 1.226,
+            "raw_xg_a": 0.787,
+            "predicted_score": "1 - 1",
+            "top_scores": "0-0 (15%) • 1-0 (15%) • 1-1 (14%)",
+            "expected_goals": "xG Attesi: 1.23 - 0.79",
+            "probs": {
+                "1": 45,
+                "X": 33,
+                "2": 22
+            },
+            "fair_odds": {
+                "1": 2.22,
+                "X": 3.05,
+                "2": 4.5
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "Under 3.5 Gol",
+                "prob": 85,
+                "odd": 1.17
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 45,
+                    "odd": 2.22
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 22,
+                    "odd": 4.5
+                },
+                {
+                    "market": "1X Doppia Chance",
+                    "prob": 78,
+                    "odd": 1.29
+                },
+                {
+                    "market": "X2 Doppia Chance",
+                    "prob": 55,
+                    "odd": 1.82
+                },
+                {
+                    "market": "Over 1.5 Gol",
+                    "prob": 61,
+                    "odd": 1.63
+                },
+                {
+                    "market": "Under 3.5 Gol",
+                    "prob": 85,
+                    "odd": 1.17
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 33,
+                    "odd": 3.06
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 67,
+                    "odd": 1.49
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 40,
+                    "odd": 2.5
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 60,
+                    "odd": 1.67
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 71,
+                    "odd": 1.42
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 56,
+                    "odd": 1.79
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 48,
+                    "odd": 2.1
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 52,
+                    "odd": 1.91
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 36,
+                    "odd": 2.76
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 64,
+                    "odd": 1.57
+                }
+            ],
+            "confidence": 3,
+            "over25": "33% (Under 2.5)",
+            "btts": "40% (NoGol)",
+            "multigol": "MG 1-3 (71%)",
+            "corners": "9.5 (Under 9.5)",
+            "cards": "4.0 (Under 4.5)"
+        },
+        {
+            "event_id": "401879664",
+            "sport_slug": "soccer",
+            "league_slug": "eng.2",
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2027-01-01 15:00",
+            "time": "01/01 15:00",
+            "home": "Bristol City",
+            "away": "West Ham United",
+            "home_form": "PPPPP",
+            "away_form": "VNPVV",
+            "raw_xg_h": 0.626,
+            "raw_xg_a": 2.846,
+            "predicted_score": "1 - 3",
+            "top_scores": "0-2 (13%) • 0-3 (12%) • 0-4 (9%)",
+            "expected_goals": "xG Attesi: 0.63 - 2.85",
+            "probs": {
+                "1": 5,
+                "X": 13,
+                "2": 82
+            },
+            "fair_odds": {
+                "1": 99.0,
+                "X": 7.63,
+                "2": 1.22
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "X2 Doppia Chance",
+                "prob": 95,
+                "odd": 1.05
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 5,
+                    "odd": 99.0
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 82,
+                    "odd": 1.22
+                },
+                {
+                    "market": "1X Doppia Chance",
+                    "prob": 18,
+                    "odd": 5.54
+                },
+                {
+                    "market": "X2 Doppia Chance",
+                    "prob": 95,
+                    "odd": 1.05
+                },
+                {
+                    "market": "Over 1.5 Gol",
+                    "prob": 87,
+                    "odd": 1.15
+                },
+                {
+                    "market": "Under 3.5 Gol",
+                    "prob": 55,
+                    "odd": 1.83
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 67,
+                    "odd": 1.49
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 33,
+                    "odd": 3.04
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 44,
+                    "odd": 2.25
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 56,
+                    "odd": 1.8
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 51,
+                    "odd": 1.96
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 60,
+                    "odd": 1.66
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 62,
+                    "odd": 1.62
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 38,
+                    "odd": 2.62
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 38,
+                    "odd": 2.66
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 62,
+                    "odd": 1.6
+                }
+            ],
+            "confidence": 5,
+            "over25": "67% (Over 2.5)",
+            "btts": "44% (NoGol)",
+            "multigol": "MG 2-4 (60%)",
+            "corners": "10.6 (Over 9.5)",
+            "cards": "4.0 (Under 4.5)"
+        },
+        {
+            "event_id": "401879662",
+            "sport_slug": "soccer",
+            "league_slug": "eng.2",
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2027-01-01 15:00",
+            "time": "01/01 15:00",
+            "home": "Derby County",
+            "away": "Blackburn Rovers",
+            "home_form": "NNVVN",
+            "away_form": "VPNPP",
+            "raw_xg_h": 1.151,
+            "raw_xg_a": 1.196,
+            "predicted_score": "1 - 1",
+            "top_scores": "1-1 (15%) • 0-0 (11%) • 0-1 (10%)",
+            "expected_goals": "xG Attesi: 1.15 - 1.20",
+            "probs": {
+                "1": 33,
+                "X": 31,
+                "2": 35
+            },
+            "fair_odds": {
+                "1": 3.0,
+                "X": 3.21,
+                "2": 2.82
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "Under 3.5 Gol",
+                "prob": 79,
+                "odd": 1.27
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 33,
+                    "odd": 3.0
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 35,
+                    "odd": 2.82
+                },
+                {
+                    "market": "1X Doppia Chance",
+                    "prob": 65,
+                    "odd": 1.55
+                },
+                {
+                    "market": "X2 Doppia Chance",
+                    "prob": 67,
+                    "odd": 1.5
+                },
+                {
+                    "market": "Over 1.5 Gol",
+                    "prob": 70,
+                    "odd": 1.44
+                },
+                {
+                    "market": "Under 3.5 Gol",
+                    "prob": 79,
+                    "odd": 1.27
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 42,
+                    "odd": 2.4
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 58,
+                    "odd": 1.71
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 49,
+                    "odd": 2.03
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 51,
+                    "odd": 1.97
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 68,
+                    "odd": 1.47
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 61,
+                    "odd": 1.65
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 60,
+                    "odd": 1.65
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 40,
+                    "odd": 2.53
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 42,
+                    "odd": 2.38
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 58,
+                    "odd": 1.72
+                }
+            ],
+            "confidence": 3,
+            "over25": "42% (Under 2.5)",
+            "btts": "49% (NoGol)",
+            "multigol": "MG 1-3 (68%)",
+            "corners": "10.5 (Over 9.5)",
+            "cards": "4.2 (Under 4.5)"
+        },
+        {
+            "event_id": "401879661",
+            "sport_slug": "soccer",
+            "league_slug": "eng.2",
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2027-01-01 15:00",
+            "time": "01/01 15:00",
+            "home": "Middlesbrough",
+            "away": "Preston North End",
+            "home_form": "PNVVV",
+            "away_form": "NNPPN",
+            "raw_xg_h": 1.792,
+            "raw_xg_a": 0.756,
+            "predicted_score": "2 - 1",
+            "top_scores": "1-0 (13%) • 2-0 (13%) • 1-1 (12%)",
+            "expected_goals": "xG Attesi: 1.79 - 0.76",
+            "probs": {
+                "1": 61,
+                "X": 25,
+                "2": 14
+            },
+            "fair_odds": {
+                "1": 1.64,
+                "X": 3.98,
+                "2": 7.12
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "1X Doppia Chance",
+                "prob": 86,
+                "odd": 1.16
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 61,
+                    "odd": 1.64
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 14,
+                    "odd": 7.12
+                },
+                {
+                    "market": "1X Doppia Chance",
+                    "prob": 86,
+                    "odd": 1.16
+                },
+                {
+                    "market": "X2 Doppia Chance",
+                    "prob": 39,
+                    "odd": 2.55
+                },
+                {
+                    "market": "Over 1.5 Gol",
+                    "prob": 74,
+                    "odd": 1.36
+                },
+                {
+                    "market": "Under 3.5 Gol",
+                    "prob": 75,
+                    "odd": 1.34
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 47,
+                    "odd": 2.14
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 53,
+                    "odd": 1.88
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 45,
+                    "odd": 2.2
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 55,
+                    "odd": 1.83
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 66,
+                    "odd": 1.52
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 62,
+                    "odd": 1.61
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 65,
+                    "odd": 1.54
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 35,
+                    "odd": 2.85
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 32,
+                    "odd": 3.1
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 68,
+                    "odd": 1.48
+                }
+            ],
+            "confidence": 5,
+            "over25": "47% (Under 2.5)",
+            "btts": "45% (NoGol)",
+            "multigol": "MG 1-3 (66%)",
+            "corners": "10.9 (Over 9.5)",
+            "cards": "3.7 (Under 4.5)"
+        },
+        {
+            "event_id": "401879658",
+            "sport_slug": "soccer",
+            "league_slug": "eng.2",
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2027-01-01 15:00",
+            "time": "01/01 15:00",
+            "home": "Southampton",
+            "away": "Cardiff City",
+            "home_form": "VPNPV",
+            "away_form": "PVNVV",
+            "raw_xg_h": 2.175,
+            "raw_xg_a": 0.939,
+            "predicted_score": "2 - 1",
+            "top_scores": "2-0 (11%) • 1-1 (10%) • 2-1 (10%)",
+            "expected_goals": "xG Attesi: 2.17 - 0.94",
+            "probs": {
+                "1": 64,
+                "X": 22,
+                "2": 14
+            },
+            "fair_odds": {
+                "1": 1.55,
+                "X": 4.64,
+                "2": 7.13
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "Over 1.5 Gol",
+                "prob": 83,
+                "odd": 1.21
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 64,
+                    "odd": 1.55
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 14,
+                    "odd": 7.13
+                },
+                {
+                    "market": "1X Doppia Chance",
+                    "prob": 86,
+                    "odd": 1.16
+                },
+                {
+                    "market": "X2 Doppia Chance",
+                    "prob": 36,
+                    "odd": 2.81
+                },
+                {
+                    "market": "Over 1.5 Gol",
+                    "prob": 83,
+                    "odd": 1.21
+                },
+                {
+                    "market": "Under 3.5 Gol",
+                    "prob": 62,
+                    "odd": 1.61
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 60,
+                    "odd": 1.66
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 40,
+                    "odd": 2.51
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 55,
+                    "odd": 1.82
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 45,
+                    "odd": 2.22
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 57,
+                    "odd": 1.76
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 63,
+                    "odd": 1.6
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 71,
+                    "odd": 1.4
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 29,
+                    "odd": 3.49
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 43,
+                    "odd": 2.34
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 57,
+                    "odd": 1.75
+                }
+            ],
+            "confidence": 4,
+            "over25": "60% (Over 2.5)",
+            "btts": "55% (Gol)",
+            "multigol": "MG 2-4 (63%)",
+            "corners": "11.5 (Over 9.5)",
+            "cards": "4.3 (Under 4.5)"
+        },
+        {
+            "event_id": "401879657",
+            "sport_slug": "soccer",
+            "league_slug": "eng.2",
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2027-01-01 15:00",
+            "time": "01/01 15:00",
+            "home": "Swansea City",
+            "away": "Charlton Athletic",
+            "home_form": "VVPNN",
+            "away_form": "PVPNN",
+            "raw_xg_h": 1.624,
+            "raw_xg_a": 0.583,
+            "predicted_score": "2 - 1",
+            "top_scores": "1-0 (17%) • 2-0 (15%) • 0-0 (12%)",
+            "expected_goals": "xG Attesi: 1.62 - 0.58",
+            "probs": {
+                "1": 62,
+                "X": 27,
+                "2": 12
+            },
+            "fair_odds": {
+                "1": 1.63,
+                "X": 3.75,
+                "2": 8.48
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "Under 3.5 Gol",
+                "prob": 82,
+                "odd": 1.22
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 62,
+                    "odd": 1.63
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 12,
+                    "odd": 8.48
+                },
+                {
+                    "market": "1X Doppia Chance",
+                    "prob": 88,
+                    "odd": 1.13
+                },
+                {
+                    "market": "X2 Doppia Chance",
+                    "prob": 38,
+                    "odd": 2.6
+                },
+                {
+                    "market": "Over 1.5 Gol",
+                    "prob": 66,
+                    "odd": 1.52
+                },
+                {
+                    "market": "Under 3.5 Gol",
+                    "prob": 82,
+                    "odd": 1.22
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 38,
+                    "odd": 2.64
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 62,
+                    "odd": 1.61
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 37,
+                    "odd": 2.72
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 63,
+                    "odd": 1.58
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 70,
+                    "odd": 1.44
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 59,
+                    "odd": 1.7
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 61,
+                    "odd": 1.63
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 39,
+                    "odd": 2.58
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 41,
+                    "odd": 2.46
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 59,
+                    "odd": 1.68
+                }
+            ],
+            "confidence": 4,
+            "over25": "38% (Under 2.5)",
+            "btts": "37% (NoGol)",
+            "multigol": "MG 1-3 (70%)",
+            "corners": "10.6 (Over 9.5)",
+            "cards": "4.2 (Under 4.5)"
+        },
+        {
+            "event_id": "401880562",
+            "sport_slug": "soccer",
+            "league_slug": "eng.2",
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2027-01-01 15:00",
+            "time": "01/01 15:00",
+            "home": "Watford",
+            "away": "Queens Park Rangers",
+            "home_form": "NPNPV",
+            "away_form": "NPPVP",
+            "raw_xg_h": 0.941,
+            "raw_xg_a": 1.006,
+            "predicted_score": "1 - 1",
+            "top_scores": "0-0 (16%) • 1-1 (15%) • 0-1 (13%)",
+            "expected_goals": "xG Attesi: 0.94 - 1.01",
+            "probs": {
+                "1": 31,
+                "X": 35,
+                "2": 34
+            },
+            "fair_odds": {
+                "1": 3.23,
+                "X": 2.89,
+                "2": 2.9
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "Under 3.5 Gol",
+                "prob": 87,
+                "odd": 1.15
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 31,
+                    "odd": 3.23
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 34,
+                    "odd": 2.9
+                },
+                {
+                    "market": "1X Doppia Chance",
+                    "prob": 66,
+                    "odd": 1.53
+                },
+                {
+                    "market": "X2 Doppia Chance",
+                    "prob": 69,
+                    "odd": 1.45
+                },
+                {
+                    "market": "Over 1.5 Gol",
+                    "prob": 60,
+                    "odd": 1.68
+                },
+                {
+                    "market": "Under 3.5 Gol",
+                    "prob": 87,
+                    "odd": 1.15
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 31,
+                    "odd": 3.24
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 69,
+                    "odd": 1.45
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 40,
+                    "odd": 2.48
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 60,
+                    "odd": 1.68
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 71,
+                    "odd": 1.41
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 55,
+                    "odd": 1.83
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 56,
+                    "odd": 1.77
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 44,
+                    "odd": 2.3
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 43,
+                    "odd": 2.32
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 57,
+                    "odd": 1.76
+                }
+            ],
+            "confidence": 3,
+            "over25": "31% (Under 2.5)",
+            "btts": "40% (NoGol)",
+            "multigol": "MG 1-3 (71%)",
+            "corners": "10.2 (Over 9.5)",
+            "cards": "4.3 (Under 4.5)"
+        },
+        {
+            "event_id": "401880563",
+            "sport_slug": "soccer",
+            "league_slug": "eng.2",
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2027-01-01 15:00",
+            "time": "01/01 15:00",
+            "home": "West Bromwich Albion",
+            "away": "Stoke City",
+            "home_form": "VVNPV",
+            "away_form": "PVPVN",
+            "raw_xg_h": 1.178,
+            "raw_xg_a": 0.652,
+            "predicted_score": "1 - 1",
+            "top_scores": "0-0 (18%) • 1-0 (17%) • 1-1 (14%)",
+            "expected_goals": "xG Attesi: 1.18 - 0.65",
+            "probs": {
+                "1": 47,
+                "X": 34,
+                "2": 19
+            },
+            "fair_odds": {
+                "1": 2.12,
+                "X": 2.95,
+                "2": 5.27
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "1X Doppia Chance",
+                "prob": 81,
+                "odd": 1.23
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 47,
+                    "odd": 2.12
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 19,
+                    "odd": 5.27
+                },
+                {
+                    "market": "1X Doppia Chance",
+                    "prob": 81,
+                    "odd": 1.23
+                },
+                {
+                    "market": "X2 Doppia Chance",
+                    "prob": 53,
+                    "odd": 1.89
+                },
+                {
+                    "market": "Over 1.5 Gol",
+                    "prob": 56,
+                    "odd": 1.78
+                },
+                {
+                    "market": "Under 3.5 Gol",
+                    "prob": 89,
+                    "odd": 1.13
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 28,
+                    "odd": 3.6
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 72,
+                    "odd": 1.38
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 35,
+                    "odd": 2.89
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 65,
+                    "odd": 1.53
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 71,
+                    "odd": 1.41
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 52,
+                    "odd": 1.91
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 59,
+                    "odd": 1.69
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 41,
+                    "odd": 2.46
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 39,
+                    "odd": 2.57
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 61,
+                    "odd": 1.64
+                }
+            ],
+            "confidence": 3,
+            "over25": "28% (Under 2.5)",
+            "btts": "35% (NoGol)",
+            "multigol": "MG 1-3 (71%)",
+            "corners": "10.4 (Over 9.5)",
+            "cards": "4.1 (Under 4.5)"
+        },
+        {
+            "event_id": "401879663",
+            "sport_slug": "soccer",
+            "league_slug": "eng.2",
+            "sport": "Calcio",
+            "league": "Championship",
+            "sort_key": "2027-01-01 17:30",
+            "time": "01/01 17:30",
+            "home": "Burnley",
+            "away": "Sheffield United",
+            "home_form": "VNNPN",
+            "away_form": "NNNVP",
+            "raw_xg_h": 1.011,
+            "raw_xg_a": 1.575,
+            "predicted_score": "1 - 2",
+            "top_scores": "1-1 (13%) • 0-1 (10%) • 1-2 (9%)",
+            "expected_goals": "xG Attesi: 1.01 - 1.57",
+            "probs": {
+                "1": 23,
+                "X": 28,
+                "2": 49
+            },
+            "fair_odds": {
+                "1": 4.37,
+                "X": 3.56,
+                "2": 2.04
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "X2 Doppia Chance",
+                "prob": 77,
+                "odd": 1.3
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 23,
+                    "odd": 4.37
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 49,
+                    "odd": 2.04
+                },
+                {
+                    "market": "1X Doppia Chance",
+                    "prob": 51,
+                    "odd": 1.96
+                },
+                {
+                    "market": "X2 Doppia Chance",
+                    "prob": 77,
+                    "odd": 1.3
+                },
+                {
+                    "market": "Over 1.5 Gol",
+                    "prob": 74,
+                    "odd": 1.34
+                },
+                {
+                    "market": "Under 3.5 Gol",
+                    "prob": 74,
+                    "odd": 1.35
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 48,
+                    "odd": 2.09
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 52,
+                    "odd": 1.92
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 52,
+                    "odd": 1.93
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 48,
+                    "odd": 2.08
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 65,
+                    "odd": 1.54
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 62,
+                    "odd": 1.6
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 56,
+                    "odd": 1.77
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 44,
+                    "odd": 2.3
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 49,
+                    "odd": 2.04
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 51,
+                    "odd": 1.96
+                }
+            ],
+            "confidence": 3,
+            "over25": "48% (Under 2.5)",
+            "btts": "52% (Gol)",
+            "multigol": "MG 1-3 (65%)",
+            "corners": "10.2 (Over 9.5)",
+            "cards": "4.6 (Over 4.5)"
+        },
+        {
+            "event_id": "401879182",
+            "sport_slug": "soccer",
+            "league_slug": "eng.1",
+            "sport": "Calcio",
+            "league": "Premier League",
+            "sort_key": "2027-01-01 20:00",
+            "time": "01/01 20:00",
+            "home": "Leeds United",
+            "away": "Everton",
+            "home_form": "VPVNV",
+            "away_form": "NPNPP",
+            "raw_xg_h": 1.327,
+            "raw_xg_a": 0.526,
+            "predicted_score": "1 - 1",
+            "top_scores": "1-0 (19%) • 0-0 (17%) • 2-0 (14%)",
+            "expected_goals": "xG Attesi: 1.33 - 0.53",
+            "probs": {
+                "1": 55,
+                "X": 31,
+                "2": 13
+            },
+            "fair_odds": {
+                "1": 1.81,
+                "X": 3.19,
+                "2": 7.46
+            },
+            "bookie_odds": {
+                "1": 0,
+                "X": 0,
+                "2": 0
+            },
+            "is_value": false,
+            "safe_pick": {
+                "market": "1X Doppia Chance",
+                "prob": 87,
+                "odd": 1.15
+            },
+            "slip_options": [
+                {
+                    "market": "1 Fisso",
+                    "prob": 55,
+                    "odd": 1.81
+                },
+                {
+                    "market": "2 Fisso",
+                    "prob": 13,
+                    "odd": 7.46
+                },
+                {
+                    "market": "1X Doppia Chance",
+                    "prob": 87,
+                    "odd": 1.15
+                },
+                {
+                    "market": "X2 Doppia Chance",
+                    "prob": 45,
+                    "odd": 2.24
+                },
+                {
+                    "market": "Over 1.5 Gol",
+                    "prob": 57,
+                    "odd": 1.77
+                },
+                {
+                    "market": "Under 3.5 Gol",
+                    "prob": 88,
+                    "odd": 1.13
+                },
+                {
+                    "market": "Over 2.5 Gol",
+                    "prob": 28,
+                    "odd": 3.52
+                },
+                {
+                    "market": "Under 2.5 Gol",
+                    "prob": 72,
+                    "odd": 1.4
+                },
+                {
+                    "market": "Gol (Entrambe)",
+                    "prob": 31,
+                    "odd": 3.19
+                },
+                {
+                    "market": "NoGol",
+                    "prob": 69,
+                    "odd": 1.46
+                },
+                {
+                    "market": "Multigol 1-3",
+                    "prob": 71,
+                    "odd": 1.4
+                },
+                {
+                    "market": "Multigol 2-4",
+                    "prob": 53,
+                    "odd": 1.9
+                },
+                {
+                    "market": "Over 9.5 Corner",
+                    "prob": 49,
+                    "odd": 2.06
+                },
+                {
+                    "market": "Under 9.5 Corner",
+                    "prob": 51,
+                    "odd": 1.95
+                },
+                {
+                    "market": "Over 4.5 Cartellini",
+                    "prob": 41,
+                    "odd": 2.44
+                },
+                {
+                    "market": "Under 4.5 Cartellini",
+                    "prob": 59,
+                    "odd": 1.69
+                }
+            ],
+            "confidence": 4,
+            "over25": "28% (Under 2.5)",
+            "btts": "31% (NoGol)",
+            "multigol": "MG 1-3 (71%)",
+            "corners": "9.6 (Over 9.5)",
+            "cards": "4.2 (Under 4.5)"
         }
     ]
 }
