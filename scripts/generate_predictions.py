@@ -69,6 +69,7 @@ TEAM_MAPPING = {
     "Derby County": "Derby", "Portsmouth": "Portsmouth",
     "Oxford United": "Oxford", "Birmingham City": "Birmingham",
     "Charlton Athletic": "Charlton", "Bayern Munich": "Bayern Munich",
+    "Bolton Wanderers": "Bolton", "Bolton": "Bolton",
     "Borussia Dortmund": "Dortmund", "RB Leipzig": "RB Leipzig",
     "Bayer Leverkusen": "Leverkusen", "Eintracht Frankfurt": "Ein Frankfurt",
     "VfB Stuttgart": "Stuttgart", "Borussia Mönchengladbach": "M'gladbach",
