@@ -1,6 +1,6 @@
 {
     "active": true,
-    "samples": 11294,
+    "samples": 11296,
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
@@ -19,9 +19,9 @@
             "samples": 883
         },
         "Serie B": {
-            "home_mult": 0.808,
-            "away_mult": 0.993,
-            "samples": 913
+            "home_mult": 0.812,
+            "away_mult": 0.991,
+            "samples": 914
         },
         "Eredivisie": {
             "home_mult": 0.816,
@@ -30,8 +30,8 @@
         },
         "Premier League": {
             "home_mult": 0.861,
-            "away_mult": 1.031,
-            "samples": 889
+            "away_mult": 1.03,
+            "samples": 890
         },
         "2. Bundesliga": {
             "home_mult": 0.866,
@@ -105,7 +105,7 @@
         }
     },
     "market_bonus": {
-        "Under 3.5 Gol": 2.0,
+        "Under 3.5 Gol": 1.99,
         "Over 1.5 Gol": 2.28,
         "1X Doppia Chance": 2.21,
         "Over 2.5 Gol": -1.67,
@@ -142,9 +142,9 @@
             "samples": 92
         },
         "US Avellino": {
-            "att_mult": 0.95,
-            "def_mult": 0.918,
-            "samples": 55
+            "att_mult": 0.977,
+            "def_mult": 0.914,
+            "samples": 56
         },
         "Atalanta": {
             "att_mult": 0.998,
@@ -197,9 +197,9 @@
             "samples": 111
         },
         "Juve Stabia": {
-            "att_mult": 0.941,
-            "def_mult": 0.976,
-            "samples": 97
+            "att_mult": 0.937,
+            "def_mult": 0.997,
+            "samples": 98
         },
         "SV Elversberg": {
             "att_mult": 0.937,
@@ -337,9 +337,9 @@
             "samples": 115
         },
         "Hull City": {
-            "att_mult": 1.02,
-            "def_mult": 0.978,
-            "samples": 113
+            "att_mult": 1.019,
+            "def_mult": 0.977,
+            "samples": 114
         },
         "SC Paderborn 07": {
             "att_mult": 0.912,
@@ -584,7 +584,7 @@
         "Liverpool": {
             "att_mult": 0.982,
             "def_mult": 0.948,
-            "samples": 132
+            "samples": 133
         },
         "Bayer Leverkusen": {
             "att_mult": 0.969,
