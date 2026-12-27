@@ -677,10 +677,23 @@
 
         function getFilteredSlipOptions(m) {
             const rawOpts = Array.isArray(m?.slip_options) ? m.slip_options : [];
-            return rawOpts
-                .filter(o => allowDoubleChance || !isDoubleChanceMarket(o.market))
-                .slice()
-                .sort((a, b) => Number(b.prob || 0) - Number(a.prob || 0));
+            const minOddsSelect = document.getElementById('min-odds-select')?.value || 'ALL';
+            const minOddsVal = minOddsSelect === 'ALL' ? NaN : parseFloat(minOddsSelect);
+
+            const filtered = rawOpts.filter(o => {
+                const passDC = allowDoubleChance || !isDoubleChanceMarket(o.market);
+                const passOdds = isNaN(minOddsVal) || Number(o.odd || 0) >= minOddsVal;
+                return passDC && passOdds;
+            });
+
+            if (!isNaN(minOddsVal)) {
+                return filtered.slice().sort((a, b) => {
+                    const diffOdd = Number(a.odd || 0) - Number(b.odd || 0);
+                    return diffOdd !== 0 ? diffOdd : Number(b.prob || 0) - Number(a.prob || 0);
+                });
+            }
+
+            return filtered.slice().sort((a, b) => Number(b.prob || 0) - Number(a.prob || 0));
         }
 
         function getDisplayPick(m) {
@@ -786,9 +799,7 @@
                 let matchOdds = true;
                 if (!isNaN(minOddsVal)) {
                     const opts = typeof getFilteredSlipOptions === 'function' ? getFilteredSlipOptions(m) : (m.slip_options || []);
-                    const mainPick = (opts && opts[0]) || (typeof getDisplayPick === 'function' ? getDisplayPick(m) : null);
-                    const activeOdds = mainPick ? parseFloat(mainPick.odd) : NaN;
-                    matchOdds = !isNaN(activeOdds) && activeOdds >= minOddsVal;
+                    matchOdds = opts.some(opt => parseFloat(opt.odd) >= minOddsVal);
                 }
 
                 return matchLeague && matchDate && matchQuery && matchOdds;
@@ -800,7 +811,6 @@
             }
             renderMatches(currentFiltered);
         }
-
 
 
 
@@ -1039,20 +1049,27 @@
                         </div>
                     </div>
                     ${(() => {
-                        const orderedOpts = getFilteredSlipOptions(m).slice(0, 3);
+                        const minOddsSelect = document.getElementById('min-odds-select')?.value || 'ALL';
+                        const minOddsVal = minOddsSelect === 'ALL' ? NaN : parseFloat(minOddsSelect);
+
+                        let orderedOpts = getFilteredSlipOptions(m);
+                        if (!isNaN(minOddsVal)) {
+                            orderedOpts = orderedOpts.filter(opt => parseFloat(opt.odd) >= minOddsVal);
+                        }
+                        orderedOpts = orderedOpts.slice(0, 3);
                         if (orderedOpts.length === 0) return '';
 
                         const slipItem = mySlipItems.find(x => String(x.event_id) === String(m.event_id));
                         const tiers = [
-                            { tag: '1&#176; PI&Ugrave; SICURA', bg: 'rgba(52,211,153,0.14)', border: 'rgba(52,211,153,0.45)', color: '#34d399', activeBg: '#10b981', activeColor: '#06281e' },
-                            { tag: '2&#176; MEDIA', bg: 'rgba(56,189,248,0.13)', border: 'rgba(56,189,248,0.42)', color: '#38bdf8', activeBg: '#0ea5e9', activeColor: '#082032' },
-                            { tag: '3&#176; PI&Ugrave; SPINTA', bg: 'rgba(251,191,36,0.13)', border: 'rgba(251,191,36,0.42)', color: '#fbbf24', activeBg: '#f59e0b', activeColor: '#271702' }
+                            { tag: '1° PI&Ugrave; SICURA', bg: 'rgba(52,211,153,0.14)', border: 'rgba(52,211,153,0.45)', color: '#34d399', activeBg: '#10b981', activeColor: '#06281e' },
+                            { tag: '2° MEDIA', bg: 'rgba(56,189,248,0.13)', border: 'rgba(56,189,248,0.42)', color: '#38bdf8', activeBg: '#0ea5e9', activeColor: '#082032' },
+                            { tag: '3° PI&Ugrave; SPINTA', bg: 'rgba(251,191,36,0.13)', border: 'rgba(251,191,36,0.42)', color: '#fbbf24', activeBg: '#f59e0b', activeColor: '#271702' }
                         ];
 
                         return `
                         <div style="margin-top:12px;">
                             <div style="font-size:10px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:6px;">
-                                &#10133; Aggiungi a Mia Schedina:
+                                ? Aggiungi a Mia Schedina:
                             </div>
                             <div style="display:grid; grid-template-columns: repeat(${orderedOpts.length || 1}, minmax(0, 1fr)); gap:6px;">
                                 ${orderedOpts.map((opt, i) => {
@@ -1061,7 +1078,7 @@
                                     const safeMarketStr = String(opt.market).replace(/'/g, "\\'");
                                     return `
                                     <button onclick="toggleMySlip('${m.event_id}', false, '${safeMarketStr}')" style="padding:7px 6px; border-radius:11px; background:${isSel ? t.activeBg : t.bg}; border:1.5px solid ${t.border}; color:${isSel ? t.activeColor : t.color}; cursor:pointer; text-align:center; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; transition:all 0.15s;">
-                                        <span style="font-size:9px; font-weight:900; opacity:0.95;">${isSel ? '&#9989; IN SCHEDINA' : t.tag}</span>
+                                        <span style="font-size:9px; font-weight:900; opacity:0.95;">${isSel ? '? IN SCHEDINA' : t.tag}</span>
                                         <span style="font-size:11px; font-weight:900; color:${isSel ? t.activeColor : '#ffffff'}; line-height:1.15;">${opt.market}</span>
                                         <span style="font-size:10px; font-weight:800;">${opt.prob}% &bull; @${opt.odd}</span>
                                     </button>`;
@@ -1069,6 +1086,7 @@
                             </div>
                         </div>`;
                     })()}
+
 
                     ${!isBasket ? `<button onclick="openStandingsModal('${m.league.replace(/'/g, "\\'")}', '${m.home.replace(/'/g, "\\'")}', '${m.away.replace(/'/g, "\\'")}')" style="width:100%; margin-top:8px; height:36px; border-radius:11px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.38); color:#38bdf8; font-size:12px; font-weight:800; cursor:pointer;">&#128202; Vedi Classifica ${m.league}</button>` : ''}
                 </article>`;
