@@ -1422,7 +1422,7 @@ function renderSlipBuilder() {
                 .join('');
 
 			const minOddList = [1.25, 1.35, 1.45, 1.55, 1.70, 1.85]
-				.map(q => `<option value="${q}" ${q === slipMinOdd ? 'selected' : ''}>Quota minima : @${q.toFixed(2)}</option>`)
+				.map(q => `<option value="${q}" ${q === slipMinOdd ? 'selected' : ''}>Quota minima : >= ${q.toFixed(2)}</option>`)
 				.join('');
             const aiHeaderHtml = `
                 <div class="match-box" style="margin-bottom:4px; border:1.5px solid rgba(251,191,36,0.35);">
