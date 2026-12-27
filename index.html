@@ -362,13 +362,22 @@
                 </select>
             </div>
 
-            <div class="filters-row" style="display:grid; grid-template-columns: 1fr auto; gap:8px; margin-bottom:8px; align-items:stretch;">
-                <div style="position:relative; width:100%;">
-                    <input id="search-input" type="text" oninput="applyFilters()" placeholder="&#x1F50D; Squadra..." class="filter-select" style="width:100%; height:100%; padding:0 34px 0 12px; background-image:none;">
-                    <button id="clear-search" type="button" onclick="document.getElementById('search-input').value=''; applyFilters();" aria-label="Cancella ricerca" style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; border:none; background:rgba(148,163,184,0.28); color:#f8fafc; font-size:12px; font-weight:800; line-height:1; cursor:pointer; padding:0;">&#x2715;</button>
-                </div>
-                <button id="dc-toggle-btn" type="button" onclick="toggleDoubleChance()" style="padding:0 14px; min-height:42px; border-radius:12px; border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">Doppia Chance: OFF</button>
-            </div>
+			<div class="filters-row" style="display:grid; grid-template-columns: 1fr 115px auto; gap:8px; margin-bottom:8px; align-items:stretch;">
+				<!-- 1. Ricerca Squadra -->
+				<div style="position:relative; width:100%;">
+					<input id="search-input" type="text" oninput="applyFilters()" placeholder="&#x1F50D; Squadra..." class="filter-select" style="width:100%; height:100%; padding:0 34px 0 12px; background-image:none;">
+					<button id="clear-search" type="button" onclick="document.getElementById('search-input').value=''; applyFilters();" aria-label="Cancella ricerca" style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; border:none; background:rgba(148,163,184,0.28); color:#f8fafc; font-size:12px; font-weight:800; line-height:1; cursor:pointer; padding:0;">&#x2715;</button>
+				</div>
+
+				<!-- 2. Filtro Quota Minima -->
+				<div style="position:relative; width:100%;">
+					<input id="min-odds-input" type="number" step="0.05" min="1.01" oninput="applyFilters()" placeholder="Quota min" class="filter-select" style="width:100%; height:100%; padding:0 10px; background-image:none; text-align:center;">
+				</div>
+
+				<!-- 3. Pulsante Doppia Chance -->
+				<button id="dc-toggle-btn" type="button" onclick="toggleDoubleChance()" style="padding:0 14px; min-height:42px; border-radius:12px; border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">Doppia Chance: OFF</button>
+			</div>
+
 
             <div class="filters-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
                 <select id="standings-select" class="filter-select" style="width:100%;" onchange="if(this.value){ openStandingsModal(this.value); this.value=''; }">
@@ -748,6 +757,8 @@
             const leagueSelect = document.getElementById('league-select');
             const selectedDate = document.getElementById('date-select')?.value || 'ALL';
             const currentLeague = leagueSelect ? leagueSelect.value : 'ALL';
+            const minOddsRaw = document.getElementById('min-odds-input')?.value || '';
+            const minOddsVal = parseFloat(minOddsRaw.replace(',', '.'));
 
             const clearBtn = document.getElementById('clear-search');
             if (clearBtn) clearBtn.style.display = query === '' ? 'none' : 'block';
@@ -769,7 +780,13 @@
                     String(m.away || '').toLowerCase().includes(query)
                 );
 
-                return matchLeague && matchDate && matchQuery;
+                let activeOdds = parseFloat(m.odds ?? m.quota ?? m.best_odds ?? 0);
+                if (typeof doubleChanceActive !== 'undefined' && doubleChanceActive && m.dc_odds) {
+                    activeOdds = parseFloat(m.dc_odds);
+                }
+                const matchOdds = isNaN(minOddsVal) ? true : (!isNaN(activeOdds) && activeOdds >= minOddsVal);
+
+                return matchLeague && matchDate && matchQuery && matchOdds;
             });
 
             const counterEl = document.getElementById('match-counter');
@@ -778,6 +795,7 @@
             }
             renderMatches(currentFiltered);
         }
+
 
 
         const STANDINGS_ALIASES = {
