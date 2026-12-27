@@ -680,21 +680,19 @@
             const minOddsSelect = document.getElementById('min-odds-select')?.value || 'ALL';
             const minOddsVal = minOddsSelect === 'ALL' ? NaN : parseFloat(minOddsSelect);
 
-            const filtered = rawOpts.filter(o => {
-                const passDC = allowDoubleChance || !isDoubleChanceMarket(o.market);
-                const passOdds = isNaN(minOddsVal) || Number(o.odd || 0) >= minOddsVal;
-                return passDC && passOdds;
-            });
-
-            if (!isNaN(minOddsVal)) {
-                return filtered.slice().sort((a, b) => {
+            return rawOpts
+                .filter(o => {
+                    const passDC = allowDoubleChance || !isDoubleChanceMarket(o.market);
+                    const passOdds = isNaN(minOddsVal) || Number(o.odd || 0) >= minOddsVal;
+                    return passDC && passOdds;
+                })
+                .slice()
+                .sort((a, b) => {
                     const diffOdd = Number(a.odd || 0) - Number(b.odd || 0);
                     return diffOdd !== 0 ? diffOdd : Number(b.prob || 0) - Number(a.prob || 0);
                 });
-            }
-
-            return filtered.slice().sort((a, b) => Number(b.prob || 0) - Number(a.prob || 0));
         }
+
 
         function getDisplayPick(m) {
             if (!m) return null;
