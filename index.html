@@ -362,28 +362,25 @@
                 </select>
             </div>
 
-            <div class="filters-row" style="display:grid; grid-template-columns: 1fr auto auto; gap:8px; margin-bottom:8px; align-items:stretch;">
-                <div style="position:relative; width:100%;">
-                    <input id="search-input" type="text" oninput="applyFilters()" placeholder="&#x1F50D; Squadra..." class="filter-select" style="width:100%; height:100%; padding:0 34px 0 12px; background-image:none;">
-                    <button id="clear-search" type="button" onclick="document.getElementById('search-input').value=''; applyFilters();" aria-label="Cancella ricerca" style="display:none; position:absolute; right:8px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; border:none; background:rgba(148,163,184,0.28); color:#f8fafc; font-size:12px; font-weight:800; line-height:1; cursor:pointer; padding:0;">&#x2715;</button>
+            <div class="filters-row" style="display:grid; grid-template-columns: minmax(90px, 1fr) 125px auto; gap:8px; margin-bottom:8px; align-items:stretch;">
+                <div style="position:relative; width:100%; min-width:0;">
+                    <input id="search-input" type="text" oninput="applyFilters()" placeholder="&#x1F50D; Squadra..." class="filter-select" style="width:100%; height:100%; padding:0 28px 0 10px; background-image:none;">
+                    <button id="clear-search" type="button" onclick="document.getElementById('search-input').value=''; applyFilters();" aria-label="Cancella ricerca" style="display:none; position:absolute; right:6px; top:50%; transform:translateY(-50%); width:20px; height:20px; border-radius:50%; border:none; background:rgba(148,163,184,0.28); color:#f8fafc; font-size:11px; font-weight:800; line-height:1; cursor:pointer; padding:0;">&#x2715;</button>
                 </div>
-                <select id="min-odds-select" onchange="applyFilters()" class="filter-select" style="min-width:105px; height:100%; padding:0 26px 0 10px;">
+                <select id="min-odds-select" onchange="applyFilters()" class="filter-select" style="width:100%; height:100%; padding:0 24px 0 10px;">
                     <option value="ALL">Quota: Tutte</option>
-                    <option value="1.20">&ge; 1.20</option>
-                    <option value="1.30">&ge; 1.30</option>
-                    <option value="1.40">&ge; 1.40</option>
-                    <option value="1.50">&ge; 1.50</option>
-                    <option value="1.60">&ge; 1.60</option>
-                    <option value="1.70">&ge; 1.70</option>
-                    <option value="1.80">&ge; 1.80</option>
-                    <option value="2.00">&ge; 2.00</option>
-                    <option value="2.50">&ge; 2.50</option>
+                    <option value="1.20">Quota &ge; 1.20</option>
+                    <option value="1.30">Quota &ge; 1.30</option>
+                    <option value="1.40">Quota &ge; 1.40</option>
+                    <option value="1.50">Quota &ge; 1.50</option>
+                    <option value="1.60">Quota &ge; 1.60</option>
+                    <option value="1.70">Quota &ge; 1.70</option>
+                    <option value="1.80">Quota &ge; 1.80</option>
+                    <option value="2.00">Quota &ge; 2.00</option>
+                    <option value="2.50">Quota &ge; 2.50</option>
                 </select>
-                <button id="dc-toggle-btn" type="button" onclick="toggleDoubleChance()" style="padding:0 14px; min-height:42px; border-radius:12px; border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">Doppia Chance: OFF</button>
+                <button id="dc-toggle-btn" type="button" onclick="toggleDoubleChance()" style="padding:0 12px; min-height:42px; border-radius:12px; border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">Doppia Chance: OFF</button>
             </div>
-
-
-
 
             <div class="filters-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
                 <select id="standings-select" class="filter-select" style="width:100%;" onchange="if(this.value){ openStandingsModal(this.value); this.value=''; }">
@@ -786,12 +783,13 @@
                     String(m.away || '').toLowerCase().includes(query)
                 );
 
-                let rawOdds = m.odds ?? m.quota ?? m.book_odds ?? m.pick_odds ?? m.best_odds ?? m.odd ?? m.price;
-                if (typeof doubleChanceActive !== 'undefined' && doubleChanceActive) {
-                    rawOdds = m.dc_odds ?? m.dc_quota ?? m.double_chance_odds ?? rawOdds;
+                let matchOdds = true;
+                if (!isNaN(minOddsVal)) {
+                    const opts = typeof getFilteredSlipOptions === 'function' ? getFilteredSlipOptions(m) : (m.slip_options || []);
+                    const mainPick = (opts && opts[0]) || (typeof getDisplayPick === 'function' ? getDisplayPick(m) : null);
+                    const activeOdds = mainPick ? parseFloat(mainPick.odd) : NaN;
+                    matchOdds = !isNaN(activeOdds) && activeOdds >= minOddsVal;
                 }
-                const activeOdds = parseFloat(String(rawOdds ?? '').replace('@', '').replace(',', '.'));
-                const matchOdds = isNaN(minOddsVal) ? true : (!isNaN(activeOdds) && activeOdds >= minOddsVal);
 
                 return matchLeague && matchDate && matchQuery && matchOdds;
             });
@@ -802,6 +800,8 @@
             }
             renderMatches(currentFiltered);
         }
+
+
 
 
 
