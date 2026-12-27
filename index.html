@@ -379,7 +379,7 @@
                     <option value="2.00">Quota &ge; 2.00</option>
                     <option value="2.50">Quota &ge; 2.50</option>
                 </select>
-                <button id="dc-toggle-btn" type="button" onclick="toggleDoubleChance()" style="padding:0 12px; min-height:42px; border-radius:12px; border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">Doppia Chance: OFF</button>
+                <button id="dc-toggle-btn" type="button" onclick="toggleDoubleChance()" style="padding:0 12px; min-height:42px; border-radius:12px; border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.12); color:#f87171; font-weight:800; font-size:12px; cursor:pointer; white-space:nowrap;">DC: OFF</button>
             </div>
 
             <div class="filters-row" style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
@@ -661,7 +661,7 @@
             allowDoubleChance = !allowDoubleChance;
             const btn = document.getElementById('dc-toggle-btn');
             if (btn) {
-                btn.innerHTML = allowDoubleChance ? 'Doppia Chance: ON' : 'Doppia Chance: OFF';
+                btn.innerHTML = allowDoubleChance ? 'DC: ON' : 'DC: OFF';
                 btn.style.borderColor = allowDoubleChance ? 'rgba(52,211,153,0.55)' : 'rgba(248,113,113,0.45)';
                 btn.style.background = allowDoubleChance ? 'rgba(52,211,153,0.18)' : 'rgba(248,113,113,0.12)';
                 btn.style.color = allowDoubleChance ? '#34d399' : '#f87171';
