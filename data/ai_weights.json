@@ -1,6 +1,6 @@
 {
     "active": true,
-    "samples": 11307,
+    "samples": 11309,
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
@@ -19,9 +19,9 @@
             "samples": 883
         },
         "Serie B": {
-            "home_mult": 0.812,
-            "away_mult": 0.988,
-            "samples": 922
+            "home_mult": 0.814,
+            "away_mult": 0.991,
+            "samples": 923
         },
         "Eredivisie": {
             "home_mult": 0.816,
@@ -29,9 +29,9 @@
             "samples": 711
         },
         "Premier League": {
-            "home_mult": 0.861,
-            "away_mult": 1.028,
-            "samples": 893
+            "home_mult": 0.862,
+            "away_mult": 1.026,
+            "samples": 894
         },
         "2. Bundesliga": {
             "home_mult": 0.866,
@@ -106,7 +106,7 @@
     },
     "market_bonus": {
         "Over 1.5 Gol": 2.27,
-        "Under 3.5 Gol": 2.01,
+        "Under 3.5 Gol": 2.0,
         "1X Doppia Chance": 2.21,
         "X2 Doppia Chance": 0.93,
         "Over 2.5 Gol": -1.67,
@@ -137,9 +137,9 @@
             "samples": 55
         },
         "Hellas Verona": {
-            "att_mult": 1.004,
-            "def_mult": 0.938,
-            "samples": 92
+            "att_mult": 1.019,
+            "def_mult": 0.942,
+            "samples": 93
         },
         "US Avellino": {
             "att_mult": 0.977,
@@ -327,9 +327,9 @@
             "samples": 83
         },
         "Crystal Palace": {
-            "att_mult": 1.016,
-            "def_mult": 0.96,
-            "samples": 123
+            "att_mult": 1.017,
+            "def_mult": 0.957,
+            "samples": 124
         },
         "Real Sociedad": {
             "att_mult": 0.937,
@@ -757,9 +757,9 @@
             "samples": 96
         },
         "Arsenal": {
-            "att_mult": 0.993,
-            "def_mult": 0.985,
-            "samples": 139
+            "att_mult": 0.99,
+            "def_mult": 0.987,
+            "samples": 140
         },
         "Atl\u00e9tico Madrid": {
             "att_mult": 0.936,
@@ -822,9 +822,9 @@
             "samples": 119
         },
         "Sampdoria": {
-            "att_mult": 0.934,
-            "def_mult": 0.957,
-            "samples": 97
+            "att_mult": 0.941,
+            "def_mult": 0.966,
+            "samples": 98
         },
         "Real Betis": {
             "att_mult": 0.926,
