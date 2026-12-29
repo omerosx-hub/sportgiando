@@ -1,6 +1,6 @@
 {
     "active": true,
-    "samples": 11309,
+    "samples": 11310,
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
@@ -9,9 +9,9 @@
             "samples": 711
         },
         "Championship": {
-            "home_mult": 0.86,
+            "home_mult": 0.859,
             "away_mult": 1.025,
-            "samples": 1351
+            "samples": 1352
         },
         "Serie A": {
             "home_mult": 0.849,
@@ -105,8 +105,8 @@
         }
     },
     "market_bonus": {
-        "Over 1.5 Gol": 2.27,
         "Under 3.5 Gol": 2.0,
+        "Over 1.5 Gol": 2.27,
         "1X Doppia Chance": 2.21,
         "X2 Doppia Chance": 0.93,
         "Over 2.5 Gol": -1.67,
@@ -167,9 +167,9 @@
             "samples": 118
         },
         "Blackburn Rovers": {
-            "att_mult": 0.973,
-            "def_mult": 1.0,
-            "samples": 117
+            "att_mult": 0.974,
+            "def_mult": 0.994,
+            "samples": 118
         },
         "Bologna": {
             "att_mult": 0.972,
@@ -352,9 +352,9 @@
             "samples": 82
         },
         "Wrexham": {
-            "att_mult": 0.948,
-            "def_mult": 0.94,
-            "samples": 75
+            "att_mult": 0.943,
+            "def_mult": 0.941,
+            "samples": 76
         },
         "Vicenza": {
             "att_mult": 0.89,
