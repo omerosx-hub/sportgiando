@@ -1,6 +1,6 @@
 {
     "active": true,
-    "samples": 11323,
+    "samples": 11330,
     "over25_thresh": 0.5,
     "leagues": {
         "Bundesliga": {
@@ -29,9 +29,9 @@
             "samples": 711
         },
         "Premier League": {
-            "home_mult": 0.861,
-            "away_mult": 1.029,
-            "samples": 897
+            "home_mult": 0.862,
+            "away_mult": 1.036,
+            "samples": 904
         },
         "2. Bundesliga": {
             "home_mult": 0.866,
@@ -105,9 +105,9 @@
         }
     },
     "market_bonus": {
-        "Over 1.5 Gol": 2.27,
-        "Under 3.5 Gol": 1.96,
+        "Over 1.5 Gol": 2.28,
         "X2 Doppia Chance": 0.95,
+        "Under 3.5 Gol": 1.97,
         "1X Doppia Chance": 2.21,
         "Over 2.5 Gol": -1.67,
         "Multigol 1-3": 0.04,
@@ -212,9 +212,9 @@
             "samples": 83
         },
         "Newcastle United": {
-            "att_mult": 1.013,
-            "def_mult": 0.94,
-            "samples": 120
+            "att_mult": 1.015,
+            "def_mult": 0.943,
+            "samples": 121
         },
         "Frosinone": {
             "att_mult": 0.97,
@@ -257,9 +257,9 @@
             "samples": 88
         },
         "Ipswich Town": {
-            "att_mult": 1.0,
-            "def_mult": 0.95,
-            "samples": 105
+            "att_mult": 0.996,
+            "def_mult": 0.958,
+            "samples": 106
         },
         "Getafe": {
             "att_mult": 0.908,
@@ -297,14 +297,14 @@
             "samples": 119
         },
         "Brentford": {
-            "att_mult": 1.0,
-            "def_mult": 0.96,
-            "samples": 101
+            "att_mult": 1.003,
+            "def_mult": 0.961,
+            "samples": 102
         },
         "Sunderland": {
-            "att_mult": 1.006,
-            "def_mult": 0.956,
-            "samples": 114
+            "att_mult": 0.999,
+            "def_mult": 0.959,
+            "samples": 115
         },
         "Real Oviedo": {
             "att_mult": 0.926,
@@ -327,9 +327,9 @@
             "samples": 83
         },
         "Crystal Palace": {
-            "att_mult": 1.017,
+            "att_mult": 1.013,
             "def_mult": 0.957,
-            "samples": 124
+            "samples": 125
         },
         "Real Sociedad": {
             "att_mult": 0.937,
@@ -477,9 +477,9 @@
             "samples": 97
         },
         "Nottingham Forest": {
-            "att_mult": 1.027,
-            "def_mult": 0.937,
-            "samples": 113
+            "att_mult": 1.029,
+            "def_mult": 0.94,
+            "samples": 114
         },
         "VfB Stuttgart": {
             "att_mult": 0.929,
@@ -582,9 +582,9 @@
             "samples": 86
         },
         "Liverpool": {
-            "att_mult": 0.982,
-            "def_mult": 0.948,
-            "samples": 133
+            "att_mult": 0.99,
+            "def_mult": 0.951,
+            "samples": 134
         },
         "Bayer Leverkusen": {
             "att_mult": 0.969,
@@ -602,9 +602,9 @@
             "samples": 120
         },
         "Coventry City": {
-            "att_mult": 0.967,
-            "def_mult": 1.076,
-            "samples": 117
+            "att_mult": 0.968,
+            "def_mult": 1.078,
+            "samples": 118
         },
         "Manchester City": {
             "att_mult": 0.987,
@@ -628,8 +628,8 @@
         },
         "AFC Bournemouth": {
             "att_mult": 1.027,
-            "def_mult": 0.953,
-            "samples": 104
+            "def_mult": 0.949,
+            "samples": 105
         },
         "Mainz": {
             "att_mult": 0.969,
@@ -667,9 +667,9 @@
             "samples": 123
         },
         "Fulham": {
-            "att_mult": 1.014,
-            "def_mult": 0.956,
-            "samples": 105
+            "att_mult": 1.016,
+            "def_mult": 0.958,
+            "samples": 106
         },
         "Albacete": {
             "att_mult": 0.915,
@@ -737,9 +737,9 @@
             "samples": 110
         },
         "Manchester United": {
-            "att_mult": 0.994,
-            "def_mult": 0.962,
-            "samples": 114
+            "att_mult": 0.997,
+            "def_mult": 0.959,
+            "samples": 115
         },
         "Mantova": {
             "att_mult": 0.955,
@@ -757,9 +757,9 @@
             "samples": 96
         },
         "Arsenal": {
-            "att_mult": 0.99,
-            "def_mult": 0.987,
-            "samples": 140
+            "att_mult": 0.991,
+            "def_mult": 0.99,
+            "samples": 141
         },
         "Atl\u00e9tico Madrid": {
             "att_mult": 0.936,
@@ -832,14 +832,14 @@
             "samples": 123
         },
         "Aston Villa": {
-            "att_mult": 0.997,
-            "def_mult": 0.963,
-            "samples": 130
+            "att_mult": 0.999,
+            "def_mult": 0.976,
+            "samples": 131
         },
         "Chelsea": {
-            "att_mult": 0.992,
-            "def_mult": 0.991,
-            "samples": 125
+            "att_mult": 0.997,
+            "def_mult": 0.988,
+            "samples": 126
         },
         "Athletic Club": {
             "att_mult": 0.985,
